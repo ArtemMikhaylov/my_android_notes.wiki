@@ -10,3 +10,23 @@
 * http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html
 * http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html
 * http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#sort(java.util.List)
+
+### Решение задач
+
+**По умолчанию String.compareTo() перемещает пустые String "" в начало, нужно чтоб в конец **
+Решение: 
+```java
+public class StringComparator implements Comparator<String> {
+
+    @Override
+    public int compare(String s, String s2) {
+        if(s.equals("") && !s2.equals("")) {
+            return 1;
+        } else if(!s.equals("") && s2.equals("")) {
+            return -1;
+        } else {
+            return s.compareTo(s2);
+        }
+    }
+}
+```
