@@ -2,6 +2,12 @@
 
 ![image](http://s57.radikal.ru/i158/1401/cc/41c972ac1c70.png)
 
+```java
+"a".compareTo("b"); //returns - 1
+"b".compareTo("a"); //returns 1
+"a".compareTo("a"); //returns 0
+```
+
 Сортировку также можно произвести, передавая в метод `sort()` наряду со списком, объект, реализующий интерфейс `Comparator  (sort(List o, Comparator c))` . При этом методы `compareTo()`, принадлежащие элементам списка, не будут вызываться. Вместо этого будет задействован метод `int compare(Object o1, Object o2)` из `Comparator`. Метод сравнивает первый объект со вторым по той же схеме, что и `compareTo()`. В таком случае элементы списка не обязаны реализовывать `Comparable`. 
 
 ![http://s002.radikal.ru/i200/1401/ef/ed896df8ba12.png](http://s002.radikal.ru/i200/1401/ef/ed896df8ba12.png)
