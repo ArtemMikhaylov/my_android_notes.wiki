@@ -17,7 +17,6 @@
 Решение: 
 ```java
 public class StringComparator implements Comparator<String> {
-
     @Override
     public int compare(String s, String s2) {
         if(s.equals("") && !s2.equals("")) {
