@@ -7,4 +7,6 @@
 ![http://s002.radikal.ru/i200/1401/ef/ed896df8ba12.png](http://s002.radikal.ru/i200/1401/ef/ed896df8ba12.png)
 
 ### References
-[http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html](http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html)
+*[http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html](http://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html)
+* http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html
+* http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#sort(java.util.List)
