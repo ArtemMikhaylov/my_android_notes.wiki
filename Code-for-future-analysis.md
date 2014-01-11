@@ -13,4 +13,9 @@ void getSongs() {
         ex.printStackTrace();
     }
 }
+
+void addSong(String lineToParse) {
+        String[] tokens = lineToParse.split("/");
+        songList.add(tokens[0]);
+    }
 ```
