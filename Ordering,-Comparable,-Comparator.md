@@ -13,7 +13,7 @@
 
 ### Решение задач
 
-**По умолчанию String.compareTo() перемещает пустые String "" в начало, нужно чтоб в конец **
+**По умолчанию String.compareTo() перемещает пустые String "" в начало, нужно чтоб в конец** 
 Решение: 
 ```java
 public class StringComparator implements Comparator<String> {
