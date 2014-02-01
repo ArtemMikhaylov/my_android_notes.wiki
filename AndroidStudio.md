@@ -1,0 +1,1 @@
+http://developer.alexanderklimov.ru/android/studio/android2-as.php
