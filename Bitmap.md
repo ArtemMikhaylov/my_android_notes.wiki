@@ -21,6 +21,28 @@ int halfHeight = height / 2;
 //получаем маштабированный bitmap
 Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, false); 
 ```
+Код ниже не оптимален (Климов)  //говнокод наверно
+```java
+// Выводим верхнюю левую четвертинку картинки
+Bitmap bmUpRightPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+int[] pixels = new int[halfWidth * halfHeight];
+bmOriginal.getPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
+bmUpRightPartial.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
+image2.setImageBitmap(bmUpRightPartial);
+// Выводим нижнюю правую четвертинку
+Bitmap bmDownRightPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+int[] pixels5 = new int[halfWidth * halfHeight];
+bmOriginal.getPixels(pixels5, 0, halfWidth, halfWidth, halfHeight, halfWidth, halfHeight);
+bmDownRightPartial.setPixels(pixels5, 0, halfWidth, 0, 0, halfWidth, halfHeight);
+image2.setImageBitmap(bmDownRightPartial);
+// Центр 1/4
+Bitmap bmCenterPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+int[] pixels = new int[halfWidth * halfHeight];
+bmOriginal.getPixels(pixels, 0, halfWidth, halfWidth / 2, halfHeight / 2, halfWidth, halfHeight);
+bmCenterPartial.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
+image2.setImageBitmap(bmCenterPartial);
+```
+
 Изображение можно сохранить, например, на SD-карту в виде файла (кусок кода):
 ```java
 FileOutputStream fos = new FileOutputStream(dirname + "cat.jpg");
