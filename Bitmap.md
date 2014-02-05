@@ -10,6 +10,11 @@ int mPhotoHeight = mBitmap.getHeight();
 
 
 imageView.setImageBitmap(mBitmap);  // присваиваем ImageView
+//public static Bitmap createScaledBitmap (Bitmap src, int dstWidth, int dstHeight, boolean filter)
+int halfWidth = width / 2;
+int halfHeight = height / 2;
+//получаем маштабированный bitmap
+Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, false); 
 
 Drawable drawable = new BitmapDrawable(mBitmap); //процес конвертации из Bitmap в Drawable  !Depricated!
 
