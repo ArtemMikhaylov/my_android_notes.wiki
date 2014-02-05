@@ -1,0 +1,39 @@
+Каждая точка изображения преставлена в виде 4-байтного целого числа. Сначала идёт байт прозрачности - значение 0 соответствует полной прозрачности, а 255 говорит о полной непрозрачности.
+Следующие три байта отвечают за красный, зелёный и синий цвет.
+
+```java
+//decodeResource(Resources res, int id)
+Bitmap mBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.catpic); //Bitmap из русурса
+
+int mPhotoWidth = mBitmap.getWidth();  
+int mPhotoHeight = mBitmap.getHeight();
+
+
+imageView.setImageBitmap(mBitmap);  // присваиваем ImageView
+
+Drawable drawable = new BitmapDrawable(mBitmap); //процес конвертации из Bitmap в Drawable  !Depricated!
+
+```
+Изображение можно сохранить, например, на SD-карту в виде файла (кусок кода):
+```java
+FileOutputStream fos = new FileOutputStream(dirname + "cat.jpg");
+mBitmap.compress(CompressFormat.JPEG, 75, fos);
+fos.flush();
+fos.close();
+```
+
+Учитывая ограниченные возможности памяти у мобильных устройств, следует быть осторожным при использовании объекта Bitmap во избежание утечки памяти. Не забывайте освобождать ресурсы при помощи метода recycle(), если вы в них не нуждаетесь. Например:
+```java
+Bitmap image = ..... (ваш код)
+...
+
+if(image != null) {
+    image.recycle();
+    image = null;
+}
+```
+
+
+http://developer.alexanderklimov.ru/android/catshop/bitmap.php
+http://developer.alexanderklimov.ru/android/catshop/bitmapfactory.php
+http://sunil-android.blogspot.ru/2013/08/out-of-memory-exception-during-decode.html
