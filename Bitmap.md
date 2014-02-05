@@ -23,7 +23,7 @@ Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, fal
 ```
 ```java
 //public static Bitmap createBitmap (int width, int height, Bitmap.Config config)
-//Создаем Bitmap нужного размера, я так понимаю значения в массиве пикселей будут по умолчанию (черн квадр)
+//Создаем изменяемый Bitmap нужного размера, я так понимаю значения в массиве пикселей будут по умолчанию (прозрачный прямоугольник видимо)
 Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
 ```
 Код ниже не оптимален (Климов)  //говнокод наверно
