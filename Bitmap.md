@@ -25,6 +25,8 @@ Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, fal
 //public static Bitmap createBitmap (int width, int height, Bitmap.Config config)
 //Создаем изменяемый Bitmap нужного размера, я так понимаю значения в массиве пикселей будут по умолчанию (прозрачный прямоугольник видимо)
 Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+
+//public void getPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
 ```
 Код ниже не оптимален (Климов)  //говнокод наверно
 ```java
