@@ -8,16 +8,18 @@ Bitmap mBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.catpic)
 int mPhotoWidth = mBitmap.getWidth();  
 int mPhotoHeight = mBitmap.getHeight();
 
-
 imageView.setImageBitmap(mBitmap);  // присваиваем ImageView
-//public static Bitmap createScaledBitmap (Bitmap src, int dstWidth, int dstHeight, boolean filter)
+
+Drawable drawable = new BitmapDrawable(mBitmap); //процес конвертации из Bitmap в Drawable  !Depricated!
+
+```
+`public static Bitmap createScaledBitmap (Bitmap src, int dstWidth, int dstHeight, boolean filter)`
+В последнем параметре у метода идёт булева переменная, отвечающая за сглаживание пикселей. Обычно его применяют, когда маленькое изображение увеличивают в размерах, чтобы улучшить качество картинки. При уменьшении, как правило, в этом нет такой необходимости.
+```java
 int halfWidth = width / 2;
 int halfHeight = height / 2;
 //получаем маштабированный bitmap
 Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, false); 
-
-Drawable drawable = new BitmapDrawable(mBitmap); //процес конвертации из Bitmap в Drawable  !Depricated!
-
 ```
 Изображение можно сохранить, например, на SD-карту в виде файла (кусок кода):
 ```java
