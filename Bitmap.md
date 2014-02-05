@@ -21,6 +21,11 @@ int halfHeight = height / 2;
 //получаем маштабированный bitmap
 Bitmap bmHalf = Bitmap.createScaledBitmap(bmOriginal, halfWidth, halfHeight, false); 
 ```
+```java
+//public static Bitmap createBitmap (int width, int height, Bitmap.Config config)
+//Создаем Bitmap нужного размера, я так понимаю значения в массиве пикселей будут по умолчанию (черн квадр)
+Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+```
 Код ниже не оптимален (Климов)  //говнокод наверно
 ```java
 // Выводим верхнюю левую четвертинку картинки
@@ -66,3 +71,8 @@ if(image != null) {
 http://developer.alexanderklimov.ru/android/catshop/bitmap.php
 http://developer.alexanderklimov.ru/android/catshop/bitmapfactory.php
 http://sunil-android.blogspot.ru/2013/08/out-of-memory-exception-during-decode.html
+
+http://forum.startandroid.ru/viewtopic.php?f=32&t=1434
+
+Если у тебя битмап, то можно вот так:
+Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the first pixel>, <y coordinate of the first pixel>, width, height);
