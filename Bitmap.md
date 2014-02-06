@@ -30,19 +30,9 @@ Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_88
 //Returns in pixels[] a copy of the data in the bitmap
 public void getPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
 ```
-Returns in pixels[] a copy of the data in the bitmap. Each value is a packed int representing a Color. The stride parameter allows the caller to allow for gaps in the returned pixels array between rows. For normal packed results, just pass width for the stride value. The returned colors are non-premultiplied ARGB values.
 
-Parameters
-pixels	The array to receive the bitmap's colors
-offset	The first index to write into pixels[]
-stride	The number of entries in pixels[] to skip between rows (must be >= bitmap's width). Can be negative.
-x	The x coordinate of the first pixel to read from the bitmap
-y	The y coordinate of the first pixel to read from the bitmap
-width	The number of pixels to read from each row
-height	The number of rows to read
-Throws
-IllegalArgumentException	if x, y, width, height exceed the bounds of the bitmap, or if abs(stride) < width.
-ArrayIndexOutOfBoundsException	if the pixels array is too small to receive the specified number of pixels.
+
+
 
 Код ниже не оптимален (Климов)  //говнокод наверно
 ```java
