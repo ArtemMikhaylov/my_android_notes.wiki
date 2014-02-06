@@ -31,7 +31,7 @@ Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_88
 public void getPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
 ```
 * `offset`    -	The first index to write into pixels[] 
-* `stride	` - The number of entries in pixels[] to skip between rows (must be >= bitmap's width). Can be negative.
+* `stride	` - The number of entries in pixels[] to skip between rows (must be >= bitmap's width). Can be negative. //Типа кол-во пикселей в строке, т.е. ширина. Чем не хватило одного аргумента width? - не знаю
 * `x`	The x coordinate of the first pixel to read from the bitmap
 * `y`	The y coordinate of the first pixel to read from the bitmap
 * `width` The number of pixels to read from each row
