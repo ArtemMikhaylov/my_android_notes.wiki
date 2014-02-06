@@ -80,7 +80,26 @@ mBitmap.compress(CompressFormat.JPEG, 75, fos);
 fos.flush();
 fos.close();
 ```
+Конвертируем Bitmap в байтовый массив и обратно
+```java
+public byte[] getByteArrayfromBitmap(Bitmap bitmap) {
+	ByteArrayOutputStream bos = new ByteArrayOutputStream();
+	bitmap.compress(CompressFormat.PNG, 0, bos);
+	return bos.toByteArray();
+}
 
+public Bitmap getBitmapfromByteArray(byte[] bitmap) {
+	return BitmapFactory.decodeByteArray(bitmap , 0, bitmap.length);
+}
+```
+Если изображение передаётся в текстовом виде через Base64-строку, то картинку можно получить:
+```java
+public static  Bitmap convertBase64StringToBitmap(String source) {
+	byte[] rawBitmap = Base64.decode(source.getBytes(), Base64.DEFAULT);
+	Bitmap bitmap = BitmapFactory.decodeByteArray(rawBitmap, 0, rawBitmap.length);
+	return bitmap;
+}
+```
 Учитывая ограниченные возможности памяти у мобильных устройств, следует быть осторожным при использовании объекта Bitmap во избежание утечки памяти. Не забывайте освобождать ресурсы при помощи метода recycle(), если вы в них не нуждаетесь. Например:
 ```java
 Bitmap image = ..... (ваш код)
