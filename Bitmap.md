@@ -52,24 +52,11 @@ public void setPixels (int[] pixels, int offset, int stride, int x, int y, int w
 
 Код ниже не оптимален (Климов)  //говнокод наверно
 ```java
-// Выводим верхнюю левую четвертинку картинки
-Bitmap bmUpRightPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
+//кадрируем центр картинки размером с четвертинку
 int[] pixels = new int[halfWidth * halfHeight];
-bmOriginal.getPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
-bmUpRightPartial.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
-image2.setImageBitmap(bmUpRightPartial);
-// Выводим нижнюю правую четвертинку
-Bitmap bmDownRightPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
-int[] pixels5 = new int[halfWidth * halfHeight];
-bmOriginal.getPixels(pixels5, 0, halfWidth, halfWidth, halfHeight, halfWidth, halfHeight);
-bmDownRightPartial.setPixels(pixels5, 0, halfWidth, 0, 0, halfWidth, halfHeight);
-image2.setImageBitmap(bmDownRightPartial);
-// Центр 1/4
-Bitmap bmCenterPartial = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_8888);
-int[] pixels = new int[halfWidth * halfHeight];
-bmOriginal.getPixels(pixels, 0, halfWidth, halfWidth / 2, halfHeight / 2, halfWidth, halfHeight);
-bmCenterPartial.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
-image2.setImageBitmap(bmCenterPartial);
+bmOriginal.getPixels(pixels, 0, halfWidth, halfWidth/2, halfHeight/2, halfWidth, halfHeight);
+bitmap.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
+ivTwo.setImageBitmap(bitmap);
 ```
 
 Изображение можно сохранить, например, на SD-карту в виде файла (кусок кода):
