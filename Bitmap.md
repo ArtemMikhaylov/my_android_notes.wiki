@@ -111,6 +111,52 @@ if(image != null) {
 }
 ```
 
+[BitmapFactory, правильное получение Bitmap](http://developer.alexanderklimov.ru/android/catshop/bitmapfactory.php)
+
+Еще свой пример
+```java
+private void setCropImageView() {
+        Intent intent = getIntent();
+        photoUriPath = intent.getStringExtra("photoUriPath");
+        origPhoto = decodeSampledBitmapFromPath(photoUriPath);  //origPhoto = BitmapFactory.decodeFile(photoUriPath);  //sometimes throws OutOfMemoryException
+//        double scale = maxWidth * 1.0 / origPhoto.getWidth();
+//        int height = (int)(origPhoto.getHeight() * scale);
+//        Bitmap bitmap = Bitmap.createScaledBitmap(origPhoto, maxWidth, height, true);
+        cropImageView.setImageBitmap(origPhoto);
+    }
+
+    private Bitmap decodeSampledBitmapFromPath(String path) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, options);
+        options.inSampleSize = calculateInSampleSize(options);
+        // Decode bitmap with inSampleSize set
+        options.inJustDecodeBounds = false;
+        Bitmap bmp = BitmapFactory.decodeFile(path, options);
+        return bmp;
+    }
+
+    private int calculateInSampleSize(BitmapFactory.Options options) {
+        int inSampleSize = 1;
+        final int height = options.outHeight;
+        final int width = options.outWidth;
+        int largestSideOfBitmap = (height > width) ? height : width;
+        int largestSideOfScreen = getSizeOfLargestSideOfScreen();
+        if(largestSideOfBitmap > largestSideOfScreen) {
+            inSampleSize = Math.round((float) largestSideOfBitmap / (float) largestSideOfScreen);
+        }
+        return inSampleSize;
+    }
+
+    private int getSizeOfLargestSideOfScreen() {
+        DisplayMetrics display = this.getResources().getDisplayMetrics();
+        int width = display.widthPixels;
+        int height = display.heightPixels;
+        int largestSideOfScreen = (width > height) ? width : height;
+        return largestSideOfScreen;
+    }
+```
+
 
 http://developer.alexanderklimov.ru/android/catshop/bitmap.php
 http://developer.alexanderklimov.ru/android/catshop/bitmapfactory.php
