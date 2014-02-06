@@ -10,6 +10,7 @@ Parameters
 widthMeasureSpec	Horizontal space requirements as imposed by the parent
 heightMeasureSpec	Vertical space requirements as imposed by the parent
 
+http://developer.android.com/reference/android/view/View.html#onMeasure(int, int)
 ```java
 protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec)
 ```
