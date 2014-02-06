@@ -32,7 +32,10 @@ public void getPixels (int[] pixels, int offset, int stride, int x, int y, int w
 ```
 * `offset`    -	The first index to write into pixels[] 
 * `stride	` - The number of entries in pixels[] to skip between rows (must be >= bitmap's width). Can be negative.
-
+* `x`	The x coordinate of the first pixel to read from the bitmap
+* `y`	The y coordinate of the first pixel to read from the bitmap
+* `width` The number of pixels to read from each row
+* `height` The number of rows to read
 
 
 Код ниже не оптимален (Климов)  //говнокод наверно
