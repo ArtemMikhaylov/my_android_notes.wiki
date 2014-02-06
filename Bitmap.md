@@ -30,7 +30,7 @@ Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_88
 //Returns in pixels[] a copy of the data in the bitmap
 public void getPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
 ```
-
+`offset`    -	The first index to write into pixels[]
 
 
 
