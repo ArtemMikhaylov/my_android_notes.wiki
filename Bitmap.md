@@ -59,6 +59,19 @@ bitmap.setPixels(pixels, 0, halfWidth, 0, 0, halfWidth, halfHeight);
 ivTwo.setImageBitmap(bitmap);
 ```
 
+```java
+int pixelColor = bitmap.getPixel(x, y);
+// получим информацию о прозрачности
+int pixelAlpha = Color.alpha(pixelColor);
+// получим цвет каждого пикселя
+int pixelRed = Color.red(pixelColor);
+int pixelGreen = Color.green(pixelColor);
+int pixelBlue = Color.blue(pixelColor);
+        
+bitmap.setPixel(x, y, pixelColor);
+```
+[Меняем цвет каждого пикселя](http://developer.alexanderklimov.ru/android/catshop/bitmap.php)
+
 Изображение можно сохранить, например, на SD-карту в виде файла (кусок кода):
 ```java
 FileOutputStream fos = new FileOutputStream(dirname + "cat.jpg");
