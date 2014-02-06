@@ -37,6 +37,18 @@ public void getPixels (int[] pixels, int offset, int stride, int x, int y, int w
 * `width` The number of pixels to read from each row
 * `height` The number of rows to read
 
+```java
+//Replace pixels in the bitmap with the colors in the array
+public void setPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
+```
+* `pixels	`	The colors to write to the bitmap
+* `offset` The index of the first color to read from pixels[]
+* `stride` The number of colors in pixels[] to skip between rows. Normally this value will be the same as the width of the bitmap, but it can be larger (or negative).
+* `x`	The x coordinate of the first pixel to write to in the bitmap.
+* `y`	The y coordinate of the first pixel to write to in the bitmap.
+* `width`	The number of colors to copy from pixels[] per row
+* `height`	The number of rows to write to the bitmap
+
 
 Код ниже не оптимален (Климов)  //говнокод наверно
 ```java
