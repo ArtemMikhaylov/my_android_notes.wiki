@@ -67,8 +67,9 @@ int pixelAlpha = Color.alpha(pixelColor);
 int pixelRed = Color.red(pixelColor);
 int pixelGreen = Color.green(pixelColor);
 int pixelBlue = Color.blue(pixelColor);
-        
-bitmap.setPixel(x, y, pixelColor);
+//public static int argb (int alpha, int red, int green, int blue)
+int newPixel = Color.argb(225, 225, 0, 0);        
+bitmap.setPixel(x, y, newPixel);
 ```
 [Меняем цвет каждого пикселя](http://developer.alexanderklimov.ru/android/catshop/bitmap.php)
 
