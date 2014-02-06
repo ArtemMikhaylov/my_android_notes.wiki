@@ -31,6 +31,7 @@ Bitmap bitmap = Bitmap.createBitmap(halfWidth, halfHeight, Bitmap.Config.ARGB_88
 public void getPixels (int[] pixels, int offset, int stride, int x, int y, int width, int height)
 ```
 `offset`    -	The first index to write into pixels[]
+`stride	` - The number of entries in pixels[] to skip between rows (must be >= bitmap's width). Can be negative.
 
 
 
