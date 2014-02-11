@@ -22,3 +22,22 @@ int parsedColor = Color.parseColor("#7FFF0000");
 int opacity = 127;
 myPaint.setAlpha(opacity);
 ```
+
+Класс Path
+Класс Path формирует множественный контур геометрических путей, состоящих из прямых линейных сегментов, квадратичных и кубических кривых. Для установки точек и перемещения линий (или кривых) используются методы moveTo() и lineTo(). Например, с помощью класса Path можно нарисовать пятиконечную звезду:
+
+```java
+Path p = new Path(); 
+p.moveTo(50, 0); 
+p.lineTo(25, 100); 
+p.lineTo(100,50); 
+p.lineTo(0,50); 
+p.lineTo(75,100); 
+p.lineTo(50,0); 
+
+ShapeDrawable d = new ShapeDrawable(new PathShape(p, 100, 100)); 
+d.setIntrinsicHeight(100); 
+d.setIntrinsicWidth(100); 
+d.getPaint().setColor(Color.YELLOW); 
+d.getPaint().setStyle(Paint.Style.STROKE); 
+```
