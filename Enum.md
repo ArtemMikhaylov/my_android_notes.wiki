@@ -1,2 +1,3 @@
 http://www.quizful.net/post/java_enums
-http://easy-code.ru/lesson/enum-types-java
+http://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
+http://easy-code.ru/lesson/enum-types-java - перевод java туториала
