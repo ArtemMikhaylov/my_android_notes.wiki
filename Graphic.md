@@ -41,3 +41,6 @@ d.setIntrinsicWidth(100);
 d.getPaint().setColor(Color.YELLOW); 
 d.getPaint().setStyle(Paint.Style.STROKE); 
 ```
+```java
+canvas.drawColor(Color.GREEN);  //закрашивает канву цветом
+```
