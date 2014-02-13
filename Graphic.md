@@ -43,4 +43,7 @@ d.getPaint().setStyle(Paint.Style.STROKE);
 ```
 ```java
 canvas.drawColor(Color.GREEN);  //закрашивает канву цветом
+
+invalidate ()     //метод View // Вызываете его и он в свою очередь вызовет onDraw.
+invalidate (int l, int t, int r, int b)  //перерисовывает только часть по координатам
 ```
