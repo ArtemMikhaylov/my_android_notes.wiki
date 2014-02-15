@@ -45,9 +45,76 @@ public class EnumTest {
     }
 ```
 
+Другой вопрос когда правильнее использовать Enum ?
+Когда делал игру морской бой, делал так:
 ```java
+abstract public class Ship {
+    int size;
+    String name;
+    int countWounded = 0;
+    boolean isKilled = false;
 
+    public int getSize(){
+        return size;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public void setWounded(){
+        countWounded++;
+        if (countWounded == size)
+            isKilled = true;
+    }
+
+    public boolean getIsKilled(){
+        return isKilled;
+    }
+}
+
+public class Boat extends Ship {
+
+    public Boat(){
+        size = 1;
+        name = "Boat";
+    }
+}
 ```
+Пожалуй в данном случае правильнрее было бы использовать Enum:
+```java
+public enum ShipEnum {
+    BOAT(1),
+    DESTROYER(2),
+    SUBMARINE(3),
+    BATTLESHIP(4);
+
+    int size;
+    int countWounded = 0;
+    boolean isKilled = false;
+
+    ShipEnum(int size) {
+        this.size = size;
+    }
+
+    public int getSize(){
+        return size;
+    }
+
+    public void setWounded(){
+        countWounded++;
+        if (countWounded == size)
+            isKilled = true;
+    }
+
+    public boolean getIsKilled(){
+        return isKilled;
+    }
+}
+``` 
+
+
+
 * [http://www.quizful.net/post/java_enums](http://www.quizful.net/post/java_enums)
 * [Java tutorial](http://docs.oracle.com/javase/tutorial/java/javaOO/enum.html)
 * [перевод Java  туториала](http://easy-code.ru/lesson/enum-types-java - перевод java туториала)
