@@ -112,7 +112,7 @@ public enum ShipEnum {
     }
 }
 ``` 
-
+Стоп, или наоборот невозможно в данном случае использовать Enum. Позволяет ли Enum создать несколько экземпляров своего члена, несколько BOAT например. Скорее всего, что нет.
 
 
 * [http://www.quizful.net/post/java_enums](http://www.quizful.net/post/java_enums)
