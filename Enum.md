@@ -1,8 +1,7 @@
 ```java
 enum Season { WINTER, SPRING, SUMMER, AUTUMN }
 ```
-
-
+![poto](http://radikal.ua/data/upload/c2184/ba193/eaa8f2b24f.png)
 
 
 содержит в себе экземпляры своих же наследников JERRY, BOBBY, PHIL, которые
