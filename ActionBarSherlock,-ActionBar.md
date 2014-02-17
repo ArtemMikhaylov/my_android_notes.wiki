@@ -1,5 +1,5 @@
 Справку по теме делать в отдельной странице, или же все в одной главной странице?
 
 ```java
-actionBar.setDisplayShowHomeEnabled(true);   //описание, что делает метод
+setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button
 ```
