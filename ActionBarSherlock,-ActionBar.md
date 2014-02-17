@@ -9,3 +9,22 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
+
+```jqvq
+<style name="MyTheme" parent="@style/Theme.Sherlock">
+        <item name="actionBarStyle">@style/MyTheme.ActionBarStyle</item>
+        <item name="android:actionBarStyle">@style/MyTheme.ActionBarStyle</item>
+    </style>
+
+    <style name="MyTheme.ActionBarStyle" parent="@style/Widget.Sherlock.ActionBar">
+        <item name="background">@color/white</item>
+        <item name="android:background">@color/white</item>
+        <item name="titleTextStyle">@style/MyTheme.TitleTextStyle</item>
+        <item name="android:titleTextStyle">@style/MyTheme.TitleTextStyle</item>
+    </style>
+
+    <style name="MyTheme.TitleTextStyle" parent="@style/TextAppearance.Sherlock.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+```
