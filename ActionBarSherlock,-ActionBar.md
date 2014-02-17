@@ -2,4 +2,5 @@
 
 ```java
 setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button
+actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 ```
