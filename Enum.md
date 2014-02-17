@@ -1,13 +1,35 @@
 ```java
 enum Season { WINTER, SPRING, SUMMER, AUTUMN }
 ```
+Элементы enum Season (WINTER, SPRING и т.д.) - это статически доступные экземпляры enum-класса Season. Их статическая доступность позволяет нам выполнять сравнение с помощью оператора сравнения ссылок ==. Пример:
+```java
+Season season = Season.SUMMER; 
+if (season == Season.AUTUMN) season = Season.WINTER;
+```
+Пример (ordinal() - выводит порядковый номер элемента):
+```java
+Season season = Season.WINTER; 
+System.out.println("season.name()=" + season.name() + " season.toString()=" + season.toString() + " season.ordinal()=" + season.ordinal()); 
+```
+Будет выведено:
+```java
+season.name()=WINTER season.toString()=WINTER season.ordinal()=0
+```
+```
+Season season = Season.valueOf(name);  //возвращает элемент перечисления по имени
+```
+Получение всех элементов перечисления
+```java
+System.out.println(Arrays.toString(Season.values()));
+[WINTER, SPRING, SUMMER, AUTUMN]  //получим вывод
+```
 ![poto](http://radikal.ua/data/upload/c2184/ba193/eaa8f2b24f.png)
 
 ![photo](http://radikal.ua/data/upload/69fda/fb1a9/65beb89813.png)
 
 содержит в себе экземпляры своих же наследников JERRY, BOBBY, PHIL, которые
 могут передавать что-то в общий конструктор, а потому иметь индивидуальные даные, 
-а так же могут иметь переопред. методы.
+а так же могут иметь переопред. методы. ATTENTION! конструктор приватный, может быть только один экземпляр каждого элемента!
 
 ```java
 public enum Day {
@@ -45,74 +67,6 @@ public class EnumTest {
     }
 ```
 
-Другой вопрос когда правильнее использовать Enum ?
-Когда делал игру морской бой, делал так:
-```java
-abstract public class Ship {
-    int size;
-    String name;
-    int countWounded = 0;
-    boolean isKilled = false;
-
-    public int getSize(){
-        return size;
-    }
-
-    public String getName(){
-        return name;
-    }
-
-    public void setWounded(){
-        countWounded++;
-        if (countWounded == size)
-            isKilled = true;
-    }
-
-    public boolean getIsKilled(){
-        return isKilled;
-    }
-}
-
-public class Boat extends Ship {
-
-    public Boat(){
-        size = 1;
-        name = "Boat";
-    }
-}
-```
-Пожалуй в данном случае правильнрее было бы использовать Enum:
-```java
-public enum ShipEnum {
-    BOAT(1),
-    DESTROYER(2),
-    SUBMARINE(3),
-    BATTLESHIP(4);
-
-    int size;
-    int countWounded = 0;
-    boolean isKilled = false;
-
-    ShipEnum(int size) {
-        this.size = size;
-    }
-
-    public int getSize(){
-        return size;
-    }
-
-    public void setWounded(){
-        countWounded++;
-        if (countWounded == size)
-            isKilled = true;
-    }
-
-    public boolean getIsKilled(){
-        return isKilled;
-    }
-}
-``` 
-Стоп, или наоборот невозможно в данном случае использовать Enum. Позволяет ли Enum создать несколько экземпляров своего члена, несколько BOAT например. Скорее всего, что нет.
 
 
 * [http://www.quizful.net/post/java_enums](http://www.quizful.net/post/java_enums)
