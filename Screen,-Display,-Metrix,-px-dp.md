@@ -7,6 +7,8 @@
 **RGB**(аббревиатура английских слов Red, Green, Blue — красный, зелёный, синий) — аддитивная цветовая модель, как правило, описывающая способ синтеза цвета для цветовоспроизведения.
 В HTML используется #RrGgBb-запись, называемая также шестнадцатеричной: каждая координата записывается в виде двух шестнадцатеричных цифр, без пробелов (см. цвета HTML). Например, #RrGgBb-запись белого цвета — #FFFFFF.
 
+Цвет представлен классом `android.graphics.Color`
+
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
 * http://grepcode.com/file/repository.grepcode.com/java/ext/com.google.android/android/2.2_r1.1/android/util/TypedValue.java?av=f
