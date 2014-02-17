@@ -5,6 +5,7 @@ setDisplayShowHomeEnabled (boolean showHome)   //показывать или н�
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 ```
 
+Задание размера и цвета title через стили. Для actionbarsherlock необходимо дублирование атрибутов, где это возможно. Некоторые атрибуты может подчеркивать IDE красным т.к. они для API > 11. Пофиг на это
 ```xml
 <style name="MyTheme" parent="@style/Theme.Sherlock">
         <item name="actionBarStyle">@style/MyTheme.ActionBarStyle</item>
