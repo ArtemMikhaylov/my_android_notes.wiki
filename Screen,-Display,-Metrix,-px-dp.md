@@ -8,6 +8,8 @@
 В HTML используется #RrGgBb-запись, называемая также шестнадцатеричной: каждая координата записывается в виде двух шестнадцатеричных цифр, без пробелов (см. цвета HTML). Например, #RrGgBb-запись белого цвета — #FFFFFF.
 
 Цвет представлен классом `android.graphics.Color`
+ARGB цвет. Четыре числа в формате ARGB, по одному для каждого канала(Alpha, Red, Green, Blue).
+Alfa канал задает прозрачность. 
 
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
