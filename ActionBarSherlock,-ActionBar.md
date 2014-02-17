@@ -5,11 +5,6 @@ setDisplayShowHomeEnabled (boolean showHome)   //показывать или н�
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 ```
 
-### Links
-* http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
-* http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
-* http://actionbarsherlock.com/theming.html
-
 ```xml
 <style name="MyTheme" parent="@style/Theme.Sherlock">
         <item name="actionBarStyle">@style/MyTheme.ActionBarStyle</item>
@@ -28,3 +23,8 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
         <item name="android:textSize">20sp</item>
     </style>
 ```
+### Links
+* http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
+* http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
+* http://actionbarsherlock.com/theming.html
+
