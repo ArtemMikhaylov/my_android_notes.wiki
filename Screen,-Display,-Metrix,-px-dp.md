@@ -15,6 +15,10 @@
 ARGB цвет. Четыре числа в формате ARGB, по одному для каждого канала(Alpha, Red, Green, Blue).
 Alfa канал задает прозрачность. 
 
+### Notes
+
+`.PNG` format;  24-битный - с поддержкой прозрачности 
+
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
 * http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
 *http://grepcode.com/file/repository.grepcode.com/java/ext/com.google.android/android/2.2_r1.1/android/util/TypedValue.java?av=f
