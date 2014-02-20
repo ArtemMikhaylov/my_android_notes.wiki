@@ -73,3 +73,4 @@ Alfa канал задает прозрачность.
 * [Training Supporting Different Screens](http://developer.android.com/training/basics/supporting-devices/screens.html)
 * [API Guide / Supporting Multiple Screens](http://developer.android.com/guide/practices/screens_support.html)
 * [Training / Designing for Multiple Screens](http://developer.android.com/training/multiscreen/index.html)
+* [guide / Dimension](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
