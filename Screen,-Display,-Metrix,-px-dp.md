@@ -19,7 +19,7 @@ per inch (точек на дюйм). Android также ранжирует вс�
 
 `dp` или `dip `- Density-independent Pixels. Абстрактная ЕИ, позволяющая приложениям выглядеть одинаково на различных экранах и разрешениях.  (!Это не `dpi`)
 
-`sp `- Scale-independent Pixels. То же, что и dp, только используется для размеров шрифта в View элементах
+`sp `- Scale-independent Pixels. This is like the dp unit, but it is also scaled by the user's font size preference
 
 `pt` - 1/72 дюйма, определяется по физическому размеру экрана. Эта ЕИ из типографии.
 
