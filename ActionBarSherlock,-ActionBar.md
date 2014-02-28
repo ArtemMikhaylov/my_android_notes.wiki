@@ -7,6 +7,7 @@ xml ресурс с menu для actionbar
 
 android:id="@+id/item1"         //id  
 android:title="@string/item1"   //title
+android:icon="@android:drawable/ic_menu_call"   //icon
 
 android:showAsAction="always"
 android:showAsAction="ifRoom"
@@ -47,3 +48,4 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
+* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html
