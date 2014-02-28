@@ -30,6 +30,7 @@ android:showAsAction="never"               //не показывать элем�
 ```java
 getActionBar().hide();   //отключить ActionBar
 setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button
+setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 ```
 
