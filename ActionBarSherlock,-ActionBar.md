@@ -9,11 +9,13 @@ android:id="@+id/item1"         //id
 android:title="@string/item1"   //title
 android:icon="@android:drawable/ic_menu_call"   //icon
 
-android:showAsAction="always"
-android:showAsAction="ifRoom"
+<!-- режим показа элемента -->
+android:showAsAction="always"                //всегда показывать
+android:showAsAction="ifRoom"               //показывать, если есть место
 android:showAsAction="ifRoom|withText"
-android:showAsAction="never"
+android:showAsAction="never"               //не показывать элемент
 
+<!-- withText. Актуально для элементов с указанной иконкой. В этом случае для элемента будет показана не только иконка, но и текст из title. -->
 
 >
     </item>
