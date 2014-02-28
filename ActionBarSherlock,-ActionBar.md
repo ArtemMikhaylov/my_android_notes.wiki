@@ -11,6 +11,8 @@ android:icon="@android:drawable/ic_menu_call"   //icon
 
 android:showAsAction="always"
 android:showAsAction="ifRoom"
+android:showAsAction="ifRoom|withText"
+android:showAsAction="never"
 
 
 >
