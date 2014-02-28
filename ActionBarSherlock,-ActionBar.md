@@ -1,5 +1,23 @@
+xml ресурс с menu для actionbar
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+
+android:id="@+id/item1"         //id  
+android:title="@string/item1"   //title
+
+android:showAsAction="always"
+android:showAsAction="ifRoom"
 
 
+>
+    </item>
+
+<!--  .....  -->
+
+```
 
 ```java
 setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button
@@ -29,4 +47,3 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
-
