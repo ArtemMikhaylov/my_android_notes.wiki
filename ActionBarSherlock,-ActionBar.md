@@ -9,7 +9,7 @@ android:id="@+id/item1"         //id
 android:title="@string/item1"   //title
 android:icon="@android:drawable/ic_menu_call"   //icon
 
-<!-- режим показа элемента-->
+<!-- режим показа элемента -->
 android:showAsAction="always"                //всегда показывать
 android:showAsAction="ifRoom"               //показывать, если есть место
 android:showAsAction="ifRoom|withText"
