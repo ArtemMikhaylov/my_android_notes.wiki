@@ -25,6 +25,7 @@ android:showAsAction="never"               //не показывать элем�
 ```
 
 **NOTE**:  Элементы, которые не влезли, или для которых было указано showAsAction="never", по умолчанию будут показаны при нажатии кнопки меню как стандартные меню элементы.  
+**NOTE**:  Если для элемента показана только иконка, то долгим нажатием на нее можно добиться показа текста
 
 ```java
 getActionBar().hide();   //отключить ActionBar
@@ -55,6 +56,6 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
-* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html
+* [StartAndroid  ActionBar lesson](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html)
 
 * [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
