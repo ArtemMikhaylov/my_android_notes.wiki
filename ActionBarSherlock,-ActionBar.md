@@ -24,7 +24,10 @@ android:showAsAction="never"               //не показывать элем�
 
 ```
 
+**NOTE**:  Элементы, которые не влезли, или для которых было указано showAsAction="never", по умолчанию будут показаны при нажатии кнопки меню как стандартные меню элементы.  
+
 ```java
+getActionBar().hide();   //отключить ActionBar
 setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 ```
