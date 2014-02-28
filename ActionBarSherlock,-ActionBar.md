@@ -53,3 +53,5 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
 * http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html
+
+* [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
