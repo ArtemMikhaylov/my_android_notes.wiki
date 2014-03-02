@@ -48,10 +48,10 @@ actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать 
 actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (вместе с title)
 actionBar.setDisplayHomeAsUpEnabled(true);         //показать со стрелкой, символизирующей переход на один уровень к корню (не назад)
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
-setTitle (CharSequence title)   
-setSubtitle (CharSequence subtitle) 
-setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать кнопку Home
-setIcon
+actionBar.setTitle (CharSequence title)   
+actionBar.setSubtitle (CharSequence subtitle) 
+actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать кнопку Home
+actionBar.setIcon
 
    @Override    //обработка нажатия
     public boolean onOptionsItemSelected(MenuItem item) {
