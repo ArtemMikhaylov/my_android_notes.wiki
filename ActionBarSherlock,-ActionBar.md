@@ -1,3 +1,14 @@
+--->При использовании support library v7 use:
+
+```java
+import android.support.v7.app.ActionBarActivity;
+```
+Use (or extend) one of the Theme.AppCompat themes for your activity. For example:
+```xml
+<activity android:theme="@style/Theme.AppCompat.Light" ... >
+```
+<-----
+
 xml ресурс с menu для actionbar
 
 ```xml
