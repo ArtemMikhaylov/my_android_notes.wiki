@@ -15,7 +15,8 @@ xml ресурс с menu для actionbar
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<menu  xmlns:android="http://schemas.android.com/apk/res/android">
+<menu  xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:yourapp="http://schemas.android.com/apk/res-auto">           //add for support v7
     <item
 
 android:id="@+id/item1"         //id  
@@ -27,6 +28,7 @@ android:showAsAction="always"                //всегда показывать
 android:showAsAction="ifRoom"               //показывать, если есть место
 android:showAsAction="ifRoom|withText"
 android:showAsAction="never"               //не показывать элемент
+yourapp:showAsAction=""                  //for support v7 use yourapp prefix instead android
 
 //withText. Актуально для элементов с указанной иконкой. В этом случае для элемента будет показана не только иконка, но и текст из title.
 
@@ -73,6 +75,7 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
 * http://actionbarsherlock.com/theming.html
 * [StartAndroid  ActionBar lesson](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html)
+* http://www.grokkingandroid.com/migrating-actionbarsherlock-actionbarcompat/
 
 * [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
 * [Doc actionBar guide](http://developer.android.com/guide/topics/ui/actionbar.html#Adding)
