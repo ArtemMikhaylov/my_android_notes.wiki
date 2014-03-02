@@ -8,6 +8,8 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 <activity android:theme="@style/Theme.AppCompat.Light" ... >
 ```
 <-----
+` Theme.Holo.NoActionBar` - without actionbar
+
 
 xml ресурс с menu для actionbar
 
@@ -73,3 +75,4 @@ actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //s
 * [StartAndroid  ActionBar lesson](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html)
 
 * [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
+* [Doc actionBar guide](http://developer.android.com/guide/topics/ui/actionbar.html#Adding)
