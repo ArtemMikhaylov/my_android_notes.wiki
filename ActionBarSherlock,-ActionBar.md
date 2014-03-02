@@ -85,6 +85,7 @@ actionBar.setIcon
 * http://actionbarsherlock.com/theming.html
 * [StartAndroid  ActionBar lesson](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html)
 * http://www.grokkingandroid.com/migrating-actionbarsherlock-actionbarcompat/
+* http://blog.xamarin.com/android-support-library-v7-hello-actionbarcompat/
 
 * [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
 * [Doc actionBar guide](http://developer.android.com/guide/topics/ui/actionbar.html#Adding)
