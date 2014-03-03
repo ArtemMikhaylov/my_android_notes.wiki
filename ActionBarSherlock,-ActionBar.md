@@ -28,7 +28,7 @@ android:showAsAction="always"                //всегда показывать
 android:showAsAction="ifRoom"               //показывать, если есть место
 android:showAsAction="ifRoom|withText"
 android:showAsAction="never"               //не показывать элемент
-yourapp:showAsAction=""                  //for support v7 use yourapp prefix instead android
+yourapp:showAsAction=""                  //for support v7 необходимо дублировать атрибут с yourapp prefix  
 
 //withText. Актуально для элементов с указанной иконкой. В этом случае для элемента будет показана не только иконка, но и текст из title.
 
