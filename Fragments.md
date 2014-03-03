@@ -2,4 +2,5 @@
 `FragmentActivity` использует метод `getSupportFragmentManager` (а не `getFragmentManager`) для получения `FragmentManager`.
 
 ### Links
+* [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
 * [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
