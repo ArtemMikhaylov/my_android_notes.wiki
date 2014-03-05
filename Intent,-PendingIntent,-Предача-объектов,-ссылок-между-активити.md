@@ -147,12 +147,20 @@ PendingIntent содержит информацию о том, что надо �
 
 Создаем `PendingIntent` каким-либо из методов: `getActivity`, `getBroadcast`, `getService`. Здесь имя метода определяет, какой тип объекта будет вызван с помощью нашего Intent. Ведь мы сами, когда отправляем Intent, явно говорим системе, что хотим вызвать: `startActivity`, `sendBroadcast`, `startService`. [startandroid PendingIntent AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
 
+Методы создания PendingIntent одинаковы по параметрам и требуют на вход:
+
+context – тут все понятно.
+requestCode – в хелпе почему-то написано «currently not used». Но при этом использовать их вполне можно. Это своего рода ключи, чтобы отличать один PendingIntent от других при необходимости.
+intent – этот Intent будет впоследствии использован для вызова activity/broadcast/service (в зависимости от метода создания)
+flags – флаги, влияющие на поведение и создание PendingIntent
+
 ```java
 //методы PendingIntent для получение объекта PendingIntent
 //Второй параметр не используется (так написано в хелпе). А четвертый – это флаги, влияющие на поведение PendingIntent.
 public static PendingIntent getActivity (Context context, int requestCode, Intent intent, int flags) //+ Bundle options
 static PendingIntent getActivities (Context context, int requestCode, Intent[] intents, int flags) //+ Bundle options
-
+static PendingIntent getBroadcast (Context context, int requestCode, Intent intent, int flags)
+static PendingIntent getService (Context context, int requestCode, Intent intent, int flags)
 
 
 ```
