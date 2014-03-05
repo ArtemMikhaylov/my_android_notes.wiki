@@ -147,6 +147,7 @@ PendingIntent содержит информацию о том, что надо �
 
 ```java
 //методы PendingIntent для получение объекта PendingIntent
+//Второй параметр не используется (так написано в хелпе). А четвертый – это флаги, влияющие на поведение PendingIntent.
 public static PendingIntent getActivity (Context context, int requestCode, Intent intent, int flags) //+ Bundle options
 static PendingIntent getActivities (Context context, int requestCode, Intent[] intents, int flags) //+ Bundle options
 
