@@ -130,6 +130,10 @@ void send (Context context, int code, Intent intent, PendingIntent.OnFinished on
 void send ()
 void send (Context context, int code, Intent intent)
 //Принимаем в Activity
+@Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+      if (resultCode == 7) {
+               
 ```
 
 ### Передача объектов между activity
