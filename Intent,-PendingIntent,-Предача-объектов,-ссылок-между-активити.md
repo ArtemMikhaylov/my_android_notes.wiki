@@ -146,6 +146,11 @@ void send (Context context, int resultCode, Intent intent)
 PendingIntent содержит информацию о том, что надо вызывать Activity, а также объект Intent, который для этой цели надо использовать. [startandroid notification service](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
 
 ```java
+//методы PendingIntent для получение объекта PendingIntent
+public static PendingIntent getActivity (Context context, int requestCode, Intent intent, int flags) //+ Bundle options
+static PendingIntent getActivities (Context context, int requestCode, Intent[] intents, int flags) //+ Bundle options
+
+
 
 ```
 
