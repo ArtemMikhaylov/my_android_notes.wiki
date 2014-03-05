@@ -124,15 +124,16 @@ PendingIntent pi = intent.getParcelableExtra(MainActivity.PARAM_PINTENT);
 pi.send(....);
 //overload methods
 void send (int resultCode)
-void send (Context context, int code, Intent intent, PendingIntent.OnFinished onFinished, Handler handler, String requiredPermission)
-void send (int code, PendingIntent.OnFinished onFinished, Handler handler)
-void send (Context context, int code, Intent intent, PendingIntent.OnFinished onFinished, Handler handler)
+void send (Context context, int resultCode, Intent intent, PendingIntent.OnFinished onFinished, Handler handler, String requiredPermission)
+void send (int resultCode, PendingIntent.OnFinished onFinished, Handler handler)
+void send (Context context, int resultCode, Intent intent, PendingIntent.OnFinished onFinished, Handler handler)
 void send ()
-void send (Context context, int code, Intent intent)
+void send (Context context, int resultCode, Intent intent)
 //Принимаем в Activity
 @Override
   protected void onActivityResult(int requestCode, int resultCode, Intent data) {
       if (resultCode == 7) {
+      if (requestCode == 1) {
                
 ```
 
