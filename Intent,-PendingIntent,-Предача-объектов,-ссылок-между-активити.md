@@ -110,6 +110,7 @@ RESULT_OK == -1
 ```
 
 ### PendingIntent
+[doc PendingIntent](http://developer.android.com/reference/android/app/PendingIntent.html)
 PendingIntent содержит некую связь с Activity (в котором он был создан) и, когда вызывается метод send, он идет в это Activity и несет данные, если необходимо. алгоритм очень похож на работу startActivityForResult. Только там мы взаимодействуем не с сервисом, а с Activity. [startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/160-urok-95-service-obratnaja-svjaz-s-pomoschju-pendingintent.html)
 ```java
 public PendingIntent createPendingResult (int requestCode, Intent data, int flags)  //method  Activity
@@ -117,6 +118,18 @@ public PendingIntent createPendingResult (int requestCode, Intent data, int flag
 PendingIntent pendingIntent = createPendingResult(1, null, 0);
 //PendingIntent implements Parcelable
 new Intent(this, MyService.class).putExtra("pendingIntent", pendingIntent);
+//Code in Service
+PendingIntent pi = intent.getParcelableExtra(MainActivity.PARAM_PINTENT);
+//send data to Activity
+pi.send(....);
+//overload methods
+void send (int resultCode)
+void send (Context context, int code, Intent intent, PendingIntent.OnFinished onFinished, Handler handler, String requiredPermission)
+void send (int code, PendingIntent.OnFinished onFinished, Handler handler)
+void send (Context context, int code, Intent intent, PendingIntent.OnFinished onFinished, Handler handler)
+void send ()
+void send (Context context, int code, Intent intent)
+//Принимаем в Activity
 ```
 
 ### Передача объектов между activity
