@@ -111,7 +111,13 @@ RESULT_OK == -1
 
 ### PendingIntent
 PendingIntent содержит некую связь с Activity (в котором он был создан) и, когда вызывается метод send, он идет в это Activity и несет данные, если необходимо. алгоритм очень похож на работу startActivityForResult. Только там мы взаимодействуем не с сервисом, а с Activity. [startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/160-urok-95-service-obratnaja-svjaz-s-pomoschju-pendingintent.html)
-
+```java
+public PendingIntent createPendingResult (int requestCode, Intent data, int flags)
+//создание в Activity
+PendingIntent pendingIntent = createPendingResult(1, null, 0);
+//PendingIntent implements Parcelable
+new Intent(this, MyService.class).putExtra("pendingIntent", pendingIntent);
+```
 
 ### Передача объектов между activity
 Передача ссылок на объекты между Activity не поддерживается. (Видимо из-за автоматического уничтожения Activity при нехватки памяти). Через Inten можно передать только копию объекта, реализующего Parcelable или Serializable. Можно произвести изменения над данным объектом, и вернуть его в вызвавшее Activity с помощью setResult, и там уже заменить прежний объект на эту копию его измененной копии. Если объект находится в коллекции, то нужно так же заменить его и там (ну и в принципе везде где он находится).
