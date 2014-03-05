@@ -110,6 +110,7 @@ RESULT_OK == -1
 ```
 
 ### PendingIntent
+**Использование подобно startActivityForResult но при вызове Service**
 [doc PendingIntent](http://developer.android.com/reference/android/app/PendingIntent.html)
 PendingIntent содержит некую связь с Activity (в котором он был создан) и, когда вызывается метод send, он идет в это Activity и несет данные, если необходимо. алгоритм очень похож на работу startActivityForResult. Только там мы взаимодействуем не с сервисом, а с Activity. [startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/160-urok-95-service-obratnaja-svjaz-s-pomoschju-pendingintent.html)
 ```java
