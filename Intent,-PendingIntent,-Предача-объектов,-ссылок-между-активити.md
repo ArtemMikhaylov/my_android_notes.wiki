@@ -165,8 +165,10 @@ static PendingIntent getActivities (Context context, int requestCode, Intent[] i
 static PendingIntent getBroadcast (Context context, int requestCode, Intent intent, int flags)
 static PendingIntent getService (Context context, int requestCode, Intent intent, int flags)
 
-
 ```
+Созданный `PendingIntent` обычно передается какому-либо менеджеру (AlarmManager, Notification, etc)
+Который затем в нужный момент выполняет его
+
 
 ### Передача объектов между activity
 Передача ссылок на объекты между Activity не поддерживается. (Видимо из-за автоматического уничтожения Activity при нехватки памяти). Через Inten можно передать только копию объекта, реализующего Parcelable или Serializable. Можно произвести изменения над данным объектом, и вернуть его в вызвавшее Activity с помощью setResult, и там уже заменить прежний объект на эту копию его измененной копии. Если объект находится в коллекции, то нужно так же заменить его и там (ну и в принципе везде где он находится).
