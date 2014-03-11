@@ -1,0 +1,1 @@
+[npm install pachage problem](http://aralbalkan.com/scribbles/npm-install-g-please-try-running-this-command-again-as-root-administrator/)
