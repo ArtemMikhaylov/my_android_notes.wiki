@@ -1,1 +1,2 @@
 [npm install pachage problem](http://aralbalkan.com/scribbles/npm-install-g-please-try-running-this-command-again-as-root-administrator/)
+[path to firefox](http://chibimagic.wordpress.com/2011/07/28/selenium-server-2-0-on-mac-os-xwindows-with-custom-firefox-path/)
