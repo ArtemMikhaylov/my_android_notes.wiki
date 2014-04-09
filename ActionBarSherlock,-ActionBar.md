@@ -55,9 +55,18 @@ actionBar.setSubtitle (CharSequence subtitle)
 actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать кнопку Home
 actionBar.setIcon
 
-   @Override    //обработка нажатия
+    //обработка нажатий
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if(item.getItemId() == R.id.home) {     //button home
+        switch (item.getItemId()) {
+            case android.R.id.home:    //button home
+                onBackPressed();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+  
 ```
 
 **Кнопка Home**: "Насколько я понял по хелпу, назначение этой кнопки – перейти в коренное Activity программы, т.е. действительно кнопка «Домой». Также хелп говорит об еще одной логической возможности использования – как кнопка «Вверх». Т.е. не в корневое Activity, а на один логический уровень вверх. Например, из чтения письма переходим к списку писем." - со стартандроид.
