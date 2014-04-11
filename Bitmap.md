@@ -157,6 +157,9 @@ private void setCropImageView() {
     }
 ```
 
+### Links
+
+* [Loading Large Bitmaps Efficiently ANDROID DEVELOPERS](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html)
 
 http://developer.alexanderklimov.ru/android/catshop/bitmap.php
 http://developer.alexanderklimov.ru/android/catshop/bitmapfactory.php
