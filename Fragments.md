@@ -18,7 +18,8 @@ onDetach()
 
 ```
 
-`
+```java
+
 Смотрим логи:
 
 Fragment1 onAttach
@@ -52,6 +53,11 @@ Fragment2 onDestroyView
 Fragment2 onDestroy
 Fragment2 onDetach
 MainActivity onDestroy
+
+```
+
+`
+
 `
 
 ```java
