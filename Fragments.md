@@ -3,7 +3,7 @@
 
 LiviCycle
 ```java
-onAttach(Activity activity)
+onAttach(Activity activity)  //фрагмент прикреплен к Activity и получает ссылку на него. В дальнейшем мы всегда можем получить ссылку на Activity, вызвав метод getActivity()
 onCreate(Bundle savedInstanceState)
 View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 onActivityCreated(Bundle savedInstanceState)
@@ -14,6 +14,34 @@ onStop()
 onDestroyView()
 onDestroy()
 onDetach()
+```
+
+`
+Смотрим логи:
+
+Fragment1 onAttach
+Fragment1 onCreate
+Fragment1 onCreateView
+Fragment2 onAttach
+Fragment2 onCreate
+Fragment2 onCreateView
+MainActivity onCreate
+Fragment1 onActivityCreated
+Fragment2 onActivityCreated
+MainActivity onStart
+Fragment1 onStart
+Fragment2 onStart
+MainActivity onResume
+Fragment1 onResume
+Fragment2 onResume
+
+`
+
+```java
+//аналог метода setContentView у Activity
+public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
+    return inflater.inflate(R.layout.fragment2, null) ;
+  }
 ```
 
 ### Links
