@@ -132,6 +132,16 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
 };
 ```
 
+Для списка в режиме CHOICE_MODE_MULTIPLE_MODAL есть еще один способ, кроме долгого нажатия на пункт, вызвать ActionMode. Это метод setItemChecked. Если выделить этим методом какой-либо пункт, то ActionMode появится.
+
+
+У ActionMode, как и у ActionBar есть методы:
+
+`setTitle`- установить свой заголовок
+
+`setSubtitle`- установить свой подзаголовок 
+
+
 ### Sherlock
 
 Задание размера и цвета title через стили. Для actionbarsherlock необходимо дублирование атрибутов, где это возможно. Некоторые атрибуты может подчеркивать IDE красным т.к. они для API > 11. Пофиг на это
