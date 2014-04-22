@@ -72,7 +72,47 @@ actionBar.setIcon
 **Кнопка Home**: "Насколько я понял по хелпу, назначение этой кнопки – перейти в коренное Activity программы, т.е. действительно кнопка «Домой». Также хелп говорит об еще одной логической возможности использования – как кнопка «Вверх». Т.е. не в корневое Activity, а на один логический уровень вверх. Например, из чтения письма переходим к списку писем." - со стартандроид.
 
 ### ActionMode
+http://developer.android.com/reference/android/view/ActionMode.html
+http://developer.android.com/reference/android/view/ActionMode.Callback.html
 
+Чтобы вызвать ActionMode, используется метод startActionMode. На вход он берет объект callback, который будет обрабатывать все события, связанные с ActionMode. На выходе получаем объект ActionMode.
+`public ActionMode startActionMode (ActionMode.Callback callback)`
+
+`actionMode.finish();`   - выключаем action mode
+
+```java
+private ActionMode.Callback callback = new ActionMode.Callback() {
+
+    public boolean onCreateActionMode(ActionMode mode, Menu menu) {
+      mode.getMenuInflater().inflate(R.menu.context, menu);
+      return true;
+    }
+
+    public boolean onPrepareActionMode(ActionMode mode, Menu menu) {
+      return false;
+    }
+
+    public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
+      Log.d(LOG_TAG, "item " + item.getTitle());
+      return false;
+    }
+
+    public void onDestroyActionMode(ActionMode mode) {
+      Log.d(LOG_TAG, "destroy");
+      actionMode = null;
+    }
+
+  };
+```
+
+
+`onCreateActionMode`– вызывается при создании ActionMode. Возвращаем true, если ActionMode можно создавать. Здесь мы наполняем ActionMode пунктами меню (через объект Menu).
+
+`onPrepareActionMode`– вызывается при обновлении ActionMode. Например, в случае вызова метода invalidate. Возвращаем true, если ActionMode можно обновить.
+
+`onActionItemClicked`– обработка нажатия на какой-либо пункт ActionMode. Будем выводить в лог текст нажатого пункта.
+
+`onDestroyActionMode`– вызывается при закрытии ActionMode. Пишем лог и обнуляем переменную actionMode, чтобы в onClick (см.выше) у нас работала проверка (actionMode == null).
 
 
 ### Sherlock
