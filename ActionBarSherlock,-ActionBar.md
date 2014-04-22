@@ -71,6 +71,29 @@ actionBar.setIcon
 
 **Кнопка Home**: "Насколько я понял по хелпу, назначение этой кнопки – перейти в коренное Activity программы, т.е. действительно кнопка «Домой». Также хелп говорит об еще одной логической возможности использования – как кнопка «Вверх». Т.е. не в корневое Activity, а на один логический уровень вверх. Например, из чтения письма переходим к списку писем." - со стартандроид.
 
+
+```java
+actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
+ActionBar.Tab tab1 = actionBar.newTab();
+tab1.setText("tab1");
+tab1.setTabListener(tabListener);
+
+ActionBar.TabListener tabListener = new ActionBar.TabListener() {
+        @Override
+        public void onTabSelected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+             Log.d(LOG_TAG, "reselected tab: " + tab.getText());
+        }
+
+        @Override
+        public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+        }
+
+        @Override
+        public void onTabReselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+        }
+    };
+```
+
 ```java
 actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
 //Для выпадающего списка необходимо создать адаптер, реализующий SpinnerAdapter.
