@@ -5,8 +5,7 @@ LiviCycle
 ```java
 onAttach(Activity activity)
 onCreate(Bundle savedInstanceState)
-View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState)
+View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 onActivityCreated(Bundle savedInstanceState)
 onStart()
 onResume()
