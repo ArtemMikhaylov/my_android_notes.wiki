@@ -130,12 +130,6 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
    }
 //далее все те же методы как в callback actionmode выше
 };
-
-public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.context, menu);
-        return true;
-    }
-
 ```
 
 ### Sherlock
