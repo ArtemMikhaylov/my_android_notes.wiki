@@ -74,8 +74,11 @@ actionBar.setIcon
 ### ActionMode
 http://developer.android.com/reference/android/view/ActionMode.html
 http://developer.android.com/reference/android/view/ActionMode.Callback.html
+http://startandroid.ru/ru/uroki/vse-uroki-spiskom/183-urok-113-android-3-actionmode-kak-alternativa-kontekstnomu-menju.html
+
 
 Чтобы вызвать ActionMode, используется метод startActionMode. На вход он берет объект callback, который будет обрабатывать все события, связанные с ActionMode. На выходе получаем объект ActionMode.
+
 `public ActionMode startActionMode (ActionMode.Callback callback)`
 
 `actionMode.finish();`   - выключаем action mode
@@ -114,6 +117,17 @@ private ActionMode.Callback callback = new ActionMode.Callback() {
 
 `onDestroyActionMode`– вызывается при закрытии ActionMode. Пишем лог и обнуляем переменную actionMode, чтобы в onClick (см.выше) у нас работала проверка (actionMode == null).
 
+Вызов ActionMode по долгому нажатию уже реализован для наследников класса AbsListView, например GridView и ListView.
+
+```java
+lvActionMode.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
+        lvActionMode.setMultiChoiceModeListener(new AbsListView.MultiChoiceModeListener() {
+            @Override
+            public void onItemCheckedStateChanged(android.view.ActionMode mode, int position, long id, boolean checked) {
+                Log.d(LOG_TAG, "position = " + position + ", checked = "
+                        + checked);
+            }
+```
 
 ### Sherlock
 
