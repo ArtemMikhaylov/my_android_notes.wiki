@@ -121,12 +121,21 @@ private ActionMode.Callback callback = new ActionMode.Callback() {
 
 ```java
 lvActionMode.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
-        lvActionMode.setMultiChoiceModeListener(new AbsListView.MultiChoiceModeListener() {
-            @Override
-            public void onItemCheckedStateChanged(android.view.ActionMode mode, int position, long id, boolean checked) {
-                Log.d(LOG_TAG, "position = " + position + ", checked = "
-                        + checked);
-            }
+lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
+    
+   public void onItemCheckedStateChanged(ActionMode mode,
+          int position, long id, boolean checked) {
+        Log.d(LOG_TAG, "position = " + position + ", checked = "
+            + checked);
+   }
+//далее все те же методы как в callback actionmode выше
+};
+
+public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.context, menu);
+        return true;
+    }
+
 ```
 
 ### Sherlock
