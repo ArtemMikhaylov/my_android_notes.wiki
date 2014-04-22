@@ -71,6 +71,26 @@ actionBar.setIcon
 
 **Кнопка Home**: "Насколько я понял по хелпу, назначение этой кнопки – перейти в коренное Activity программы, т.е. действительно кнопка «Домой». Также хелп говорит об еще одной логической возможности использования – как кнопка «Вверх». Т.е. не в корневое Activity, а на один логический уровень вверх. Например, из чтения письма переходим к списку писем." - со стартандроид.
 
+```java
+actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
+//Для выпадающего списка необходимо создать адаптер, реализующий SpinnerAdapter.
+ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, data);
+adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+actionBar.setListNavigationCallbacks(adapter, new ActionBar.OnNavigationListener() {
+            @Override
+            public boolean onNavigationItemSelected(int i, long l) {
+                return false;
+            }
+});
+```
+
+Для обоих видов навигации мы всегда можем получить текущий выбранный элемент с помощью метода `getSelectedNavigationIndex`
+
+для навигации с табами есть также метод `getSelectedTab`, возвращающий текущий выбранный таб.
+
+Начиная с четвертой версии Андроид, можно использовать атрибут uiOptions для Activity или Application в манифесте. Если присвоить ему значение splitActionBarWhenNarrow, то при нехватке места actio item'ы уйдут в нижний actionbar (Правда, при этом почему-то перестает работать withText в showAsAction. - startandroid)
+
+
 ### ActionMode
 http://developer.android.com/reference/android/view/ActionMode.html
 http://developer.android.com/reference/android/view/ActionMode.Callback.html
