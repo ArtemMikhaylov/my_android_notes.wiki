@@ -4,9 +4,9 @@
 LiviCycle
 ```java
 onAttach(Activity activity)  //фрагмент прикреплен к Activity и получает ссылку на него. В дальнейшем мы всегда можем получить ссылку на Activity, вызвав метод getActivity()
-onCreate(Bundle savedInstanceState)
+onCreate(Bundle savedInstanceState)  //это аналог метода onCreate у Activity, но здесь мы пока не имеет доступа к UI-элементам
 View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-onActivityCreated(Bundle savedInstanceState)
+onActivityCreated(Bundle savedInstanceState)  //о том, что Activity создано и можно работать с UI-элементами
 onStart()
 onResume()
 onPause()
@@ -14,6 +14,8 @@ onStop()
 onDestroyView()
 onDestroy()
 onDetach()
+
+
 ```
 
 `
@@ -35,6 +37,21 @@ MainActivity onResume
 Fragment1 onResume
 Fragment2 onResume
 
+Жмем кнопку назад – закрываем приложение:
+
+Fragment1 onPause
+Fragment2 onPause
+MainActivity onPause
+Fragment1 onStop
+Fragment2 onStop
+MainActivity onStop
+Fragment1 onDestroyView
+Fragment1 onDestroy
+Fragment1 onDetach
+Fragment2 onDestroyView
+Fragment2 onDestroy
+Fragment2 onDetach
+MainActivity onDestroy
 `
 
 ```java
