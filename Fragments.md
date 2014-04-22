@@ -11,9 +11,9 @@ onStart()
 onResume()
 onPause()
 onStop()
-onDestroyView()
-onDestroy()
-onDetach()
+onDestroyView()  //View, которое мы создавали в onCreateView, более недоступно
+onDestroy()  //аналог метода onDestroy у Activity
+onDetach()  //фрагмент отсоединен от Activity
 
 
 ```
@@ -56,9 +56,6 @@ MainActivity onDestroy
 
 ```
 
-`
-
-`
 
 ```java
 //аналог метода setContentView у Activity
@@ -66,6 +63,11 @@ public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle sav
     return inflater.inflate(R.layout.fragment2, null) ;
   }
 ```
+
+Фрагменты, так же как и Activity могут сохранять данные при своем пересоздании, например при смене экрана. Для записи используется метод onSaveInstanceState. А прочесть данные можно из Bundle в методах onCreate, onCreateView или onActivityCreated.
+
+А чтобы при пересоздании сохранить сам объект класса Fragment, используйте метод setRetainInstance. Если передать в него true, то при пересоздании фрагмента не будут вызваны методы onDestroy и onCreate, и не будет создан новый экземпляр класса Fragment.
+
 
 ### Links
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
