@@ -83,6 +83,39 @@ The container parameter passed to onCreateView() is the parent ViewGroup (from t
 
  You can insert a fragment into your activity layout by declaring the fragment in the activity's layout file, as a <fragment> element, or from your application code by adding it to an existing ViewGroup.
 
+There are two ways you can add a fragment to the activity layout:
+
+1) Declare the fragment inside the activity's layout file
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <fragment android:name="com.example.news.ArticleListFragment"
+            android:id="@+id/list"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+    <fragment android:name="com.example.news.ArticleReaderFragment"
+            android:id="@+id/viewer"
+            android:layout_weight="2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+</LinearLayout>
+```
+
+2) Or, programmatically add the fragment to an existing ViewGroup
+
+```java
+FragmentManager fragmentManager = getFragmentManager()
+FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+ExampleFragment fragment = new ExampleFragment();
+fragmentTransaction.add(R.id.fragment_container, fragment);  //first argument is the ViewGroup in which the fragment should be placed
+fragmentTransaction.commit();
+```
+
 Фрагменты, так же как и Activity могут сохранять данные при своем пересоздании, например при смене экрана. Для записи используется метод `onSaveInstanceState`. А прочесть данные можно из `Bundle` в методах `onCreate`, `onCreateView` или `onActivityCreated`.
 
 А чтобы при пересоздании сохранить сам объект класса `Fragment`, используйте метод `setRetainInstance`. Если передать в него true, то при пересоздании фрагмента не будут вызваны методы onDestroy и onCreate, и не будет создан новый экземпляр класса Fragment.
