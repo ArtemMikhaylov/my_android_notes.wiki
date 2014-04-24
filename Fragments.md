@@ -116,6 +116,15 @@ fragmentTransaction.add(R.id.fragment_container, fragment);  //first argument is
 fragmentTransaction.commit();
 ```
 
+```java
+// Fragment findFragmentByTag (String tag)
+fragmentManager.findFragmentById() // (for fragments that provide a UI in the activity layout)
+//Fragment findFragmentById (int id)
+fragmentManager.findFragmentByTag() // (for fragments that do or don't provide a UI).
+popBackStack()  //Pop fragments off the back stack (simulating a Back command by the user)
+void addOnBackStackChangedListener (FragmentManager.OnBackStackChangedListener listener) //Register a listener for changes to the back stack
+```
+
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
 
 To add a fragment without a UI, add the fragment from the activity using add(Fragment, String) (supplying a unique string "tag" for the fragment, rather than a view ID). This adds the fragment, but, because it's not associated with a view in the activity layout, it does not receive a call to onCreateView(). So you don't need to implement that method.
