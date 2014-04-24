@@ -137,6 +137,12 @@ fragmentTransaction. FragmentTransaction addToBackStack (String name) //name - A
 FragmentTransaction setTransition (int transit)
 
 fragmentTransaction.commit() //to apply the transaction to the activity
+
+View listView = getActivity().findViewById(R.id.list);
+
+//Likewise, your activity can call methods in the fragment by acquiring a reference to the Fragment from FragmentManager, using findFragmentById() or findFragmentByTag().
+
+
 ```
 
 If you add multiple changes to the transaction (such as another add() or remove()) and call addToBackStack(), then all changes applied before you call commit() are added to the back stack as a single transaction and the Back button will reverse them all together.
