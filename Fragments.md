@@ -123,6 +123,15 @@ fragmentManager.findFragmentById() // (for fragments that provide a UI in the ac
 fragmentManager.findFragmentByTag() // (for fragments that do or don't provide a UI).
 popBackStack()  //Pop fragments off the back stack (simulating a Back command by the user)
 void addOnBackStackChangedListener (FragmentManager.OnBackStackChangedListener listener) //Register a listener for changes to the back stack
+
+fragmentTransaction. FragmentTransaction add (int containerViewId, Fragment fragment, String tag)
+fragmentTransaction. FragmentTransaction add (Fragment fragment, String tag)
+fragmentTransaction. FragmentTransaction remove (Fragment fragment)
+fragmentTransaction. FragmentTransaction replace (int containerViewId, Fragment fragment, String tag)
+//replaces whatever fragment (if any) is currently in the layout container identified by the R.id.fragment_container ID
+fragmentTransaction. FragmentTransaction replace (int containerViewId, Fragment fragment)
+fragmentTransaction. FragmentTransaction addToBackStack (String name) //name - An optional name for this back stack state, or null.
+fragmentTransaction.commit() //to apply the transaction to the activity
 ```
 
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
