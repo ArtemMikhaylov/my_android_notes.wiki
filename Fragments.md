@@ -131,8 +131,15 @@ fragmentTransaction. FragmentTransaction replace (int containerViewId, Fragment 
 //replaces whatever fragment (if any) is currently in the layout container identified by the R.id.fragment_container ID
 fragmentTransaction. FragmentTransaction replace (int containerViewId, Fragment fragment)
 fragmentTransaction. FragmentTransaction addToBackStack (String name) //name - An optional name for this back stack state, or null.
+
+
+// For each fragment transaction, you can apply a transition animation, by calling setTransition() before you commit.
+FragmentTransaction setTransition (int transit)
+
 fragmentTransaction.commit() //to apply the transaction to the activity
 ```
+
+If you add multiple changes to the transaction (such as another add() or remove()) and call addToBackStack(), then all changes applied before you call commit() are added to the back stack as a single transaction and the Back button will reverse them all together.
 
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
 
