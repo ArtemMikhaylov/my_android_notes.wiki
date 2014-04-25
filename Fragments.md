@@ -187,6 +187,12 @@ public class MyActivity extends ActionBarActivity implements OnArticleSelectedLi
 
 ```
 
+### Adding items to the Action Bar
+
+
+
+
+
 If you add multiple changes to the transaction (such as another add() or remove()) and call addToBackStack(), then all changes applied before you call commit() are added to the back stack as a single transaction and the Back button will reverse them all together.
 
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
