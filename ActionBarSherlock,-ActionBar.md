@@ -52,7 +52,7 @@ actionBar.setDisplayHomeAsUpEnabled(true);         //показать со ст�
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 actionBar.setTitle (CharSequence title)   
 actionBar.setSubtitle (CharSequence subtitle) 
-actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать кнопку Home
+actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать title
 actionBar.setIcon
 
     //обработка нажатий
