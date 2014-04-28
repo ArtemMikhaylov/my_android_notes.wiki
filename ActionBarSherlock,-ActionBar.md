@@ -45,6 +45,17 @@ yourapp:showAsAction=""                  //for support v7 необходимо �
 **NOTE**:  Если для элемента показана только иконка, то долгим нажатием на нее можно добиться показа текста
 
 ```java
+@Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        MenuItem itemTag = menu.add(Menu.NONE, MENU_TAG, Menu.NONE, "Tag");
+        itemTag.setIcon(R.drawable.ic_launcher);
+        MenuCompat.setShowAsAction(itemTag, 2);   //deprecated (использовать, если нужна поддержка api < 11)  
+        super.onCreateOptionsMenu(menu, inflater);
+    }
+
+```
+
+```java
 getActionBar().hide();   //отключить ActionBar
 actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button (речь только об иконке)
 actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (вместе с title)
