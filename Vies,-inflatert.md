@@ -10,6 +10,21 @@
 
 `attachToRoot` – присоединять ли создаваемый `View` к root. Если `true`, то `root` становится родителем создаваемого `View`. Т.е. это равносильно команде `root.addView(View)`.  Если `false` – то создаваемый View просто получает `LayoutParams` от `root`, но его дочерним элементом не становится.
 
+```java
+LayoutInflater ltInflater = getLayoutInflater();
+```
+or
+```java
+LayoutInflater inflater = (LayoutInflater)context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+```
+```java
+View view = ltInflater.inflate(R.layout.text, null, false);        
+```
+
+```java
+LayoutParams lp = view.getLayoutParams();  //если в inflate parent==null, то layoutParams вернет null "от родителя view и должен был получить LayoutParams"
+```
+
 ### EditText
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
