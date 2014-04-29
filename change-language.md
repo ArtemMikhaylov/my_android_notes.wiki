@@ -15,4 +15,23 @@
 
 локализовать можно не только строковые ресурсы. В разных странах принято рисовать какой-нибудь объект в соответствии со своими традициями, например, изображение почтового ящика. В этом случае вы можете создать каталог /res/drawable-de, в котором будут находиться изображения, предназначенные для немцев.
 
+### Changing language programatically
 
+
+
+There's two ways to reflect changes:
+
+1) restart app
+```java
+private void restartApp() {
+        Intent i = getBaseContext().getPackageManager().getLaunchIntentForPackage(getBaseContext().getPackageName() );
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(i);    
+}
+```
+
+2) everywere set text for view programatically
+```java
+private void updateTexts() {
+   txt_hello.setText(R.string.hello_world);
+```
