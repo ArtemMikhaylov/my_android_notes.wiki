@@ -39,6 +39,11 @@ public View inflate(int resource, ViewGroup root) {
  }
 ```
 
+```java
+item.getLayoutParams().width = LayoutParams.MATCH_PARENT;
+item.setBackgroundColor(colors[i % 2]);
+```
+
 ### EditText
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
