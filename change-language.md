@@ -1,4 +1,14 @@
-http://snowpard-android-ru.blogspot.ru/2013/03/android.html
-http://android-helper.com.ua/multilanguage/
-http://developer.alexanderklimov.ru/android/locale.php
+* http://snowpard-android-ru.blogspot.ru/2013/03/android.html
+* http://android-helper.com.ua/multilanguage/
+* http://developer.alexanderklimov.ru/android/locale.php
+
+Ресурсы из каталога `res/values` считаются ресурсами по умолчанию. Они отображаются в том случае, когда система не найдет ресурсы для текущей локали устройства.
+
+`res/values-ru/strings.xml`
+
+Если мы захотим разделить англичан и американцев, тогда придется создавать два каталога: `res/values-en-rUK` и `res/values-en-rUS`
+
+ удалим теперь ресурс из файла res/values/strings.xml. На устройстве выберем какой-нибудь другой язык, например, итальянский. В этом случае вы увидите что-то непонятное, скорее всего вы получите сообщение об ошибке.
+
+Отсюда можно сделать вывод, что вам необходимо следить за ресурсами по умолчанию. 
 
