@@ -3,8 +3,11 @@
 * [startandroid inflater](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/80-urok-40-layoutinflater-uchimsja-ispolzovat.html)
 
 `public View inflate (int resource, ViewGroup root, boolean attachToRoot)`
+
 `resource` - ID layout-файла, который будет использован для создания `View`. Например - `R.layout.main`
+
 `root` – родительский `ViewGroup`-элемент для создаваемого `View`. `LayoutParams` от этого `ViewGroup` присваиваются создаваемому `View`.
+
 `attachToRoot` – присоединять ли создаваемый `View` к root. Если `true`, то `root` становится родителем создаваемого `View`. Т.е. это равносильно команде `root.addView(View)`.  Если `false` – то создаваемый View просто получает `LayoutParams` от `root`, но его дочерним элементом не становится.
 
 ### EditText
