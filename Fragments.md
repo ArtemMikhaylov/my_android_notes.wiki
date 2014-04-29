@@ -68,13 +68,9 @@ public static class ExampleFragment extends Fragment {
 }
 ```
 
-The container parameter passed to onCreateView() is the parent ViewGroup (from the activity's layout) in which your fragment layout will be inserted. The savedInstanceState parameter is a Bundle that provides data about the previous instance of the fragment
+The `container` parameter passed to `onCreateView()` is the parent `ViewGroup` (from the activity's layout) in which your fragment layout will be inserted. The `savedInstanceState` parameter is a `Bundle` that provides data about the previous instance of the fragment
 
-Note: If your fragment is a subclass of ListFragment, the default implementation returns a ListView from onCreateView(), so you don't need to implement it.
-
-The container parameter passed to onCreateView() is the parent ViewGroup (from the activity's layout) in which your fragment layout will be inserted. The savedInstanceState parameter is a Bundle that provides data about the previous instance of the fragment, if the fragment is being resumed (restoring state is discussed more in the section about Handling the Fragment Lifecycle).
-
- You can insert a fragment into your activity layout by declaring the fragment in the activity's layout file, as a <fragment> element, or from your application code by adding it to an existing ViewGroup.
+Note: If your fragment is a subclass of `ListFragment`, the default implementation returns a `ListView` from `onCreateView()`, so you don't need to implement it.
 
 There are two ways you can add a fragment to the activity layout:
 
@@ -110,9 +106,9 @@ fragmentTransaction.commit();
 ```
 
 ```java
-// Fragment findFragmentByTag (String tag)
-fragmentManager.findFragmentById() // (for fragments that provide a UI in the activity layout)
 //Fragment findFragmentById (int id)
+fragmentManager.findFragmentById() // (for fragments that provide a UI in the activity layout)
+// Fragment findFragmentByTag (String tag)
 fragmentManager.findFragmentByTag() // (for fragments that do or don't provide a UI).
 popBackStack()  //Pop fragments off the back stack (simulating a Back command by the user)
 void addOnBackStackChangedListener (FragmentManager.OnBackStackChangedListener listener) //Register a listener for changes to the back stack
