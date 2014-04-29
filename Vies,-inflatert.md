@@ -2,7 +2,9 @@
 * [LayoutInflater doc](http://developer.android.com/reference/android/view/LayoutInflater.html)
 * [startandroid inflater](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/80-urok-40-layoutinflater-uchimsja-ispolzovat.html)
 
-`public View inflate (int resource, ViewGroup root, boolean attachToRoot)`
+```java 
+public View inflate (int resource, ViewGroup root, boolean attachToRoot)
+```
 
 `resource` - ID layout-файла, который будет использован для создания `View`. Например - `R.layout.main`
 
