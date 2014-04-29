@@ -106,8 +106,8 @@ fragmentTransaction.commit();
 ```
 
 ```java
-//Fragment findFragmentById (int id)
-fragmentManager.findFragmentById() // (for fragments that provide a UI in the activity layout)
+//Fragment findFragmentById (int id)    //принимает id компонента fragment (если фрагмент статический) или id контейнера (если динамический).
+fragmentManager.findFragmentById() // (for fragments that provide a UI in the activity layout) 
 // Fragment findFragmentByTag (String tag)
 fragmentManager.findFragmentByTag() // (for fragments that do or don't provide a UI).
 popBackStack()  //Pop fragments off the back stack (simulating a Back command by the user)
@@ -131,6 +131,9 @@ View listView = getActivity().findViewById(R.id.list);
 
 //Likewise, your activity can call methods in the fragment by acquiring a reference to the Fragment from FragmentManager, using findFragmentById() or findFragmentByTag().
 
+//Методы Fragment
+public View getView ()  //returns The fragment's root view, or null if it has no layout.
+public final Activity getActivity ()  //Return the Activity this fragment is currently associated with
 
 ```
 
@@ -194,6 +197,9 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 
 А чтобы при пересоздании сохранить сам объект класса `Fragment`, используйте метод `setRetainInstance`. Если передать в него true, то при пересоздании фрагмента не будут вызваны методы onDestroy и onCreate, и не будет создан новый экземпляр класса Fragment.
 
+
+
+**NOTE:** Атрибут `onClick` в элементе фрагмента, который мы привыкли использовать для кнопки, здесь не прокатит. Указанный в этом атрибуте метод, будет вызван в `Activity`, а не в фрагменте.
 
 ### Links
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
