@@ -56,21 +56,14 @@ MainActivity onDestroy
 
 ```
 
-
-```java
-//аналог метода setContentView у Activity
-public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
-    return inflater.inflate(R.layout.fragment2, null) ;
-  }
-```
-
 ```java
 public static class ExampleFragment extends Fragment {
-    @Override
+    @Override   //аналог метода setContentView у Activity
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.example_fragment, container, false);
+       //return inflater.inflate(R.layout.fragment2, null) ;
     }
 }
 ```
