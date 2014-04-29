@@ -27,6 +27,10 @@ LayoutParams lp = view.getLayoutParams();  //если в inflate parent==null, �
 linLayout.addView(view);
 ```
 
+Обратите внимание на класс элементов. В первом случае - это LinearLayout, а во втором - RelativeLayout. Т.е. метод inflate вернул нам не созданные из layout-файла View-элементы, а те, что мы указывали как root. А созданные из layout-файла View элементы он добавил в root как дочерние аналогично команде addView. Это произошло потому, что мы указали true в третьем параметре (attachToRoot) метода inflate.
+
+
+
 
 ### EditText
 
