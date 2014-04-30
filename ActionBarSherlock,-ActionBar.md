@@ -145,6 +145,8 @@ android:paddingTop="?android:attr/actionBarSize"
 android:paddingTop="?attr/actionBarSize" 
 ```
 
+[Хабр  transparent actionbar](http://habrahabr.ru/post/190102/)
+
 ### ActionMode
 http://developer.android.com/reference/android/view/ActionMode.html
 http://developer.android.com/reference/android/view/ActionMode.Callback.html
