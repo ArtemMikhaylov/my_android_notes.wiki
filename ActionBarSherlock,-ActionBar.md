@@ -124,6 +124,7 @@ actionBar.setListNavigationCallbacks(adapter, new ActionBar.OnNavigationListener
 
 Начиная с четвертой версии Андроид, можно использовать атрибут uiOptions для Activity или Application в манифесте. Если присвоить ему значение splitActionBarWhenNarrow, то при нехватке места actio item'ы уйдут в нижний actionbar (Правда, при этом почему-то перестает работать withText в showAsAction. - startandroid)
 
+### [Overlay actionbar](http://developer.android.com/training/basics/actionbar/overlaying.html)
 
 ### ActionMode
 http://developer.android.com/reference/android/view/ActionMode.html
