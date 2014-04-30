@@ -139,6 +139,12 @@ ActionBar  прорисовывается поверх основного лэй
 The one with the android: prefix is for versions of Android that include the style in the platform and the one without the prefix is for older versions that read the style from the Support Library.
 ```
 
+```xml
+android:paddingTop="?android:attr/actionBarSize"
+<!-- using support library, use code below instead -->
+android:paddingTop="?attr/actionBarSize" 
+```
+
 ### ActionMode
 http://developer.android.com/reference/android/view/ActionMode.html
 http://developer.android.com/reference/android/view/ActionMode.Callback.html
