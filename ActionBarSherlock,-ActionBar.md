@@ -129,7 +129,7 @@ ActionBar  прорисовывается поверх основного лэй
 
 ```xml
 <style name="CustomActionBarTheme"
-           parent="@android:style/Theme.AppCompat">
+           parent="@android:style/Theme.AppCompat">      //@style/     instead if support library using
         <item name="android:windowActionBarOverlay">true</item>
 
         <!-- Support library compatibility -->
