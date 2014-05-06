@@ -201,6 +201,8 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 
 **NOTE:** Атрибут `onClick` в элементе фрагмента, который мы привыкли использовать для кнопки, здесь не прокатит. Указанный в этом атрибуте метод, будет вызван в `Activity`, а не в фрагменте.
 
+**ATTANTION NOTE**  `onActivityResult` срабатывает сначала в  хостовом `activity`, и только затем во фрагменте !!!  Поэтому ВАЖНО, чтобы `onActivityResult` в хостовом `Activity` вызывал родительские метод,  чтоб тот запустил метод во фрагменте. А так же это нужно учитывать для того, чтобы не делать какие-либо лишние действия.
+
 ### Links
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
 * [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
