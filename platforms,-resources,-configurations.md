@@ -1,0 +1,20 @@
+[Android dashboards statistic](https://developer.android.com/about/dashboards/index.html?utm_source=ausdroid.net)
+[Supporting Different Platform Versions](https://developer.android.com/training/basics/supporting-devices/platforms.html)
+[Build.VERSION_CODES](https://developer.android.com/reference/android/os/Build.VERSION_CODES.html)
+
+```java
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) 
+```
+Note: When parsing XML resources, Android ignores XML attributes that aren’t supported by the current device. So you can safely use XML attributes that are only supported by newer versions without worrying about older versions breaking when they encounter that code.
+
+
+Доступ к систем иконкам (начинаются с `ic`)
+
+```xml
+android:icon="@android:drawable/ic_menu_view"
+```  
+
+```java
+if (getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE) {
+```
