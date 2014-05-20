@@ -5,6 +5,9 @@
 ```java
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) 
 ```
+```
+if(android.os.Build.VERSION.SDK_INT >= 11)
+```
 Note: When parsing XML resources, Android ignores XML attributes that aren’t supported by the current device. So you can safely use XML attributes that are only supported by newer versions without worrying about older versions breaking when they encounter that code.
 
 
