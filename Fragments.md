@@ -134,7 +134,7 @@ View listView = getActivity().findViewById(R.id.list);
 //Методы Fragment
 public View getView ()  //returns The fragment's root view, or null if it has no layout.
 public final Activity getActivity ()  //Return the Activity this fragment is currently associated with
-
+public final boolean isAdded ()  //Return true if the fragment is currently added to its activity.
 ```
 
 Взаимодействие с activity и между собой через activity, используя listener
