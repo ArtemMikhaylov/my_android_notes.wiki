@@ -206,3 +206,4 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 ### Links
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
 * [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
+* http://stackoverflow.com/questions/11631408/android-fragment-getactivity-sometime-returns-null
