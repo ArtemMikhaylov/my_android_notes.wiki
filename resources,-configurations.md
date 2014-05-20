@@ -1,3 +1,9 @@
+```java
+if(android.os.Build.VERSION.SDK_INT>=11)
+```
+
+
+
 Доступ к систем иконкам (начинаются с `ic`)
 
 ```xml
