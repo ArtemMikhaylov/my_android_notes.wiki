@@ -1,6 +1,6 @@
-[Android dashboards statistic](https://developer.android.com/about/dashboards/index.html?utm_source=ausdroid.net)
-[Supporting Different Platform Versions](https://developer.android.com/training/basics/supporting-devices/platforms.html)
-[Build.VERSION_CODES](https://developer.android.com/reference/android/os/Build.VERSION_CODES.html)
+* [Android dashboards statistic](https://developer.android.com/about/dashboards/index.html?utm_source=ausdroid.net)
+* [Supporting Different Platform Versions](https://developer.android.com/training/basics/supporting-devices/platforms.html)
+* [Build.VERSION_CODES](https://developer.android.com/reference/android/os/Build.VERSION_CODES.html)
 
 ```java
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) 
