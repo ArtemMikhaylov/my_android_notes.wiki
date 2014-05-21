@@ -47,6 +47,7 @@ item.setBackgroundColor(colors[i % 2]);
 
 ```java
 view.performClick();  //smulate a click
+view.performLongClick ();
 ```
 
 
