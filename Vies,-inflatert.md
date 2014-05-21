@@ -43,6 +43,12 @@ public View inflate(int resource, ViewGroup root) {
 item.getLayoutParams().width = LayoutParams.MATCH_PARENT;
 item.setBackgroundColor(colors[i % 2]);
 ```
+### View
+
+```java
+view.performClick();  //smulate a click
+```
+
 
 ### EditText
 
