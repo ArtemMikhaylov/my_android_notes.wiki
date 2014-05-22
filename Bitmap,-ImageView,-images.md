@@ -169,3 +169,6 @@ http://forum.startandroid.ru/viewtopic.php?f=32&t=1434
 
 Если у тебя битмап, то можно вот так:
 Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the first pixel>, <y coordinate of the first pixel>, width, height);
+
+### Universal Image Loader library
+* [UniversalImageLoader  nostra13](https://github.com/nostra13/Android-Universal-Image-Loader)
