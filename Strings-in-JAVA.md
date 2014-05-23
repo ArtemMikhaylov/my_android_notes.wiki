@@ -40,7 +40,7 @@ public static String getCorrectPhoneNumber(String phone) {
         if(correctPhoneNumber.length() == 10) {
             correctPhoneNumber = "+7" + correctPhoneNumber;
         }
-        if(correctPhoneNumber.matches("^7\\d\\d\\d\\d\\d\\d\\d\\d\\d\\d$")) {
+        if(correctPhoneNumber.matches("^7\\d{10}$")) {
             correctPhoneNumber = "+" + correctPhoneNumber;
         }
         return correctPhoneNumber;
