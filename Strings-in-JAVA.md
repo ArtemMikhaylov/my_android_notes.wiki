@@ -4,6 +4,8 @@ String[] tokens = lineToParse.split("/");  //разбиваем строку п�
 
 ### Regular expressions
 
+[Good post on quisful.net](http://www.quizful.net/post/Java-RegExp)
+
 ### Решение в UNFO 
 в выгрузке приходили номера с 7 без +, или вообще без первой цифры.
 для россии номер либо 8 либо +7, поэтому надо было преоброзовать номера. 
