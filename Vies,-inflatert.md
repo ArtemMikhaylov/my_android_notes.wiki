@@ -72,9 +72,9 @@ view.performLongClick ();
 
                 <TextView ..... />
 
-            </RelativeLayout>
+       </RelativeLayout>
         
-         <View android:id="@+id/clicker" android:layout_width="match_parent" android:layout_height="match_parent"/>
+       <View android:id="@+id/clicker" android:layout_width="match_parent" android:layout_height="match_parent"/>
                   
 </FrameLayout>
 ```
