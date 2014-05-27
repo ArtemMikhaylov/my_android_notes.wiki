@@ -55,6 +55,16 @@ view.performLongClick ();
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
 
+### ListView
+
+```xml
+<ListView ...
+        android:choiceMode="singleChoice"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp"
+/>
+```
+
 ### Solutions
 
 **UNFO объединение checkBox, и TextView, - общий клик** 
