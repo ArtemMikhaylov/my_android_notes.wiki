@@ -54,3 +54,27 @@ view.performLongClick ();
 ### EditText
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
+
+### Solutions
+
+**UNFO объединение checkBox, и TextView, - общий клик** 
+Если вешать слушатель на Layout, то при нажатии на CheckBox,  слушаетль Layout'a не отрабатывает, поэтому было использовано решение поместить layout в FrameLayout, и поверх него наложить прозрачное пустое View,  которое и принимает на себя клик)
+
+```xml
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+      <RelativeLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                ...>
+
+                <CheckBox .....
+                          />
+
+                <TextView ..... />
+
+            </RelativeLayout>
+        
+         <View android:id="@+id/clicker" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                  
+</FrameLayout>
+```
