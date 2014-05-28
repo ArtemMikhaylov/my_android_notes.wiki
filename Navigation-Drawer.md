@@ -14,7 +14,7 @@ Note: ProjectX solution about navigation drawer, menu items, and adapter.
 
 **Android guide**  [link](https://developer.android.com/reference/android/support/v4/widget/DrawerLayout.html)
 
-`DrawerLayout.DrawerListener can be used to monitor the state and motion of drawer views. Avoid performing expensive operations such as layout during animation as it can cause stuttering; try to perform expensive operations during the STATE_IDLE state.`  - щито это значит?
+`DrawerLayout.DrawerListener can be used to monitor the state and motion of drawer views. Avoid performing expensive operations such as layout during animation as it can cause stuttering; try to perform expensive operations during the STATE_IDLE state.`  - щито это значит?()
 
 **Solution 1**  Закрываем с небольшой задержкой, дав время создаться фрагменту
 
