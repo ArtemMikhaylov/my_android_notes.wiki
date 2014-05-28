@@ -33,4 +33,9 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
         }.execute(string);
 ```
 
-3. Result  - тип, который возвращает `doInBackground`, попадает параметром в `onPostExecute` 
+The three types used by an asynchronous task are the following:
+
+1. Params, the type of the parameters sent to the task upon execution.
+2. Progress, the type of the progress units published during the background computation.
+3. Result  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
+
