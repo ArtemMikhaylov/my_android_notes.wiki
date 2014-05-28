@@ -32,3 +32,5 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
             }
         }.execute(string);
 ```
+
+3. Result  - тип, который возвращает `doInBackground`, попадает параметром в `onPostExecute` 
