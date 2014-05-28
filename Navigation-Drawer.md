@@ -7,3 +7,5 @@
 [You need use support v4 anyways, if you want use Navigation Drawer or ViewPager](http://stackoverflow.com/questions/20240581/android-what-is-equivalent-class-of-drawerlayout-when-not-using-support-library)
 
 Note: ProjectX solution about navigation drawer, menu items, and adapter.
+
+* [Optimizing drawer](http://stackoverflow.com/questions/18343018/optimizing-drawer-and-activity-launching-speed)
