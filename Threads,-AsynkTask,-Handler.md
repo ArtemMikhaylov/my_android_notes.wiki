@@ -40,3 +40,9 @@ The three types used by an asynchronous task are the following: `AsyncTask<Param
 1. `Params`, the type of the parameters sent to the task upon execution.
 2. `Progress`, the type of the progress units published during the background computation.
 3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
+
+Not all types are always used by an asynchronous task. To mark a type as unused, simply use the type Void:
+
+```java
+private class MyTask extends AsyncTask<Void, Void, Void> { ... }
+```
