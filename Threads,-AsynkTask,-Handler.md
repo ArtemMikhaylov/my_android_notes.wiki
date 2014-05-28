@@ -8,6 +8,8 @@
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
 * [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
 
+`String... strings` - это типа массив неизвестной длины
+
 ```java
 new AsyncTask<String, Integer, ArrayList<Event>>() {
             
@@ -38,4 +40,3 @@ The three types used by an asynchronous task are the following:
 1. Params, the type of the parameters sent to the task upon execution.
 2. Progress, the type of the progress units published during the background computation.
 3. Result  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
-
