@@ -35,8 +35,8 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
         }.execute(string);
 ```
 
-The three types used by an asynchronous task are the following:
+The three types used by an asynchronous task are the following: `AsyncTask<Params, Progress, Result>`
 
-1. Params, the type of the parameters sent to the task upon execution.
-2. Progress, the type of the progress units published during the background computation.
-3. Result  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
+1. `Params`, the type of the parameters sent to the task upon execution.
+2. `Progress`, the type of the progress units published during the background computation.
+3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
