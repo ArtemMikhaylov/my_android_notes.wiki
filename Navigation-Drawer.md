@@ -10,6 +10,8 @@ Note: ProjectX solution about navigation drawer, menu items, and adapter.
 
 * [Optimizing drawer](http://stackoverflow.com/questions/18343018/optimizing-drawer-and-activity-launching-speed)
 
+**Solution 1**
+
 ```java
 private void closeDrawerWithDelay() {
         new Handler().postDelayed(new Runnable() {
@@ -21,3 +23,6 @@ private void closeDrawerWithDelay() {
         }, 300);
     }
 ```
+
+**Solution 2**
+
