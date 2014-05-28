@@ -65,6 +65,10 @@ view.performLongClick ();
 />
 ```
 
+### ProgressBar
+
+* [Klimov ProgressBar](http://developer.alexanderklimov.ru/android/views/progressbar.php)
+
 ### Solutions
 
 **UNFO объединение checkBox, и TextView, - общий клик** 
