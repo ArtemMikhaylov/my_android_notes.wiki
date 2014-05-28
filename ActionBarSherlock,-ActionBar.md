@@ -1,5 +1,11 @@
 ### ActionBar  Android
 
+```java
+// remove title
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+```
+
+
 --->При использовании support library v7 use:
 
 ```java
