@@ -20,9 +20,13 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
 
             @Override
             protected ArrayList<Event> doInBackground(String... strings) {
-                return null;
+
+                
+                     
+                return new ArrayList<Event>;
             }
 
+            // invoked on the UI thread after a call to publishProgress(Progress...)
             @Override
             protected void onProgressUpdate(Integer... values) {
                 super.onProgressUpdate(values);
@@ -38,7 +42,7 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
 
 The three types used by an asynchronous task are the following: `AsyncTask<Params, Progress, Result>`
 
-1. `Params`, the type of the parameters sent to the task upon execution.
+1. `Params`, - тип параметра, массива... принемаегого в `doInBackground`.
 2. `Progress`, the type of the progress units published during the background computation.
 3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
 
