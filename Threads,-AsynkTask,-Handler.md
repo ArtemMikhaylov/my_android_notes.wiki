@@ -57,13 +57,16 @@ Not all types are always used by an asynchronous task. To mark a type as unused,
 private class MyTask extends AsyncTask<Void, Void, Void> { ... }
 ```
 
-Вариант получения результата Asynk Task'a с помощью метода get();
+Вариант получения результата Asynk Task'a с помощью метода `get()`
 ```java
-        try {
+        try {    
             String result = asyncTask.get();
         } catch (InterruptedException e) {
             e.printStackTrace();
         } catch (ExecutionException e) {
             e.printStackTrace();
         }
+
+         //если метод get() вызывается, когда asynkTask уже отработал, то мгновенно возвращает результат
+         //если не отработал, то блокирует основной поток, и ждет завершения         
 ```
