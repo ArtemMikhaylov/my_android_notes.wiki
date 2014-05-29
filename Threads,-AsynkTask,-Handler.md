@@ -68,5 +68,15 @@ private class MyTask extends AsyncTask<Void, Void, Void> { ... }
         }
 
          //если метод get() вызывается, когда asynkTask уже отработал, то мгновенно возвращает результат
-         //если не отработал, то блокирует основной поток, и ждет завершения         
+         //если не отработал, то блокирует основной поток, и ждет завершения      
+
+        try {  //реализация с Time out'ом, будет ждать result 2 сек, затем выкинет TimoutExctption
+            String result = asyncTask.get(2, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } catch (ExecutionException e) {
+            e.printStackTrace();
+        } catch (TimeoutException e) {
+            e.printStackTrace();
+        }
 ```
