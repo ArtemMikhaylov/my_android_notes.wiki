@@ -42,6 +42,11 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
             protected void onPostExecute(ArrayList<Event> events) {
                 
             }
+
+            @Overridev   //вызывается системой вместо onPostExecute, если задача была отменена.
+            protected void onCancelled(String s) {
+                super.onCancelled(s);
+            }
         }.execute(string);
 ```
 
