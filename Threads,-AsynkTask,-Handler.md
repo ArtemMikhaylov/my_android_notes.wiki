@@ -101,3 +101,14 @@ asynkTask.cancel(false);
 //или же завершить самим с помощью проверки isCanceled() в doInBackground()
 if(isCanceled) return something;
 ```
+
+**Статус AsynkTask'a**
+```java
+public final AsyncTask.Status getStatus ()
+```
+```java
+asyncTask.getStatus().toString();
+```
+`PENDING `
+`RUNNING `
+`FINISHED `
