@@ -21,7 +21,12 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
             @Override
             protected ArrayList<Event> doInBackground(String... strings) {
 
+                Integer[] array = {3, 4};
                 
+                //вызывает метод onProgressUpdate(Integer... values) и передает параметры
+                publishProgress(array);    //различные варианты передачи параметров при Object... типе                
+                publishProgress(100);
+                publishProgress(1, 2, 3, 4, 5);
                      
                 return new ArrayList<Event>;
             }
