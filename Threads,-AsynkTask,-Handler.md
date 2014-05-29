@@ -95,4 +95,9 @@ returns false if the task could not be cancelled, typically because it has alrea
 ```java
 //система попытается сама принудительно остановить поток, однако нет гарантий, что ей это удасться
 asynkTask.cancel(true);
+//выставляется флаг отмены для метода isCanceled(); заместо метода onPostExecute() будет вызван onCanceled()
+asynkTask.cancel(false);
+//мы можем дать потоку завершиться, и тогда видимо onCanceled() будет вызван по завершении
+//или же завершить самим с помощью проверки isCanceled() в doInBackground()
+if(isCanceled) return something;
 ```
