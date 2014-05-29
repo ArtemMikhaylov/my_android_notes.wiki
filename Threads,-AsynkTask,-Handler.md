@@ -33,14 +33,14 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
 
             // invoked on the UI thread after a call to publishProgress(Progress...)
             @Override
-            protected void onProgressUpdate(Integer... values) {
-                super.onProgressUpdate(values);
+            protected void onProgressUpdate(Integer... values) {                
+                Integer firstNumber = values[0];
             }
 
             //не срабатывает в случае, если AsyncTask был отменен
             @Override
             protected void onPostExecute(ArrayList<Event> events) {
-                super.onPostExecute(events);
+                
             }
         }.execute(string);
 ```
