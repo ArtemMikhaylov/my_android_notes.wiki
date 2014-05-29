@@ -90,3 +90,7 @@ private class MyTask extends AsyncTask<Void, Void, Void> { ... }
 ```java
 public final boolean cancel (boolean mayInterruptIfRunning)
 ```
+```java
+//система попытается сама принудительно остановить поток, однако нет гарантий, что ей это удасться
+asynkTask.cancel(true);
+```
