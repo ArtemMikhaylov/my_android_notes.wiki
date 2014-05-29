@@ -109,6 +109,6 @@ public final AsyncTask.Status getStatus ()
 ```java
 asyncTask.getStatus().toString();
 ```
-`PENDING `
-`RUNNING `
-`FINISHED `
+* `PENDING ` - задача создана, но еще не запущена
+* `RUNNING ` - выполняется или !!! отменена (видимо баг)
+* `FINISHED ` - завершена (не отменена)
