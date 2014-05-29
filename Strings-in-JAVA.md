@@ -2,6 +2,10 @@
 String[] tokens = lineToParse.split("/");  //разбиваем строку по символу, возвращаем массив строк
 ```
 
+```java
+string.contains("image")  //returns boolean
+```
+
 ### Regular expressions
 
 [Good post on quisful.net](http://www.quizful.net/post/Java-RegExp)
