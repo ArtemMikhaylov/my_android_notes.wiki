@@ -48,7 +48,7 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
 The three types used by an asynchronous task are the following: `AsyncTask<Params, Progress, Result>`
 
 1. `Params`, - тип параметра, массива... принемаегого в `doInBackground`.
-2. `Progress`, the type of the progress units published during the background computation.
+2. `Progress`, - тип параметра, который метод `publishProgress` передает в `onProgressUpdate`
 3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
 
 Not all types are always used by an asynchronous task. To mark a type as unused, simply use the type Void:
