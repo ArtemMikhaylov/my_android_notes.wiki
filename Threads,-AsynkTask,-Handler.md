@@ -28,6 +28,7 @@ new AsyncTask<String, Integer, ArrayList<Event>>() {
                 super.onProgressUpdate(values);
             }
 
+            //не срабатывает в случае, если AsyncTask был отменен
             @Override
             protected void onPostExecute(ArrayList<Event> events) {
                 super.onPostExecute(events);
