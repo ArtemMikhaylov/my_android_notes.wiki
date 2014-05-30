@@ -128,7 +128,7 @@ asyncTask.getStatus().toString();
         };
 
     //запускаем в приложении поток, который каждые 10сек вызывает метод getQueueOfCalls(), который в свою
-    // очередь делает запросы на сервер
+    // на onCoplete отправляет сообщение Handler'у, который уже работает с основным потоком UI
     private void setQueweCallsDataToDrawer() {
         int interval = 10000;
         int delay = 10000;
