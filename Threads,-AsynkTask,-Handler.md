@@ -120,7 +120,15 @@ asyncTask.getStatus().toString();
 
 ```java
 
+        handler = new Handler() {
+            @Override
+            public void handleMessage(Message msg) {
+                parseQueueAnswer((String) msg.obj);
+            }
+        };
 
+    //запускаем в приложении поток, который каждые 10сек вызывает метод getQueueOfCalls(), который в свою
+    // очередь делает запросы на сервер
     private void setQueweCallsDataToDrawer() {
         int interval = 10000;
         int delay = 10000;
