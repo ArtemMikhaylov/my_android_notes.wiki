@@ -115,3 +115,39 @@ asyncTask.getStatus().toString();
 * `PENDING ` - задача создана, но еще не запущена
 * `RUNNING ` - выполняется или !!! отменена (видимо баг)
 * `FINISHED ` - завершена (не отменена)
+
+### Solution with Handler in Present Project
+
+```java
+
+
+    private void setQueweCallsDataToDrawer() {
+        int interval = 10000;
+        int delay = 10000;
+        timer = new Timer();
+        checkQueweTimerTask = new TimerTask() {
+            @Override
+            public void run() {
+                getQueueOfCalls();
+            }
+        };
+        timer.schedule(checkQueweTimerTask, delay, interval);
+    }
+
+    private void getQueueOfCalls() {
+        if(Helper.isNetworkConnected(getApplicationContext()))
+        {
+            PresentClient.getInstance().getQueue(this, new OperationCallback<String>() {
+
+                @Override
+                protected void onCompleted(String result) {
+                    Message msg = Message.obtain();
+                    msg.obj = result;
+                    msg.setTarget(handler);
+                    msg.sendToTarget();
+                }
+
+            });
+        }
+    }
+```
