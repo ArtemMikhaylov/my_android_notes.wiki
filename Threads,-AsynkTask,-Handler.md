@@ -6,6 +6,9 @@
 
 ### Handler
 
+### Loader AsynkTaskLoader
+
+
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
