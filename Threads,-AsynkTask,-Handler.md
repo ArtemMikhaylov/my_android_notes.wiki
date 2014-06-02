@@ -8,7 +8,8 @@
 
 ### Loader AsynkTaskLoader
 
-
+* [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
+* [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
