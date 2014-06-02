@@ -11,6 +11,43 @@
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
 * [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
 
+```java
+public class samplLoader extends Loader<String> {
+
+
+    public samplLoader(Context context) {
+        super(context);
+    }
+
+    @Override
+    protected void onStartLoading() {  //вызывается при старте (onStart) Activity или фрагмента, к которому будет привязан Loader
+        super.onStartLoading();
+    }
+
+    @Override
+    protected void onStopLoading() {   //вызывается при остановке (onStop) Activity или фрагмента, к которому будет привязан Loader
+        super.onStopLoading();
+    }
+
+    @Override
+    protected void onForceLoad() {   //в этом методе кодим работу лоадера
+        super.onForceLoad();
+    }
+
+    @Override
+    protected void onAbandon() {  //метод означающий, что лоадер становится неактивным
+        super.onAbandon();
+    }
+
+    //  означает уничтожение лоадера, вызывается при закрытии (onDestroy) Activity или фрагмента,
+    // к которому будет привязан Loader. Не вызывается, если onDestroy был вызван, например при смене ориентации.
+    @Override
+    protected void onReset() {
+        super.onReset();
+    }
+}
+```
+
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
 * [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
