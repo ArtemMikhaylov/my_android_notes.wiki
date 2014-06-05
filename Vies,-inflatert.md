@@ -53,8 +53,9 @@ view.performLongClick ();
 ### TextView
 
 ```xml
-android:autoLink="all"
-android:linksClickable="true"
+<TextView
+    android:autoLink="all"
+    android:linksClickable="true" />
 ```
 
 
