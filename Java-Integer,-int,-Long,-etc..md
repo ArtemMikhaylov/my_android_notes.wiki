@@ -2,3 +2,18 @@
 
 * [Habrahabr Integer and int](http://habrahabr.ru/post/104231/)
 * [Use boxing with care](http://www.javapractices.com/topic/TopicAction.do?Id=197)
+
+```java
+//Автоматическое обертывание int в Integer, при передаче int в метод с Integer параметром
+        int x = 1;
+        Integer y = 2;
+
+        ArrayList<Integer> integers = new ArrayList<Integer>();
+        integers.add(x);
+        integers.add(y);        
+        setNumber(x);
+        y.equals(x);
+    }
+    
+    public void setNumber(Integer integer) {
+```
