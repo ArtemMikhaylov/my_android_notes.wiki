@@ -34,3 +34,7 @@ If one item is a primitive, and the other item is a corresponding wrapper object
 * Operation	Behavior
 * x == y ________	treat as two primitives, and compare value
 * x.equals(y)____	does not compile if x is a primitive; otherwise treat as two objects, and compare value
+
+**Realy Be Carefull**
+
+Если будут сравниваться два Integer'a по средством оператора == , то будут сравниваться ссылки на объект, а не значения!!!!  (такое сравнение может корректно сравнивать значения в пределах -127  128, в следствие каэширования какого-то в JAVA)
