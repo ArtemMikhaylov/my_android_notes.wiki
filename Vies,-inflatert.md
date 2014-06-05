@@ -50,6 +50,13 @@ view.performClick();  //smulate a click
 view.performLongClick ();
 ```
 
+### TextView
+
+```xml
+android:autoLink="all"
+android:linksClickable="true"
+```
+
 
 ### EditText
 
