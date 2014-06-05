@@ -27,4 +27,4 @@ If x and y are either both primitives, or both objects, then no boxing occurs:
 
 * Operation_____Two primitives________	      Two objects
 * x == _________ compare value________	      compare identity
-* x.equals(y)___does not compile______	compare value
+* x.equals(y)___ does not compile______	compare value
