@@ -17,3 +17,7 @@
     
     public void setNumber(Integer integer) {
 ```
+
+Some points to remember:
+* be careful with nulls. Auto-unboxing a null object will cause a NullPointerException.
+* comparing items with == and equals must be done with care.
