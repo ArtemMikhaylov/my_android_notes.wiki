@@ -73,6 +73,13 @@ view.performLongClick ();
 />
 ```
 
+**Bug: не срабатывает клик на item (AdapterView.OnItemClickListener), если в item'е есть TextView c 
+атрибутом android:linksClickable="true"**
+
+[Solution on stackOverFlow](http://stackoverflow.com/questions/7959409/android-listview-doesnt-receive-onitemclick-for-textview-with-clickable-links)
+
+To resolve this you can add `android:descendantFocusability="blocksDescendants"` you your ListView's rows layout xml. - тогда клик не обрабатывается, только если попадает на `TextView` c `android:linksClickable="true`
+
 ### ProgressBar
 
 * [Klimov ProgressBar](http://developer.alexanderklimov.ru/android/views/progressbar.php)
