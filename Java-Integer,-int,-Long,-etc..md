@@ -21,3 +21,10 @@
 Some points to remember:
 * be careful with nulls. Auto-unboxing a null object will cause a NullPointerException.
 * comparing items with == and equals must be done with care.
+
+If x and y are either both primitives, or both objects, then no boxing occurs: 
+ 
+
+`Operation	Two primitives	      Two objects`
+`x == y	         compare value	      compare identity`
+`x.equals(y)	does not compile	compare value`
