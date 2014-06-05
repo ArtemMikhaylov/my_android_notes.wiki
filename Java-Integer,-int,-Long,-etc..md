@@ -9,10 +9,10 @@
         Integer y = 2;
 //Автоматич развертывание
         if(x == y) { }
+        int z = x + y;
 //Автоматическое обертывание int в Integer, при передаче int в метод с Integer параметром
         ArrayList<Integer> integers = new ArrayList<Integer>();
-        integers.add(x);
-        integers.add(y);        
+        integers.add(x);        
         setNumber(x);
         y.equals(x);
     }
