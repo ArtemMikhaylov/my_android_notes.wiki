@@ -28,3 +28,9 @@ If x and y are either both primitives, or both objects, then no boxing occurs:
 * Operation_____Two primitives________	      Two objects
 * x == _________ compare value________	      compare identity
 * x.equals(y)___ does not compile______	compare value
+
+If one item is a primitive, and the other item is a corresponding wrapper object, then boxing can occur:
+
+* Operation	Behavior
+* x == y ________	treat as two primitives, and compare value
+* x.equals(y)____	does not compile if x is a primitive; otherwise treat as two objects, and compare value
