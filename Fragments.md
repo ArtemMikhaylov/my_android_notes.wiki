@@ -203,6 +203,34 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 
 **ATTANTION NOTE**  `onActivityResult` срабатывает сначала в  хостовом `activity`, и только затем во фрагменте !!!  Поэтому ВАЖНО, чтобы `onActivityResult` в хостовом `Activity` вызывал родительские метод,  чтоб тот запустил метод во фрагменте. А так же это нужно учитывать для того, чтобы не делать какие-либо лишние действия.
 
+### ATTANTION  AsynkTask in Fragment, and getActivity or getResourses
+
+Also is good practice in fragments before getActivity() call if (isAdded), this allow avoid NPE in fragments, when fragment detached from activity.
+
+```java
+@Override
+public void onTaskComplete(List<Feed> result) {
+
+    progress.setVisibility(View.GONE);
+    progress.setIndeterminate(false);
+    list.setVisibility(View.VISIBLE);
+
+    if (isAdded()) {
+
+        adapter = new FeedAdapter(getActivity(), R.layout.feed_item, result);
+        list.setAdapter(adapter);
+        adapter.notifyDataSetChanged();
+    }
+
+}
+```
+
+If we open fragment and push task and then press back fast to return in previous activity, when task will finish, it trying to access to activity in postExecety calling getActivity() method, but activity already detached . If this block not exists
+```java
+if (isAdded())
+```
+application crashes.
+
 ### Links
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
 * [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
