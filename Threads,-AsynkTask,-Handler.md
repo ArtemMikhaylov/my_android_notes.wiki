@@ -60,12 +60,24 @@ public class SampleLoaderActivity extends Activity implements LoaderManager.Load
 
         Bundle bundle = new Bundle();
         bundle.putString("MapUri", event.getMapUri());
+
         //получаем объект LoaderManager и создаем и возвращаем Loader
+        //Если лоадер существовал, то метод его и вернет, только заменит колбэк-объект, который вы передаете в метод.
+        // А если лоадер не просто существовал, но и уже успел отработать, то в метод onLoadFinished отправится его последний результат.
         getLoaderManager().initLoader(LOADER_ID, bundle, this);
        //        - ID лоадера, это необходимо, т.к. мы запросто можем использовать сразу несколько разных лоадеров, и LoaderManager да и мы сами должны их как-то различать
        //        - объект Bunlde. В него вы помещаете данные, которые хотите использовать при создании лоадера
        //        - объект, реализующий колбэк-интерфейс LoaderCallbacks. Он будет использоваться для взаимодействия с лоадером.
     }
+
+...
+        //получение лоадера с указанным ID. Если лоадер с таким ID еще не был создан, то метод вернет null
+        Loader<String> loader = getLoaderManager().getLoader(LOADER_ID);
+
+        //cоздает  новый лоадер в любом случае
+        loader = getLoaderManager().restartLoader(LOADLOADER_ID, bundle, this);
+...
+
 
 
     //вызывается, когда требуется создать новый лоадер, например, в тот момент, когда мы выше вызываем метод initLoader.
