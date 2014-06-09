@@ -13,8 +13,8 @@
 
 
 ```java
-//параматрезированный тип - указывает, что будет возвращать лоадер после своей работы, c помощью вызова метода
-//public void deliverResult (D data)
+//параматрезированный тип - указывает, что будет возвращать лоадер
+//после своей работы, c помощью вызова метода public void deliverResult (D data)
 public class samplLoader extends Loader<String> {
 
 
@@ -23,13 +23,13 @@ public class samplLoader extends Loader<String> {
     }
 
     @Override
-    protected void onStartLoading() {  //вызывается при старте (onStart) Activity или фрагмента, к которому будет привязан Loader
-        super.onStartLoading();
+    protected void onStartLoading() {  //вызывается при старте (onStart) Activity или фрагмента, 
+        super.onStartLoading();        //к которому будет привязан Loader
     }
 
     @Override
-    protected void onStopLoading() {   //вызывается при остановке (onStop) Activity или фрагмента, к которому будет привязан Loader
-        super.onStopLoading();
+    protected void onStopLoading() {   //вызывается при остановке (onStop) Activity или фрагмента, 
+        super.onStopLoading();         //к которому будет привязан Loader
     }
 
     @Override
@@ -42,8 +42,9 @@ public class samplLoader extends Loader<String> {
         super.onAbandon();        //становится таковым, когда создается новый экземпляр лоадера
     }
 
-    //  означает уничтожение лоадера, вызывается при закрытии (onDestroy) Activity или фрагмента,
-    // к которому будет привязан Loader. Не вызывается, если onDestroy был вызван, например при смене ориентации.
+    //  означает уничтожение лоадера, вызывается при закрытии (onDestroy) Activity 
+    //или фрагмента, к которому будет привязан Loader. Не вызывается, если onDestroy 
+   //был вызван, например при смене ориентации.
     @Override
     protected void onReset() {
         super.onReset();
@@ -52,7 +53,8 @@ public class samplLoader extends Loader<String> {
 ```
 
 ```java
-public class SampleLoaderActivity extends Activity implements LoaderManager.LoaderCallbacks<String>  {
+public class SampleLoaderActivity extends Activity 
+                         implements LoaderManager.LoaderCallbacks<String>  {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
