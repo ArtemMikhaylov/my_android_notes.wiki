@@ -51,6 +51,44 @@ public class samplLoader extends Loader<String> {
 }
 ```
 
+```java
+public class SampleLoaderActivity extends Activity implements LoaderManager.LoaderCallbacks<String>  {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        Bundle bundle = new Bundle();
+        bundle.putString("MapUri", event.getMapUri());
+        //получаем объект LoaderManager и создаем и возвращаем Loader
+        getLoaderManager().initLoader(LOADER_ID, bundle, this);
+       //        - ID лоадера, это необходимо, т.к. мы запросто можем использовать сразу несколько разных лоадеров, и LoaderManager да и мы сами должны их как-то различать
+       //        - объект Bunlde. В него вы помещаете данные, которые хотите использовать при создании лоадера
+       //        - объект, реализующий колбэк-интерфейс LoaderCallbacks. Он будет использоваться для взаимодействия с лоадером.
+    }
+
+
+    //вызывается, когда требуется создать новый лоадер, например, в тот момент, когда мы выше вызываем метод initLoader.
+    // На вход получает ID требуемого лоадера и Bundle с данными. Т.е. те самые объекты, что мы передавали в initLoader.
+    @Override
+    public Loader<String> onCreateLoader(int i, Bundle bundle) {
+        return null;
+    }
+
+    //срабатывает, когда лоадер закончил работу и вернул результат. На вход приходит сам лоадер и результат его работы.
+    @Override
+    public void onLoadFinished(Loader<String> stringLoader, String s) {
+
+    }
+
+    //срабатывает, когда LoaderManager собрался уничтожать лоадер. На вход получает лоадер.
+    @Override
+    public void onLoaderReset(Loader<String> stringLoader) {
+
+    }
+}
+```
+
 Вообще, можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
 
 ### AsynkTask
