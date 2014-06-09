@@ -11,7 +11,10 @@
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
 * [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
 
+
 ```java
+//параматрезированный тип - указывает, что будет возвращать лоадер после своей работы, c помощью вызова метода
+//public void deliverResult (D data)
 public class samplLoader extends Loader<String> {
 
 
@@ -47,6 +50,8 @@ public class samplLoader extends Loader<String> {
     }
 }
 ```
+
+Вообще, можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
