@@ -39,7 +39,7 @@ public class samplLoader extends Loader<String> {
 
     @Override
     protected void onAbandon() {  //метод означающий, что лоадер становится неактивным
-        super.onAbandon();
+        super.onAbandon();        //становится таковым, когда создается новый экземпляр лоадера
     }
 
     //  означает уничтожение лоадера, вызывается при закрытии (onDestroy) Activity или фрагмента,
