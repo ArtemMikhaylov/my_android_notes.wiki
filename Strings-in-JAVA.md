@@ -4,6 +4,9 @@ String[] tokens = lineToParse.split("/");  //разбиваем строку п�
 
 ```java
 string.contains("image")  //returns boolean
+
+
+TextUtils.isEmpty(string);
 ```
 
 ### Regular expressions
