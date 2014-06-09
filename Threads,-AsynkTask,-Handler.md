@@ -131,6 +131,47 @@ TimeLoader onStopLoading
 TimeLoaderActivity onLoaderReset
 TimeLoader onReset
 TimeLoader AsyncTask  onPostExecute
+//Видим, что после onStopLoading лоадер был уничтожен. В этот раз, кстати сработал метод onLoaderReset, т.к. //этот лоадер ранее уже получал данные. AsyncTask честно отработал и вернул результат, но это уже никому не //интересно, т.к. лоадер уничтожен.
+
+//проверим работу метода restartLoader.
+    //создадим лоадер, дадим ему отработать
+    //а потом restaet'уем его, с новыми параметрами
+
+1091662504 create TimeLoader
+onCreateLoader: 1091662504
+1091662504 onStartLoading
+1091662504 onForceLoad
+1091662504 doInBackground
+1091662504 onPostExecute 11:08:42 после полудня
+onLoadFinished for loader1091662504, result = 11:08:42 после полудня
+1091662504 onAbandon
+1091700592 create TimeLoader
+onCreateLoader: 1091700592
+1091700592 onStartLoading
+1091700592 onForceLoad
+1091700592 doInBackground
+1091700592 onPostExecute 2013.11.04 н.э. at 23:08:56
+onLoadFinished for loader1091700592, result = 2013.11.04 н.э. at 23:08:56
+1091662504 onReset
+
+При создании второго лоадера, у первого был вызван метод onAbandon, означающий, что первый лоадер становится устаревшим и более не является текущим. Т.е. метод getLoader уже его не вернет. Теперь текущий лоадер – второй. Далее идет стандартный набор методов работы второго лоадера и когда он успешно отрабатывает и возвращает результат, вызывается метод onReset первого лоадера. Т.е. после успешной работы второго лоадера первый лоадер уничтожается.
+
+Посмотрим, что будет если создать второй лоадер, пока не закончил работу первый.
+
+1091700592 onForceLoad
+1091700592 doInBackground
+1091700592 onAbandon
+1091713440 create TimeLoader
+onCreateLoader: 1091713440
+1091713440 onStartLoading
+1091713440 onForceLoad
+1091713440 doInBackground
+1091700592 onPostExecute 2013.11.04 н.э. at 23:16:39
+1091713440 onPostExecute 11:16:41 после полудня
+onLoadFinished for loader 1091713440, result = 11:16:41 после полудня
+1091700592 onReset
+
+Схема в целом та же: первый лоадер переводится в разряд старых (onAbandon) при создании второго.  Но результат в onLoadFinished считается только у второго, т.к. он является текущим, а результат старого лоадера будет проигнорен.
 ```
 
 Вообще, можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
