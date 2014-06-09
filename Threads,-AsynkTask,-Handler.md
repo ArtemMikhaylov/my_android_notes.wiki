@@ -205,7 +205,7 @@ onLoadFinished for loader 1091713440, result = 11:16:41 после полудн�
 Лоадер автоматически реконектится к активити при повороте экрана
 благодаря initLoader //Если лоадер существовал, то метод его и вернет, только заменит колбэк-объект, который вы передаете в метод.  соответственно если началась операция, то если активити уничтожится, когда она будет закончена, результат отколбэчится в новое активити
 
-Вообще, можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
+Loader можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
