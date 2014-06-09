@@ -61,7 +61,7 @@ public class SampleLoaderActivity extends Activity implements LoaderManager.Load
         Bundle bundle = new Bundle();
         bundle.putString("MapUri", event.getMapUri());
 
-        //получаем объект LoaderManager и создаем и возвращаем Loader
+        //получаем объект LoaderManager и создаем и возвращаем Loader (не запускаем его, просто создаем)
         //Если лоадер существовал, то метод его и вернет, только заменит колбэк-объект, который вы передаете в метод.
         // А если лоадер не просто существовал, но и уже успел отработать, то в метод onLoadFinished отправится его последний результат.
         getLoaderManager().initLoader(LOADER_ID, bundle, this);
@@ -76,6 +76,9 @@ public class SampleLoaderActivity extends Activity implements LoaderManager.Load
 
         //cоздает  новый лоадер в любом случае
         loader = getLoaderManager().restartLoader(LOADLOADER_ID, bundle, this);
+
+        //Запускаем метод лоадера, в котором написали работу для него (запускаем лоадер)
+        loader.forceLoad();
 ...
 
 
@@ -84,10 +87,15 @@ public class SampleLoaderActivity extends Activity implements LoaderManager.Load
     // На вход получает ID требуемого лоадера и Bundle с данными. Т.е. те самые объекты, что мы передавали в initLoader.
     @Override
     public Loader<String> onCreateLoader(int i, Bundle bundle) {
-        return null;
+        Loader<String> loader = null;
+        if (id == LOADER_TIME_ID)
+            loader = new TimeLoader(this, args);
+        return loader;
     }
 
-    //срабатывает, когда лоадер закончил работу и вернул результат. На вход приходит сам лоадер и результат его работы.
+    //срабатывает, когда лоадер закончил работу и вернул результат.
+    // На вход приходит сам лоадер и результат его работы типа указанного в < >.
+    //Вызывается методом deliverResult() в Loadere
     @Override
     public void onLoadFinished(Loader<String> stringLoader, String s) {
 
@@ -98,7 +106,31 @@ public class SampleLoaderActivity extends Activity implements LoaderManager.Load
     public void onLoaderReset(Loader<String> stringLoader) {
 
     }
-}
+```
+
+ЛОГИ вызовов
+```java
+TimeLoaderActivity onCreateLoader
+TimeLoader constructor
+TimeLoader onStartLoading
+//Свернем приложение, нажав Home.
+TimeLoader onStopLoading
+//Снова откроем из списка последних
+TimeLoader onStartLoading
+//Закроем приложение кнопкой Back
+TimeLoader onStopLoading
+TimeLoader onReset
+//Заметим, что не был вызван onLoaderReset. Он вызывается только в случае, когда хоть раз были получены данные.
+//Если лоадер создан (не запущен), то при повороте экрана не onStartLoading() не onStopLoading() не вызываются
+
+
+//нажмем Get time и закроем приложение кнопкой Back.
+TimeLoader onForceLoad
+TimeLoader AsyncTask doInBackground
+TimeLoader onStopLoading
+TimeLoaderActivity onLoaderReset
+TimeLoader onReset
+TimeLoader AsyncTask  onPostExecute
 ```
 
 Вообще, можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
