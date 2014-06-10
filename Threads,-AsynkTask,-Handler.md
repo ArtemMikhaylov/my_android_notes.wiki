@@ -6,6 +6,116 @@
 
 ### Handler
 
+### AsynkTask
+* [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
+* [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
+
+`String... strings` - это типа массив неизвестной длины
+
+```java
+new AsyncTask<String, Integer, ArrayList<Event>>() {
+            
+            @Override
+            protected void onPreExecute() {
+                super.onPreExecute();
+            }
+
+            @Override
+            protected ArrayList<Event> doInBackground(String... strings) {
+
+                Integer[] array = {3, 4};
+                
+                //вызывает метод onProgressUpdate(Integer... values) и передает параметры
+                publishProgress(array);    //различные варианты передачи параметров при Object... типе                
+                publishProgress(100);
+                publishProgress(1, 2, 3, 4, 5);
+                     
+                return new ArrayList<Event>;
+            }
+
+            // invoked on the UI thread after a call to publishProgress(Progress...)
+            @Override
+            protected void onProgressUpdate(Integer... values) {                
+                Integer firstNumber = values[0];
+            }
+
+            //не срабатывает в случае, если AsyncTask был отменен
+            @Override
+            protected void onPostExecute(ArrayList<Event> events) {
+                
+            }
+
+            @Overridev   //вызывается системой вместо onPostExecute, если задача была отменена.
+            protected void onCancelled(String s) {
+                super.onCancelled(s);
+            }
+        }.execute(string);
+```
+
+The three types used by an asynchronous task are the following: `AsyncTask<Params, Progress, Result>`
+
+1. `Params`, - тип параметра, массива... принемаегого в `doInBackground`.
+2. `Progress`, - тип параметра, который метод `publishProgress` передает в `onProgressUpdate`
+3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
+
+Not all types are always used by an asynchronous task. To mark a type as unused, simply use the type Void:
+
+```java
+private class MyTask extends AsyncTask<Void, Void, Void> { ... }
+```
+
+**Вариант получения результата Asynk Task'a с помощью метода** `get()`
+```java
+        try {    
+            String result = asyncTask.get();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } catch (ExecutionException e) {
+            e.printStackTrace();
+        }
+
+         //если метод get() вызывается, когда asynkTask уже отработал, то мгновенно возвращает результат
+         //если не отработал, то блокирует основной поток, и ждет завершения      
+
+        try {  //реализация с Time out'ом, будет ждать result 2 сек, затем выкинет TimoutExctption
+            String result = asyncTask.get(2, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } catch (ExecutionException e) {
+            e.printStackTrace();
+        } catch (TimeoutException e) {
+            e.printStackTrace();
+        }
+```
+
+**Отмена Task'a**
+```java
+public final boolean cancel (boolean mayInterruptIfRunning)
+```
+returns false if the task could not be cancelled, typically because it has already completed normally;
+ true otherwise
+```java
+//система попытается сама принудительно остановить поток, однако нет гарантий, что ей это удасться
+asynkTask.cancel(true);
+//выставляется флаг отмены для метода isCanceled(); заместо метода onPostExecute() будет вызван onCanceled()
+asynkTask.cancel(false);
+//мы можем дать потоку завершиться, и тогда видимо onCanceled() будет вызван по завершении
+//или же завершить самим с помощью проверки isCanceled() в doInBackground()
+if(isCanceled) return something;
+```
+
+**Статус AsynkTask'a**
+```java
+public final AsyncTask.Status getStatus ()
+```
+```java
+asyncTask.getStatus().toString();
+```
+* `PENDING ` - задача создана, но еще не запущена
+* `RUNNING ` - выполняется или !!! отменена (видимо баг)
+* `FINISHED ` - завершена (не отменена)
+
+
 ### Loader 
 
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
@@ -287,114 +397,6 @@ public void observerClick(View v) {
 ```
 
 
-### AsynkTask
-* [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
-* [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
-
-`String... strings` - это типа массив неизвестной длины
-
-```java
-new AsyncTask<String, Integer, ArrayList<Event>>() {
-            
-            @Override
-            protected void onPreExecute() {
-                super.onPreExecute();
-            }
-
-            @Override
-            protected ArrayList<Event> doInBackground(String... strings) {
-
-                Integer[] array = {3, 4};
-                
-                //вызывает метод onProgressUpdate(Integer... values) и передает параметры
-                publishProgress(array);    //различные варианты передачи параметров при Object... типе                
-                publishProgress(100);
-                publishProgress(1, 2, 3, 4, 5);
-                     
-                return new ArrayList<Event>;
-            }
-
-            // invoked on the UI thread after a call to publishProgress(Progress...)
-            @Override
-            protected void onProgressUpdate(Integer... values) {                
-                Integer firstNumber = values[0];
-            }
-
-            //не срабатывает в случае, если AsyncTask был отменен
-            @Override
-            protected void onPostExecute(ArrayList<Event> events) {
-                
-            }
-
-            @Overridev   //вызывается системой вместо onPostExecute, если задача была отменена.
-            protected void onCancelled(String s) {
-                super.onCancelled(s);
-            }
-        }.execute(string);
-```
-
-The three types used by an asynchronous task are the following: `AsyncTask<Params, Progress, Result>`
-
-1. `Params`, - тип параметра, массива... принемаегого в `doInBackground`.
-2. `Progress`, - тип параметра, который метод `publishProgress` передает в `onProgressUpdate`
-3. `Result`  - тип объекта, который возвращает `doInBackground`, и он попадает параметром в `onPostExecute`
-
-Not all types are always used by an asynchronous task. To mark a type as unused, simply use the type Void:
-
-```java
-private class MyTask extends AsyncTask<Void, Void, Void> { ... }
-```
-
-**Вариант получения результата Asynk Task'a с помощью метода** `get()`
-```java
-        try {    
-            String result = asyncTask.get();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        } catch (ExecutionException e) {
-            e.printStackTrace();
-        }
-
-         //если метод get() вызывается, когда asynkTask уже отработал, то мгновенно возвращает результат
-         //если не отработал, то блокирует основной поток, и ждет завершения      
-
-        try {  //реализация с Time out'ом, будет ждать result 2 сек, затем выкинет TimoutExctption
-            String result = asyncTask.get(2, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        } catch (ExecutionException e) {
-            e.printStackTrace();
-        } catch (TimeoutException e) {
-            e.printStackTrace();
-        }
-```
-
-**Отмена Task'a**
-```java
-public final boolean cancel (boolean mayInterruptIfRunning)
-```
-returns false if the task could not be cancelled, typically because it has already completed normally;
- true otherwise
-```java
-//система попытается сама принудительно остановить поток, однако нет гарантий, что ей это удасться
-asynkTask.cancel(true);
-//выставляется флаг отмены для метода isCanceled(); заместо метода onPostExecute() будет вызван onCanceled()
-asynkTask.cancel(false);
-//мы можем дать потоку завершиться, и тогда видимо onCanceled() будет вызван по завершении
-//или же завершить самим с помощью проверки isCanceled() в doInBackground()
-if(isCanceled) return something;
-```
-
-**Статус AsynkTask'a**
-```java
-public final AsyncTask.Status getStatus ()
-```
-```java
-asyncTask.getStatus().toString();
-```
-* `PENDING ` - задача создана, но еще не запущена
-* `RUNNING ` - выполняется или !!! отменена (видимо баг)
-* `FINISHED ` - завершена (не отменена)
 
 ### Solution with Handler in Present Project
 
