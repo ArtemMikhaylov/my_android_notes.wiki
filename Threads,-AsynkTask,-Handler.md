@@ -323,6 +323,10 @@ Loader можно и в MainActivity создавать, но при этом е
 
 Лоадер можно убить вручную, использовав метод `destroyLoader`.
 
+**Organization note** т.к. в onFinished  возвращается и сам Loader, то можыть бфть колбэчить ошибку
+передавая resultm == null, проверяя на null в onFinished, и считывая код ошибки (или текст),
+сохраненный в лоадаре.
+
 ### AsynkTaskLoader
 
 рабочий код мы просто помещаем в метод `loadInBackground` (`forceLoad` переопределен, и вызывает `loadInBackground`, поэтому запуск loader'a необходимо по прежнему осуществдять через вызов `forceLoad`)
