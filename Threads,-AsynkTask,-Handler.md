@@ -220,7 +220,8 @@ public class ExemplAsynkTaskLoader extends AsyncTaskLoader<ArrayList<String>> {
         super(context);
     }
 
-    //сюда помещаем рабочий код
+    //сюда помещаем рабочий код, то, что возвращается, колбэчится в onLoadFinished
+    //без необходимости вызова deliverResult 
     @Override
     public ArrayList<String> loadInBackground() {
         return null;
