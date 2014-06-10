@@ -207,6 +207,11 @@ onLoadFinished for loader 1091713440, result = 11:16:41 после полудн�
 
 Loader можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
 
+### ContentObserver
+* [Android Developers ContentObserver](http://developer.android.com/reference/android/database/ContentObserver.html)
+
+
+
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
 * [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
