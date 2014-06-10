@@ -11,6 +11,7 @@
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
 * [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
 
+Для использования с support library нужно вместо `getLoaderManager()` вызывать `getSupportLoaderManager`
 
 ```java
 //параматрезированный тип - указывает, что будет возвращать лоадер
