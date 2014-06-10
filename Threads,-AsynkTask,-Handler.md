@@ -212,6 +212,22 @@ Loader можно и в MainActivity создавать, но при этом е
 
 рабочий код мы просто помещаем в метод `loadInBackground` (`forceLoad` переопределен, и вызывает `loadInBackground`, поэтому запуск loader'a необходимо по прежнему осуществдять через вызов `forceLoad`)
 
+
+```java
+public class ExemplAsynkTaskLoader extends AsyncTaskLoader<ArrayList<String>> {
+
+    public ExemplAsynkTaskLoader(Context context) {
+        super(context);
+    }
+
+    //сюда помещаем рабочий код
+    @Override
+    public ArrayList<String> loadInBackground() {
+        return null;
+    }
+}
+```
+
 ### ContentObserver
 * [Android Developers ContentObserver](http://developer.android.com/reference/android/database/ContentObserver.html)
 
