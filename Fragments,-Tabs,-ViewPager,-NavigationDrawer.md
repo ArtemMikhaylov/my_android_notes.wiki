@@ -1,3 +1,9 @@
+### Fragments
+
+* [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
+* [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
+* [StackOverFlow Fragment Detached From Activity](http://stackoverflow.com/questions/11631408/android-fragment-getactivity-sometime-returns-null)
+
 Чтобы в старой версии `Android` использовать фрагменты из `Support Library`, нам необходимо использовать не стандартное `Activity`, а также из библиотеки – `android.support.v4.app.FragmentActivity`.
 `FragmentActivity` использует метод `getSupportFragmentManager` (а не `getFragmentManager`) для получения `FragmentManager`.
 
@@ -238,7 +244,54 @@ if (isAdded())
 ```
 application crashes.
 
-### Links
-* [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
-* [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
-* [StackOverFlow Fragment Detached From Activity](http://stackoverflow.com/questions/11631408/android-fragment-getactivity-sometime-returns-null)
+### Tabs
+
+### ViewPager
+
+### NavigationDrawer
+
+[Creating a navigation drawer  android developers](https://developer.android.com/training/implementing-navigation/nav-drawer.html)
+
+**DrawerLayout exists only in support v4**
+
+[You need use support v4 anyways, if you want use Navigation Drawer or ViewPager](http://stackoverflow.com/questions/20240581/android-what-is-equivalent-class-of-drawerlayout-when-not-using-support-library)
+
+Note: ProjectX solution about navigation drawer, menu items, and adapter.
+
+### Drawer stutter of closing animation 
+
+[Discussion on Habrahabr](http://habrahabr.ru/post/220835/)
+
+**Android guide**  [link](https://developer.android.com/reference/android/support/v4/widget/DrawerLayout.html)
+
+`DrawerLayout.DrawerListener can be used to monitor the state and motion of drawer views. Avoid performing expensive operations such as layout during animation as it can cause stuttering; try to perform expensive operations during the STATE_IDLE state.`  - щито это значит?() Видимо что тяжелые операции нужно проводить когда Drawer в состоянии покоя.
+
+**Solution 1**  Закрываем с небольшой задержкой, дав время создаться фрагменту
+
+```java
+private void closeDrawerWithDelay() {
+        new Handler().postDelayed(new Runnable() {
+
+            @Override
+            public void run() {
+                mDrawerLayout.closeDrawers();
+            }
+        }, 300);
+    }
+```
+
+**Solution 2**  Создаем фрагмент после закрытия drawer'a
+
+```java
+    private class DrawerItemClickListener implements ListView.OnItemClickListener {
+        @Override
+        public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+            mPosition = position;
+....
+
+public void onDrawerClosed(View view) {
+                getActionBar().setTitle(mTitle);
+                invalidateOptionsMenu(); // creates call to onPrepareOptionsMenu()
+                selectItem(mPosition);
+            }
+```
