@@ -244,9 +244,9 @@ if (isAdded())
 ```
 application crashes.
 
-### Tabs
+### Tabs, ViewPager
 
-### ViewPager
+[AndroidDevelopers Creating Swipe Views with Tabs](http://developer.android.com/training/implementing-navigation/lateral.html)
 
 ### NavigationDrawer
 
