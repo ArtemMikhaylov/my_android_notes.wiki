@@ -210,7 +210,7 @@ Loader можно и в MainActivity создавать, но при этом е
 
 ### AsynkTaskLoader
 
-
+рабочий код мы просто помещаем в метод `loadInBackground` (по аналогии с `forceLoad`, хотя его тоже можно переопределить, хз)
 
 ### ContentObserver
 * [Android Developers ContentObserver](http://developer.android.com/reference/android/database/ContentObserver.html)
