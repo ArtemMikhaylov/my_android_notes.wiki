@@ -211,6 +211,8 @@ onLoadFinished for loader 1091713440, result = 11:16:41 после полудн�
 
 Loader можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
 
+Лоадер можно убить вручную, использовав метод `destroyLoader`.
+
 ### AsynkTaskLoader
 
 рабочий код мы просто помещаем в метод `loadInBackground` (`forceLoad` переопределен, и вызывает `loadInBackground`, поэтому запуск loader'a необходимо по прежнему осуществдять через вызов `forceLoad`)
