@@ -6,7 +6,7 @@
 
 ### Handler
 
-### Loader AsynkTaskLoader
+### Loader 
 
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
 * [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
@@ -206,6 +206,10 @@ onLoadFinished for loader 1091713440, result = 11:16:41 после полудн�
 благодаря initLoader //Если лоадер существовал, то метод его и вернет, только заменит колбэк-объект, который вы передаете в метод.  соответственно если началась операция, то если активити уничтожится, когда она будет закончена, результат отколбэчится в новое активити
 
 Loader можно и в MainActivity создавать, но при этом есть ограничение: он должен быть static. Иначе LoaderManager ругнется: "Object returned from onCreateLoader must not be a non-static inner member class". 
+
+### AsynkTaskLoader
+
+
 
 ### ContentObserver
 * [Android Developers ContentObserver](http://developer.android.com/reference/android/database/ContentObserver.html)
