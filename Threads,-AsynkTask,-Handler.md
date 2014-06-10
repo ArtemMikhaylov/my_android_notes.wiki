@@ -226,6 +226,13 @@ public class ExemplAsynkTaskLoader extends AsyncTaskLoader<ArrayList<String>> {
     public ArrayList<String> loadInBackground() {
         return null;
     }
+
+    //У класса AsyncTaskLoader есть метод отмены: cancelLoad. Отмененный лоадер 
+    // по окончании работы вызовет уже не onLoadFinished, а onCanceled в AsyncTaskLoader.
+    @Override
+    public void onCanceled(ArrayList<String> data) {
+        super.onCanceled(data);
+    }
 }
 ```
 
