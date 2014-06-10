@@ -203,6 +203,13 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 
 **ATTANTION NOTE**  `onActivityResult` срабатывает сначала в  хостовом `activity`, и только затем во фрагменте !!!  Поэтому ВАЖНО, чтобы `onActivityResult` в хостовом `Activity` вызывал родительские метод,  чтоб тот запустил метод во фрагменте. А так же это нужно учитывать для того, чтобы не делать какие-либо лишние действия.
 
+**ATTANTION NOTE Using TABs** 
+```java
+//у fragmentTransaction не нужно вызывать commit()  !!!
+@Override
+    public void onTabSelected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+```  
+
 ### ATTANTION  AsynkTask in Fragment, and getActivity or getResourses
 
 Also is good practice in fragments before getActivity() call if (isAdded), this allow avoid NPE in fragments, when fragment detached from activity.
