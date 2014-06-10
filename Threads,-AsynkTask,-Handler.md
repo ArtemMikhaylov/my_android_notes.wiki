@@ -234,6 +234,14 @@ public class ExemplAsynkTaskLoader extends AsyncTaskLoader<ArrayList<String>> {
         super.onCanceled(data);
     }
 }
+
+AsyncTaskLoader<ArrayList<String>> loader = new SampleAsynkTaskLoader(getActivity());
+
+//ставит задержку между двумя последовательными вызовами одного лоадера
+//Т.е. вы, например, поставили эту задержку в 10 000 мсек. Далее запускаете лоадер, он отрабатывает. 
+//И вы сразу пытаетесь запустить его еще раз. Но он не запустится. Он отсчитает 10 сек 
+//после окончания работы последнего запуска, а потом уже снова начнет работу.
+loader.setUpdateThrottle(10000);
 ```
 
 ### ContentObserver
