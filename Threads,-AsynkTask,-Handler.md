@@ -259,7 +259,30 @@ loader.setUpdateThrottle(10000);
 
 * если же лоадер остановлен (`onStopLoading`), то ставится метка о том, что данные были изменены и лоадер при старте может эту метку прочесть и запустить все тот же `forceLoad` для чтения данных
 
-
+```java
+//Создаем экземпляр ForceLoadContentObserver и эмулируем ситуацию: 
+//он через 5 сек сообщит нам о том, что данные изменились.
+public void observerClick(View v) {
+    Loader<String> loader = getLoaderManager().getLoader(LOADER_TIME_ID);
+    final ContentObserver observer = loader.new ForceLoadContentObserver();
+    v.postDelayed(new Runnable() {
+      @Override
+      public void run() {
+        observer.dispatchChange(false);
+      }
+    }, 5000);
+  }
+```
+```java
+  @Override
+  protected void onStartLoading() {
+    super.onStartLoading();
+     //читаем (и одновременно сбрасываем) метку методом takeContentChanged
+     //Если метка говорит, что данные были изменены (true), то запускаем работу
+    if (takeContentChanged())
+      forceLoad();
+  }
+```
 
 
 ### AsynkTask
