@@ -10,6 +10,9 @@
 
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
 * [StartAndroid Loader LoaderManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/274-urok-135-loader-loadermanager-asynctaskloader.html)
+* [http://android.codeandmagic.org/android-fragments-saving-state-and-screen-rotation/](http://android.codeandmagic.org/android-fragments-saving-state-and-screen-rotation/)
+* [http://www.androiddesignpatterns.com/2012/08/implementing-loaders.html](http://www.androiddesignpatterns.com/2012/08/implementing-loaders.html)
+* [Реализация ProgressDialog и AsyncTaskLoader на фрагментах](http://habrahabr.ru/post/131560/)
 
 Для использования с support library нужно вместо `getLoaderManager()` вызывать `getSupportLoaderManager`
 
@@ -246,6 +249,7 @@ loader.setUpdateThrottle(10000);
 
 ### ContentObserver
 * [Android Developers ContentObserver](http://developer.android.com/reference/android/database/ContentObserver.html)
+* [http://pritomkumar.blogspot.ru/2013/04/use-androids-contentobserver-in-your.html](http://pritomkumar.blogspot.ru/2013/04/use-androids-contentobserver-in-your.html)
 
 Лоадеры умеют работать с объектами `ContentObserver`. Это такой объект, который сообщит вам, что интересующие вас данные изменились и имеет смысл их снова прочесть.
 
