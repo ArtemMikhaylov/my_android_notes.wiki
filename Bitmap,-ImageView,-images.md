@@ -172,3 +172,26 @@ Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the firs
 
 ### Universal Image Loader library
 * [UniversalImageLoader  nostra13](https://github.com/nostra13/Android-Universal-Image-Loader)
+
+### ImageView
+
+Решение по растягиванию Image на определенный dp (по высоте или по ширине)
+
+```xml
+<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_horizontal">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:id="@+id/productsPicture"
+            android:src="@drawable/empty_image"
+            android:layout_margin="@dimen/detail_item_side_margin"/>
+
+    </LinearLayout>
+```
