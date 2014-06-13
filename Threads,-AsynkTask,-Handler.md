@@ -5,7 +5,7 @@
 
 * [StartAndroid Handler](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/143-urok-80-handler-nemnogo-teorii-nagljadnyj-primer-ispolzovanija.html)
 
-В Android к потоку (thread) может быть привязана очередь сообщений. Мы можем помещать туда сообщения, а система будет за очередью следить и отправлять сообщения на обработку. При этом мы можем указать, чтобы сообщение ушло на обработку не сразу, а спустя определенное кол-во времени.
+Handler создается в основном потоке, и к нему можно обратиться из побочного, а Handler в свою очередь может общаться с UI.
 
 ```java
 //запуск побочного потока
@@ -14,8 +14,21 @@ Thread t = new Thread(new Runnable() {
               //долгий процесс
         }
       });
-      t.start();
+t.start();
 ```
+```java
+//создаем Handler, реализуем метод handleMessage, который будет принимать сообщения 
+//из побочного потока
+h = new Handler() {
+      public void handleMessage(android.os.Message msg) {
+        // работаем с UI
+        tvInfo.setText("Закачано файлов: " + msg.what);
+        if (msg.what == 10) btnStart.setEnabled(true);
+   };
+};
+```
+
+ Получить доступ к Handler из какого-либо другого потока мы сможем без проблем, т.к. основной поток монополизирует только доступ к UI. А элементы классов (в нашем случае это Handler в MainActivity.java) доступны в любых потоках.
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
