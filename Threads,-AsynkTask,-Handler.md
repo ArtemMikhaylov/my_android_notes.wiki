@@ -8,17 +8,6 @@
 Handler создается в основном потоке, и к нему можно обратиться из побочного, а Handler в свою очередь может общаться с UI.
 
 ```java
-//запуск побочного потока
-Thread t = new Thread(new Runnable() {
-        public void run() {
-              // долгий процесс
-            downloadFile();
-            handler.sendEmptyMessage(i);  //отправляем сообщение в Handler
-        }
-      });
-t.start();
-```
-```java
 //создаем Handler, реализуем метод handleMessage, который будет принимать сообщения 
 //из побочного потока
 handler = new Handler() {
@@ -28,6 +17,17 @@ handler = new Handler() {
         if (msg.what == 10) btnStart.setEnabled(true);
    };
 };
+```
+```java
+//запуск побочного потока
+Thread t = new Thread(new Runnable() {
+        public void run() {
+              // долгий процесс
+            downloadFile();
+            handler.sendEmptyMessage(i);  //отправляем сообщение в Handler
+        }
+      });
+t.start();
 ```
 
  Получить доступ к Handler из какого-либо другого потока мы сможем без проблем, т.к. основной поток монополизирует только доступ к UI. А элементы классов (в нашем случае это Handler в MainActivity.java) доступны в любых потоках.
