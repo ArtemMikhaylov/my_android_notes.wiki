@@ -11,7 +11,9 @@ Handler создается в основном потоке, и к нему мо
 //запуск побочного потока
 Thread t = new Thread(new Runnable() {
         public void run() {
-              //долгий процесс
+              // долгий процесс
+            downloadFile();
+            handler.sendEmptyMessage(i);  //отправляем сообщение в Handler
         }
       });
 t.start();
@@ -19,7 +21,7 @@ t.start();
 ```java
 //создаем Handler, реализуем метод handleMessage, который будет принимать сообщения 
 //из побочного потока
-h = new Handler() {
+handler = new Handler() {
       public void handleMessage(android.os.Message msg) {
         // работаем с UI
         tvInfo.setText("Закачано файлов: " + msg.what);
