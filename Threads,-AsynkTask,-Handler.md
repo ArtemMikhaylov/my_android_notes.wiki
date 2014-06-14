@@ -88,6 +88,13 @@ public final Message obtainMessage (int what, Object obj)
 Message message = handler.obtainMessage(STATUS_DOWNLOAD_FILE, i, filesCount, file);
 handler.sendMessage(message);
 ```
+```java
+//выжидает паузу, и потом отправляет сообщение
+handler.sendEmptyMessageDelayed(SOME_IDENTITY, 5000);
+handler.sendMessageDelayed(message, 3000);
+```
+
+
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
