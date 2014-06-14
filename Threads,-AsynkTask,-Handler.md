@@ -76,6 +76,14 @@ public final class Message implements Parcelable {
     //An arbitrary object to send to the recipient
     public Object obj;    
 ```
+```java
+//методы объекта Handler, возвращают объект Message
+public final Message obtainMessage (int what, int arg1, int arg2)
+public final Message obtainMessage ()
+public final Message obtainMessage (int what, int arg1, int arg2, Object obj)
+public final Message obtainMessage (int what)
+public final Message obtainMessage (int what, Object obj)
+```
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
