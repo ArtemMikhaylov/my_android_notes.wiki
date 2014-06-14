@@ -111,6 +111,24 @@ Handler.Callback hc = new Handler.Callback() {
   };
 Handler handler = new Hanldler(hc);
 ```
+Кроме обработки сообщений, мы можем попросить `Handler `выполнить кусок кода – `Runnable`.
+```java
+//Для отправки кода в работу используется метод post
+handler.post(Runnable runnable);       
+// 
+handler.removeCallbacks(Runnable runnable);
+```
+
+```java
+private void closeDrawerWithDelay() {
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mDrawerLayout.closeDrawers();
+            }
+        }, 300);
+    }
+```
 
 
 ### AsynkTask
