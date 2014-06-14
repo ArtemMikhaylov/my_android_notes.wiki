@@ -87,6 +87,9 @@ public final Message obtainMessage (int what, Object obj)
 ```java
 Message message = handler.obtainMessage(STATUS_DOWNLOAD_FILE, i, filesCount, file);
 handler.sendMessage(message);
+//еще вариант отправки messag'a handler'y
+message.setTarget(handler);
+message.sendToTarget();
 ```
 ```java
 //выжидает паузу, и потом отправляет сообщение
@@ -111,7 +114,8 @@ Handler.Callback hc = new Handler.Callback() {
   };
 Handler handler = new Hanldler(hc);
 ```
-Кроме обработки сообщений, мы можем попросить `Handler `выполнить кусок кода – `Runnable`.
+Кроме обработки сообщений, мы можем попросить `Handler `выполнить кусок кода – `Runnable`,
+который так же будет иметь доступ к UI
 ```java
 //Для отправки кода в работу используется метод post
 handler.post(Runnable runnable);       
@@ -130,6 +134,16 @@ private void closeDrawerWithDelay() {
 ```java
 // runnable может быть удален из очереди
 handler.removeCallbacks(Runnable runnable);
+```
+```java
+//runnable, который будет запускать сам себя каждую секунду
+//его потом можно отменить handler.removeCalbacks(showInfo)
+ Runnable showInfo = new Runnable() {
+    public void run() {
+      tvInfo.setText("Count = " + cnt);
+      handler.postDelayed(showInfo, 1000);
+    }
+  };
 ```
 
 ### AsynkTask
