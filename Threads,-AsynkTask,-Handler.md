@@ -152,6 +152,16 @@ activity.runOnUiThread(Runnable action)
 view.post(Runnable action)
 view.postDelayed(Runnable action, long delayMillis)
 ```
+```java
+Thread t = new Thread(new Runnable() {
+      public void run() {
+          runOnUiThread(runn1);
+          tvInfo.postDelayed(runn3, 2000);
+          tvInfo.post(runn2);
+      }
+    });
+t.start();
+```
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
