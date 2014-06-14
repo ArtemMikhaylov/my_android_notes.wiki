@@ -41,8 +41,8 @@ Thread t = new Thread(new Runnable() {
         public void run() {
               // долгий процесс
             downloadFile();
-            handler.sendEmptyMessage(i);  //отправляем сообщение в Handler
-        }
+            handler.sendEmptyMessage(i);  //Sends a Message containing only the what value.
+        }                                 //сообщение, i попадает в атрибут what  
       });
 t.start();
 ```
@@ -53,7 +53,8 @@ t.start();
 
 Сообщение может содержать в себе атрибуты. 
 
-Атрибут `what` 
+* [Android developers message using](http://developer.android.com/reference/com/google/android/gcm/server/Message.html)
+* [android developers Message](http://developer.android.com/reference/android/os/Message.html#obj)
 
 ```java 
 public final class Message implements Parcelable {
@@ -64,6 +65,16 @@ public final class Message implements Parcelable {
      * with other handlers.
      */
     public int what;
+
+     /**
+     * arg1 and arg2 are lower-cost alternatives to using
+     * {@link #setData(Bundle) setData()} if you only need to store a
+     * few integer values.
+     */
+    public int arg1;
+    public int arg2;
+    //An arbitrary object to send to the recipient
+    public Object obj;    
 ```
 
 ### AsynkTask
