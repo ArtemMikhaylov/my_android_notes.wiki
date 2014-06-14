@@ -115,11 +115,9 @@ Handler handler = new Hanldler(hc);
 ```java
 //Для отправки кода в работу используется метод post
 handler.post(Runnable runnable);       
-// 
-handler.removeCallbacks(Runnable runnable);
 ```
-
 ```java
+//запуск runnable с задержкой на примере закрытия drawer'a
 private void closeDrawerWithDelay() {
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -129,7 +127,10 @@ private void closeDrawerWithDelay() {
         }, 300);
     }
 ```
-
+```java
+// runnable может быть удален из очереди
+handler.removeCallbacks(Runnable runnable);
+```
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
