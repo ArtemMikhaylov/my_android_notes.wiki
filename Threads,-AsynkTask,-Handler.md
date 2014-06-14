@@ -84,6 +84,10 @@ public final Message obtainMessage (int what, int arg1, int arg2, Object obj)
 public final Message obtainMessage (int what)
 public final Message obtainMessage (int what, Object obj)
 ```
+```java
+Message message = handler.obtainMessage(STATUS_DOWNLOAD_FILE, i, filesCount, file);
+handler.sendMessage(message);
+```
 
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
