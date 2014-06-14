@@ -146,6 +146,13 @@ handler.removeCallbacks(Runnable runnable);
   };
 ```
 
+**Еще несколько способов выполнения кода в UI потоке [startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/148-urok-85-esche-neskolko-sposobov-vypolnenija-koda-v-ui-potoke.html)**
+```java
+activity.runOnUiThread(Runnable action)
+view.post(Runnable action)
+view.postDelayed(Runnable action, long delayMillis)
+```
+
 ### AsynkTask
 * [Android Developer AsynkTask](http://developer.android.com/reference/android/os/AsyncTask.html)
 * [StartAndroid AsynkTask](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/149-urok-86-asynctask-znakomstvo-neslozhnyj-primer.html)
