@@ -1,5 +1,22 @@
 * [Android developer Processes and Threads guide](http://developer.android.com/guide/components/processes-and-threads.html)
 
+### Thread
+//усыпляем текущий поток
+```java
+        try {
+            TimeUnit.SECONDS.sleep(2);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+```
+```java
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+```
+
 
 ### Handler
 
