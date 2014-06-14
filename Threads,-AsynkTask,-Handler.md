@@ -96,6 +96,8 @@ handler.sendMessageDelayed(message, 3000);
 handler.removeMessages(int what);
 //and whose obj is 'object' that are in the message queue
 handler.removeMessages(int what, Object object);
+//Enqueue a message into the message queue after all pending messages before the absolute time 
+handler.sendMessageAtTime(message, 2000);
 ```
 
  `Handler` также может использовать для обработки сообщений объект, 
