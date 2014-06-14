@@ -92,6 +92,10 @@ handler.sendMessage(message);
 //выжидает паузу, и потом отправляет сообщение
 handler.sendEmptyMessageDelayed(SOME_IDENTITY, 5000);
 handler.sendMessageDelayed(message, 3000);
+//Remove any pending posts of messages with code 'what' that are in the message queue.
+handler.removeMessages(int what);
+//and whose obj is 'object' that are in the message queue
+handler.removeMessages(int what, Object object);
 ```
 
 
