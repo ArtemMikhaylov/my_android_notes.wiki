@@ -98,6 +98,17 @@ handler.removeMessages(int what);
 handler.removeMessages(int what, Object object);
 ```
 
+ `Handler` также может использовать для обработки сообщений объект, 
+реализующий интерфейс `Handler.Callback`
+```java
+Handler.Callback hc = new Handler.Callback() {
+    public boolean handleMessage(Message msg) {
+      Log.d(LOG_TAG, "what = " + msg.what);
+      return false;
+    }
+  };
+Handler handler = new Hanldler(hc);
+```
 
 
 ### AsynkTask
