@@ -1,6 +1,8 @@
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
 
+http://developer.android.com/guide/topics/ui/declaring-layout.html#CommonLayouts
+
 ### Inflater
 * [LayoutInflater doc](http://developer.android.com/reference/android/view/LayoutInflater.html)
 * [startandroid inflater](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/80-urok-40-layoutinflater-uchimsja-ispolzovat.html)
