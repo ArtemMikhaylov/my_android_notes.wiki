@@ -21,3 +21,8 @@ android:icon="@android:drawable/ic_menu_view"
 if (getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE) {
 ```
+
+```java
+//получаем значение ресурса
+getResources().getString(R.string.tvBottomText);
+```
