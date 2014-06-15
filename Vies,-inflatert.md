@@ -3,6 +3,10 @@
 
 http://developer.android.com/guide/topics/ui/declaring-layout.html#CommonLayouts
 
+```xml
+android:layout_gravity="bottom|right"
+```
+
 ### Inflater
 * [LayoutInflater doc](http://developer.android.com/reference/android/view/LayoutInflater.html)
 * [startandroid inflater](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/80-urok-40-layoutinflater-uchimsja-ispolzovat.html)
