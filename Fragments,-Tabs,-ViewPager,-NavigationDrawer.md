@@ -3,6 +3,7 @@
 * [Documentation guide fragments](http://developer.android.com/guide/components/fragments.html)
 * [fragments-lifecycle startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/174-urok-104-android-3-fragments-lifecycle.html)
 * [StackOverFlow Fragment Detached From Activity](http://stackoverflow.com/questions/11631408/android-fragment-getactivity-sometime-returns-null)
+* [Klimov Fragments](http://developer.alexanderklimov.ru/android/theory/fragments.php)
 
 Чтобы в старой версии `Android` использовать фрагменты из `Support Library`, нам необходимо использовать не стандартное `Activity`, а также из библиотеки – `android.support.v4.app.FragmentActivity`.
 `FragmentActivity` использует метод `getSupportFragmentManager` (а не `getFragmentManager`) для получения `FragmentManager`.
