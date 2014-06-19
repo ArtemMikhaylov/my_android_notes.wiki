@@ -296,12 +296,12 @@ public class samplLoader extends Loader<String> {
 
     @Override
     protected void onStartLoading() {  //вызывается при старте (onStart) Activity или фрагмента, 
-        super.onStartLoading();        //к которому будет привязан Loader
+        super.onStartLoading();        //к которому будет привязан Loader (не срабатывает при повороте экрана)
     }
 
     @Override
     protected void onStopLoading() {   //вызывается при остановке (onStop) Activity или фрагмента, 
-        super.onStopLoading();         //к которому будет привязан Loader
+        super.onStopLoading();         //к которому будет привязан Loader (не срабатывает при повороте экрана)
     }
 
     @Override
