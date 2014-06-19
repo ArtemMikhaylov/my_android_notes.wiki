@@ -282,6 +282,7 @@ asyncTask.getStatus().toString();
 * [Реализация ProgressDialog и AsyncTaskLoader на фрагментах](http://habrahabr.ru/post/131560/)
 
 Для использования с support library нужно вместо `getLoaderManager()` вызывать `getSupportLoaderManager`
+для 'Activity', во фрагментах 'getLoaderManager' в обоих случаях
 
 ```java
 //параматрезированный тип - указывает, что будет возвращать лоадер
