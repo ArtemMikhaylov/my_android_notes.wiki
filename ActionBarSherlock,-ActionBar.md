@@ -245,6 +245,48 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
         <item name="android:textSize">20sp</item>
     </style>
 ```
+
+### Solution у лехи, чтобы не расплывались item's menu в action bar'e
+
+```java
+        mActivity.getMenuInflater().inflate(R.menu.filter_menu, menu);
+
+        LayoutInflater inflater = LayoutInflater.from(getActivity());
+        final MenuItem filterItem = menu.findItem(R.id.filter);
+        View actionView = inflater.inflate(R.layout.custom_action_button, null);
+        ImageButton menuItemButton = (ImageButton) actionView.findViewById(R.id.custom_action_bar_button);
+        menuItemButton.setImageResource(R.drawable.filtr);
+        filterItem.setActionView(actionView);
+```
+custom_action_button
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:clickable="true">
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:id="@+id/custom_action_bar_button"
+        android:background="@null"
+        android:clickable="false"
+        android:focusable="true"
+        android:scaleType="centerInside"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"/>
+
+</FrameLayout>
+```
+filter_menu
+```xml
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/filter" android:title="Фильтр"
+        android:icon="@drawable/filtr" android:showAsAction="ifRoom|withText"/>
+</menu>
+```
+
 ### Links
 * http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
 * http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
