@@ -623,3 +623,408 @@ public void observerClick(View v) {
         }
     }
 ```
+
+### Solution Loaders UNFO
+```java
+import android.content.Context;
+import android.support.v4.content.Loader;
+
+public class BaseLoader<T> extends Loader<T> {
+    protected int errorCode;
+
+    public BaseLoader(Context context) {
+        super(context);
+    }
+
+    public int getErrorCode() {
+        int tmpErrorCode = errorCode;
+        errorCode = 0;
+        return  tmpErrorCode;
+    }
+}
+```
+```java
+import com.loopj.android.http.RequestParams;
+import ru.sc72.unfo.database.DataSource;
+import ru.sc72.unfo.helpers.UnfoHelper;
+import ru.sc72.unfo.models.Reporter;
+import ru.sc72.unfo.network.UnfoHttpClient;
+
+import java.util.ArrayList;
+
+import static ru.sc72.unfo.helpers.Constants.*;
+
+public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
+    public static String GET_REPORTERS = "get_reporters";
+    private Context context;
+    private boolean isLoadingFromServer;
+    private boolean isFirstStart;
+    private boolean wasDataChanged;
+    private ArrayList<Reporter> data;
+
+    public GetReportersLoader(Context context, boolean isLoadingFromServer) {
+        super(context);
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader CONSTRUCTOR");
+        this.context = context;
+        this.isLoadingFromServer = isLoadingFromServer;
+        isFirstStart = true;
+    }
+
+    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера (restartLoader) */
+    @Override
+    protected void onStartLoading() {
+        super.onStartLoading();
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart + ", wasDataChanged = " + wasDataChanged);
+        if(isFirstStart) {
+            isFirstStart = false;
+            forceLoad();
+        } else if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
+            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
+            if(data != null) {        // (при поворотах отправляется автоматически)
+                deliverResult(data);
+                data = null;
+            }
+        }
+    }
+
+    @Override
+    public void forceLoad() {
+        super.forceLoad();
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
+        if(isLoadingFromServer) {
+            getReportersFromServer();
+        } else {
+            getReportersFromDB();
+        }
+    }
+
+    private void getReportersFromDB() {
+        ArrayList<Reporter> reporters = DataSource.getAllReporters();
+        if(reporters.size() < 1) {
+            getReportersFromServer();
+        } else {
+            deliverResult(reporters);
+        }
+    }
+
+    private void getReportersFromServer() {
+        if(UnfoHelper.isNetworkConnected(context)) {
+            requestForReporters();
+        } else {
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            deliverResult(DataSource.getAllReporters());
+        }
+    }
+
+    private void requestForReporters() {
+        RequestParams params = new RequestParams();
+        params.put("action", GET_REPORTERS);
+        //  params.put("action_id", UnfoHelper.tmp_user.id_action.toString());
+        //  params.put("session_id", UnfoHelper.tmp_user.session);
+        if(UnfoHelper.isRusLocation(context))
+            params.put("lang", "ru");
+        else
+            params.put("lang", "en");
+
+        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
+
+            @Override
+            public void onSuccess(String s) {
+                Log.d(LOG_TAG, s);
+                parseReporters(s);
+            }
+
+            @Override
+            public void onFailure(Throwable throwable, String s) {
+                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForReporters onFailuer: " + s);
+                errorCode = ERR_SERVER_FAILURE;
+                deliverResult(DataSource.getAllReporters());
+            }
+        });
+    }
+
+    private void parseReporters(final String string) {
+        new AsyncTask<String, Void, ArrayList<Reporter>>() {
+
+            @Override
+            protected ArrayList<Reporter> doInBackground(String... strings) {
+                ArrayList<Reporter> reporters = null;
+                try {
+                    reporters = Reporter.createReportersFromJson(strings[0]);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return reporters;
+            }
+
+            @Override
+            protected void onPostExecute(ArrayList<Reporter> result) {
+                if(isStarted()) {
+                    deliverResult(result);
+                } else {
+                    data = result;
+                    wasDataChanged = true;
+                }
+            }
+
+        }.execute(string);
+    }
+}
+```
+```java
+public class BaseFragment extends Fragment {
+...............
+    protected void handleErrorOfLoading(BaseLoader loader) {
+        switch (loader.getErrorCode()) {
+            case 0:
+                break;
+            case ERR_INTERNET_IS_NEEDED:
+                Toast.makeText(mActivity, mActivity.getResources().getString(R.string.required_internet_connection), Toast.LENGTH_LONG).show();
+                break;
+            case ERR_SERVER_FAILURE:
+                Toast.makeText(mActivity, mActivity.getResources().getString(R.string.error_loading_data), Toast.LENGTH_LONG).show();
+                break;
+            case ERR_SESSION_NO_EXIST:
+                mActivity.callExit();
+                break;
+            default:
+                break;
+        }
+    }
+
+}
+```
+```java
+public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener, LoaderManager.LoaderCallbacks<ArrayList<Reporter>> {
+    private ListView reportersList;
+    private SearchView searchView;
+    private ArrayList<Reporter> data;
+    private ReporterAdapter adapter;
+    private Comparator<MemberOrReporter> comparator;
+    private int currentListPosition;
+    private int comporatorId;
+    private String searchQuery;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setHasOptionsMenu(true);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.members, null);
+    }
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        initUI(savedInstanceState);
+        setListeners();
+        initLoader();
+    }
+
+    private void initUI(Bundle savedInstanceState) {
+        mActionBar.setTitle(R.string.reporters);
+        swipeLayout = (SwipeRefreshLayout) getView().findViewById(R.id.swipe_container);
+        setPullToRefresh(this);
+        reportersList = (ListView) getView().findViewById(R.id.members_list);
+        if(savedInstanceState != null) {
+            swipeLayout.setRefreshing(savedInstanceState.getBoolean(KEY_IS_REFRESHING));
+            currentListPosition = savedInstanceState.getInt(KEY_CURRENT_LIST_POSITION);
+            setComparator(savedInstanceState.getInt(KEY_COMPORATOR_ID));
+            searchQuery = savedInstanceState.getString(KEY_SEARCH_QUERY);
+        }
+    }
+
+    private void setListeners() {
+        reportersList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                UnfoHelper.currentMemberOrReporter = data.get(i);
+                Intent detail = new Intent(mActivity, DetailMember.class);
+                startActivity(detail);
+            }
+        });
+    }
+
+    private void initLoader() {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(KEY_IS_LOADING_FROM_SERVER, false);
+        getLoaderManager().initLoader(GET_REPORTERS_LOADER, bundle, this);
+    }
+
+    @Override
+    public Loader<ArrayList<Reporter>> onCreateLoader(int i, Bundle bundle) {
+        Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onCreateLoader");
+        final GetReportersLoader loader = new GetReportersLoader(mActivity, bundle.getBoolean(KEY_IS_LOADING_FROM_SERVER));
+        if(swipeLayout != null) swipeLayout.setRefreshing(true);
+        return loader;
+    }
+
+    @Override
+    public void onLoadFinished(Loader<ArrayList<Reporter>> loader, ArrayList<Reporter> reporters) {
+        Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onLoadFinished");
+        data = reporters;
+        showReporters();
+        if(swipeLayout != null) swipeLayout.setRefreshing(false);
+        handleErrorOfLoading((BaseLoader) loader);
+    }
+
+    @Override
+    public void onLoaderReset(Loader<ArrayList<Reporter>> arrayListLoader) {
+    }
+
+    @Override
+    public void onRefresh() {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(KEY_IS_LOADING_FROM_SERVER, true);
+        getLoaderManager().restartLoader(GET_REPORTERS_LOADER, bundle, this);   //метод restartLoader создает новый экземпляр лоадера
+        currentListPosition = 0;
+    }
+
+    private void showReporters() {
+        if(comparator == null) setComparator(comporatorId);
+        if(comparator != null) Collections.sort(data, comparator);
+        if(adapter == null) {
+            adapter = new ReporterAdapter(mActivity, data);
+            reportersList.setAdapter(adapter);
+        } else {
+            adapter.setArray(data);
+            adapter.notifyDataSetChanged();
+        }
+        filterBySearchViewQueryAfterRefreshing();
+        reportersList.setSelection(currentListPosition);
+    }
+
+    private void setComparator(int comparatorId) {
+        this.comporatorId = comparatorId;
+        switch (comparatorId) {
+            case NAME_COMPORATOR:
+                comparator = new NameComporator();
+                break;
+            case LOCATION_COMPORATOR:
+                comparator = new LocationComporator();
+                break;
+            case COMPANY_COMPORATOR:
+                comparator = new OrganizationComparator();
+                break;
+            default:
+                break;
+        }
+    }
+
+    /** при новой выгрузке необходимо вновь отфильтровать данные по SearchView query.
+     * При повороте экрана сортировка пройдет в результате восстановления состояния SearchView, тк при повороте на момент onFinished searchView == null */
+    private void filterBySearchViewQueryAfterRefreshing() {
+        if(searchView != null && searchView.getQuery() != null && !TextUtils.isEmpty(searchView.getQuery().toString()))
+            adapter.getFilter(searchView.getQuery().toString());
+    }
+
+
+
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.search_sort_menu, menu);
+        MenuItem searchItem = menu.findItem(R.id.action_search);
+        searchView = (SearchView) MenuItemCompat.getActionView(searchItem);
+        searchView.setQueryHint(getResources().getString(R.string.search));
+        setSearchListener();
+        restoreSearchQuery(searchItem);
+        super.onCreateOptionsMenu(menu, inflater);
+    }
+
+    /** восстанавливаем состояние SearchView после поворота экрана */
+    private void restoreSearchQuery(MenuItem item) {
+        if(searchView != null && searchQuery != null && !TextUtils.isEmpty(searchQuery)) {
+            MenuItemCompat.expandActionView(item);
+            searchView.setQuery(searchQuery, false);
+        }
+    }
+
+    private void setSearchListener() {
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextChange(String s) {
+                if(!TextUtils.isEmpty(s)) comporatorId = -1;   //потому что из-за взаимодействия с SearchView, когда юзер вызовет диалог сортировки, не известно как будет отсортирован список
+                try {
+                    adapter.getFilter(s.toString());
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                InputMethodManager imm = (InputMethodManager) mActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.hideSoftInputFromWindow(searchView.getWindowToken(), 0);
+                return false;
+            }
+        });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.action_sort:
+                showSortDialog();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
+    private void showSortDialog() {
+        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(mActivity);
+        dialogBuilder.setTitle(R.string.sort_dialog_title);
+        String[] sortItems = {getResources().getString(R.string.order_by_name), getResources().getString(R.string.order_by_city), getResources().getString(R.string.order_by_organization)};
+        dialogBuilder.setSingleChoiceItems(sortItems, comporatorId, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Log.d("myLogs", "wich = " + which);
+                setComparator(which);
+                showReporters();
+                dialog.dismiss();
+            }
+        });
+        dialogBuilder.create().show();
+    }
+
+    /** сохраняем сортировку, статус обновления, запрос SearchView, позицию ListView */
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        outState.putInt(KEY_COMPORATOR_ID, comporatorId);
+        outState.putBoolean(KEY_IS_REFRESHING, swipeLayout.isRefreshing());
+        if(searchView != null && searchView.getQuery() != null) {
+            outState.putString(KEY_SEARCH_QUERY, searchView.getQuery().toString());
+            searchView.setQuery("", false); //потому что в противном случае данные, которые не попали в фильтр, куда-то пропадают в принципе  хз хз, пока так пусть будет
+        }
+        if(swipeLayout.isRefreshing())
+            outState.putInt(KEY_CURRENT_LIST_POSITION, 0);
+        else
+            outState.putInt(KEY_CURRENT_LIST_POSITION, reportersList.getFirstVisiblePosition());
+        super.onSaveInstanceState(outState);
+    }
+
+    /** searchView не сохраняет строку когда фрагмент уходит в бэкграунд. Фиксим это с помощью onStop() onStart() */
+    @Override
+    public void onStart() {
+        super.onStart();
+        if(searchView != null && searchQuery != null && !TextUtils.isEmpty(searchQuery))
+            searchView.setQuery(searchQuery, false);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if(searchView != null && searchView.getQuery() != null && !TextUtils.isEmpty(searchQuery))
+            searchQuery = searchView.getQuery().toString();
+    }
+
+    @Override
+    public int getFragmentId() {
+        return REPORTERS;
+    }
+}
+```
