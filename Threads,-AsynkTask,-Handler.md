@@ -1020,6 +1020,8 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
 ### Loader UNFO fixing onLoadFinished calls twice
 
 inFragment initLoader put in onResume()
+Чтобы инициализация лоадера проходила только при создании фрагмента (будто она проходит в onActivityCreated)
+используем флаг
 ```java
     @Override
      public void onResume() {
@@ -1027,22 +1029,6 @@ inFragment initLoader put in onResume()
         if(isFirstOnResume) {
             isFirstOnResume = false;
             initLoader();
-        }
-    }
-```
-in Loader don't need to forseLoad in onStartLoading in this case
-Чтобы инициализация лоадера проходила только при создании фрагмента (будто она проходит в onActivityCreated)
-используем флаг
-```java
-    @Override
-    protected void onStartLoading() {
-        super.onStartLoading();
-        if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
-            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
-            if(data != null) {        // (при поворотах отправляется автоматически)
-                deliverResult(data);
-                data = null;
-            }
         }
     }
 ```
