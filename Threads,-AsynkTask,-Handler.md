@@ -297,7 +297,7 @@ public class samplLoader extends Loader<String> {
     @Override
     protected void onStartLoading() {  //вызывается при старте (onStart) Activity или фрагмента, 
         super.onStartLoading();        //к которому будет привязан Loader (не срабатывает при повороте экрана)
-    }
+    }                                  //а так же при создании лоадера, если фрагмент(активити) уже стартован
 
     @Override
     protected void onStopLoading() {   //вызывается при остановке (onStop) Activity или фрагмента, 
