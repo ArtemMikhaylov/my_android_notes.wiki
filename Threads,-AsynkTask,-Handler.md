@@ -481,17 +481,13 @@ Loader можно и в MainActivity создавать, но при этом е
 
 Лоадер можно убить вручную, использовав метод `destroyLoader`.
 
-**NOTE !!! onLoadFinished calls twice using fragments**
-
-Видимо андроидовский баг. 
+**NOTE !!! onLoadFinished calls twice using fragments** 
 
 http://stackoverflow.com/questions/11293441/android-loadercallbacks-onloadfinished-called-twice
-
 http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 
-Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз
-
-в onCreate , onAvtivityCreated  - 2 раза
+Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз
+в `onCreate` , `onAvtivityCreated`  - 2 раза
 
 ### AsynkTaskLoader
 
