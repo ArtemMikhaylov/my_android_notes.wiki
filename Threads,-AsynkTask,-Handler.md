@@ -1031,6 +1031,8 @@ inFragment initLoader put in onResume()
     }
 ```
 in Loader don't need to forseLoad in onStartLoading in this case
+Чтобы инициализация лоадера проходила только при создании фрагмента (будто она проходит в onActivityCreated)
+используем флаг
 ```java
     @Override
     protected void onStartLoading() {
