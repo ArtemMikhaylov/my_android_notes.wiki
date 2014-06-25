@@ -1015,11 +1015,6 @@ public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
             protected ArrayList<Reporter> doInBackground(String... strings) {
                 ArrayList<Reporter> reporters = null;
                 try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                try {
                     reporters = Reporter.createReportersFromJson(strings[0]);
                 } catch (Exception e) {
                     e.printStackTrace();
