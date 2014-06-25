@@ -612,156 +612,15 @@ public void observerClick(View v) {
 ```
 
 ### Solution Loaders UNFO  
-Здесь `onFinishedLoad()` срабатывает дважды при повороте экрана  (ниже вариант с фиксингом)
-```java
-import android.content.Context;
-import android.support.v4.content.Loader;
 
-public class BaseLoader<T> extends Loader<T> {
-    protected int errorCode;
+Сначала вызов `initLoader`() был в `onActivityCreated`(), но хз почему был баг: 
+`onLoadFinished`() отрабатывал 2 раза при поворотах экрана.
 
-    public BaseLoader(Context context) {
-        super(context);
-    }
+Решилось переносом `initLoader`() в onResume и добавлением флагов различных
 
-    public int getErrorCode() {
-        int tmpErrorCode = errorCode;
-        errorCode = 0;
-        return  tmpErrorCode;
-    }
-}
-```
-```java
-import com.loopj.android.http.RequestParams;
-import ru.sc72.unfo.database.DataSource;
-import ru.sc72.unfo.helpers.UnfoHelper;
-import ru.sc72.unfo.models.Reporter;
-import ru.sc72.unfo.network.UnfoHttpClient;
-
-import java.util.ArrayList;
-
-import static ru.sc72.unfo.helpers.Constants.*;
-
-public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
-    public static String GET_REPORTERS = "get_reporters";
-    private Context context;
-    private boolean isLoadingFromServer;
-    private boolean isFirstStart;
-    private boolean wasDataChanged;
-    private ArrayList<Reporter> data;
-
-    public GetReportersLoader(Context context, boolean isLoadingFromServer) {
-        super(context);
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader CONSTRUCTOR");
-        this.context = context;
-        this.isLoadingFromServer = isLoadingFromServer;
-        isFirstStart = true;
-    }
-
-    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера (restartLoader) */
-    @Override
-    protected void onStartLoading() {
-        super.onStartLoading();
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart + ", wasDataChanged = " + wasDataChanged);
-        if(isFirstStart) {
-            isFirstStart = false;
-            forceLoad();
-        } else if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
-            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
-            if(data != null) {        // (при поворотах отправляется автоматически)
-                deliverResult(data);
-                data = null;
-            }
-        }
-    }
-
-    @Override
-    public void forceLoad() {
-        super.forceLoad();
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
-        if(isLoadingFromServer) {
-            getReportersFromServer();
-        } else {
-            getReportersFromDB();
-        }
-    }
-
-    private void getReportersFromDB() {
-        ArrayList<Reporter> reporters = DataSource.getAllReporters();
-        if(reporters.size() < 1) {
-            getReportersFromServer();
-        } else {
-            deliverResult(reporters);
-        }
-    }
-
-    private void getReportersFromServer() {
-        if(UnfoHelper.isNetworkConnected(context)) {
-            requestForReporters();
-        } else {
-            errorCode = ERR_INTERNET_IS_NEEDED;
-            deliverResult(DataSource.getAllReporters());
-        }
-    }
-
-    private void requestForReporters() {
-        RequestParams params = new RequestParams();
-        params.put("action", GET_REPORTERS);
-        //  params.put("action_id", UnfoHelper.tmp_user.id_action.toString());
-        //  params.put("session_id", UnfoHelper.tmp_user.session);
-        if(UnfoHelper.isRusLocation(context))
-            params.put("lang", "ru");
-        else
-            params.put("lang", "en");
-
-        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
-
-            @Override
-            public void onSuccess(String s) {
-                Log.d(LOG_TAG, s);
-                parseReporters(s);
-            }
-
-            @Override
-            public void onFailure(Throwable throwable, String s) {
-                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForReporters onFailuer: " + s);
-                errorCode = ERR_SERVER_FAILURE;
-                deliverResult(DataSource.getAllReporters());
-            }
-        });
-    }
-
-    private void parseReporters(final String string) {
-        new AsyncTask<String, Void, ArrayList<Reporter>>() {
-
-            @Override
-            protected ArrayList<Reporter> doInBackground(String... strings) {
-                ArrayList<Reporter> reporters = null;
-                try {
-                    reporters = Reporter.createReportersFromJson(strings[0]);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                return reporters;
-            }
-
-            @Override
-            protected void onPostExecute(ArrayList<Reporter> result) {
-                if(isStarted()) {
-                    deliverResult(result);
-                } else {
-                    data = result;
-                    wasDataChanged = true;
-                }
-            }
-
-        }.execute(string);
-    }
-}
-```
 ```java
 public class BaseFragment extends Fragment {
-...............
+.......
     protected void handleErrorOfLoading(BaseLoader loader) {
         switch (loader.getErrorCode()) {
             case 0:
@@ -792,11 +651,14 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
     private int currentListPosition;
     private int comporatorId;
     private String searchQuery;
+    private boolean isFirstOnResume;
+    private boolean ignoreOnLoadFinishedCall;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
+        isFirstOnResume = true;
     }
 
     @Override
@@ -809,7 +671,6 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
         super.onActivityCreated(savedInstanceState);
         initUI(savedInstanceState);
         setListeners();
-        initLoader();
     }
 
     private void initUI(Bundle savedInstanceState) {
@@ -836,27 +697,47 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
         });
     }
 
+    /** инициализируем лоадер только при создании фрагмента (если поместить в onActivityCreated или ранее,
+     * то баг с onLoadFinished, - вызывается дважды при поворотах экрана), в данном случае же хз почему
+     * он вызывается дважды при создании фрагмента с нуля, чтобы не принимать два раза result используем флаг
+     * ignoreOnLoadFinishedCall */
+    @Override
+    public void onResume() {
+        super.onResume();
+        if(isFirstOnResume) {
+            initLoader();
+            isFirstOnResume = false;
+        }
+    }
+
     private void initLoader() {
         Bundle bundle = new Bundle();
         bundle.putBoolean(KEY_IS_LOADING_FROM_SERVER, false);
         getLoaderManager().initLoader(GET_REPORTERS_LOADER, bundle, this);
     }
 
+    /** если создание лоадера при создании фрагмента (а не в результате onRefresh), то проставляем флаг,
+     * который позволит проигнорировать первый из 2-х вызовов onLoadFinished */
     @Override
     public Loader<ArrayList<Reporter>> onCreateLoader(int i, Bundle bundle) {
         Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onCreateLoader");
-        final GetReportersLoader loader = new GetReportersLoader(mActivity, bundle.getBoolean(KEY_IS_LOADING_FROM_SERVER));
+        if(isFirstOnResume) ignoreOnLoadFinishedCall = true;
+        final GetReportersLoader loader = new GetReportersLoader(getActivity(), bundle.getBoolean(KEY_IS_LOADING_FROM_SERVER));
         if(swipeLayout != null) swipeLayout.setRefreshing(true);
         return loader;
     }
 
     @Override
     public void onLoadFinished(Loader<ArrayList<Reporter>> loader, ArrayList<Reporter> reporters) {
-        Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onLoadFinished");
-        data = reporters;
-        showReporters();
-        if(swipeLayout != null) swipeLayout.setRefreshing(false);
-        handleErrorOfLoading((BaseLoader) loader);
+        Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onLoadFinished loader: " + loader.hashCode() + " Thread: " + Thread.currentThread() + " igonre = " + ignoreOnLoadFinishedCall);
+        if(!ignoreOnLoadFinishedCall) {
+            data = reporters;
+            showReporters();
+            if(swipeLayout != null) swipeLayout.setRefreshing(false);
+            handleErrorOfLoading((BaseLoader) loader);
+        } else {
+            ignoreOnLoadFinishedCall = false;
+        }
     }
 
     @Override
@@ -1016,19 +897,147 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
     }
 }
 ```
-
-### Loader UNFO fixing onLoadFinished calls twice
-
-inFragment initLoader put in onResume()
-Чтобы инициализация лоадера проходила только при создании фрагмента (будто она проходит в onActivityCreated)
-используем флаг
 ```java
+public class BaseLoader<T> extends Loader<T> {
+    protected int errorCode;
+
+    public BaseLoader(Context context) {
+        super(context);
+    }
+
+    public int getErrorCode() {
+        int tmpErrorCode = errorCode;
+        errorCode = 0;
+        return  tmpErrorCode;
+    }
+}
+```
+```java
+public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
+    public static String GET_REPORTERS = "get_reporters";
+    private Context context;
+    private boolean isLoadingFromServer;
+    private boolean isFirstStart;
+    private boolean wasDataChanged;
+    private ArrayList<Reporter> data;
+
+    public GetReportersLoader(Context context, boolean isLoadingFromServer) {
+        super(context);
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader CONSTRUCTOR");
+        this.context = context;
+        this.isLoadingFromServer = isLoadingFromServer;
+        isFirstStart = true;
+    }
+
+    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера */
     @Override
-     public void onResume() {
-        super.onResume();
-        if(isFirstOnResume) {
-            isFirstOnResume = false;
-            initLoader();
+    protected void onStartLoading() {
+        super.onStartLoading();
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart + ", wasDataChanged = " + wasDataChanged);
+        if(isFirstStart) {
+            isFirstStart = false;
+            forceLoad();
+        } else if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
+            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
+            if(data != null) {        // (при поворотах отправляется автоматически)
+                deliverResult(data);
+                data = null;
+            }
         }
     }
+
+    @Override
+    public void forceLoad() {
+        super.forceLoad();
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
+        if(isLoadingFromServer) {
+            getReportersFromServer();
+        } else {
+            getReportersFromDB();
+        }
+    }
+
+    private void getReportersFromDB() {
+        ArrayList<Reporter> reporters = DataSource.getAllReporters();
+        if(reporters.size() < 1) {
+            getReportersFromServer();
+        } else {
+            deliverResult(reporters);
+        }
+    }
+
+    private void getReportersFromServer() {
+        if(UnfoHelper.isNetworkConnected(context)) {
+            requestForReporters();
+        } else {
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            deliverResult(DataSource.getAllReporters());
+        }
+    }
+
+    private void requestForReporters() {
+        RequestParams params = new RequestParams();
+        params.put("action", GET_REPORTERS);
+        //  params.put("action_id", UnfoHelper.tmp_user.id_action.toString());
+        //  params.put("session_id", UnfoHelper.tmp_user.session);
+        if(UnfoHelper.isRusLocation(context))
+            params.put("lang", "ru");
+        else
+            params.put("lang", "en");
+
+        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
+
+            @Override
+            public void onSuccess(String s) {
+                Log.d(LOG_TAG, s);
+                parseReporters(s);
+            }
+
+            @Override
+            public void onFailure(Throwable throwable, String s) {
+                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForReporters onFailuer: " + s);
+                errorCode = ERR_SERVER_FAILURE;
+                if(isStarted()) {
+                    deliverResult(DataSource.getAllReporters());
+                } else {
+                    data = DataSource.getAllReporters();
+                    wasDataChanged = true;
+                }
+
+            }
+        });
+    }
+
+    private void parseReporters(final String string) {
+        new AsyncTask<String, Void, ArrayList<Reporter>>() {
+
+            @Override
+            protected ArrayList<Reporter> doInBackground(String... strings) {
+                ArrayList<Reporter> reporters = null;
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                try {
+                    reporters = Reporter.createReportersFromJson(strings[0]);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return reporters;
+            }
+
+            @Override
+            protected void onPostExecute(ArrayList<Reporter> result) {
+                if(isStarted()) {
+                    deliverResult(result);
+                } else {
+                    data = result;
+                    wasDataChanged = true;
+                }
+            }
+
+        }.execute(string);
+    }
+}
 ```
