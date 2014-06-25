@@ -486,8 +486,11 @@ Loader можно и в MainActivity создавать, но при этом е
 http://stackoverflow.com/questions/11293441/android-loadercallbacks-onloadfinished-called-twice
 http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 
-Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз
-в `onCreate` , `onAvtivityCreated`  - 2 раза
+Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз.
+
+B `onCreate` , `onAvtivityCreated`  - 2 раза
+
+Решение приведено ниже в примере UNFO
 
 ### AsynkTaskLoader
 
@@ -608,7 +611,8 @@ public void observerClick(View v) {
     }
 ```
 
-### Solution Loaders UNFO
+### Solution Loaders UNFO  
+Здесь `onFinishedLoad()` срабатывает дважды при повороте экрана  (ниже вариант с фиксингом)
 ```java
 import android.content.Context;
 import android.support.v4.content.Loader;
@@ -1011,4 +1015,32 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
         return REPORTERS;
     }
 }
+```
+
+### Loader UNFO fixing onLoadFinished calls twice
+
+inFragment initLoader put in onResume()
+```java
+    @Override
+     public void onResume() {
+        super.onResume();
+        if(isFirstOnResume) {
+            isFirstOnResume = false;
+            initLoader();
+        }
+    }
+```
+in Loader don't need to forseLoad in onStartLoading in this case
+```java
+    @Override
+    protected void onStartLoading() {
+        super.onStartLoading();
+        if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
+            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
+            if(data != null) {        // (при поворотах отправляется автоматически)
+                deliverResult(data);
+                data = null;
+            }
+        }
+    }
 ```
