@@ -31,12 +31,24 @@ for (RunningTaskInfo task : listOfTasks) {
 
 **Adding flags to Intent**
 ```java
+startActivity(new Intent("mngtasks1_activity_c")
+        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET));
+```
+* `FLAG_ACTIVITY_NEW_TASK` -  Activity находит свой таск, но не ищет в этом таске себя, а просто создает новое Activity сверху.
+*  `FLAG_ACTIVITY_SINGLE_TOP` -  – аналогичен значению singleTop для launchMode.
+* `FLAG_ACTIVITY_CLEAR_TOP` - ищет в таске создаваемое Activity. Если находит, то открывает, а все, что выше – закрывает.
+*  `FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET` - помечает вызванное Activity. При следующем вызове таска из Home, это Activity и все вышерасположенные будут закрыты
+* `FLAG_ACTIVITY_NO_HISTORY` -  Activity не будет сохранено в таске.
+* `FLAG_ACTIVITY_REORDER_TO_FRONT` -  если Activity уже есть в таске оно переместится в топ
+
+Пара флагов, появившихся с API Level 11. Используются совместно с `FLAG_ACTIVITY_NEW_TASK`.
+```java
 startActivity(new Intent("mngtasks1_activity_c").addFlags(
         Intent.FLAG_ACTIVITY_CLEAR_TASK).addFlags(
         Intent.FLAG_ACTIVITY_NEW_TASK));
 ```
-
-
+* `FLAG_ACTIVITY_CLEAR_TASK` - таск для вызываемого Activity будет очищен, а вызываемое Activity станет в нем корневым.
+* `FLAG_ACTIVITY_TASK_ON_HOME` - таск для вызываемого Activity будет располагаться сразу после Home. Если из этого нового таска выходить кнопкой Назад, то попадешь не в предыдущий таск, а в Home
 
 
 
