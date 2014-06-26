@@ -14,3 +14,4 @@ Download and add two jar library (core and android)   http://ormlite.com/release
     Tag.newTag(tag);  //id-шник назначен
     id = tag.getId();  //можно получить его (без необходимости обращаться в БД)
 ```
+**ATTENTION NOTE!!!**  модель обязательно должна иметь поле id, в противном случае при `Model.updateModel(model)` выскакивает `Exception`
