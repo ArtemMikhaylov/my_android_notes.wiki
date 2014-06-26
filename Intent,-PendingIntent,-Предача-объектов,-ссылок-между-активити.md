@@ -1,3 +1,22 @@
+### Tasks managin
+
+```java
+//получаем ActivityManager
+ActivityManager activityManager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+//получаем список текущих работающих task'ов (Последние активные таски будут в начале списка)
+List<ActivityManager.RunningTaskInfo> listOfTasks = activityManager.getRunningTasks(int maximum);
+
+for (RunningTaskInfo task : listOfTasks) {
+            //отсеиваем свои таски по имени пакета корневого Activity.
+            if (task.baseActivity.flattenToShortString().startsWith("ru.startandroid.develop.p116")){
+                Log.d(LOG_TAG, "------------------");
+                Log.d(LOG_TAG, "Count: " + task.numActivities);   //кол-во Activities в task'е
+                Log.d(LOG_TAG, "Root: " + task.baseActivity.flattenToShortString());  // корневое Activity
+                Log.d(LOG_TAG, "Top: " + task.topActivity.flattenToShortString());  //верхнее Activity
+            }
+        }
+```
+
 ### Activity LiveCycle
 Последовательность при переходе с одного активити на другое:
 ```java
