@@ -1,5 +1,7 @@
 ### Tasks managin
 
+[StartAndroid Поведение Activity в Task. Intent-флаги, launchMode, affinity](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/190-urok-116-povedenie-activity-v-task-intent-flagi-launchmode-affinity.html)
+
 ```java
 //получаем ActivityManager
 ActivityManager activityManager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
@@ -16,6 +18,7 @@ for (RunningTaskInfo task : listOfTasks) {
             }
         }
 ```
+
 
 ### Activity LiveCycle
 Последовательность при переходе с одного активити на другое:
