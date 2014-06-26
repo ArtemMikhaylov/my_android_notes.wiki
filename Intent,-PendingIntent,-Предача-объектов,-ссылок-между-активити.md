@@ -21,12 +21,23 @@ for (RunningTaskInfo task : listOfTasks) {
 `Activity `имеет атрибут `affinity`. По умолчанию он равен пакету (`package`) приложения. У таска тоже есть атрибут `affinity `и при создании таска в этот атрибут помещается значение из `affinity `корневого `Activity`.
 Для `Activity `можно принять такое понятие, как «свой» таск - когда `affinity `таска и `Activity `совпадают
 ```xml
-android:launchMode=
+<activity
+    android:launchMode= ...   />
 ```
 * `standard  `- это дефолтное поведение, тут все ясно
 * `singleTop  `-Если мы вызываем Activity, и оно уже находится в топе текущего Task-а, то новый экземпляр этого Activity создан не будет. Мы попадем в старый и получим там вызов метода onNewIntent.
 * `singleTask `- Вместо создания в текущем таске экземпляра вызываемого Activity будет выполнен поиск по другим таскам, и если будет найден «свой» таск, то Activity будет создано именно в нем. Если оно уже существует в своем таске, то оно и отобразится, а все Activity выше его в таске будут закрыты. Если же свой таск не найдется, то он будет создан и Activity станет там корневым
 * `singleInstance` - Activity всегда одно в своем таске.
+
+**Adding flags to Intent**
+```java
+startActivity(new Intent("mngtasks1_activity_c").addFlags(
+        Intent.FLAG_ACTIVITY_CLEAR_TASK).addFlags(
+        Intent.FLAG_ACTIVITY_NEW_TASK));
+```
+
+
+
 
 
 
