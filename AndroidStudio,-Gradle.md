@@ -10,11 +10,11 @@ http://developer.alexanderklimov.ru/android/studio/android2-as.php
 
 –`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
 
-Во - первых по поводу добавления jar библиотеки. 
-Проблема: при запуске проекта: NoClassDefFoundError
-Решил: команды в Terminal: 
-....MyAppProject> gradlew clean 
-....MyAppProject> gradlew build
+* По поводу добавления `jar` библиотеки: 
+* Проблема: при запуске проекта: `NoClassDefFoundError`
+* Решил: команды в Terminal: 
+* `....MyAppProject> gradlew clean` 
+* `....MyAppProject> gradlew build`
 
 `build.gradle`
 
