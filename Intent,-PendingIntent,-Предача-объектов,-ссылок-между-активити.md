@@ -20,6 +20,11 @@ for (RunningTaskInfo task : listOfTasks) {
 ```
 `Activity `имеет атрибут `affinity`. По умолчанию он равен пакету (`package`) приложения. У таска тоже есть атрибут `affinity `и при создании таска в этот атрибут помещается значение из `affinity `корневого `Activity`.
 Для `Activity `можно принять такое понятие, как «свой» таск - когда `affinity `таска и `Activity `совпадают
+
+[android developer taskAffinity.](http://developer.android.com/guide/topics/manifest/activity-element.html#aff)
+
+Для `Activity` можно прописать какой-нибудь левый `affinity`
+
 ```xml
 <activity
     android:launchMode= ...   />
@@ -49,6 +54,13 @@ startActivity(new Intent("mngtasks1_activity_c").addFlags(
 ```
 * `FLAG_ACTIVITY_CLEAR_TASK` - таск для вызываемого Activity будет очищен, а вызываемое Activity станет в нем корневым.
 * `FLAG_ACTIVITY_TASK_ON_HOME` - таск для вызываемого Activity будет располагаться сразу после Home. Если из этого нового таска выходить кнопкой Назад, то попадешь не в предыдущий таск, а в Home
+
+Атрибут `Activity`
+
+* `allowTaskReparenting `  позволяет перекидывать Activity из фоновых в активные таски.
+* `alwaysRetainTaskState` - если установлено в true для Activity, которое является корневым в таске, то этот таск сохранит свои Activity даже спустя долгое время
+* `clearTaskOnLaunch ` если установлено в true для Activity, которое является корневым в таске, то при каждом запуске таск очищается. Причем, именно при запуске, а не при выборе таска из списка последних.
+* `finishOnTaskLaunch ` аналогичен clearTaskOnLaunch, но действует для конкретного Activity. Например, включим этот атрибут для ActivityC. Запустим первое приложение и сформируем таск A-B-C-D. Свернем его и запустим снова первое приложение, получим таск A-B-D. ActivityC при новом запуске закрылось.
 
 
 
