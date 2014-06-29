@@ -1,4 +1,7 @@
-[http://ormlite.com/](http://ormlite.com/)
+* [http://ormlite.com/](http://ormlite.com/)
+* [ORM в Android c помощью ORMLite](http://habrahabr.ru/post/143431/)
+
+
 
 Download and add two jar library (core and android)   http://ormlite.com/releases/
 
