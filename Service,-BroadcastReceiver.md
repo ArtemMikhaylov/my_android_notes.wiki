@@ -27,10 +27,7 @@ Cервис может понадобиться, чтобы ваша задач�
 
 отправка сообщения в broadcast
 ```java
-private static String ACTION = "ru.alexanderklimov.media.PLAYER";
-private static final String TYPE = "type"; 
-private static final int ID_ACTION_PLAY = 0; 
-Intent intent = new Intent(ACTION); 
+Intent intent = new Intent("ru.alexanderklimov.media.PLAYER"); 
 intent.putExtra(TYPE, ID_ACTION_PLAY); 
 sendBroadcast(intent); 
 ```
