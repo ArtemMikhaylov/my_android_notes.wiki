@@ -61,3 +61,9 @@ CatDetectedBroadcastReceiver receiver = new CatDetectedBroadcastReceiver(receive
 ```java
 unregisterReceiver(receiver);
 ```
+Если важно, чтобы приёмники принимали намерения в определённом порядке(приемники в порядке, не сообщения) или могли влиять на транслируемое намерение, можно использовать метод `sendOrderedBroadcast`():
+```java
+String requiredPermission = "ru.alexanderklimov.MY_BROADCAST_PERMISSION";
+sendOrderedBroadcast(intent, requiredPermission);
+```
+ваше намерение дойдёт до всех зарегистрированных приёмников, обладающих необходимым доступом (если он был указан), в порядке их приоритета. Приоритет задаётся с помощью атрибута `android:priority` внутри узла фильтра намерений в манифесте. Чем больше значение, тем выше приоритет.
