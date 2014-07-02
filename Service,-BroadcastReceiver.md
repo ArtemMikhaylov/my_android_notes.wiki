@@ -53,5 +53,7 @@ public class MyReceiver extends BroadcastReceiver {
 
 В коде программы можете написать приблизительно такой код (обычно используют метод onResume()):
 ```java
-
+IntentFilter filter = new IntentFilter(NEW_CAT_DETECTED);
+//че за бред ниже хз
+CatDetectedBroadcastReceiver receiver = new CatDetectedBroadcastReceiver(receiver, filter);
 ```
