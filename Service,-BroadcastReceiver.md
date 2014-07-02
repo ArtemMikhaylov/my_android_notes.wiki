@@ -65,3 +65,45 @@ String requiredPermission = "ru.alexanderklimov.MY_BROADCAST_PERMISSION";
 sendOrderedBroadcast(intent, requiredPermission);
 ```
 ваше намерение дойдёт до всех зарегистрированных приёмников, обладающих необходимым доступом (если он был указан), в порядке их приоритета. Приоритет задаётся с помощью атрибута `android:priority` внутри узла фильтра намерений в манифесте. Чем больше значение, тем выше приоритет.
+
+**Автостарт Activity или Service при загрузке (перезагрузке) девайса**
+
+```xml
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+<receiver android:enabled="true" android:name=".BootReceiver"
+        android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+
+        <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+</receiver>
+```
+```java
+public class BootReceiver extends BroadcastReceiver {
+    Context mContext;
+    private final String BOOT_ACTION = "android.intent.action.BOOT_COMPLETED";
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        mContext = context;
+        String action = intent.getAction();
+        if (action.equalsIgnoreCase(BOOT_ACTION)) {
+            // здесь ваш код
+            // например, запускаем уведомление
+            Intent intent = new Intent(context, ru.alexanderklimov.NotifyService.NotifyService.class);
+            context.startService(intent);
+            // в общем виде
+            //для Activity 
+            Intent activivtyIntent = new Intent(context, MyActivity.class);  
+            ativivtyIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(activivtyIntent);  
+              
+            //для Service
+            Intent serviceIntent = new Intent(context, MyService.class);
+            context.startService(serviceIntent);
+        }
+    }
+}
+```
