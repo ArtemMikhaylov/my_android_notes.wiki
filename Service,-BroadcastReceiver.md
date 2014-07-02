@@ -25,11 +25,6 @@ Cервис может понадобиться, чтобы ваша задач�
 
 Вы можете или динамически зарегистрировать экземпляр класса `BroadcastReceiver` с помощью метода `Context.registerReceiver()`, или статически создать его в элементе `<receiver>` в файле манифеста приложения.
 
-
-```java
-void onReceive(Context curContext, Intent broadcastMsg) 
-```
-
 отправка сообщения в broadcast
 ```java
 private static String ACTION = "ru.alexanderklimov.media.PLAYER";
@@ -51,3 +46,9 @@ sendBroadcast(intent);
 </application> 
 ```
 Если регистрация была сделана через манифест, приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
+
+```java
+public class MyReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+```
