@@ -50,14 +50,11 @@ public class MyReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
 ```
  Можно зарегистрировать широковещательный приёмник не через манифест, а программно. Приёмник, зарегистрированный таким способом, будет отвечать на поступающие намерения только в том случае, если компонент приложения, которому он принадлежит, выполняется в этот момент.
-
-В коде программы можете написать приблизительно такой код (обычно используют метод onResume()):
 ```java
-IntentFilter filter = new IntentFilter(NEW_CAT_DETECTED);
-//че за бред ниже хз
-CatDetectedBroadcastReceiver receiver = new CatDetectedBroadcastReceiver(receiver, filter);
+TimeBroadcastReceiver timeBroadCastReceiver = new TimeBroadcastReceiver();
+registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.TIME_TICK"));
 ```
-Для отмены регистрации используется метод unregisterReceiver() в контексте приложения, передавая ему в качестве параметра экземпляр широковещательного приёмника (обычно в методе onPause()):
+Для отмены регистрации используется метод unregisterReceiver() в контексте приложения
 ```java
 unregisterReceiver(receiver);
 ```
