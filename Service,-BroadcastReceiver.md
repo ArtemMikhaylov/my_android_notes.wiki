@@ -57,3 +57,7 @@ IntentFilter filter = new IntentFilter(NEW_CAT_DETECTED);
 //че за бред ниже хз
 CatDetectedBroadcastReceiver receiver = new CatDetectedBroadcastReceiver(receiver, filter);
 ```
+Для отмены регистрации используется метод unregisterReceiver() в контексте приложения, передавая ему в качестве параметра экземпляр широковещательного приёмника (обычно в методе onPause()):
+```java
+unregisterReceiver(receiver);
+```
