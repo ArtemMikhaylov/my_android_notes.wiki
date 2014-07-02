@@ -52,6 +52,7 @@ public class MyReceiver extends BroadcastReceiver {
  Можно зарегистрировать широковещательный приёмник не через манифест, а программно. Приёмник, зарегистрированный таким способом, будет отвечать на поступающие намерения только в том случае, если компонент приложения, которому он принадлежит, выполняется в этот момент.
 ```java
 TimeBroadcastReceiver timeBroadCastReceiver = new TimeBroadcastReceiver();
+//сообщение будет посылаться каждую минуту из за ("android.intent.action.TIME_TICK"), хз
 registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.TIME_TICK"));
 ```
 Для отмены регистрации используется метод unregisterReceiver() в контексте приложения
