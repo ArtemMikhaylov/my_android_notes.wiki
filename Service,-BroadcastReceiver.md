@@ -27,7 +27,7 @@ sendOrderedBroadcast(intent, requiredPermission);
 
 
 
-**Регистрация receiver'a ** в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у. Приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
+**Регистрация receiver'a** в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у. Приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
 ```java
 <application 
     <receiver android:name=".PlayerReceiver"> 
