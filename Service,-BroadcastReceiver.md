@@ -11,13 +11,6 @@ Cервис может понадобиться, чтобы ваша задач�
 
 действия представлены как константы в классе [Intent](http://developer.android.com/reference/android/content/Intent.html)
 
-Есть два основных класса сообщений для BroadcastReceiver'a
-* 1 (Normal broadcasts) — посылаемые вызовом метода `context.sendBroadcast()` и являющиеся полностью асинхронными. Все получатели сообщения выполняются в неопределённом порядке, часто в одно и то же время. 
-
-* 2 порядковые сообщения о намерениях (Ordered broadcasts), которые посылаются методом `Context.sendOrderedBroadcast()`. Эти сообщения посылаются одному получателю за один раз. Поскольку каждое полученное сообщение проходит по приемникам по очереди, любой может в случае необходимости полностью прервать сообщение, чтобы его не успели передать другим приёмникам. Приёмниками сообщений можно управлять с помощью атрибута `android:priority` фильтра сообщений; приёмники сообщений, имеющие одинаковый приоритет, будут выполнены в произвольном порядке.
-
-Вы можете или динамически зарегистрировать экземпляр класса `BroadcastReceiver` с помощью метода `Context.registerReceiver()`, или статически создать его в элементе `<receiver>` в файле манифеста приложения.
-
 отправка сообщения в broadcast
 ```java
 Intent intent = new Intent("ru.alexanderklimov.media.PLAYER"); 
@@ -25,7 +18,16 @@ intent.putExtra(TYPE, ID_ACTION_PLAY);
 sendBroadcast(intent); 
 ```
 
-Регистрация receiver'a в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у
+Если важно, чтобы приёмники принимали намерения в определённом порядке(приемники в порядке, не сообщения) или могли влиять на транслируемое намерение, можно использовать метод `sendOrderedBroadcast`():
+```java
+String requiredPermission = "ru.alexanderklimov.MY_BROADCAST_PERMISSION";
+sendOrderedBroadcast(intent, requiredPermission);
+```
+ваше намерение дойдёт до всех зарегистрированных приёмников, обладающих необходимым доступом (если он был указан), в порядке их приоритета. Приоритет задаётся с помощью атрибута `android:priority` внутри узла фильтра намерений в манифесте. Чем больше значение, тем выше приоритет.
+
+
+
+Регистрация receiver'a в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у. Приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
 ```java
 <application 
     <receiver android:name=".PlayerReceiver"> 
@@ -35,14 +37,8 @@ sendBroadcast(intent);
     </receiver> 
 </application> 
 ```
-Если регистрация была сделана через манифест, приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
 
-```java
-public class MyReceiver extends BroadcastReceiver {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-```
- Можно зарегистрировать широковещательный приёмник не через манифест, а программно. Приёмник, зарегистрированный таким способом, будет отвечать на поступающие намерения только в том случае, если компонент приложения, которому он принадлежит, выполняется в этот момент.
+Регистрация программно. Будет отвечать на поступающие намерения только в том случае, если компонент приложения, которому он принадлежит, выполняется в этот момент.
 ```java
 TimeBroadcastReceiver timeBroadCastReceiver = new TimeBroadcastReceiver();
 //сообщение будет посылаться каждую минуту из за ("android.intent.action.TIME_TICK"), хз
@@ -52,12 +48,13 @@ registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.
 ```java
 unregisterReceiver(receiver);
 ```
-Если важно, чтобы приёмники принимали намерения в определённом порядке(приемники в порядке, не сообщения) или могли влиять на транслируемое намерение, можно использовать метод `sendOrderedBroadcast`():
+
+Реализация Receiver'а
 ```java
-String requiredPermission = "ru.alexanderklimov.MY_BROADCAST_PERMISSION";
-sendOrderedBroadcast(intent, requiredPermission);
+public class MyReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
 ```
-ваше намерение дойдёт до всех зарегистрированных приёмников, обладающих необходимым доступом (если он был указан), в порядке их приоритета. Приоритет задаётся с помощью атрибута `android:priority` внутри узла фильтра намерений в манифесте. Чем больше значение, тем выше приоритет.
 
 **Автостарт Activity или Service при загрузке (перезагрузке) девайса**
 
