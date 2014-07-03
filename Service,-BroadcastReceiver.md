@@ -2,12 +2,11 @@
 * [startandroid service](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/157-urok-92-service-prostoj-primer.html)
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
 
+### Service
 Cервис – это некая задача, которая работает в фоне и не использует UI.
-
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
 
 ### Broadcast
-
 В некоторых случаях система начинает рассылать специальные сообщения (Низкий заряд батареи, сетевые подключения, входящие звонки или SMS,  Установка нового приложения). И любая программа, оборудованная специальным приёмником, может поймать это сообщение. 
 
 действия представлены как константы в классе [Intent](http://developer.android.com/reference/android/content/Intent.html)
