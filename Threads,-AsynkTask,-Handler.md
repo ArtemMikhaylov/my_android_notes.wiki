@@ -921,7 +921,6 @@ public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
     private Context context;
     private boolean isLoadingFromServer;
     private boolean isFirstStart;
-    private boolean wasDataChanged;
     private ArrayList<Reporter> data;
 
     public GetReportersLoader(Context context, boolean isLoadingFromServer) {
@@ -932,20 +931,19 @@ public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
         isFirstStart = true;
     }
 
-    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера */
+    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера (restartLoader)
+     * проверяем data на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
+     * при onStart Fragment ему был отправлен результат. (при поворотах отправляется автоматически) */
     @Override
     protected void onStartLoading() {
         super.onStartLoading();
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart + ", wasDataChanged = " + wasDataChanged);
+        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart);
         if(isFirstStart) {
             isFirstStart = false;
             forceLoad();
-        } else if(wasDataChanged) {   // на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
-            wasDataChanged = false;   // при onStart Fragment ему был отправлен результат
-            if(data != null) {        // (при поворотах отправляется автоматически)
-                deliverResult(data);
-                data = null;
-            }
+        } else if(data != null) {
+            deliverResult(data);
+            data = null;
         }
     }
 
@@ -999,17 +997,17 @@ public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
             @Override
             public void onFailure(Throwable throwable, String s) {
                 if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForReporters onFailuer: " + s);
-                errorCode = ERR_SERVER_FAILURE;
+                errorCode = ERR_REQUEST_FAILURE;
                 if(isStarted()) {
                     deliverResult(DataSource.getAllReporters());
                 } else {
                     data = DataSource.getAllReporters();
-                    wasDataChanged = true;
                 }
 
             }
         });
     }
+
 
     private void parseReporters(final String string) {
         new AsyncTask<String, Void, ArrayList<Reporter>>() {
@@ -1031,11 +1029,11 @@ public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
                     deliverResult(result);
                 } else {
                     data = result;
-                    wasDataChanged = true;
                 }
             }
 
         }.execute(string);
     }
+
 }
 ```
