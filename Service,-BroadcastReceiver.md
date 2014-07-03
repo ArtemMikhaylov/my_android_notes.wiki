@@ -11,7 +11,7 @@ Cервис может понадобиться, чтобы ваша задач�
 
 действия представлены как константы в классе [Intent](http://developer.android.com/reference/android/content/Intent.html)
 
-отправка сообщения в broadcast
+**отправка сообщения в broadcast**
 ```java
 Intent intent = new Intent("ru.alexanderklimov.media.PLAYER"); 
 intent.putExtra(TYPE, ID_ACTION_PLAY); 
@@ -27,7 +27,7 @@ sendOrderedBroadcast(intent, requiredPermission);
 
 
 
-Регистрация receiver'a в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у. Приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
+**Регистрация receiver'a ** в  manifest'e.  Receiver будет принимать сообщения с intent'ом по intent-filtr'у. Приложение не обязано работать, чтобы ваш приёмник среагировал на трансляцию намерения.
 ```java
 <application 
     <receiver android:name=".PlayerReceiver"> 
@@ -49,7 +49,7 @@ registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.
 unregisterReceiver(receiver);
 ```
 
-Реализация Receiver'а
+**Реализация Receiver'а**
 ```java
 public class MyReceiver extends BroadcastReceiver {
     @Override
