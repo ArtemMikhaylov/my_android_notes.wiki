@@ -246,6 +246,15 @@ static PendingIntent getService (Context context, int requestCode, Intent intent
 ```java
 pandingIntent.cancel();
 ```
+**Cравнение PendingIntent**
+
+Когда создается новый `PendingIntent` система сравнивает с существующими
+PendingIntent'ами через сравнение их Intent'ов (Intent.filterEquals)
+
+И по Дефолту  ведет себя так:
+Если есть `PendingIntent` с `Intent` равным `Intent` создаваемого `PendingIntent`, то создаваемый `PendingIntent` получит этот существующий `Intent`. А `Intent`, с которым мы его пытались создать будет отброшен. Теперь один Intent (с первыми экстра данными) будет использоваться двумя PendingIntent-ами.
+
+Можно сказать, что дефолтное поведение дает нам полную копию существующего PendingIntent, вместо создаваемого, если их Intent-ы равны без учета extra-данных.
 
 **ФЛАГИ**
 
