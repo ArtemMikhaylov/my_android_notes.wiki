@@ -2,6 +2,17 @@
 * [Klimov Календарь  android](http://developer.alexanderklimov.ru/android/calendar_add_event.php)
 * [Startandroid PendingIntent – флаги, requestCode. AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
 
+### Date
+В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
+```java
+//получаем текущую дату в милисекундах
+long curTimeMilis = System.currentTimeMillis();
+```
+
+
+### AlarmManager
+
+
 
 
 ### Samples
