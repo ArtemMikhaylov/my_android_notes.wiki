@@ -175,6 +175,12 @@ RESULT_OK == -1
     String name = data.getStringExtra("name");
   }
 ```
+**Сравнивание Intent'ов** 
+```java
+//сравнивает Intent по action, data и пр., игнорируя extra-данные .
+Intent. public boolean filterEquals (Intent other)
+```
+
 
 ### PendingIntent
 
@@ -235,6 +241,11 @@ static PendingIntent getService (Context context, int requestCode, Intent intent
 ```
 Созданный `PendingIntent` обычно передается какому-либо менеджеру (AlarmManager, Notification, etc)
 Который затем в нужный момент выполняет его
+
+Вы всегда можете вручную отменить любой PendingIntent
+```java
+pandingIntent.cancel();
+```
 
 **ФЛАГИ**
 
