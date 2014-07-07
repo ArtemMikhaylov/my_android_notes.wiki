@@ -18,7 +18,12 @@ AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALAR
 ```java
 public void set (int type, long triggerAtMillis, PendingIntent operation)
 public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
-
+```
+```java
+Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
+PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
+ //Устанавливаем запуск в текущий момент, и интервал срабатывания в 5 секунд.
+alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), 1000 * 5, pendingIntent);
 ```
 
 Типы:
