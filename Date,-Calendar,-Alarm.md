@@ -11,6 +11,22 @@ long curTimeMilis = System.currentTimeMillis();
 
 
 ### AlarmManager
+```java
+AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+```
+Два основных метода AlarmManager'а. разовое и повторяющееся событие:
+```java
+public void set (int type, long triggerAtMillis, PendingIntent operation)
+public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
+
+```
+
+Типы:
+* `RTC` - ориентируется на системное время. время запусканадо указывать относительно `System.currentTimeMillis`
+* `RTC_WAKEUP` - то же + при срабатывании будет выводить устройство из спячки
+* `ELAPSED_REALTIME` - ориентируется на время от начала загрузки оси (включения устройства). Время надо указывать относительно `SystemClock.elapsedRealtime()`
+* `ELAPSED_REALTIME_WAKEUP` - то же + при срабатывании будет выводить устройство из спячки
+
 
 
 
