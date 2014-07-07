@@ -29,7 +29,17 @@ public void setRepeating (int type, long triggerAtMillis, long intervalMillis, P
 
 Тут надо не путать спячку с выключенным экраном. Экран может быть выключен, но устройство вовсю будет работать. А когда задач нет устройство уходит в спячку, вырубая процессор для экономии энергии. Если будильники с типом не WAKEUP должны сработать, а устройство в это время спит, то их запуск откладывается до пробуждения. А WAKEUP-будильники разбудят устройство.
 
-
+```java
+    //Метод cancelAlarm() отменяет зарегистрированный ранее будильник с помощью вызова метода cancel(),
+    // которому перезается в качестве параметра pendingIntent.
+    // При совпадении этого параметра с зарегистрированным ранее интентом, произойдет удаление будильника.
+    public void CancelAlarm(Context context) {
+        Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
+        PendingIntent sender = PendingIntent.getBroadcast(context, 0, intent, 0);
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        alarmManager.cancel(sender); //Отменяем будильник, связанный с данным интентом
+    }
+```
 
 
 ### Samples
