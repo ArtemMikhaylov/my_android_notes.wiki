@@ -24,6 +24,7 @@ String str = date.toString(); // 07/08/14 11:20AM
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
 * [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
+
 Посторонние слова, которые не будут распознаны как элементы даты, будут выводиться без изменений.
 
 ```java
