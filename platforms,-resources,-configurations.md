@@ -26,3 +26,8 @@ if (getResources().getConfiguration().orientation
 //получаем значение ресурса
 getResources().getString(R.string.tvBottomText);
 ```
+
+
+[Android XML Drawables](http://megadarja.blogspot.ru/2011/03/android-xml-drawables.html)
+
+[klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
