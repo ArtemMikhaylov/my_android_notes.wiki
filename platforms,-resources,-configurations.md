@@ -10,7 +10,6 @@ if(android.os.Build.VERSION.SDK_INT >= 11)
 ```
 Note: When parsing XML resources, Android ignores XML attributes that aren’t supported by the current device. So you can safely use XML attributes that are only supported by newer versions without worrying about older versions breaking when they encounter that code.
 
-
 Доступ к систем иконкам (начинаются с `ic`)
 
 ```xml
@@ -27,7 +26,8 @@ if (getResources().getConfiguration().orientation
 getResources().getString(R.string.tvBottomText);
 ```
 
+### Drawable Resources
 
-[Android XML Drawables](http://megadarja.blogspot.ru/2011/03/android-xml-drawables.html)
-
-[klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
+* [Android doc Drawable Resources](http://developer.android.com/guide/topics/resources/drawable-resource.html)
+* [Android XML Drawables](http://megadarja.blogspot.ru/2011/03/android-xml-drawables.html)
+* [klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
