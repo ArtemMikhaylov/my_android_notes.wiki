@@ -10,6 +10,7 @@ implements Serializable, Comparable<String>, CharSequence
 ```java
 CharSequence charSequence = "lskdjf";        
 String strFromCharSequence = charSequence.toString();
+CharSequence charSequenceFromString = string;
 ```
 
 ```java
