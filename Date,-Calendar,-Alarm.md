@@ -22,6 +22,11 @@ CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMilli
 String str = date.toString(); // 07/08/14 11:20AM
 ```
 
+http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+
+http://developer.android.com/reference/java/text/SimpleDateFormat.html
+
+
 
 ### AlarmManager
 ```java
