@@ -30,6 +30,12 @@ String str = date.toString(); // 07/08/14 11:20AM
 //из Long в Date
 Date date = new Date(timeInMillis);
 ```
+```java
+//Получить текущий месяц. Отсчет месяцев идет от 0
+int month = c.get(Calendar.MONTH);
+```
+Все константы в классе Calendar
+[Android Calendar doc](http://developer.android.com/reference/java/util/Calendar.html)
 
 ### AlarmManager
 ```java
