@@ -7,6 +7,19 @@
 ```java
 //получаем текущую дату в милисекундах
 long curTimeMilis = System.currentTimeMillis();
+//получить дату (String) из Long
+SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+String dateString = formatter.format(new Date(dateInMillis));
+//Получить текущее время и дату можно так
+Calendar calendar = Calendar.getInstance();
+SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+String formattedDate = simpleDateFormat.format(calendar.getTime());
+//или так
+Date anotherCurDate = new Date();
+String strDate = anotherCurDate.toString();
+//С помощью метода DateFormat.format() можно привести дату в нужный формат.
+        CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
+        String str = date.toString();
 ```
 
 
