@@ -1,3 +1,17 @@
+* http://docs.oracle.com/javase/7/docs/api/java/lang/CharSequence.html
+
+* http://docs.oracle.com/javase/7/docs/api/java/lang/String.html
+
+
+public final class String
+extends Object
+implements Serializable, Comparable<String>, CharSequence
+
+```java
+CharSequence charSequence = "lskdjf";        
+String strFromCharSequence = charSequence.toString();
+```
+
 ```java
 String[] tokens = lineToParse.split("/");  //разбиваем строку по символу, возвращаем массив строк
 ```
