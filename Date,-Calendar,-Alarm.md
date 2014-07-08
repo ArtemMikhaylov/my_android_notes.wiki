@@ -7,27 +7,29 @@
 ```java
 //получаем текущую дату в милисекундах
 long curTimeMilis = System.currentTimeMillis();
-//получить дату (String) из Long
-SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
-String dateString = formatter.format(new Date(dateInMillis));  //= 08/07/2014
-//Получить текущее время и дату можно так
-Calendar calendar = Calendar.getInstance();
-SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-String formattedDate = simpleDateFormat.format(calendar.getTime()); // 2014-07-08 11:20:05
-//или так
+//получаем дату в формате Date
 Date anotherCurDate = new Date();
+//или через объект Calendar дату в формате Date
+Date someDate = Calendar.getInstance().getTime();
+//мы можем привести Date к String, по умолчанию выводится дата такого типа
 String strDate = anotherCurDate.toString();  // Tue Jul 08 11:20:05 GMT+06:00 2014
-//С помощью метода DateFormat.format() можно привести дату в нужный формат.
+//Чтобы получить дату желаемого типа нужно использовать формат
+//используя SimpleDateFormat . format()  передвавая ему Date
+SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+String dateString = formatter.format(date);  //= 08/07/2014
+//или с помощью метода DateFormat.format() . передавая ему Long
 CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
 String str = date.toString(); // 07/08/14 11:20AM
 ```
-
-* [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) примеры 
-
-http://developer.android.com/reference/java/text/SimpleDateFormat.html
-
+Примеры форматов можно посмотреть в документации:
+* [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
+* [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
 Посторонние слова, которые не будут распознаны как элементы даты, будут выводиться без изменений.
 
+```java
+//из Long в Date
+Date date = new Date(timeInMillis);
+```
 
 ### AlarmManager
 ```java
