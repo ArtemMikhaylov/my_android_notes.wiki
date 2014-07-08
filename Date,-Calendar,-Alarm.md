@@ -9,17 +9,17 @@
 long curTimeMilis = System.currentTimeMillis();
 //получить дату (String) из Long
 SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
-String dateString = formatter.format(new Date(dateInMillis));
+String dateString = formatter.format(new Date(dateInMillis));  //= 08/07/2014
 //Получить текущее время и дату можно так
 Calendar calendar = Calendar.getInstance();
 SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-String formattedDate = simpleDateFormat.format(calendar.getTime());
+String formattedDate = simpleDateFormat.format(calendar.getTime()); // 2014-07-08 11:20:05
 //или так
 Date anotherCurDate = new Date();
-String strDate = anotherCurDate.toString();
+String strDate = anotherCurDate.toString();  // Tue Jul 08 11:20:05 GMT+06:00 2014
 //С помощью метода DateFormat.format() можно привести дату в нужный формат.
-        CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
-        String str = date.toString();
+CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
+String str = date.toString(); // 07/08/14 11:20AM
 ```
 
 
