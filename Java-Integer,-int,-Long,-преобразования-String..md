@@ -11,6 +11,8 @@ String dString = Double.toString(45.81);
 String doubleString = "" + 5.34;
 ```
 
+p.324
+
 ### Integer and int
 
 * [Habrahabr Integer and int](http://habrahabr.ru/post/104231/)
