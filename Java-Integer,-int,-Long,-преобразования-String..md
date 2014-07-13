@@ -1,6 +1,15 @@
 ### Преобразования
 
+```java
+//преобразование из String  
+int x = Integer.parseInt("3");
+double d = Double.parseDouble("420.24");
+boolean b = Boolean.parseBoolean("true");
 
+String dString = Double.toString(45.81);
+//любое значение, добавленное к строке, тоже превращается в строку
+String doubleString = "" + 5.34;
+```
 
 ### Integer and int
 
