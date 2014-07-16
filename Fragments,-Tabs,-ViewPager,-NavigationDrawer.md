@@ -190,8 +190,6 @@ public class MyActivity extends ActionBarActivity implements OnArticleSelectedLi
 
 
 
-
-
 If you add multiple changes to the transaction (such as another add() or remove()) and call addToBackStack(), then all changes applied before you call commit() are added to the back stack as a single transaction and the Back button will reverse them all together.
 
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
@@ -205,6 +203,15 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 Фрагменты, так же как и Activity могут сохранять данные при своем пересоздании, например при смене экрана. Для записи используется метод `onSaveInstanceState`. А прочесть данные можно из `Bundle` в методах `onCreate`, `onCreateView` или `onActivityCreated`.
 
 А чтобы при пересоздании сохранить сам объект класса `Fragment`, используйте метод `setRetainInstance`. Если передать в него true, то при пересоздании фрагмента не будут вызваны методы onDestroy и onCreate, и не будет создан новый экземпляр класса Fragment.
+
+### Fragment in Fragment in Fragment ...
+
+**Проблема** если фрагменты во фрагментах, то обращение идет к предыдущему фрагменту, вмемсто текущего.
+
+Чтобы такого не было, нужно во фрагментах для управления вложенными фрагментами вызывать не `getFragmentManager()`  а  `getChildFragmentManager()`
+
+Однако тогда появляется другая проблема, не возможно сохранить состояние дочерних фрагментов с помощью
+метода `onRetainInstanceState()`, похоже остается только восстанавливать состояние через Bundle
 
 
 
