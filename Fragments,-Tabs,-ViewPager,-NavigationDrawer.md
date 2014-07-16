@@ -252,7 +252,17 @@ application crashes.
 
 [AndroidDevelopers Creating Swipe Views with Tabs](http://developer.android.com/training/implementing-navigation/lateral.html)
 
-**NOTE onResume() , setUserVisibleHint(boolean isVisibleToUser)**  
+**NOTE onResume() , setUserVisibleHint(boolean isVisibleToUser)** 
+
+`onResume` срабатывает сразу и у текущего фрагмента, и у обоих соседних. Хотя к активити added только текущий.
+есть метод в фрагменте 
+```java
+//судя по всему срабатывает при каждой смене позиции фрагмента в пэйджере
+@Override
+    public void setUserVisibleHint(boolean isVisibleToUser) {
+        super.setUserVisibleHint(isVisibleToUser);
+//isVisibleToUser true if this fragment's UI is currently visible to the user (default), false if it is not.
+```
 
 ### NavigationDrawer
 
