@@ -185,11 +185,7 @@ public static class FragmentA extends ListFragment {
 public class MyActivity extends ActionBarActivity implements OnArticleSelectedListener {
 
 ```
-
-### Adding items to the Action Bar
-
-
-
+### не очень важные пояснения
 If you add multiple changes to the transaction (such as another add() or remove()) and call addToBackStack(), then all changes applied before you call commit() are added to the back stack as a single transaction and the Back button will reverse them all together.
 
 However, you can also use a fragment to provide a background behavior for the activity without presenting additional UI.
@@ -203,6 +199,8 @@ Supplying a string tag for the fragment isn't strictly for non-UI fragments—yo
 Фрагменты, так же как и Activity могут сохранять данные при своем пересоздании, например при смене экрана. Для записи используется метод `onSaveInstanceState`. А прочесть данные можно из `Bundle` в методах `onCreate`, `onCreateView` или `onActivityCreated`.
 
 А чтобы при пересоздании сохранить сам объект класса `Fragment`, используйте метод `setRetainInstance`. Если передать в него true, то при пересоздании фрагмента не будут вызваны методы onDestroy и onCreate, и не будет создан новый экземпляр класса Fragment.  (`setReainInstance` не используется с Loader'ами, и не работает при использовании getChildFragmentManager'a)
+
+### Adding items to the Action Bar
 
 ### Fragment in Fragment in Fragment ...
 
@@ -253,6 +251,8 @@ application crashes.
 ### Tabs, ViewPager
 
 [AndroidDevelopers Creating Swipe Views with Tabs](http://developer.android.com/training/implementing-navigation/lateral.html)
+
+**NOTE onResume() , setUserVisibleHint(boolean isVisibleToUser)**  
 
 ### NavigationDrawer
 
