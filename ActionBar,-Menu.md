@@ -1,13 +1,9 @@
-### ActionBar  
 
 ```java
 // remove title
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
+requestWindowFeature(Window.FEATURE_NO_TITLE);
 ```
-
-
 --->При использовании support library v7 use:
-
 ```java
 import android.support.v7.app.ActionBarActivity;
 ```
@@ -17,6 +13,9 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 ```
 <-----
 ` Theme.Holo.NoActionBar` - without actionbar
+
+### Menu
+
 
 
 xml ресурс с menu для actionbar
