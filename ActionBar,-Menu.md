@@ -1,4 +1,4 @@
-### ActionBar  Android
+### ActionBar  
 
 ```java
 // remove title
