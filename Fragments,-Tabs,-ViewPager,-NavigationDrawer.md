@@ -270,7 +270,8 @@ application crashes.
 ХЗ, чисто эксперементально использую тот, с которым не вылетает, то один то другой
 
 
-**issue** вылетает с таким логом при повороте экрана в TimePlanner, если использовать  `FragmentStatePagerAdapter`.  Там ViewPager в nested фрагменте. который соответственно не setRetainInstance
+**issue** вылетает с таким логом при повороте экрана в TimePlanner, если использовать  `FragmentStatePagerAdapter`.  Там `ViewPager` в nested фрагменте. который соответственно не `setRetainInstance`, 
+родительский  `fragment` `setRetainInstance(true)`
 
 ```xml
 Process: com.divergent.timeplanner, PID: 358
