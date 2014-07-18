@@ -1,4 +1,3 @@
-
 ```java
 // remove title
 requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -16,9 +15,11 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 
 ### Menu
 
+```java
 
+```
 
-xml ресурс с menu для actionbar
+xml ресурс с menu
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
