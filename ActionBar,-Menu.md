@@ -21,6 +21,17 @@ public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.accept_menu, menu);
         return super.onCreateOptionsMenu(menu);
 }
+
+@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    switch (item.getItemId()) {
+        case R.id.itemAccept:
+            commitChangesAndGoBack();
+            return true;
+        default:
+            return super.onOptionsItemSelected(item);
+    }
+}
 ```
 
 xml ресурс с menu
