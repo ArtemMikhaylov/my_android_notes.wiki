@@ -16,7 +16,11 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 ### Menu
 
 ```java
-
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.accept_menu, menu);
+        return super.onCreateOptionsMenu(menu);
+}
 ```
 
 xml ресурс с menu
