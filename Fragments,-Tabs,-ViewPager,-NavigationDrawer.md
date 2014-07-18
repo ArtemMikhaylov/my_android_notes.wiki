@@ -272,7 +272,11 @@ application crashes.
 
 [You need use support v4 anyways, if you want use Navigation Drawer or ViewPager](http://stackoverflow.com/questions/20240581/android-what-is-equivalent-class-of-drawerlayout-when-not-using-support-library)
 
-Note: ProjectX solution about navigation drawer, menu items, and adapter.
+```java
+boolean isDrawerOpen = drawerLayout.isDrawerOpen(GravityCompat.START);
+```
+
+Note: ProjectX and TimePlanner solution about navigation drawer, menu items, and adapter.
 
 ### Drawer stutter of closing animation 
 
