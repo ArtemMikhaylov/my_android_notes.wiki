@@ -264,8 +264,9 @@ application crashes.
 //isVisibleToUser true if this fragment's UI is currently visible to the user (default), false if it is not.
 ```
 
-**FragmentPagerAdapter  vs FragmentStatePagerAdapter**
-ЕСЛИ ВЫЛЕТАЕТ !!! НУЖНО ПОПРОБОВАТЬ ПОМЕНЯТЬ ОДИН НА ДРУГОЙ
+### FragmentPagerAdapter  vs FragmentStatePagerAdapter
+
+**ЕСЛИ ВЫЛЕТАЕТ !!! НУЖНО ПОПРОБОВАТЬ ПОМЕНЯТЬ ОДИН НА ДРУГОЙ**
 ХЗ, чисто эксперементально использую тот, с которым не вылетает, то один то другой
 
 ### NavigationDrawer
