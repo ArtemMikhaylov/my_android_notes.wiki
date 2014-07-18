@@ -269,6 +269,56 @@ application crashes.
 **ЕСЛИ ВЫЛЕТАЕТ !!! НУЖНО ПОПРОБОВАТЬ ПОМЕНЯТЬ ОДИН НА ДРУГОЙ**
 ХЗ, чисто эксперементально использую тот, с которым не вылетает, то один то другой
 
+
+**issue** вылетает с таким логом при повороте экрана в TimePlanner, если использовать  `FragmentStatePagerAdapter`.  Там ViewPager в nested фрагменте. который соответственно не setRetainInstance
+
+```xml
+Process: com.divergent.timeplanner, PID: 358
+    java.lang.RuntimeException: Unable to start activity ComponentInfo{com.divergent.timeplanner/com.divergent.timeplanner.activities.MainActivity}: java.lang.NullPointerException
+            at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2305)
+            at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2363)
+            at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:3924)
+            at android.app.ActivityThread.access$1000(ActivityThread.java:161)
+            at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1271)
+            at android.os.Handler.dispatchMessage(Handler.java:102)
+            at android.os.Looper.loop(Looper.java:157)
+            at android.app.ActivityThread.main(ActivityThread.java:5356)
+            at java.lang.reflect.Method.invokeNative(Native Method)
+            at java.lang.reflect.Method.invoke(Method.java:515)
+            at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:1265)
+            at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1081)
+            at dalvik.system.NativeStart.main(Native Method)
+     Caused by: java.lang.NullPointerException
+            at android.support.v4.app.FragmentManagerImpl.getFragment(FragmentManager.java:579)
+            at android.support.v4.app.FragmentStatePagerAdapter.restoreState(FragmentStatePagerAdapter.java:211)
+            at android.support.v4.view.ViewPager.onRestoreInstanceState(ViewPager.java:1286)
+            at android.view.View.dispatchRestoreInstanceState(View.java:13632)
+            at android.view.ViewGroup.dispatchRestoreInstanceState(ViewGroup.java:2832)
+            at android.view.ViewGroup.dispatchRestoreInstanceState(ViewGroup.java:2838)
+            at android.view.View.restoreHierarchyState(View.java:13610)
+            at android.support.v4.app.Fragment.restoreViewState(Fragment.java:449)
+            at android.support.v4.app.FragmentManagerImpl.moveToState(FragmentManager.java:964)
+            at android.support.v4.app.FragmentManagerImpl.moveToState(FragmentManager.java:1121)
+            at android.support.v4.app.FragmentManagerImpl.moveToState(FragmentManager.java:1103)
+            at android.support.v4.app.FragmentManagerImpl.dispatchActivityCreated(FragmentManager.java:1901)
+            at android.support.v4.app.FragmentActivity.onStart(FragmentActivity.java:567)
+            at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1189)
+            at android.app.Activity.performStart(Activity.java:5436)
+            at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2278)
+            at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2363)
+            at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:3924)
+            at android.app.ActivityThread.access$1000(ActivityThread.java:161)
+            at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1271)
+            at android.os.Handler.dispatchMessage(Handler.java:102)
+            at android.os.Looper.loop(Looper.java:157)
+            at android.app.ActivityThread.main(ActivityThread.java:5356)
+            at java.lang.reflect.Method.invokeNative(Native Method)
+            at java.lang.reflect.Method.invoke(Method.java:515)
+            at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:1265)
+            at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1081)
+            at dalvik.system.NativeStart.main(Native Method)
+```
+
 ### NavigationDrawer
 
 [Creating a navigation drawer  android developers](https://developer.android.com/training/implementing-navigation/nav-drawer.html)
