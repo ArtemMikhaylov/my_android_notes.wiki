@@ -1,6 +1,7 @@
 ### Dialogs
 
-[android dev Dialogs](http://developer.android.com/guide/topics/ui/dialogs.html)
+* [android dev Dialogs](http://developer.android.com/guide/topics/ui/dialogs.html)
+* [Климов DialogFragment](http://developer.alexanderklimov.ru/android/dialogfragment.php)
 
 
 
