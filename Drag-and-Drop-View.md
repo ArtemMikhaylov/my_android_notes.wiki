@@ -1,0 +1,1 @@
+http://blahti.wordpress.com/2011/01/17/moving-views-part-2/
