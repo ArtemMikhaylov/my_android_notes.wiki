@@ -1000,3 +1000,78 @@ private void initLoaders() {
         }
     }
 ```
+**Пример одного из лоадеров **
+```java
+public class AddSpeechLoader extends BaseLoader<Boolean> {
+    public static final String ADD_PLAN = "add_plan";
+    private Speech speech;
+    private Boolean undeliveredResult;
+    private User user;
+
+    public AddSpeechLoader(Context context, Speech speech, User user) {
+        super(context);
+        this.speech = speech;
+        this.user = user;
+    }
+
+    @Override
+    protected void onStartLoading() {
+        super.onStartLoading();
+        if (undeliveredResult != null) {
+            deliverResult(undeliveredResult);
+            undeliveredResult = null;
+        }
+    }
+
+    @Override
+    public void forceLoad() {
+        super.forceLoad();
+        if(UnfoHelper.isNetworkConnected(getContext())) {
+            requestAddSpeechToSchedule();
+        } else {
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            sendResult(false);
+        }
+    }
+
+    private void requestAddSpeechToSchedule() {
+        RequestParams params = new RequestParams();
+        params.put("action", ADD_PLAN);
+        if(user != null)
+        params.put("session_id", user.getSession());
+        params.put("id_event", String.valueOf(speech.id));
+
+        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
+
+            @Override
+            public void onSuccess(String s) {
+                Log.d(LOG_TAG, s);
+                if(isSuccess(s)) {
+                    speech.my_event = 1;
+                    Speech.updateSpeech(speech);
+                    sendResult(true);
+                } else {
+                    errorCode = ERR_FROM_SERVER;
+                    sendResult(false);
+                }
+            }
+
+            @Override
+            public void onFailure(Throwable throwable, String s) {
+                if(s != null) Log.e(LOG_TAG, "requestAddSpeechToSchedule onFailuer: " + s);
+                errorCode = ERR_REQUEST_FAILURE;
+                sendResult(false);
+            }
+        });
+    }
+
+    private void sendResult(Boolean res) {
+        if(isStarted()) {
+            deliverResult(res);
+        } else {
+            undeliveredResult = res;
+        }
+    }
+
+}
+```
