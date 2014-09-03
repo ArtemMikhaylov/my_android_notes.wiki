@@ -490,11 +490,9 @@ Loader можно и в MainActivity создавать, но при этом е
 http://stackoverflow.com/questions/11293441/android-loadercallbacks-onloadfinished-called-twice
 http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 
-Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз.
+Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз(в `onCreate` , `onAvtivityCreated`  - 2 раза). Но тогда срабатывает дважды при создании фрагмента с нуля
 
-B `onCreate` , `onAvtivityCreated`  - 2 раза
-
-Решение приведено ниже в примере UNFO
+Данный баг можно игнорировать, т.к. в большинстве случаев это приводит только к повторному установлению данных для адаптара. Или же можно решить данную проблему с помощью костылей(флагов)(приведено ниже в примере UNFO)
 
 ### AsynkTaskLoader
 
@@ -617,14 +615,6 @@ public void observerClick(View v) {
 
 ### Solution Loaders UNFO  
 
-Сначала вызов `initLoader`() был в `onActivityCreated`(), но хз почему был баг: 
-`onLoadFinished`() отрабатывал 2 раза при поворотах экрана.
-
-Решилось переносом `initLoader`() в onResume и добавлением флагов различных
-
-Хотя можно было бы оставить этот баг, и не далать костылей. Какого-то влияния на работу приложения я не 
-заметил. Просто 2 раза обновляются данные в адаптере вместо одного.
-
 ```java
 public class BaseFragment extends Fragment {
 .......
@@ -652,6 +642,238 @@ public class BaseFragment extends Fragment {
 
 }
 ```
+
+**Простой пример (один лоадер по загрузке данных(всегда только с сервера))**
+
+```java
+public class EventsFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener, LoaderManager.LoaderCallbacks<ArrayList<Event>> {
+    private ListView eventsList;
+    private EventsAdapter adapter;
+    private ArrayList<Event> events;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_events, null);
+    }
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        init();
+        setListeners();
+        getLoaderManager().initLoader(GET_EVENTS_LOADER, null, this);
+    }
+
+    private void init() {
+        mActionBar.setTitle(R.string.list_of_events);
+        swipeLayout = (SwipeRefreshLayout) getView().findViewById(R.id.swipe_container);
+        setPullToRefresh(this);
+        eventsList = (ListView) getView().findViewById(R.id.eventsList);
+        adapter = new EventsAdapter(mActivity, events);
+        eventsList.setAdapter(adapter);
+    }
+
+    private void setListeners() {
+        eventsList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent intent = new Intent(mActivity, DetailEvent.class);
+                intent.putExtra(KEY_EVENT, events.get(position));
+                startActivity(intent);
+            }
+        });
+    }
+
+    @Override
+    public void onRefresh() {
+        getLoaderManager().restartLoader(GET_EVENTS_LOADER, null, this);
+    }
+
+    @Override
+    public Loader<ArrayList<Event>> onCreateLoader(int id, Bundle args) {
+        return new GetEventsLoader(mActivity);
+    }
+
+    @Override
+    public void onLoadFinished(Loader<ArrayList<Event>> loader, ArrayList<Event> events) {
+        this.events = events;
+        showEvents();
+        if(swipeLayout != null) swipeLayout.setRefreshing(false);
+        handleErrorOfLoading((BaseLoader) loader);
+    }
+
+    @Override
+    public void onLoaderReset(Loader<ArrayList<Event>> loader) {
+    }
+
+    private void showEvents() {
+        if(adapter == null) {
+            adapter = new EventsAdapter(mActivity, events);
+            eventsList.setAdapter(adapter);
+        } else {
+            adapter.setData(events);
+            adapter.notifyDataSetChanged();
+        }
+    }
+}
+```
+```java
+```java
+public class BaseLoader<T> extends Loader<T> {
+    protected int errorCode;
+    protected String errorMessageFromServer;
+
+    public BaseLoader(Context context) {
+        super(context);
+    }
+
+    public int getErrorCode() {
+        int tmpErrorCode = errorCode;
+        errorCode = 0;
+        return  tmpErrorCode;
+    }
+
+    public void setErrorMessageFromServer(String errorMessageFromServer) {
+        this.errorMessageFromServer = errorMessageFromServer;
+    }
+
+    public String getErrorMessageFromServer() {
+        String result = errorMessageFromServer;
+        errorMessageFromServer = null;
+        return result;
+    }
+
+    protected boolean isSuccess(String response) {
+        boolean res = false;
+        try {
+            JSONObject jsonObject = new JSONObject(response);
+            try {
+                JSONObject main = jsonObject.getJSONObject("response");
+                Integer result = main.getInt("result");
+                if (result == 1) {
+                    res = true;
+                } else
+                    errorMessageFromServer = main.getString("description");
+            } catch (Exception ex) {
+                try {
+                    JSONObject err = jsonObject.getJSONObject("error");
+                    errorMessageFromServer = err.getString("description");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return res;
+    }
+}
+```
+```
+
+**Простой пример лоадера для вышеприведенного фрагмента**
+```java
+public class GetEventsLoader extends BaseLoader<ArrayList<Event>> {
+    public static String GET_EVENTS = "get_events";
+    private boolean isFirstStart;
+    private ArrayList<Event> undeliveredResult;
+
+    public GetEventsLoader(Context context) {
+        super(context);
+        isFirstStart = true;
+    }
+
+    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера(в т.ч. restartLoading()) если фрагмент уже стартован)  */
+    @Override
+    protected void onStartLoading() {
+        super.onStartLoading();
+        Log.d(LOG_TAG + LOG_LOADER, "GetEventsLoader onStartLoading. isFirstStart = " + isFirstStart);
+        if(isFirstStart) {
+            isFirstStart = false;
+            forceLoad();
+        } else if(undeliveredResult != null) {
+            deliverResult(undeliveredResult);
+            undeliveredResult = null;
+        }
+    }
+
+    @Override
+    public void forceLoad() {
+        super.forceLoad();
+        getEvents();
+    }
+
+    private void getEvents() {
+        if(UnfoHelper.isNetworkConnected(getContext())) {
+            requestForEvents();
+        } else {
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            deliverResult(new ArrayList<Event>());
+        }
+    }
+
+    private void requestForEvents() {
+        RequestParams params = new RequestParams();
+        params.put("action", GET_EVENTS);
+        params.put("lang", getLangParam());
+
+        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
+
+            @Override
+            public void onSuccess(String s) {
+                Log.d(LOG_TAG, s);
+                if(isSuccess(s)) {
+                    parseEvents(s);
+                } else {
+                    errorCode = ERR_FROM_SERVER;
+                    sendResult(new ArrayList<Event>());
+                }
+            }
+
+            @Override
+            public void onFailure(Throwable throwable, String s) {
+                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForEvents onFailuer: " + s);
+                errorCode = ERR_REQUEST_FAILURE;
+                sendResult(new ArrayList<Event>());
+            }
+        });
+    }
+
+
+    private void parseEvents(final String string) {
+        new AsyncTask<String, Void, ArrayList<Event>>() {
+
+            @Override
+            protected ArrayList<Event> doInBackground(String... strings) {
+                ArrayList<Event> events = new ArrayList<Event>();
+                try {
+                    events = Event.getEventsFromJson(strings[0]);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return events;
+            }
+
+            @Override
+            protected void onPostExecute(ArrayList<Event> result) {
+                sendResult(result);
+            }
+
+        }.execute(string);
+    }
+
+    private void sendResult(ArrayList<Event> res) {
+        if(isStarted()) {          //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
+            deliverResult(res);
+        } else {
+            undeliveredResult = res;
+        }
+    }
+
+}
+```
+
+**Пример решения проблемы с повторным onLoadFinished колбэком**
 ```java
 public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener, LoaderManager.LoaderCallbacks<ArrayList<Reporter>> {
     private ListView reportersList;
@@ -908,57 +1130,7 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
     }
 }
 ```
-```java
-public class BaseLoader<T> extends Loader<T> {
-    protected int errorCode;
-    protected String errorMessageFromServer;
-
-    public BaseLoader(Context context) {
-        super(context);
-    }
-
-    public int getErrorCode() {
-        int tmpErrorCode = errorCode;
-        errorCode = 0;
-        return  tmpErrorCode;
-    }
-
-    public void setErrorMessageFromServer(String errorMessageFromServer) {
-        this.errorMessageFromServer = errorMessageFromServer;
-    }
-
-    public String getErrorMessageFromServer() {
-        String result = errorMessageFromServer;
-        errorMessageFromServer = null;
-        return result;
-    }
-
-    protected boolean isSuccess(String response) {
-        boolean res = false;
-        try {
-            JSONObject jsonObject = new JSONObject(response);
-            try {
-                JSONObject main = jsonObject.getJSONObject("response");
-                Integer result = main.getInt("result");
-                if (result == 1) {
-                    res = true;
-                } else
-                    errorMessageFromServer = main.getString("description");
-            } catch (Exception ex) {
-                try {
-                    JSONObject err = jsonObject.getJSONObject("error");
-                    errorMessageFromServer = err.getString("description");
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-        return res;
-    }
-}
-```
+**Лоадер с параметром БД или Сервер**
 ```java
 public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
     public static String GET_REPORTERS = "get_reporters";
