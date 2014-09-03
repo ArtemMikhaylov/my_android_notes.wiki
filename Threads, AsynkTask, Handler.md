@@ -1132,123 +1132,112 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
 ```
 **Лоадер с параметром БД или Сервер**
 ```java
-public class GetReportersLoader extends BaseLoader<ArrayList<Reporter>> {
-    public static String GET_REPORTERS = "get_reporters";
-    private Context context;
+public class GetSpeakersLoader extends BaseLoader<ArrayList<Speaker>> {
+    public static String GET_SPEAKERS = "get_reporters";
     private boolean isLoadingFromServer;
     private boolean isFirstStart;
-    private ArrayList<Reporter> data;
+    private ArrayList<Speaker> undeliveredResult;
 
-    public GetReportersLoader(Context context, boolean isLoadingFromServer) {
+    public GetSpeakersLoader(Context context, boolean isLoadingFromServer) {
         super(context);
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader CONSTRUCTOR");
-        this.context = context;
         this.isLoadingFromServer = isLoadingFromServer;
         isFirstStart = true;
     }
 
-    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера (restartLoader)
-     * проверяем data на случай, если выгрузка еще не закончилась, а фрагмент ушел в бэкграунд, чтобы
-     * при onStart Fragment ему был отправлен результат. (при поворотах отправляется автоматически) */
+    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), и при создании лоадера  */
     @Override
     protected void onStartLoading() {
         super.onStartLoading();
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader onStartLoading. isFirstStart = " + isFirstStart);
+        Log.d(LOG_TAG + LOG_LOADER, "GetSpeakersLoader onStartLoading. isFirstStart = " + isFirstStart);
         if(isFirstStart) {
             isFirstStart = false;
             forceLoad();
-        } else if(data != null) {
-            deliverResult(data);
-            data = null;
+        } else if(undeliveredResult != null) {
+            deliverResult(undeliveredResult);
+            undeliveredResult = null;
         }
     }
 
     @Override
     public void forceLoad() {
         super.forceLoad();
-        Log.d(LOG_TAG + LOG_LOADER, "GetReportersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
+        Log.d(LOG_TAG + LOG_LOADER, "GetSpeakersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
         if(isLoadingFromServer) {
-            getReportersFromServer();
+            getSpeakersFromServer();
         } else {
-            getReportersFromDB();
+            getSpeakersFromDB();
         }
     }
 
-    private void getReportersFromDB() {
-        ArrayList<Reporter> reporters = DataSource.getAllReporters();
+    private void getSpeakersFromDB() {
+        ArrayList<Speaker> reporters = DataSource.getAllSpeakers();
         if(reporters.size() < 1) {
-            getReportersFromServer();
+            getSpeakersFromServer();
         } else {
             deliverResult(reporters);
         }
     }
 
-    private void getReportersFromServer() {
-        if(UnfoHelper.isNetworkConnected(context)) {
-            requestForReporters();
+    private void getSpeakersFromServer() {
+        if(UnfoHelper.isNetworkConnected(getContext())) {
+            requestForSpeakers();
         } else {
             errorCode = ERR_INTERNET_IS_NEEDED;
-            deliverResult(DataSource.getAllReporters());
+            deliverResult(DataSource.getAllSpeakers());
         }
     }
 
-    private void requestForReporters() {
+    private void requestForSpeakers() {
         RequestParams params = new RequestParams();
-        params.put("action", GET_REPORTERS);
-        //  params.put("action_id", UnfoHelper.tmp_user.id_action.toString());
-        //  params.put("session_id", UnfoHelper.tmp_user.session);
-        if(UnfoHelper.isRusLocation(context))
-            params.put("lang", "ru");
-        else
-            params.put("lang", "en");
+        params.put("action", GET_SPEAKERS);
+        params.put("lang", getLangParam());
 
         UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
 
             @Override
             public void onSuccess(String s) {
                 Log.d(LOG_TAG, s);
-                parseReporters(s);
+                parseSpeakers(s);
             }
 
             @Override
             public void onFailure(Throwable throwable, String s) {
-                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForReporters onFailuer: " + s);
+                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForSpeakers onFailuer: " + s);
                 errorCode = ERR_REQUEST_FAILURE;
-                if(isStarted()) {
-                    deliverResult(DataSource.getAllReporters());
-                } else {
-                    data = DataSource.getAllReporters();
-                }
-
+                sendResult(DataSource.getAllSpeakers());
             }
         });
     }
 
 
-    private void parseReporters(final String string) {
-        new AsyncTask<String, Void, ArrayList<Reporter>>() {
+    private void parseSpeakers(final String string) {
+        new AsyncTask<String, Void, ArrayList<Speaker>>() {
 
             @Override
-            protected ArrayList<Reporter> doInBackground(String... strings) {
-                ArrayList<Reporter> reporters = null;
+            protected ArrayList<Speaker> doInBackground(String... strings) {
+                ArrayList<Speaker> speakers = new ArrayList<Speaker>();
                 try {
-                    reporters = Reporter.createReportersFromJson(strings[0]);
+                    speakers = Speaker.createReportersFromJson(strings[0]);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                return reporters;
+                return speakers;
             }
 
             @Override
-            protected void onPostExecute(ArrayList<Reporter> result) {
-                if(isStarted()) {
-                    deliverResult(result);
-                } else {
-                    data = result;
-                }
+            protected void onPostExecute(ArrayList<Speaker> result) {
+                sendResult(result);
             }
 
         }.execute(string);
+    }
+
+    private void sendResult(ArrayList<Speaker> res) {
+        if(isStarted()) {          //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
+            deliverResult(res);
+        } else {
+            undeliveredResult = res;
+        }
     }
 
 }
