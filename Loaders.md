@@ -921,3 +921,82 @@ public class GetSpeakersLoader extends BaseLoader<ArrayList<Speaker>> {
 
 }
 ```
+**Много разовых запросов (не загрузка данных, а выполнение запросов) **
+```java
+private void initLoaders() {
+        LoaderManager loaderManager = getSupportLoaderManager();
+        loaderManager.initLoader(ADD_SPEECH_LOADER, null, this);
+        loaderManager.initLoader(DEL_SPEECH_LOADER, null, this);
+        loaderManager.initLoader(MARK_SPEECH_LOADER, null, this);
+    }
+
+ @Override
+    public Loader<Boolean> onCreateLoader(int id, Bundle args) {
+        Loader<Boolean> loader = null;
+        switch (id) {
+            case ADD_SPEECH_LOADER:
+                loader = new AddSpeechLoader(context, speech,DataSource.getCurrentUser());
+                break;
+            case DEL_SPEECH_LOADER:
+                loader = new DelSpeechLoader(context, speech);
+                break;
+            case MARK_SPEECH_LOADER:
+                if (args != null)
+                    loader = new MarkSpeechLoader(context, speech, args.getInt(KEY_RATING), args.getString(KEY_COMMENT));
+                else
+                    loader = new MarkSpeechLoader(context, speech);
+                break;
+        }
+        return loader;
+    }
+
+    @Override
+    public void onLoadFinished(Loader<Boolean> loader, Boolean result) {
+        if (result) {
+            switch (loader.getId()) {
+                case ADD_SPEECH_LOADER:
+                    speech.my_event = 1;
+                    isSpeechInMySchedule = true;
+                    setVisibilitiesDependsOnEventInScheduleOrNot();
+                    break;
+                case DEL_SPEECH_LOADER:
+                    speech.my_event = 0;
+                    isSpeechInMySchedule = false;
+                    setVisibilitiesDependsOnEventInScheduleOrNot();
+                    break;
+                case MARK_SPEECH_LOADER:
+                    btnRate.setBackgroundResource(R.drawable.orange_button);
+                    speech.my_rating = ((MarkSpeechLoader) loader).getMark();
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            handleErrorOfLoading((BaseLoader) loader);
+        }
+        getLoaderManager().destroyLoader(loader.getId());  //не нужно получать результат разовых действий при каждом повороте экрана
+        if (progressDialog != null && progressDialog.isShowing()) progressDialog.dismiss();
+    }
+
+    @Override
+    public void onLoaderReset(Loader<Boolean> loader) {
+    }
+
+    private void executeLoader(int loaderId, Bundle args) {
+        progressDialog = ProgressDialog.show(context, getResources().getString(R.string.request_to_the_server), getResources().getString(R.string.please_wait), true, true);
+        switch (loaderId) {
+            case ADD_SPEECH_LOADER:
+                getSupportLoaderManager().restartLoader(ADD_SPEECH_LOADER, null, this).forceLoad();
+                break;
+            case DEL_SPEECH_LOADER:
+                getSupportLoaderManager().restartLoader(DEL_SPEECH_LOADER, null, this).forceLoad();
+                break;
+            case MARK_SPEECH_LOADER:
+                getSupportLoaderManager().restartLoader(MARK_SPEECH_LOADER, args, this).forceLoad();
+                break;
+            default:
+                progressDialog.dismiss();
+                break;
+        }
+    }
+```
