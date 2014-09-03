@@ -907,6 +907,7 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
 ```java
 public class BaseLoader<T> extends Loader<T> {
     protected int errorCode;
+    protected String errorMessageFromServer;
 
     public BaseLoader(Context context) {
         super(context);
@@ -916,6 +917,41 @@ public class BaseLoader<T> extends Loader<T> {
         int tmpErrorCode = errorCode;
         errorCode = 0;
         return  tmpErrorCode;
+    }
+
+    public void setErrorMessageFromServer(String errorMessageFromServer) {
+        this.errorMessageFromServer = errorMessageFromServer;
+    }
+
+    public String getErrorMessageFromServer() {
+        String result = errorMessageFromServer;
+        errorMessageFromServer = null;
+        return result;
+    }
+
+    protected boolean isSuccess(String response) {
+        boolean res = false;
+        try {
+            JSONObject jsonObject = new JSONObject(response);
+            try {
+                JSONObject main = jsonObject.getJSONObject("response");
+                Integer result = main.getInt("result");
+                if (result == 1) {
+                    res = true;
+                } else
+                    errorMessageFromServer = main.getString("description");
+            } catch (Exception ex) {
+                try {
+                    JSONObject err = jsonObject.getJSONObject("error");
+                    errorMessageFromServer = err.getString("description");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return res;
     }
 }
 ```
