@@ -321,6 +321,10 @@ public class samplLoader extends Loader<String> {
     protected void onReset() {
         super.onReset();
     }
+
+    ...
+    if(isStarted()) //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
+
 }
 ```
 
