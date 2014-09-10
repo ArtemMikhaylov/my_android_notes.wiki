@@ -74,3 +74,5 @@ invalidate (int l, int t, int r, int b)  //перерисовывает толь
 ### Links
 
 * [stackoverflow drawing-in-a-fragment-in-android](http://stackoverflow.com/questions/23280685/drawing-in-a-fragment-in-android)
+
+[http://developer.alexanderklimov.ru/android/views/surfaceview.php](http://developer.alexanderklimov.ru/android/views/surfaceview.php)
