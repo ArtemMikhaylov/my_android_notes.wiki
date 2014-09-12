@@ -1,6 +1,7 @@
 * [Klimov работаем с датами и временем ](http://developer.alexanderklimov.ru/android/times.php)
 * [Klimov Календарь  android](http://developer.alexanderklimov.ru/android/calendar_add_event.php)
 * [Startandroid PendingIntent – флаги, requestCode. AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
+[http://developer.android.com/guide/topics/providers/calendar-provider.html](http://developer.android.com/guide/topics/providers/calendar-provider.html)
 
 ### Date
 В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
