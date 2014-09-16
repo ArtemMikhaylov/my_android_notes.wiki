@@ -7,3 +7,5 @@
 * [https://ru.wikipedia.org/wiki/OpenID](https://ru.wikipedia.org/wiki/OpenID)
 
 * [http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app)
+
+https://github.com/antonkrasov/AndroidSocialNetworks
