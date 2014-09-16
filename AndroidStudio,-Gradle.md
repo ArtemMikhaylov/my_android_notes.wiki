@@ -81,5 +81,8 @@ dependencies {
 }
 ```
 
-[where find jdk 7  on Mac (Android L required jdk 7)](http://stackoverflow.com/questions/6267392/how-do-i-use-jdk-7-on-mac-osx)
+### Problems
+
+1. [where find jdk 7  on Mac (Android L required jdk 7)](http://stackoverflow.com/questions/6267392/how-do-i-use-jdk-7-on-mac-osx)
 Look in /Library/Java/JavaVirtualMachines (not /System) (Not System Library!!!)
+
