@@ -26,6 +26,42 @@ if (getResources().getConfiguration().orientation
 getResources().getString(R.string.tvBottomText);
 ```
 
+### Manifest
+
+**getting MetaData from manifest**
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.example.readmetadata"
+  android:versionCode="1"
+  android:versionName="1.0">
+    <application android:icon="@drawable/icon" android:label="@string/app_name">
+        <activity android:name=".MainMenu" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data android:name="my_api_key" android:value="mykey123" />
+    </application>
+    <uses-sdk android:minSdkVersion="3" android:targetSdkVersion="8" />
+</manifest>
+```
+
+```java
+try {
+    ApplicationInfo ai = getPackageManager().getApplicationInfo(activity.getPackageName(), PackageManager.GET_META_DATA);
+    Bundle bundle = ai.metaData;
+    String myApiKey = bundle.getString("my_api_key");
+} catch (NameNotFoundException e) {
+    Log.e(TAG, "Failed to load meta-data, NameNotFound: " + e.getMessage());
+} catch (NullPointerException e) {
+    Log.e(TAG, "Failed to load meta-data, NullPointer: " + e.getMessage());         
+}
+
+```
+
 ### Drawable Resources
 
 * [Klimov Manifest](http://developer.alexanderklimov.ru/android/theory/AndroidManifestXML.php#meta-data)
