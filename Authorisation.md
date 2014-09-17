@@ -7,3 +7,5 @@
 * [GitHub AndroidSocialNetworks library](https://github.com/antonkrasov/AndroidSocialNetworks)
 * [GitHub Android-VKontakte-SDK library](https://github.com/thest1/Android-VKontakte-SDK)
 * [GitHub Vkontakte, Twitter, FaceBook...  library](https://github.com/gorbin/ASNE)
+
+http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate
