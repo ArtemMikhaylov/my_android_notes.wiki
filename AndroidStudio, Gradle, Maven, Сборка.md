@@ -1,3 +1,7 @@
+Для того, чтобы добавить проектную библиотеку собранную на gradle обычным способом к проекту.
+То нужно делать все как обычно, но импортировать не всю папку библиотеки, а только папку `main`
+
+
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 
 Путь gradle home на Mac:
