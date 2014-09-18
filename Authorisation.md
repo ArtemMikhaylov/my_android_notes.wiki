@@ -7,7 +7,8 @@
 * [GitHub AndroidSocialNetworks library](https://github.com/antonkrasov/AndroidSocialNetworks)
 
 * [GitHub Android-VKontakte-SDK library](https://github.com/thest1/Android-VKontakte-SDK)
-Авторизация происходит через WebViw
+
+Авторизация происходит через WebViw, так что первый раз придется все равно логинится вконтакте.
 
 
 
