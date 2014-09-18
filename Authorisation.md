@@ -12,5 +12,6 @@
 
 
 * [GitHub Vkontakte, Twitter, FaceBook...  library](https://github.com/gorbin/ASNE)
+* http://habrahabr.ru/post/237095/ 
 
 http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate
