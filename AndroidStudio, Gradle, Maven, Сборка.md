@@ -39,7 +39,7 @@ android {
     buildToolsVersion "20.0.0"
 
     defaultConfig {
-        applicationId "com.github.gorbin.asnetutorial"
+        applicationId "com.github.gorbin.asnetutorial" //полное имя пакета
         minSdkVersion 10
         targetSdkVersion 19
         versionCode 1
