@@ -131,6 +131,8 @@ include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':tw
 
 ### Notes
 
+* Using the Gradle wrapper (instead of the local Gradle installation) ensures that you always run the version of Gradle defined in the properties file. To configure your project to use a newer version of Gradle, edit the properties file and specify the new version there.
+
 * –`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
 
 * Путь gradle home на Mac:
