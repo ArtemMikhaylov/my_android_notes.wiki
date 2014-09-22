@@ -4,6 +4,10 @@
 
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 
+* [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
+
+
+
 Путь gradle home на Mac:
 `/Applications/Android Studio.app/plugins/gradle`
 
