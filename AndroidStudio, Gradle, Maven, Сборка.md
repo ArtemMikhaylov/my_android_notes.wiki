@@ -157,7 +157,7 @@ dependencies {
 include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':twitter', ':vk', ':facebook', ':instagram'
 ``` 
 
-
+[Signing settings](http://developer.android.com/sdk/installing/studio-build.html#configBuild)
 
 ### Notes
 
