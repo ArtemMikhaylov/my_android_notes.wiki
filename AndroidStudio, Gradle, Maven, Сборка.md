@@ -122,6 +122,11 @@ dependencies {
 
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
+### Settings.gradle
+```groovy
+include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':twitter', ':vk', ':facebook', ':instagram'
+``` 
+
 
 
 ### Notes
