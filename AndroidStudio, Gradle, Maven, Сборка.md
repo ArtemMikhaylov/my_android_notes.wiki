@@ -3,21 +3,21 @@
 * [Building Your Project with Gradle](http://developer.android.com/sdk/installing/studio-build.html)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 
-Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
+* Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
 
 
 ### Notes
 
-–`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
+* –`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
 
-Путь gradle home на Mac:
+* Путь gradle home на Mac:
 `/Applications/Android Studio.app/plugins/gradle`
 
-Для того, чтобы добавить проектную библиотеку собранную на gradle обычным способом к не gradle проекту.
+* Для того, чтобы добавить проектную библиотеку собранную на gradle обычным способом к не gradle проекту.
 То нужно делать все как обычно, но импортировать не всю папку библиотеки, а только папку `main`
 
-[Note: If you're developing with Android Studio, select and install the Android Support Repository item instead](https://developer.android.com/tools/support-library/setup.html)
+* [Note: If you're developing with Android Studio, select and install the Android Support Repository item instead](https://developer.android.com/tools/support-library/setup.html)
 
 
 
