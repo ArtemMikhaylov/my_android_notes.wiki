@@ -62,6 +62,24 @@ dependencies {
 }
 ``` 
 
+Вы, например, можете создавать альтернативные папки с ресурсами и с помощью build.gradle подключить их к проекту.
+
+```groovy
+android {
+    ...
+    sourceSets {
+        main {
+            res {
+                srcDirs = [
+                    'src/main/res', 
+                    'src/main/presentations/animations', 
+                    'src/main/presentations/layouts']
+            }
+        }
+    }
+}
+```
+
 
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
