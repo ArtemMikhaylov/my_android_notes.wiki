@@ -147,6 +147,8 @@ include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':tw
 
 * After you build the project, the output APK for the app module is located in app/build/apk/, and the output AAR for the lib module is located in lib/build/libs/.
 
+* [Build a release version](http://developer.android.com/sdk/installing/studio-build.html#creatingBuilding)
+
 
 
 ### Problems
