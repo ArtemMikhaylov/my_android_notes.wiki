@@ -141,7 +141,7 @@ include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':tw
 
 * [Note: If you're developing with Android Studio, select and install the Android Support Repository item instead](https://developer.android.com/tools/support-library/setup.html)
 
-
+* Manifest entries. The build system enables you to specify values for some elements of the manifest file in the build configuration. These new values override the existing values in the manifest file. This is useful if you want to generate multiple APKs for your project where each of them has a different package name, minimum SDK version, or target SDK version.
 
 
 
