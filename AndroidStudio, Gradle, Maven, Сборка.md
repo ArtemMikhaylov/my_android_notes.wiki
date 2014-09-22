@@ -92,6 +92,34 @@ repositories {
 }
 ```
 
+### Exemples of Dependencies
+
+ASNE googleplus
+```groovy
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:appcompat-v7:20.0.0'
+    compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
+    compile project(':ASNECore')
+}
+```
+ASNE
+```groovy
+dependencies {
+    compile fileTree(include: ['*.jar'], dir: 'libs')
+    compile 'com.android.support:appcompat-v7:19.+'  
+    compile 'com.android.support:support-v4:19.+'
+    compile project(':ASNECore')  //проектная библеотека в локальной папке в корне
+    compile project(':twitter')
+    compile project(':linkedin')
+    compile project(':googleplus')
+    compile project(':vk')
+    compile project(':odnoklassniki')
+    compile project(':facebook')
+    compile project(':instagram')
+}
+```
+
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
 
