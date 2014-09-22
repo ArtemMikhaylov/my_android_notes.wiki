@@ -145,7 +145,7 @@ include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':tw
 
 * Manifest entries. The build system enables you to specify values for some elements of the manifest file in the build configuration. These new values override the existing values in the manifest file. This is useful if you want to generate multiple APKs for your project where each of them has a different package name, minimum SDK version, or target SDK version.
 
-
+* After you build the project, the output APK for the app module is located in app/build/apk/, and the output AAR for the lib module is located in lib/build/libs/.
 
 
 
