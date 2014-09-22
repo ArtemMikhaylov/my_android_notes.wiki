@@ -1,6 +1,6 @@
+* [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
-* [Building Your Project with Gradle](http://developer.android.com/sdk/installing/studio-build.html)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 
 * `build.gradle` - в корневой папке проекта. Особого интереса он для нас не представляет(Klimov)(?).
