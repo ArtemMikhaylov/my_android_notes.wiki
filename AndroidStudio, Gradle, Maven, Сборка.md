@@ -3,6 +3,31 @@
 * [Building Your Project with Gradle](http://developer.android.com/sdk/installing/studio-build.html)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 
+* `build.gradle` - в корневой папке проекта. Особого интереса он для нас не представляет(Klimov)(?).
+
+Exemple from ASNETutorial
+```groovy
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    repositories {
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:0.12.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        jcenter()
+    }
+}
+```
+
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
 
