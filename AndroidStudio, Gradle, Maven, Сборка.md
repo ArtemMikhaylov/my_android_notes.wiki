@@ -222,6 +222,12 @@ Look in /Library/Java/JavaVirtualMachines (not /System) (Not System Library!!!)
 ```xml
 Error:Gradle version 1.10 is required. Current version is 2.0. If using the gradle wrapper, try editing the distributionUrl in /Users/SmartCode/Documents/SCprojects/UnfoAndroid/Unfo/gradle/wrapper/gradle-wrapper.properties to gradle-1.10-all.zip.
 ``` 
+
+**И прочая куча непонятной херни творится, которая решается взаимной подборкой версий gradle 
+в файле gradle-wrapper.properties (если нет, то я создал) и в build.gradl проекта**
+Кроме того в gradle.settings нужно выбрать не локальную, а именно чтоб wrapper использовался
+(собственно это и рекомендует  AndroidStudio)
+
 For disision look first note
 
 
