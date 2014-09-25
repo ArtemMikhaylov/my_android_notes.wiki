@@ -163,6 +163,16 @@ include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':tw
 
 * Using the Gradle wrapper (instead of the local Gradle installation) ensures that you always run the version of Gradle defined in the properties file. To configure your project to use a newer version of Gradle, edit the properties file and specify the new version there.
 
+**Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
+```groovy
+#Thu Sep 25 14:52:44 YEKT 2014
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
+```
+
 * –`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
 
 * Путь gradle home на Mac:
@@ -212,14 +222,6 @@ Look in /Library/Java/JavaVirtualMachines (not /System) (Not System Library!!!)
 ```xml
 Error:Gradle version 1.10 is required. Current version is 2.0. If using the gradle wrapper, try editing the distributionUrl in /Users/SmartCode/Documents/SCprojects/UnfoAndroid/Unfo/gradle/wrapper/gradle-wrapper.properties to gradle-1.10-all.zip.
 ``` 
+For disision look first note
 
-**Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
-```groovy
-#Thu Sep 25 14:52:44 YEKT 2014
-distributionBase=GRADLE_USER_HOME
-distributionPath=wrapper/dists
-zipStoreBase=GRADLE_USER_HOME
-zipStorePath=wrapper/dists
-distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
-```
 
