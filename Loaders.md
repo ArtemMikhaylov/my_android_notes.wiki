@@ -256,6 +256,8 @@ getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).com
 
 **ДРУГОЕ РЕШЕНИЕ  -  ИСПОЛЬЗОВАТЬ HANDLER**
 
+см решение для UNFO BaseActicity
+
 * http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
 
 This is a bug of android. To solve this, use a Handler to replace/add/call a Fragment inside of onLoadFinished like this:
