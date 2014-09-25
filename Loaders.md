@@ -245,6 +245,14 @@ Note: A fragment transaction can only be created/committed prior to an activity 
 getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).commitAllowingStateLoss();
 ```
 
+Вообщем если комитить через commitAllowingStateLoss() исключение не выбрасывается, НО
+
+на сколько я понял, если данный коммит поменяет состояние , то если активити будет пересоздаваться
+то эти изменения будут утеряны (т.е Bundle savedState придет из сохраненного состаяния)
+Другими словами если я не использую `onSaveInstanceState()`, то беспокоится не о чем.
+Хотя хз...
+
+
 ----------------------------------
 
 ### AsynkTaskLoader
