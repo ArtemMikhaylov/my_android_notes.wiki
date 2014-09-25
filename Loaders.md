@@ -210,7 +210,9 @@ Loader можно и в MainActivity создавать, но при этом е
 
 Лоадер можно убить вручную, использовав метод `destroyLoader`.
 
-**NOTE !!! onLoadFinished calls twice using fragments** 
+### BUGS, PROBLEMS
+
+**NOTE !!! onLoadFinished calls twice using fragments** -----------------
 
 http://stackoverflow.com/questions/11293441/android-loadercallbacks-onloadfinished-called-twice
 http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
@@ -218,6 +220,11 @@ http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз(в `onCreate` , `onAvtivityCreated`  - 2 раза). Но тогда срабатывает дважды при создании фрагмента с нуля
 
 Данный баг можно игнорировать, т.к. в большинстве случаев это приводит только к повторному установлению данных для адаптара. Или же можно решить данную проблему с помощью костылей(флагов)(приведено ниже в примере UNFO)
+----------------------------
+
+**Problem Can not perform this action inside of onLoadFinished**
+
+
 
 ### AsynkTaskLoader
 
