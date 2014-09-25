@@ -3,6 +3,8 @@
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 
+КОРОЧ, GITIGNORE сразу запиливать нужно, при первом же коммите, а то потом капец
+
 * `build.gradle` - в корневой папке проекта. Особого интереса он для нас не представляет(Klimov)(?).
 
 Exemple from ASNETutorial
