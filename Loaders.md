@@ -622,7 +622,7 @@ public class AddSpeechLoader extends BaseSimpleRequestLoader {
 ```java
 public class BaseActivity extends ActionBarActivity implements LoginRequiredDialog.OnClickListener {
    ...
-    public void handleErrorOfLoading(BaseLoader loader) {
+    public void handleErrorOfLoading(final BaseLoader loader) {
         switch (loader.getErrorCode()) {
             case 0:
                 break;
@@ -637,26 +637,17 @@ public class BaseActivity extends ActionBarActivity implements LoginRequiredDial
                 break;
             case ERR_FROM_SERVER:
                 if(loader.getErrorMessageFromServer() != null && !TextUtils.isEmpty(loader.getErrorMessageFromServer())) {
-                    Message msg = new Message();
-                    msg.what = SIMPL_DIALOG;
-                    msg.obj = loader.getErrorMessageFromServer();
-                    showingDialogsHandler.sendMessage(msg);
+                    new Handler().post(new Runnable() {
+                        @Override
+                        public void run() {
+                            showSimpleDialog("err");     //using Handler, otherwise it throws "IllegalStateException: Can not perform this action inside of onLoadFinished"
+                        }
+                    });
                 } else
                     Toast.makeText(this, getResources().getString(R.string.error), Toast.LENGTH_LONG).show();
                 break;
         }
     }
-
-    public Handler showingDialogsHandler = new Handler() {   //баг андроидовский, при вызове DialogFragment на onLoadFinised приложение падает
-        @Override
-        public void handleMessage(Message msg) {
-            switch (msg.what) {
-                case SIMPL_DIALOG:
-                    showSimpleDialog((String) msg.obj);
-                    break;
-            }
-        }
-    };
 ...
 }
 ```
