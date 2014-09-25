@@ -223,9 +223,11 @@ http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 
 ----------------------------
 
-**Problem Can not perform this action inside of onLoadFinished**
+**Problem** `java.lang.IllegalStateException: Can not perform this action inside of onLoadFinished`
 
-
+* https://groups.google.com/forum/#!topic/android-developers/dXZZjhRjkMk
+* https://bugs.launchpad.net/collectionista/+bug/1262392
+* http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
 
 ### AsynkTaskLoader
 
