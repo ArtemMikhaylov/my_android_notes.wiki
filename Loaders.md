@@ -229,6 +229,16 @@ http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 * https://bugs.launchpad.net/collectionista/+bug/1262392
 * http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
 
+```java
+// Uncomment this line and it will blow up
+// getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).commit();
+    
+// This will commitAllowingStateLoss is allowed from loaders
+getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).commitAllowingStateLoss();
+```
+
+----------------------------------
+
 ### AsynkTaskLoader
 
 рабочий код мы просто помещаем в метод `loadInBackground` (`forceLoad` переопределен, и вызывает `loadInBackground`, поэтому запуск loader'a необходимо по прежнему осуществдять через вызов `forceLoad`)
