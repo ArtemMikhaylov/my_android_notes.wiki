@@ -229,6 +229,14 @@ http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 * https://bugs.launchpad.net/collectionista/+bug/1262392
 * http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
 
+* [onLoadFinished AndroidDoc](https://developer.android.com/reference/android/app/LoaderManager.LoaderCallbacks.html#onLoadFinished(android.content.Loader%3CD%3E,%20D))
+
+`public abstract FragmentTransaction beginTransaction ()`
+
+Start a series of edit operations on the Fragments associated with this FragmentManager.
+
+Note: A fragment transaction can only be created/committed prior to an activity saving its state. If you try to commit a transaction after `Activity.onSaveInstanceState()` (and prior to a following `Activity.onStart` or `Activity.onResume()`, you will get an error. This is because the framework takes care of saving your current fragments in the state, and if changes are made after the state is saved then they will be lost.
+
 ```java
 // Uncomment this line and it will blow up
 // getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).commit();
