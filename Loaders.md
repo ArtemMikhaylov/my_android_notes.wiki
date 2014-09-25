@@ -252,6 +252,7 @@ getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).com
 Другими словами если я не использую `onSaveInstanceState()`, то беспокоится не о чем.
 Хотя хз...
 
+[Fragment Transactions & Activity State Loss](http://www.androiddesignpatterns.com/2013/08/fragment-transaction-commit-state-loss.html)
 
 ----------------------------------
 
