@@ -295,32 +295,80 @@ public void observerClick(View v) {
 ### Solution Loaders UNFO  
 
 ```java
-public class BaseFragment extends Fragment {
-.......
-    protected void handleErrorOfLoading(BaseLoader loader) {
-        switch (loader.getErrorCode()) {
-            case 0:
-                break;
-            case ERR_INTERNET_IS_NEEDED:
-                Toast.makeText(this, getResources().getString(R.string.required_internet_connection), Toast.LENGTH_LONG).show();
-                break;
-            case ERR_REQUEST_FAILURE:
-                Toast.makeText(this, getResources().getString(R.string.error_loading_data), Toast.LENGTH_LONG).show();
-                break;
-            case ERR_SESSION_NO_EXIST:
-//                callExit();
-                break;
-            case ERR_FROM_SERVER:
-                if(loader.getErrorMessageFromServer() != null)
-                    showDialog(loader.getErrorMessageFromServer());
-                else
-                    showDialog(getResources().getString(R.string.error));
-                break;
+public abstract class BaseLoader<T> extends Loader<T> {
+    protected int errorCode;
+    protected String errorMessageFromServer;
+    protected T undeliveredResult;
+
+    public BaseLoader(Context context) {
+        super(context);
+    }
+
+    /** обалочка для он deliverResult(); т.к. он не отправляет результат, если связанный фрагмент не в started состоянии
+     *  нам нужно вернуть резултат, когда фрагмент вернется в состояние started (см onStartLoading()) */
+    protected void sendResult(T res) {
+        if(isStarted()) {          //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
+            deliverResult(res);
+        } else {
+            undeliveredResult = res;
         }
     }
 
+    @Override
+    protected void onStartLoading() {
+        super.onStartLoading();
+        if (undeliveredResult != null) {
+            deliverResult(undeliveredResult);
+            undeliveredResult = null;
+        }
+    }
+
+    public int getErrorCode() {
+        int tmpErrorCode = errorCode;
+        errorCode = 0;
+        return  tmpErrorCode;
+    }
+
+    public void setErrorMessageFromServer(String errorMessageFromServer) {
+        this.errorMessageFromServer = errorMessageFromServer;
+    }
+
+    public String getErrorMessageFromServer() {
+        String result = errorMessageFromServer;
+        errorMessageFromServer = null;
+        return result;
+    }
+
+    protected boolean isSuccess(String response) {
+        boolean res = false;
+        try {
+            JSONObject jsonObject = new JSONObject(response);
+            try {
+                JSONObject main = jsonObject.getJSONObject("response");
+                Integer result = main.getInt("result");
+                if (result == 1) {
+                    res = true;
+                } else
+                    errorMessageFromServer = main.getString("description");
+            } catch (Exception ex) {
+                try {
+                    JSONObject err = jsonObject.getJSONObject("error");
+                    errorMessageFromServer = err.getString("description");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return res;
+    }
+    ....
 }
 ```
+
+
+
 
 **Простой пример (один лоадер по загрузке данных(всегда только с сервера))**
 
@@ -448,52 +496,75 @@ public class BaseLoader<T> extends Loader<T> {
     }
 }
 ```
-```
 
-**Простой пример лоадера для вышеприведенного фрагмента**
 ```java
-public class GetEventsLoader extends BaseLoader<ArrayList<Event>> {
-    public static String GET_EVENTS = "get_events";
-    private boolean isFirstStart;
-    private ArrayList<Event> undeliveredResult;
+public abstract class BaseGetDataLoader<T> extends BaseLoader<ArrayList<T>> {
+    protected boolean isFirstStart;
+    protected boolean isLoadingFromServer;
 
-    public GetEventsLoader(Context context) {
+    public BaseGetDataLoader(Context context,  boolean isLoadingFromServer) {
         super(context);
+        this.isLoadingFromServer = isLoadingFromServer;
         isFirstStart = true;
     }
 
-    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), или при создании лоадера(в т.ч. restartLoading()) если фрагмент уже стартован)  */
+    /** необходимо выгрузить данные при первом старте связанного фрагмента */
     @Override
     protected void onStartLoading() {
         super.onStartLoading();
-        Log.d(LOG_TAG + LOG_LOADER, "GetEventsLoader onStartLoading. isFirstStart = " + isFirstStart);
         if(isFirstStart) {
             isFirstStart = false;
             forceLoad();
-        } else if(undeliveredResult != null) {
-            deliverResult(undeliveredResult);
-            undeliveredResult = null;
         }
     }
 
     @Override
     public void forceLoad() {
         super.forceLoad();
-        getEvents();
-    }
-
-    private void getEvents() {
-        if(UnfoHelper.isNetworkConnected(getContext())) {
-            requestForEvents();
+        if(isLoadingFromServer) {
+            getDataFromServer();
         } else {
-            errorCode = ERR_INTERNET_IS_NEEDED;
-            deliverResult(new ArrayList<Event>());
+            getDataFromDB();
         }
     }
 
-    private void requestForEvents() {
+    protected void getDataFromDB() {
+        ArrayList<T> data = requestToDB();
+        if(data.size() < 1) {
+            getDataFromServer();
+        } else {
+            deliverResult(data);
+        }
+    }
+
+    private void getDataFromServer() {
+        if(UnfoHelper.isNetworkConnected(getContext())) {
+            requestToServer();
+        } else {
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            deliverResult(requestToDB());
+        }
+    }
+
+    protected abstract void requestToServer();
+
+    protected abstract ArrayList<T> requestToDB();
+}
+```
+
+Пример реализации BaseGetDataLoader
+```java
+public class GetSpeakersLoader extends BaseGetDataLoader<Speaker> {
+    public static String GET_SPEAKERS = "get_reporters";
+
+    public GetSpeakersLoader(Context context, boolean isLoadingFromServer) {
+        super(context, isLoadingFromServer);
+    }
+
+    @Override
+    protected void requestToServer() {
         RequestParams params = new RequestParams();
-        params.put("action", GET_EVENTS);
+        params.put("action", GET_SPEAKERS);
         params.put("lang", getLangParam());
 
         UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
@@ -502,55 +573,408 @@ public class GetEventsLoader extends BaseLoader<ArrayList<Event>> {
             public void onSuccess(String s) {
                 Log.d(LOG_TAG, s);
                 if(isSuccess(s)) {
-                    parseEvents(s);
+                    parseSpeakers(s);
                 } else {
                     errorCode = ERR_FROM_SERVER;
-                    sendResult(new ArrayList<Event>());
+                    sendResult(DataSource.getAllSpeakers());
                 }
             }
 
             @Override
             public void onFailure(Throwable throwable, String s) {
-                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForEvents onFailuer: " + s);
+                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForSpeakers onFailuer: " + s);
                 errorCode = ERR_REQUEST_FAILURE;
-                sendResult(new ArrayList<Event>());
+                sendResult(DataSource.getAllSpeakers());
             }
         });
     }
 
+    @Override
+    protected ArrayList<Speaker> requestToDB() {
+        return DataSource.getAllSpeakers();
+    }
 
-    private void parseEvents(final String string) {
-        new AsyncTask<String, Void, ArrayList<Event>>() {
+    private void parseSpeakers(final String string) {
+        new AsyncTask<String, Void, ArrayList<Speaker>>() {
 
             @Override
-            protected ArrayList<Event> doInBackground(String... strings) {
-                ArrayList<Event> events = new ArrayList<Event>();
+            protected ArrayList<Speaker> doInBackground(String... strings) {
+                ArrayList<Speaker> speakers = new ArrayList<Speaker>();
                 try {
-                    events = Event.getEventsFromJson(strings[0]);
+                    speakers = Speaker.createReportersFromJson(strings[0]);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                return events;
+                return speakers;
             }
 
             @Override
-            protected void onPostExecute(ArrayList<Event> result) {
+            protected void onPostExecute(ArrayList<Speaker> result) {
                 sendResult(result);
             }
 
         }.execute(string);
     }
 
-    private void sendResult(ArrayList<Event> res) {
-        if(isStarted()) {          //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
-            deliverResult(res);
+}
+```
+
+```java
+public abstract class BaseSimpleRequestLoader extends BaseLoader<Boolean> {
+
+    public BaseSimpleRequestLoader(Context context) {
+        super(context);
+    }
+
+    @Override
+    public void forceLoad() {
+        super.forceLoad();
+        if(UnfoHelper.isNetworkConnected(getContext())) {
+            requestToServer();
         } else {
-            undeliveredResult = res;
+            errorCode = ERR_INTERNET_IS_NEEDED;
+            sendResult(false);
         }
+    }
+
+    protected abstract void requestToServer();
+
+}
+```
+
+Пример реализации BaseSimpleRequestLoader
+```java
+public class AddSpeechLoader extends BaseSimpleRequestLoader {
+    public static final String ADD_PLAN = "add_plan";
+    private Speech speech;
+    private User user;
+
+    //лучше в конструктор передовать Bundle args, и уже здесь разбирать, тогда меньше кода в Activity
+    public AddSpeechLoader(Context context, Speech speech, User user) {
+        super(context);
+        this.speech = speech;
+        this.user = user;
+    }
+
+    @Override
+    protected void requestToServer() {
+        RequestParams params = new RequestParams();
+        params.put("action", ADD_PLAN);
+        if(user != null)
+            params.put("session_id", user.getSession());
+        params.put("id_event", String.valueOf(speech.id));
+
+        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
+
+            @Override
+            public void onSuccess(String s) {
+                Log.d(LOG_TAG, s);
+                if(isSuccess(s)) {
+                    speech.my_event = 1;
+                    Speech.updateSpeech(speech);
+                    sendResult(true);
+                } else {
+                    errorCode = ERR_FROM_SERVER;
+                    sendResult(false);
+                }
+            }
+
+            @Override
+            public void onFailure(Throwable throwable, String s) {
+                if(s != null) Log.e(LOG_TAG, "requestAddSpeechToSchedule onFailuer: " + s);
+                errorCode = ERR_REQUEST_FAILURE;
+                sendResult(false);
+            }
+        });
     }
 
 }
 ```
+
+Сторона Activity
+
+```java
+public class BaseActivity extends ActionBarActivity implements LoginRequiredDialog.OnClickListener {
+   ...
+    public void handleErrorOfLoading(BaseLoader loader) {
+        switch (loader.getErrorCode()) {
+            case 0:
+                break;
+            case ERR_INTERNET_IS_NEEDED:
+                Toast.makeText(this, getResources().getString(R.string.required_internet_connection), Toast.LENGTH_LONG).show();
+                break;
+            case ERR_REQUEST_FAILURE:
+                Toast.makeText(this, getResources().getString(R.string.error_loading_data), Toast.LENGTH_LONG).show();
+                break;
+            case ERR_SESSION_NO_EXIST:
+                exit();
+                break;
+            case ERR_FROM_SERVER:
+                if(loader.getErrorMessageFromServer() != null && !TextUtils.isEmpty(loader.getErrorMessageFromServer())) {
+                    Message msg = new Message();
+                    msg.what = SIMPL_DIALOG;
+                    msg.obj = loader.getErrorMessageFromServer();
+                    showingDialogsHandler.sendMessage(msg);
+                } else
+                    Toast.makeText(this, getResources().getString(R.string.error), Toast.LENGTH_LONG).show();
+                break;
+        }
+    }
+
+    public Handler showingDialogsHandler = new Handler() {   //баг андроидовский, при вызове DialogFragment на onLoadFinised приложение падает
+        @Override
+        public void handleMessage(Message msg) {
+            switch (msg.what) {
+                case SIMPL_DIALOG:
+                    showSimpleDialog((String) msg.obj);
+                    break;
+            }
+        }
+    };
+...
+}
+```
+
+Фрагмент использующий GetDataLoader
+```java
+public class SpeakersFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener, LoaderManager.LoaderCallbacks<ArrayList<Speaker>> {
+    private ListView speakersList;
+    private SearchView searchView;
+    private ArrayList<Speaker> data;
+    private SpeakersAdapter adapter;
+    private Comparator<MemberOrSpeaker> comparator;
+    private int currentListPosition;
+    private int comporatorId;
+    private String searchQuery;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setHasOptionsMenu(true);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_members, null);
+    }
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        initUI(savedInstanceState);
+        setListeners();
+        initLoader();
+    }
+
+    private void initUI(Bundle savedInstanceState) {
+        mActionBar.setTitle(R.string.reporters);
+        swipeLayout = (SwipeRefreshLayout) getView().findViewById(R.id.swipe_container);
+        setPullToRefresh(this);
+        speakersList = (ListView) getView().findViewById(R.id.members_list);
+        if(savedInstanceState != null) {
+            swipeLayout.setRefreshing(savedInstanceState.getBoolean(KEY_IS_REFRESHING));
+            currentListPosition = savedInstanceState.getInt(KEY_CURRENT_LIST_POSITION);
+            setComparator(savedInstanceState.getInt(KEY_COMPORATOR_ID));
+            searchQuery = savedInstanceState.getString(KEY_SEARCH_QUERY);
+        }
+    }
+
+    private void setListeners() {
+        speakersList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                Intent detail = new Intent(mActivity, DetailMember.class);
+                detail.putExtra("reporter", data.get(i));
+                startActivity(detail);
+            }
+        });
+    }
+
+    private void initLoader() {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(KEY_IS_LOADING_FROM_SERVER, false);
+        getLoaderManager().initLoader(GET_SPEAKERS_LOADER, bundle, this);
+    }
+
+    @Override
+    public Loader<ArrayList<Speaker>> onCreateLoader(int i, Bundle bundle) {
+        Log.d(LOG_TAG + LOG_LOADER, "ReportersFragment onCreateLoader");
+        final GetSpeakersLoader loader = new GetSpeakersLoader(getActivity(), bundle.getBoolean(KEY_IS_LOADING_FROM_SERVER));
+        if(swipeLayout != null) swipeLayout.setRefreshing(true);
+        return loader;
+    }
+
+    @Override
+    public void onLoadFinished(Loader<ArrayList<Speaker>> loader, ArrayList<Speaker> reporters) {
+        data = reporters;
+        showSpeakers();
+        if(swipeLayout != null) swipeLayout.setRefreshing(false);
+        mActivity.handleErrorOfLoading((BaseLoader) loader);
+    }
+
+    @Override
+    public void onLoaderReset(Loader<ArrayList<Speaker>> arrayListLoader) {
+    }
+
+    @Override
+    public void onRefresh() {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(KEY_IS_LOADING_FROM_SERVER, true);
+        getLoaderManager().restartLoader(GET_SPEAKERS_LOADER, bundle, this);   //метод restartLoader создает новый экземпляр лоадера
+        currentListPosition = 0;
+    }
+
+    private void showSpeakers() {
+        if(comparator == null) setComparator(comporatorId);
+        if(comparator != null) Collections.sort(data, comparator);
+        if(adapter == null) {
+            adapter = new SpeakersAdapter(mActivity, data);
+            speakersList.setAdapter(adapter);
+        } else {
+            adapter.setArray(data);
+            adapter.notifyDataSetChanged();
+        }
+        filterBySearchViewQueryAfterRefreshing();
+        speakersList.setSelection(currentListPosition);
+    }
+
+    private void setComparator(int comparatorId) {
+        this.comporatorId = comparatorId;
+        switch (comparatorId) {
+            case NAME_COMPORATOR:
+                comparator = new NameComporator();
+                break;
+            case LOCATION_COMPORATOR:
+                comparator = new LocationComporator();
+                break;
+            case COMPANY_COMPORATOR:
+                comparator = new OrganizationComparator();
+                break;
+            default:
+                break;
+        }
+    }
+
+    /** при новой выгрузке необходимо вновь отфильтровать данные по SearchView query.
+     * При повороте экрана сортировка пройдет в результате восстановления состояния SearchView, тк при повороте на момент onFinished searchView == null */
+    private void filterBySearchViewQueryAfterRefreshing() {
+        if(searchView != null && searchView.getQuery() != null && !TextUtils.isEmpty(searchView.getQuery().toString()))
+            adapter.getFilter(searchView.getQuery().toString());
+    }
+
+
+
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.search_sort_menu, menu);
+        MenuItem searchItem = menu.findItem(R.id.action_search);
+        searchView = (SearchView) MenuItemCompat.getActionView(searchItem);
+        searchView.setQueryHint(getResources().getString(R.string.search));
+        setSearchListener();
+        restoreSearchQuery(searchItem);
+        super.onCreateOptionsMenu(menu, inflater);
+    }
+
+    /** восстанавливаем состояние SearchView после поворота экрана */
+    private void restoreSearchQuery(MenuItem item) {
+        if(searchView != null && searchQuery != null && !TextUtils.isEmpty(searchQuery)) {
+            MenuItemCompat.expandActionView(item);
+            searchView.setQuery(searchQuery, false);
+        }
+    }
+
+    private void setSearchListener() {
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextChange(String s) {
+                if(!TextUtils.isEmpty(s)) comporatorId = -1;   //потому что из-за взаимодействия с SearchView, когда юзер вызовет диалог сортировки, не известно как будет отсортирован список
+                try {
+                    adapter.getFilter(s.toString());
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                InputMethodManager imm = (InputMethodManager) mActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.hideSoftInputFromWindow(searchView.getWindowToken(), 0);
+                return false;
+            }
+        });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.action_sort:
+                showSortDialog();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
+    private void showSortDialog() {
+        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(mActivity);
+        dialogBuilder.setTitle(R.string.sort_dialog_title);
+        String[] sortItems = {getResources().getString(R.string.order_by_name), getResources().getString(R.string.order_by_city), getResources().getString(R.string.order_by_organization)};
+        dialogBuilder.setSingleChoiceItems(sortItems, comporatorId, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Log.d("myLogs", "wich = " + which);
+                setComparator(which);
+                showSpeakers();
+                dialog.dismiss();
+            }
+        });
+        dialogBuilder.create().show();
+    }
+
+    /** сохраняем сортировку, статус обновления, запрос SearchView, позицию ListView */
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        outState.putInt(KEY_COMPORATOR_ID, comporatorId);
+        outState.putBoolean(KEY_IS_REFRESHING, swipeLayout.isRefreshing());
+        if(searchView != null && searchView.getQuery() != null) {
+            outState.putString(KEY_SEARCH_QUERY, searchView.getQuery().toString());
+            searchView.setQuery("", false); //потому что в противном случае данные, которые не попали в фильтр, куда-то пропадают в принципе  хз хз, пока так пусть будет
+        }
+        if(swipeLayout.isRefreshing())
+            outState.putInt(KEY_CURRENT_LIST_POSITION, 0);
+        else
+            outState.putInt(KEY_CURRENT_LIST_POSITION, speakersList.getFirstVisiblePosition());
+        super.onSaveInstanceState(outState);
+    }
+
+    /** searchView не сохраняет строку когда фрагмент уходит в бэкграунд. Фиксим это с помощью onStop() onStart() */
+    @Override
+    public void onStart() {
+        super.onStart();
+        if(searchView != null && searchQuery != null && !TextUtils.isEmpty(searchQuery))
+            searchView.setQuery(searchQuery, false);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if(searchView != null && searchView.getQuery() != null && !TextUtils.isEmpty(searchQuery))
+            searchQuery = searchView.getQuery().toString();
+    }
+
+    @Override
+    public int getFragmentId() {
+        return SPEAKERS;
+    }
+}
+```
+
+
+
+
+
+
 
 **Пример решения проблемы с повторным onLoadFinished колбэком**
 ```java
@@ -809,118 +1233,7 @@ public class ReportersFrament extends BaseFragment implements SwipeRefreshLayout
     }
 }
 ```
-**Лоадер с параметром БД или Сервер**
-```java
-public class GetSpeakersLoader extends BaseLoader<ArrayList<Speaker>> {
-    public static String GET_SPEAKERS = "get_reporters";
-    private boolean isLoadingFromServer;
-    private boolean isFirstStart;
-    private ArrayList<Speaker> undeliveredResult;
 
-    public GetSpeakersLoader(Context context, boolean isLoadingFromServer) {
-        super(context);
-        this.isLoadingFromServer = isLoadingFromServer;
-        isFirstStart = true;
-    }
-
-    /** срабатывает при onStart связанного фрагмента (кроме случая поворота экрана), и при создании лоадера  */
-    @Override
-    protected void onStartLoading() {
-        super.onStartLoading();
-        Log.d(LOG_TAG + LOG_LOADER, "GetSpeakersLoader onStartLoading. isFirstStart = " + isFirstStart);
-        if(isFirstStart) {
-            isFirstStart = false;
-            forceLoad();
-        } else if(undeliveredResult != null) {
-            deliverResult(undeliveredResult);
-            undeliveredResult = null;
-        }
-    }
-
-    @Override
-    public void forceLoad() {
-        super.forceLoad();
-        Log.d(LOG_TAG + LOG_LOADER, "GetSpeakersLoader forceLoad. isLoadingFromServer = " + isLoadingFromServer);
-        if(isLoadingFromServer) {
-            getSpeakersFromServer();
-        } else {
-            getSpeakersFromDB();
-        }
-    }
-
-    private void getSpeakersFromDB() {
-        ArrayList<Speaker> reporters = DataSource.getAllSpeakers();
-        if(reporters.size() < 1) {
-            getSpeakersFromServer();
-        } else {
-            deliverResult(reporters);
-        }
-    }
-
-    private void getSpeakersFromServer() {
-        if(UnfoHelper.isNetworkConnected(getContext())) {
-            requestForSpeakers();
-        } else {
-            errorCode = ERR_INTERNET_IS_NEEDED;
-            deliverResult(DataSource.getAllSpeakers());
-        }
-    }
-
-    private void requestForSpeakers() {
-        RequestParams params = new RequestParams();
-        params.put("action", GET_SPEAKERS);
-        params.put("lang", getLangParam());
-
-        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
-
-            @Override
-            public void onSuccess(String s) {
-                Log.d(LOG_TAG, s);
-                parseSpeakers(s);
-            }
-
-            @Override
-            public void onFailure(Throwable throwable, String s) {
-                if(s != null) Log.e(LOG_TAG + LOG_LOADER, "requestForSpeakers onFailuer: " + s);
-                errorCode = ERR_REQUEST_FAILURE;
-                sendResult(DataSource.getAllSpeakers());
-            }
-        });
-    }
-
-
-    private void parseSpeakers(final String string) {
-        new AsyncTask<String, Void, ArrayList<Speaker>>() {
-
-            @Override
-            protected ArrayList<Speaker> doInBackground(String... strings) {
-                ArrayList<Speaker> speakers = new ArrayList<Speaker>();
-                try {
-                    speakers = Speaker.createReportersFromJson(strings[0]);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                return speakers;
-            }
-
-            @Override
-            protected void onPostExecute(ArrayList<Speaker> result) {
-                sendResult(result);
-            }
-
-        }.execute(string);
-    }
-
-    private void sendResult(ArrayList<Speaker> res) {
-        if(isStarted()) {          //возвращает флаг, cтартован ли связанный фрагмент (флаг проставляется при выполнении onStartLoading()  onStopLoading())
-            deliverResult(res);
-        } else {
-            undeliveredResult = res;
-        }
-    }
-
-}
-```
 **Много разовых запросов (не загрузка данных, а выполнение запросов) **
 ```java
 private void initLoaders() {
@@ -999,79 +1312,4 @@ private void initLoaders() {
                 break;
         }
     }
-```
-**Пример одного из лоадеров **
-```java
-public class AddSpeechLoader extends BaseLoader<Boolean> {
-    public static final String ADD_PLAN = "add_plan";
-    private Speech speech;
-    private Boolean undeliveredResult;
-    private User user;
-
-    public AddSpeechLoader(Context context, Speech speech, User user) {
-        super(context);
-        this.speech = speech;
-        this.user = user;
-    }
-
-    @Override
-    protected void onStartLoading() {
-        super.onStartLoading();
-        if (undeliveredResult != null) {
-            deliverResult(undeliveredResult);
-            undeliveredResult = null;
-        }
-    }
-
-    @Override
-    public void forceLoad() {
-        super.forceLoad();
-        if(UnfoHelper.isNetworkConnected(getContext())) {
-            requestAddSpeechToSchedule();
-        } else {
-            errorCode = ERR_INTERNET_IS_NEEDED;
-            sendResult(false);
-        }
-    }
-
-    private void requestAddSpeechToSchedule() {
-        RequestParams params = new RequestParams();
-        params.put("action", ADD_PLAN);
-        if(user != null)
-        params.put("session_id", user.getSession());
-        params.put("id_event", String.valueOf(speech.id));
-
-        UnfoHttpClient.getInstance().getClient().get(API, params, new AsyncHttpResponseHandler() {
-
-            @Override
-            public void onSuccess(String s) {
-                Log.d(LOG_TAG, s);
-                if(isSuccess(s)) {
-                    speech.my_event = 1;
-                    Speech.updateSpeech(speech);
-                    sendResult(true);
-                } else {
-                    errorCode = ERR_FROM_SERVER;
-                    sendResult(false);
-                }
-            }
-
-            @Override
-            public void onFailure(Throwable throwable, String s) {
-                if(s != null) Log.e(LOG_TAG, "requestAddSpeechToSchedule onFailuer: " + s);
-                errorCode = ERR_REQUEST_FAILURE;
-                sendResult(false);
-            }
-        });
-    }
-
-    private void sendResult(Boolean res) {
-        if(isStarted()) {
-            deliverResult(res);
-        } else {
-            undeliveredResult = res;
-        }
-    }
-
-}
 ```
