@@ -640,7 +640,7 @@ public class BaseActivity extends ActionBarActivity implements LoginRequiredDial
                     new Handler().post(new Runnable() {
                         @Override
                         public void run() {
-                            showSimpleDialog("err");     //using Handler, otherwise it throws "IllegalStateException: Can not perform this action inside of onLoadFinished"
+                            showSimpleDialog(loader.getErrorMessageFromServer());     //using Handler, otherwise it throws "IllegalStateException: Can not perform this action inside of onLoadFinished"
                         }
                     });
                 } else
