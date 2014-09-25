@@ -254,6 +254,23 @@ getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).com
 
 [Fragment Transactions & Activity State Loss](http://www.androiddesignpatterns.com/2013/08/fragment-transaction-commit-state-loss.html)
 
+**ДРУГОЕ РЕШЕНИЕ  -  ИСПОЛЬЗОВАТЬ HANDLER**
+
+* http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
+
+This is a bug of android. To solve this, use a Handler to replace/add/call a Fragment inside of onLoadFinished like this:
+```java
+final int WHAT = 1;
+Handler handler = new Handler(){
+    @Override
+    public void handleMessage(Message msg) {                    
+        if(msg.what == WHAT) changeFragment(fragmentToLoad);            
+    }
+};
+handler.sendEmptyMessage(WHAT);
+```
+`handler.post(Runnable)` works as well, and seems more concise. - comment
+
 ----------------------------------
 
 ### AsynkTaskLoader
