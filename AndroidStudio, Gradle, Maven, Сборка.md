@@ -208,8 +208,18 @@ dependencies {
 2. [where find jdk 7  on Mac (Android L required jdk 7)](http://stackoverflow.com/questions/6267392/how-do-i-use-jdk-7-on-mac-osx)
 Look in /Library/Java/JavaVirtualMachines (not /System) (Not System Library!!!)
 
-3. 
-`Error:Gradle version 1.10 is required. Current version is 2.0. If using the gradle wrapper, try editing the distributionUrl in /Users/SmartCode/Documents/SCprojects/UnfoAndroid/Unfo/gradle/wrapper/gradle-wrapper.properties to gradle-1.10-all.zip.
+3.
+```xml
+Error:Gradle version 1.10 is required. Current version is 2.0. If using the gradle wrapper, try editing the distributionUrl in /Users/SmartCode/Documents/SCprojects/UnfoAndroid/Unfo/gradle/wrapper/gradle-wrapper.properties to gradle-1.10-all.zip.
+``` 
 
-Please fix the project's Gradle settings.
-<a href="openGradleSettings">Gradle settings</a>`
+**Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
+```groovy
+#Thu Sep 25 14:52:44 YEKT 2014
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
+```
+
