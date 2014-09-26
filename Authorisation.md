@@ -35,3 +35,5 @@ public void printHashKey() {
    }
    }
 ```
+
+[получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
