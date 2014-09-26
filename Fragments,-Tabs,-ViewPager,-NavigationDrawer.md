@@ -331,8 +331,9 @@ Process: com.divergent.timeplanner, PID: 358
 ```java
 boolean isDrawerOpen = drawerLayout.isDrawerOpen(GravityCompat.START);
 ```
-
 Note: ProjectX and TimePlanner solution about navigation drawer, menu items, and adapter.
+(там используется свой адаптер и айтемы, по сути это необходимо, только если item'ы более сложные
+, чем просто наименование пункта меню (например с картинкой), в остальных случаях подойдет ArrayAdapter)
 
 ### Drawer stutter of closing animation 
 
