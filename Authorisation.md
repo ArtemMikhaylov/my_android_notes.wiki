@@ -37,3 +37,6 @@ public void printHashKey() {
 ```
 
 [получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
+
+**NOte** чтобы добраться до keytool нужно попасть в Java jdk bin вроде бы,  чтобы на Mac OS попасть туда, 
+нужно сначала перейти в корень диска
