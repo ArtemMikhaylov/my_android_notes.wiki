@@ -237,3 +237,5 @@ Error:Gradle version 1.10 is required. Current version is 2.0. If using the grad
 For disision look first note
 
 **Problem красные java файлы** решается все так же, подбором версий gradle
+
+[Запуск gradlew команд из command line on mac](http://stackoverflow.com/questions/17028009/android-studio-build-clean)
