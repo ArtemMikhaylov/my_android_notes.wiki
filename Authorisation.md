@@ -1,3 +1,7 @@
+[Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
+
+в процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат
+
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
 * [https://ru.wikipedia.org/wiki/OAuth](https://ru.wikipedia.org/wiki/OAuth)
