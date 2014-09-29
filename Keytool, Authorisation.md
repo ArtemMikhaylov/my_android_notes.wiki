@@ -7,16 +7,18 @@ IDE сама подписывает приложения debug ключом (в 
 Для создания ключа используется утилита [keytool](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
 
 (чтобы добраться до `keytool` нужно попасть в `Java jdk bin` вроде бы,  чтобы на `Mac OS` попасть туда, 
-нужно сначала перейти в корень диска)
+нужно сначала перейти в корень диска. Но судя по всему для всех действий нужно будет находится в папке .android, в которой находится debug.keystore по умолчанию)
 
 Файл `debug.keystore` может содержать в себе несколько ключей. Для того чтобы обратится к конкретному ключу внутри хранилища используется `alias`
+
+[go to debug.keystor path on Mac](http://stackoverflow.com/questions/6915847/android-eclipse-where-can-i-find-the-users-user-name-android-debug-keystore-f)
+Open the terminal and type cd ~/.android. Next, type open . and your Finder window will open displaying all the files there, including debug.keystore.
 
 Посмотрим, какие ключи есть в хранилище debug.keystore. Используем команду list. С помощью параметров keystore и storepass укажем имя файла хранилища и пароль к хранилищу:
 
 `keytool -list -keystore debug.keystore -storepass android`
 
-[go to debug.keystor path on Mac](http://stackoverflow.com/questions/6915847/android-eclipse-where-can-i-find-the-users-user-name-android-debug-keystore-f)
-Open the terminal and type cd ~/.android. Next, type open . and your Finder window will open displaying all the files there, including debug.keystore.
+
 
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
