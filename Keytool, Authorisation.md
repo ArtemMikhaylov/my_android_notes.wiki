@@ -1,6 +1,19 @@
 [Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 
-в процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат
+В процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат. (далее все это - ключ)
+
+IDE сама подписывает приложения debug ключом (в противном случае его не удалось бы установить на device).
+
+Для создания ключа используется утилита [keytool](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
+
+(чтобы добраться до `keytool` нужно попасть в `Java jdk bin` вроде бы,  чтобы на `Mac OS` попасть туда, 
+нужно сначала перейти в корень диска)
+
+Файл `debug.keystore` может содержать в себе несколько ключей. Для того чтобы обратится к конкретному ключу внутри хранилища используется `alias`
+
+Посмотрим, какие ключи есть в хранилище debug.keystore. Используем команду list. С помощью параметров keystore и storepass укажем имя файла хранилища и пароль к хранилищу:
+
+`keytool -list -keystore debug.keystore -storepass android`
 
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
@@ -41,6 +54,3 @@ public void printHashKey() {
 ```
 
 [получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
-
-**NOte** чтобы добраться до keytool нужно попасть в Java jdk bin вроде бы,  чтобы на Mac OS попасть туда, 
-нужно сначала перейти в корень диска
