@@ -1,4 +1,6 @@
-[Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
+* [Android Doc singing your app](http://developer.android.com/tools/publishing/app-signing.html)
+
+* [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 
 В процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат. (далее все это - ключ)
 
