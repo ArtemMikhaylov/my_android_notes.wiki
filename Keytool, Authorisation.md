@@ -18,7 +18,7 @@ Open the terminal and type cd ~/.android. Next, type open . and your Finder wind
 
 `keytool -list -keystore debug.keystore -storepass android`
 
-
+Этот ключ используется IDE для подписи вашего приложения по умолчанию. Хранилище и ключ имеют одинаковый пароль - `android`.
 
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
