@@ -15,6 +15,9 @@ IDE сама подписывает приложения debug ключом (в 
 
 `keytool -list -keystore debug.keystore -storepass android`
 
+[go to debug.keystor path on Mac](http://stackoverflow.com/questions/6915847/android-eclipse-where-can-i-find-the-users-user-name-android-debug-keystore-f)
+Open the terminal and type cd ~/.android. Next, type open . and your Finder window will open displaying all the files there, including debug.keystore.
+
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
 * [https://ru.wikipedia.org/wiki/OAuth](https://ru.wikipedia.org/wiki/OAuth)
