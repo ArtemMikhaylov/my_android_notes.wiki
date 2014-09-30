@@ -41,6 +41,8 @@ Open the terminal and type cd ~/.android. Next, type open . and your Finder wind
 
 http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate
 
+[Авторизация через Google в Android и проверка токена на сервере](http://habrahabr.ru/post/229039/)
+
 
 ### Получить программно key
 
