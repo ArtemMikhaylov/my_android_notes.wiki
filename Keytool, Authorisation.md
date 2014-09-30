@@ -22,6 +22,27 @@ Open the terminal and type cd ~/.android. Next, type open . and your Finder wind
 
 Этот ключ используется IDE для подписи вашего приложения по умолчанию. Хранилище и ключ имеют одинаковый пароль - `android`.
 
+Создание своего ключа:
+
+```xml
+keytool -genkey -keystore mykeys.keystore -storepass spassword -alias mykey1 -keypass kpassword1 -dname “CN=Dmitry Vinogradov O=StartAndroid C=RU” -validity 10000
+```
+хранилище - это файл и оно защищено паролем
+ключ в хранилище имеет алиас и свой пароль
+также ключ содержит информацию о владельце и имеет ограниченный срок действия
+
+keystore - имя файла хранилища
+storepass - пароль к хранилищу
+alias - алиас создаваемого ключа
+keypass - пароль к ключу
+dname - информация о владельце ключа
+validity - срок действия ключа (в днях)
+
+Если указанное хранилище не существует, то оно будет создано.
+
+
+
+
 * [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
 * [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
 * [https://ru.wikipedia.org/wiki/OAuth](https://ru.wikipedia.org/wiki/OAuth)
