@@ -72,6 +72,8 @@ http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certif
 
 [Авторизация через Google в Android и проверка токена на сервере](http://habrahabr.ru/post/229039/)
 
+* [Внутренняя ошибка при авторизации google+. Нужно заполнить contest в консоли!!! ](http://stackoverflow.com/questions/15762904/an-internal-error-occurred-with-integration-of-google-plus-login)
+
 
 ### Получить программно key
 
