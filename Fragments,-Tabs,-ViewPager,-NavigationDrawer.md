@@ -335,7 +335,6 @@ Note: ProjectX and TimePlanner solution about navigation drawer, menu items, and
 (там используется свой адаптер и айтемы, по сути это необходимо, только если item'ы более сложные
 , чем просто наименование пункта меню (например с картинкой), в остальных случаях подойдет ArrayAdapter)
 
-[list selector](http://stackoverflow.com/questions/2562051/listview-item-background-via-custom-selector)
 
 ### Drawer stutter of closing animation 
 
