@@ -1,0 +1,1 @@
+[Easy Testing with Android Studio](http://www.element84.com/easy-testing-with-android-studio.html)
