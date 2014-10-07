@@ -1,3 +1,19 @@
+### WebView
+
+```xml
+<WebView
+ android:id="@+id/webView"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+</WebView>
+```
+```java
+WebView webView = (WebView) findViewById(R.id.webView);
+Uri data = getIntent().getData(); //For example whet call using intentFilter
+webView.loadUrl(data.toString());
+```
+
+
 ### Requests
 По сути адрес-строка в браузере - это и есть запрос, а то что показывается на экране(сайт, или xml, начало скачки файла) - это и есть ответ. 
 
