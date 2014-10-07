@@ -13,6 +13,14 @@ Uri data = getIntent().getData(); //For example whet call using intentFilter
 webView.loadUrl(data.toString());
 ```
 
+```java
+// включаем поддержку JavaScript
+mWebView.getSettings().setJavaScriptEnabled(true);
+```
+По умолчанию 
+
+нужно переопределить класс WebViewClient и позволить нашему приложению обрабатывать ссылки
+
 
 ### Requests
 По сути адрес-строка в браузере - это и есть запрос, а то что показывается на экране(сайт, или xml, начало скачки файла) - это и есть ответ. 
