@@ -7,6 +7,16 @@
 `http://192.168.2.165/api/CheckIn?sessionID=64597250-68c6-4d16-8a1e-55800c470152&jsonUsers={%22checkins%22:[],%22checkouts%22:[]}`
 
 
+
+
+
+
+
+
+
+
+
+
 ### Logic
 
 **UNFO**
