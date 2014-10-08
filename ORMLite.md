@@ -18,3 +18,10 @@ Download and add two jar library (core and android)   http://ormlite.com/release
     id = tag.getId();  //можно получить его (без необходимости обращаться в БД)
 ```
 **ATTENTION NOTE!!!**  модель обязательно должна иметь поле id, в противном случае при `Model.updateModel(model)` выскакивает `Exception`
+
+* [StackOverFlow Query for id needs integer parameter](http://stackoverflow.com/questions/15543065/query-for-id-needs-integer-parameter)
+
+The first generic parameter specifies the type of the entity and the second generic parameter specifies the type of the ID field in that entity
+```java
+Dao<Account, String> accountDao = getDao(Account.class);
+```
