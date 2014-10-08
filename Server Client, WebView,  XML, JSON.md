@@ -1,4 +1,8 @@
 ### WebView
+* [Klimov WebView - создай свой браузер](http://developer.alexanderklimov.ru/android/mybrowser.php)
+* [Klimov WebView](http://developer.alexanderklimov.ru/android/views/webview.php)
+* [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
+
 
 ```xml
 <WebView
@@ -17,9 +21,13 @@ webView.loadUrl(data.toString());
 // включаем поддержку JavaScript
 mWebView.getSettings().setJavaScriptEnabled(true);
 ```
-По умолчанию 
+По умолчанию `WebView` не обрабатывает ссылки, поэтому, если подгружаемая страница требует обработки ссылок, `android` перенаправит нас в браузер.
 
-нужно переопределить класс WebViewClient и позволить нашему приложению обрабатывать ссылки
+Нужно переопределить класс WebViewClient и позволить нашему приложению обрабатывать ссылки
+```java
+
+```
+
 
 
 ### Requests
