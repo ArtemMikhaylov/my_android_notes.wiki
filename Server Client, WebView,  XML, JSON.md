@@ -53,6 +53,16 @@ webView.setWebViewClient(new WebViewClient() {
         });
 ```
 
+### URL Parsing
+* [http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java](http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java)
+```java
+Uri uri = Uri.parse("https://graph.facebook.com/me/home?limit=25&since=1374196005");
+String protocol = uri.getScheme();
+String server = uri.getAuthority();
+String path = uri.getPath();
+Set<String> args = uri.getQueryParameterNames();
+String limit = uri.getQueryParameter("limit");
+```
 
 
 ### Requests
