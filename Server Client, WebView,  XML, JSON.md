@@ -23,6 +23,7 @@ webView.loadUrl(data.toString());
  // See the JavaDocs for loadData() and loadDataWithBaseURL() for more info.
 ```
 
+Используем кнопку back для навигации webView
 ```java
 @Override
 public boolean onKeyDown(int keyCode, KeyEvent event) {
@@ -33,7 +34,7 @@ public boolean onKeyDown(int keyCode, KeyEvent event) {
 	return super.onKeyDown(keyCode, event);
 }
 ```
-Метод обратного вызова onKeyDown(int, KeyEvent) вызывается при нажатии любой кнопки в приложении
+Метод обратного вызова `onKeyDown(int, KeyEvent)` вызывается при нажатии любой кнопки в приложении
 
 ```java
 // включаем поддержку JavaScript
