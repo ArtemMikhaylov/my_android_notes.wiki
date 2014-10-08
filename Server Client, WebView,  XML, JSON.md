@@ -15,7 +15,25 @@
 WebView webView = (WebView) findViewById(R.id.webView);
 Uri data = getIntent().getData(); //For example whet call using intentFilter
 webView.loadUrl(data.toString());
+
+// OR, you can also load from an HTML string:
+ String summary = "<html><body>You scored <b>192</b> points.</body></html>";
+ webview.loadData(summary, "text/html", null);
+// ... although note that there are restrictions on what this HTML can do.
+ // See the JavaDocs for loadData() and loadDataWithBaseURL() for more info.
 ```
+
+```java
+@Override
+public boolean onKeyDown(int keyCode, KeyEvent event) {
+	if ((keyCode == KeyEvent.KEYCODE_BACK) && mWebView.canGoBack()) {
+		mWebView.goBack();
+		return true;
+	}
+	return super.onKeyDown(keyCode, event);
+}
+```
+Метод обратного вызова onKeyDown(int, KeyEvent) вызывается при нажатии любой кнопки в приложении
 
 ```java
 // включаем поддержку JavaScript
@@ -25,7 +43,13 @@ mWebView.getSettings().setJavaScriptEnabled(true);
 
 Нужно переопределить класс WebViewClient и позволить нашему приложению обрабатывать ссылки
 ```java
+webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
 
+                return true;  //не нуждаемся в запуске стороннего браузера, а самостоятельно загрузим контент по ссылке
+            }
+        });
 ```
 
 
