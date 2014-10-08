@@ -63,6 +63,32 @@ String path = uri.getPath();
 Set<String> args = uri.getQueryParameterNames();
 String limit = uri.getQueryParameter("limit");
 ```
+* [http://developer.android.com/reference/android/net/UrlQuerySanitizer.html#parseUrl(java.lang.String)](http://developer.android.com/reference/android/net/UrlQuerySanitizer.html#parseUrl(java.lang.String))
+
+**Exemple of parsing url to get token from vk**
+```java
+//http://192.168.2.165:88/
+// #access_token=GWh6RvSiIGpI2E1EGK3tbsA1YTTJBs2cJd-ZC2BX_UQlOMU3epLT5088HT96YLo4sbR2u4DzDO4fRkSS8I0-5SPVquomyUiuVp2tRuvB7wmA8ez2MkTWIM0_4NbuIYMa0KarC_TB_v2D3Arm6XD0QMVAMefmO0Z7e3VtA1Vl61M_5u6tl24bznZrIQABEdqJWd_jE5rBgL-GjSviEk89dWmqNHfJSsnrQrH40s29EcxgDMCWkDi9OIDY1zTTs1KkM57kAYMrmFAUYPJKHJ4I-DCAhNlDiNnDVB_bFTtp3YI89kgNwYFBT8hk0icjxp8vrjNXcjFcdHP19lYu4ZwJxw
+// &token_type=bearer&expires_in=1209600
+// &state=k7aO5MGVnL0Qhc-WIxOcxxJjt53uvUbXQjyhCH1O_Uk1
+//# - fragment 
+webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if(url.contains("access_token=")) {
+                    String fragment = Uri.parse(url).getFragment();
+                    Uri fakeUri = Uri.parse("http://localhost.ru/local?" + fragment);
+                    String token = fakeUri.getQueryParameter("access_token");
+                    Intent data = new Intent();
+                    data.putExtra("token", token);
+                    setResult(RESULT_OK, data);
+                } else {
+                    view.loadUrl(url);
+                }
+                return true;
+            }
+        });
+```
 
 
 ### Requests
