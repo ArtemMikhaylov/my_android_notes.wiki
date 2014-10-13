@@ -53,7 +53,7 @@ webView.setWebViewClient(new WebViewClient() {
         });
 ```
 
-Clear cokie befor load webView
+Clear cokie befor load webView (for example, if we want to input password manually)
 ```java
 //otherwise CookieManager will fall with java.lang.IllegalStateException: CookieSyncManager::createInstance() needs to be called before CookieSyncManager::getInstance()
         CookieSyncManager.createInstance(this);
