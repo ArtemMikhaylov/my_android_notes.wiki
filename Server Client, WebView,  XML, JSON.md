@@ -53,6 +53,16 @@ webView.setWebViewClient(new WebViewClient() {
         });
 ```
 
+Clear cokie befor load webView
+```java
+//otherwise CookieManager will fall with java.lang.IllegalStateException: CookieSyncManager::createInstance() needs to be called before CookieSyncManager::getInstance()
+        CookieSyncManager.createInstance(this);
+
+        CookieManager cookieManager = CookieManager.getInstance();
+        cookieManager.removeAllCookie();
+```
+
+
 ### URL Parsing
 * [http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java](http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java)
 ```java
