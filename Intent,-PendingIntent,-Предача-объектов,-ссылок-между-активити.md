@@ -218,7 +218,7 @@ void send (Context context, int resultCode, Intent intent)
 
 PendingIntent содержит информацию о том, что надо вызывать, а также объект Intent, который для этой цели надо использовать. [startandroid notification service](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
 
-Создаем `PendingIntent` каким-либо из методов: `getActivity`, `getBroadcast`, `getService`. Здесь имя метода определяет, какой тип объекта будет вызван с помощью нашего Intent. Ведь мы сами, когда отправляем Intent, явно говорим системе, что хотим вызвать: `startActivity`, `sendBroadcast`, `startService`. [startandroid PendingIntent AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
+Создаем `PendingIntent` каким-либо из методов: `PendingIntent.getActivity`, `getBroadcast`, `getService`. Здесь имя метода определяет, какой тип объекта будет вызван с помощью нашего Intent. Ведь мы сами, когда отправляем Intent, явно говорим системе, что хотим вызвать: `startActivity`, `sendBroadcast`, `startService`. [startandroid PendingIntent AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
 
 Методы создания PendingIntent одинаковы по параметрам и требуют на вход:
 
