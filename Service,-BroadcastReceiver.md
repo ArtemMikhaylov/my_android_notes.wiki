@@ -11,6 +11,7 @@ Cервис может понадобиться, чтобы ваша задач�
 void onCreate()     //производим начальную инициализацию
 // срабатывает, когда сервис запущен методом startService(Intent intent) 
 // (intent можно использовать для передачи данных из Activity) 
+//startId - счетчик вызовов startService пока сервис запущен (сбрасывается после остановки сервиса методами stopService, stopSelf и пр.)
 int onStartCommand(Intent intent, int flags, int startId)  
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
