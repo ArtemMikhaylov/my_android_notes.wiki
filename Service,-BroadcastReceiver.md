@@ -12,7 +12,11 @@ void onCreate()     //производим начальную инициализ
 int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService()
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
-
+**Methods of Activity:**
+```java
+startService(new Intent(this, MyService.class));
+stopService(new Intent(this, MyService.class));
+```
 
 Из своего приложения службу можно запустить вызовом метода `Context.startService()`, остановить через `Context.stopService()`. Служба может остановить сама себя, вызывая методы `Service.stopSelf()` или `Service.stopSelfResult()`
 
