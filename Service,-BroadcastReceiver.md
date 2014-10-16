@@ -9,16 +9,16 @@ Cервис может понадобиться, чтобы ваша задач�
 **Triggers (lifeCycle)**
 ```java
 void onCreate()     //производим начальную инициализацию
-int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService
+// срабатывает, когда сервис запущен методом startService(Intent intent) 
+// (intent можно использовать для передачи данных) 
+int onStartCommand(Intent intent, int flags, int startId)  
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
 **Methods of Context:**
 ```java
 //Если сервис не создан, то он создастся, вызовется метод onCreate()
 //в любом случае вызовется метод onStartComand()
-//если выйти из приложения, service будет продолжать работать
-// Intent.  Тот самый, который отправляется в путь, когда мы стартуем сервис с помощью метода 
-//startService. Соответственно вы можете использовать его для передачи данных в ваш сервис. 
+//если выйти из приложения, service будет продолжать работать 
 ComponentName startService(new Intent(this, MyService.class)); 
 //вызовется метод onDestroy, сервис уничтожится
 boolean stopService(new Intent(this, MyService.class));
