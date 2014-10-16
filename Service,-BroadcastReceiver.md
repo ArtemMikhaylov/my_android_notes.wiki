@@ -27,6 +27,9 @@ boolean stopService(new Intent(this, MyService.class));
 **Methods of Service to stop himself**
 ```java
 stopSelf();
+//этот метод дает системе понять, что конкретный вызов сервиса был успешно обработан.
+//Т.е. поступила куча вызовов, они все обработались и когда последний обработанный (но при этом не 
+//обязательно последний поступивший) выполняет stopSelf(startId) – сервис останавливается.
 boolean stopSelfResult(int startId);
 ```
 
