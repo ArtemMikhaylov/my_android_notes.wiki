@@ -17,6 +17,8 @@ void onDestroy()   //свобождаем все остающиеся ресур
 //Если сервис не создан, то он создастся, вызовется метод onCreate()
 //в любом случае вызовется метод onStartComand()
 //если выйти из приложения, service будет продолжать работать
+// Intent.  Тот самый, который отправляется в путь, когда мы стартуем сервис с помощью метода 
+//startService. Соответственно вы можете использовать его для передачи данных в ваш сервис. 
 ComponentName startService(new Intent(this, MyService.class)); 
 //вызовется метод onDestroy, сервис уничтожится
 boolean stopService(new Intent(this, MyService.class));
@@ -24,7 +26,7 @@ boolean stopService(new Intent(this, MyService.class));
 **Methods of Service to stop himself**
 ```java
 stopSelf();
-stopSelfResult();
+boolean stopSelfResult(int startId);
 ```
 
 
