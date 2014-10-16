@@ -32,6 +32,16 @@ es.execute(mr);
         }
 ```
 
+### Executor
+```java
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+```
+```java
+//int'овый параметр определяет в скольки потоках буд
+ExecutorService executorService = Executors.newFixedThreadPool(1);
+```
+
 
 ### Handler
 
