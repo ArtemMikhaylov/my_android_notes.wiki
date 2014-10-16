@@ -14,8 +14,12 @@ void onDestroy()   //свобождаем все остающиеся ресур
 ```
 **Methods of Activity:**
 ```java
-startService(new Intent(this, MyService.class));
-stopService(new Intent(this, MyService.class));
+//Если сервис не создан, то он создастся, вызовется метод onCreate()
+//в любом случае вызовется метод onStartComand()
+//если выйти из приложения, service будет продолжать работать
+ComponentName startService(new Intent(this, MyService.class)); 
+//вызовется метод onDestroy, сервис уничтожится
+boolean stopService(new Intent(this, MyService.class));
 ```
 
 Из своего приложения службу можно запустить вызовом метода `Context.startService()`, остановить через `Context.stopService()`. Служба может остановить сама себя, вызывая методы `Service.stopSelf()` или `Service.stopSelfResult()`
