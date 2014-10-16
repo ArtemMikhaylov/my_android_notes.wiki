@@ -21,7 +21,12 @@ ComponentName startService(new Intent(this, MyService.class));
 //вызовется метод onDestroy, сервис уничтожится
 boolean stopService(new Intent(this, MyService.class));
 ```
-Служба может остановить сама себя, вызывая методы `Service.stopSelf()` или `Service.stopSelfResult()`
+**Methods of Service to stop himself**
+```java
+stopSelf();
+stopSelfResult();
+```
+
 
 Подключение устанавливают вызовом метода `Context.bindService()` и закрывают вызовом `Context.unbindService()`. Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
