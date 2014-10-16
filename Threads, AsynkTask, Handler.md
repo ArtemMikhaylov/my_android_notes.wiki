@@ -1,5 +1,20 @@
 * [Android developer Processes and Threads guide](http://developer.android.com/guide/components/processes-and-threads.html)
 
+http://startandroid.ru/ru/uroki/vse-uroki-spiskom/158-urok-93-service-peredacha-dannyh-v-servis-metody-ostanovki-servisa.html
+
+Executors.newFixedThreadPool(1) – эта строка дает нам объект (я буду называть его - экзекутор), который будет получать от нас задачи (Runnable) и запускать их по очереди в одном потоке (на вход ему мы передаем значение 1). Он сделает за нас всю работу по управлению потоками
+
+MyRun mr = new MyRun(time, startId);
+es.execute(mr);
+
+Все MyRun объекты были переданы экзекутору, и он начинает их обрабатывать по очереди в одном потоке.
+
+В этом примере у нас вызовы обрабатывались по очереди и проблем не возникло. Т.е. последний поступивший вызов обрабатывался последним и его stopSelf(startId) останавливал сервис. Но, что если вызовы будут обрабатываться параллельно?
+
+`es = Executors.newFixedThreadPool(3);`
+
+Теперь наш экзекутор будет выполнять поступающие ему задачи не в одном, а в трех разных потоках.
+
 ### Thread
 //усыпляем текущий поток
 ```java
