@@ -9,7 +9,7 @@ Cервис может понадобиться, чтобы ваша задач�
 **Triggers (lifeCycle)**
 ```java
 void onCreate()     //производим начальную инициализацию
-int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService()
+int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
 **Methods of Context:**
