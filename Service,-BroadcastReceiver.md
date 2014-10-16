@@ -12,7 +12,7 @@ void onCreate()     //производим начальную инициализ
 int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService()
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
-**Methods of Activity:**
+**Methods of Context:**
 ```java
 //Если сервис не создан, то он создастся, вызовется метод onCreate()
 //в любом случае вызовется метод onStartComand()
@@ -21,8 +21,7 @@ ComponentName startService(new Intent(this, MyService.class));
 //вызовется метод onDestroy, сервис уничтожится
 boolean stopService(new Intent(this, MyService.class));
 ```
-
-Из своего приложения службу можно запустить вызовом метода `Context.startService()`, остановить через `Context.stopService()`. Служба может остановить сама себя, вызывая методы `Service.stopSelf()` или `Service.stopSelfResult()`
+Служба может остановить сама себя, вызывая методы `Service.stopSelf()` или `Service.stopSelfResult()`
 
 Подключение устанавливают вызовом метода `Context.bindService()` и закрывают вызовом `Context.unbindService()`. Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
