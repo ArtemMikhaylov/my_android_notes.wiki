@@ -6,7 +6,7 @@
 Cервис – это некая задача, которая работает в фоне и не использует UI.
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
 
-Triggers (lifeCycle)
+**Triggers (lifeCycle)**
 ```java
 void onCreate()     //производим начальную инициализацию
 int onStartCommand(Intent intent, int flags, int startId)  //срабатывает, когда сервис запущен методом startService()
