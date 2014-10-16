@@ -10,7 +10,7 @@ Cервис может понадобиться, чтобы ваша задач�
 ```java
 void onCreate()     //производим начальную инициализацию
 // срабатывает, когда сервис запущен методом startService(Intent intent) 
-// (intent можно использовать для передачи данных) 
+// (intent можно использовать для передачи данных из Activity) 
 int onStartCommand(Intent intent, int flags, int startId)  
 void onDestroy()   //свобождаем все остающиеся ресурсы
 ```
