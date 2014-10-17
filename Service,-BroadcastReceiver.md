@@ -199,6 +199,35 @@ service будет продолжать жить. Т.к. был запущен �
 
 **Локальный Binding** работает только если service и приложение выполняются в одном процессе
 
+ Метод `onBind` возвращает объект, наследующий интерфейс `IBinder`, который затем попадает параметром в `onServiceConnected`. Проще всего использовать для этого объект `Binder` и расширить его необходимыми нам методами. 
+
+Simple exemple:
+```java
+public class MyService extends Service {
+  MyBinder binder = new MyBinder();
+  ...
+  public IBinder onBind(Intent arg0) {
+    return binder;
+  }
+  ...
+  class MyBinder extends Binder {
+    MyService getService() {
+      return MyService.this;
+    }
+  }
+}
+```
+```java
+public class MainActivity extends Activity {
+    ... 
+    sConn = new ServiceConnection() {
+      public void onServiceConnected(ComponentName name, IBinder binder) {
+        //получаем service, и можем вызывать его методы
+        myService = ((MyService.MyBinder) binder).getService(); 
+      }
+   ...
+}
+```
 
 
 
