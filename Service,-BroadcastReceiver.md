@@ -103,12 +103,28 @@ public abstract void unbindService (ServiceConnection conn)
 ```
  Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
-Если служба разрешает другим приложениям связываться с собой, то привязка осуществляется с помощью дополнительных методов обратного вызова:
-
+Triggers of binding process in Service:
 ```java
-IBinder onBind(Intent intent)
-onUnbind(Intent intent)
-onRebind(Intent intent)
+public class TrackService extends Service {
+
+    ...
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public void onRebind(Intent intent) {
+        super.onRebind(intent);
+    }
+
+    @Override
+    public boolean onUnbind(Intent intent) {
+        return super.onUnbind(intent);
+    }
+
+    ...
+}
 ```
 
 В метод обратного вызова `onBind()` передают объект `Intent`, который был параметром в методе `bindService()`, а в метод обратного вызова `onUnbind()` — объект Intent, который передавали в метод `unbindService()`. Если служба разрешает связывание, метод `onBind()` возвращает канал связи, который используют клиенты, чтобы взаимодействовать со службой. Метод обратного вызова `onRebind()` может быть вызван после `onUnbind()`, если новый клиент соединяется со службой.
