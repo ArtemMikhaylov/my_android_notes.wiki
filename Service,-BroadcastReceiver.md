@@ -101,19 +101,21 @@ Methods of Context по привязке и отвязке от service:
 public abstract boolean bindService (Intent service, ServiceConnection conn, int flags)
 public abstract void unbindService (ServiceConnection conn)
 ```
- Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
+Флаги для `bindService`
+* `BIND_AUTO_CREATE` - если сервис не работает, то он будет запущен
 
 Параметр для методов `bindService`, `unbindService`, объект `ServiceConnection`
 ```java
         ServiceConnection serviceConnection = new ServiceConnection() {
             @Override
             public void onServiceConnected(ComponentName name, IBinder service) {
-
+                
             }
 
             @Override
             public void onServiceDisconnected(ComponentName name) {
-
+                //сработает при потере связи (например при убийстве системой при нехватке памяти)
+                // при явном отключении с помощью unbindService(serviceConnection); метод не отработает
             }
         };
 ```
