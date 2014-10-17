@@ -54,6 +54,11 @@ public class TrackService extends Service {
 * `START_FLAG_RETRY` - во всех остальных случаях
 * `START_FLAG_REDELIVERY` - Если он пришел вам в методе `onStartCommand`, значит, прошлый вызов этого метода вернул `START_REDELIVER_INTENT`, но не был завершен успешно методом `stopSelf(startId)`.
 
+Проверка флага
+```java
+if ((flags&START_FLAG_REDELIVERY) == START_FLAG_REDELIVERY)
+```
+
 **Methods of Context:**
 ```java
 //Если сервис не создан, то он создастся, вызовется метод onCreate()
