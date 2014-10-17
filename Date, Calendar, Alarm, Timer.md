@@ -27,6 +27,8 @@ timer.schedule(timerTask, delay, interval);
 ```java
 timerTask.cancel(); //отмена задачи
 ```
+ Отмененную задачу нельзя больше запланировать, и если снова надо ее включить – необходимо создать новый экземпляр TimerTask и скормить его таймеру.
+
 [Solution with Timer and Handler in Present Project](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#solution-with-handler-in-present-project)
 
 
