@@ -103,6 +103,21 @@ public abstract void unbindService (ServiceConnection conn)
 ```
  Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
+Параметр для методов `bindService`, `unbindService`, объект `ServiceConnection`
+```java
+        ServiceConnection serviceConnection = new ServiceConnection() {
+            @Override
+            public void onServiceConnected(ComponentName name, IBinder service) {
+
+            }
+
+            @Override
+            public void onServiceDisconnected(ComponentName name) {
+
+            }
+        };
+```
+
 Triggers of binding process in Service:
 ```java
 public class TrackService extends Service {
