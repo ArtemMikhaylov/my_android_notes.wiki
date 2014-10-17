@@ -90,6 +90,15 @@ boolean stopSelfResult(int startId);
 
 * [Создаем ресивер и регистрируем его в активити, задаем ему IntentFilter](https://github.com/ArtemMikhaylov/myGuide/wiki/Service,-BroadcastReceiver#%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%BE)
 
+В сервере:
+```java
+//создаем интент по фильтру reciver'a
+Intent intent = new Intent(MainActivity.BROADCAST_ACTION);
+//ложим какие-либо данные и отправляем
+intent.putExtra(MainActivity.PARAM_TASK, task);
+sendBroadcast(intent);
+```
+
 
 
 
@@ -151,6 +160,15 @@ registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.
 Для отмены регистрации используется метод unregisterReceiver() в контексте приложения
 ```java
 unregisterReceiver(receiver);
+```
+В активити в примере StartAndroid, хотя возможно в этом нет необходимости, хз
+```java
+@Override
+  protected void onDestroy() {
+    super.onDestroy();
+    // дерегистрируем (выключаем) BroadcastReceiver
+    unregisterReceiver(br);
+  }
 ```
 
 **Реализация Receiver'а**
