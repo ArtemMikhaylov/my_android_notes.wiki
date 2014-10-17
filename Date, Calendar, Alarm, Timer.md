@@ -7,6 +7,25 @@
 * [Startandroid PendingIntent – флаги, requestCode. AlarmManager](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
 [http://developer.android.com/guide/topics/providers/calendar-provider.html](http://developer.android.com/guide/topics/providers/calendar-provider.html)
 
+### Timer
+[Android developers Timer](http://developer.android.com/reference/java/util/Timer.html)
+Timers schedule one-shot or recurring tasks for execution. Prefer ScheduledThreadPoolExecutor for new code.
+Simple exemple. Запуск задачи с задержкой в 5сек, которая будет повторятся каждые 10сек
+```java
+int delay = 5000;
+int interval = 10000;
+Timer timer = new Timer();
+TimerTask timerTask = new TimerTask() {
+     @Override
+     public void run() {
+         //do some stuff
+      }
+};
+timer.schedule(timerTask, delay, interval);
+```
+[Solution with Timer and Handler in Present Project](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#solution-with-handler-in-present-project)
+
+
 ### Date
 В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
 ```java
