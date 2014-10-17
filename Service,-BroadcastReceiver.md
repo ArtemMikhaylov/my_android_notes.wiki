@@ -156,6 +156,53 @@ public class TrackService extends Service {
     ...
 }
 ```
+Подключаемся к не работающему Servic (flag BIND_AUTO_CREATE). Логи:
+```xml
+MyService onCreate
+MyService onBind
+MainActivity onServiceConnected
+```
+Попробуем отключиться. Жмем Undind. Логи:
+```xml
+MyService onUnbind
+MyService onDestroy
+```
+Т.е. если мы биндингом запустили сервис, он будет жить, пока живет соединение. 
+Если мы убьем связанный просесс Servic'a, то
+```xml
+MainActivity onServiceDisconnected
+```
+По умолчанию после этого сервис запустится и восстановит связь
+```xml
+MyService onCreate
+MyService onBind
+MainActivity onServiceConnected
+```
+
+
+
+
+
+Вместо флага BIND_AUTO_CREATE мы написали 0.
+
+Сохраняем, запускаем. Жмем Bind. В логах ничего. Мы убрали флаг, сервис сам не создается при подключении.
+
+Давайте запустим его методом startService. Жмем Start. В логах:
+
+MyService onCreate
+MyService onBind
+MainActivity onServiceConnected
+
+Сервис создался и приложение подключилось к нему. Т.е. попыткой биндинга мы оставили некую «заявку» на подключение, и когда сервис был запущен методом startService, он эту заявку увидел и принял подключение.
+
+Жмем UnBind.
+
+MyService onUnbind
+
+Отключились от сервиса. Но сервис продолжает жить, потому что он был запущен не биндингом, а методом startService. А там уже свои правила закрытия сервиса. 
+
+
+
 
 В метод обратного вызова `onBind()` передают объект `Intent`, который был параметром в методе `bindService()`, а в метод обратного вызова `onUnbind()` — объект Intent, который передавали в метод `unbindService()`. Если служба разрешает связывание, метод `onBind()` возвращает канал связи, который используют клиенты, чтобы взаимодействовать со службой. Метод обратного вызова `onRebind()` может быть вызван после `onUnbind()`, если новый клиент соединяется со службой.
 
