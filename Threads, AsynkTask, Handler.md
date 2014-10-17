@@ -1,3 +1,5 @@
+[See Also:  Timer](https://github.com/ArtemMikhaylov/myGuide/wiki/Date,-Calendar,-Alarm,-Timer#timer)
+
 * [Android developer Processes and Threads guide](http://developer.android.com/guide/components/processes-and-threads.html)
 
 http://startandroid.ru/ru/uroki/vse-uroki-spiskom/158-urok-93-service-peredacha-dannyh-v-servis-metody-ostanovki-servisa.html
