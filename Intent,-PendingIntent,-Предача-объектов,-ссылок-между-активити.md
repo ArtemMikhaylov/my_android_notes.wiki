@@ -195,6 +195,7 @@ public PendingIntent createPendingResult (int requestCode, Intent data, int flag
 PendingIntent pendingIntent = createPendingResult(1, null, 0);
 //PendingIntent implements Parcelable
 new Intent(this, MyService.class).putExtra("pendingIntent", pendingIntent);
+startService(intent);
 //Code in Service
 PendingIntent pi = intent.getParcelableExtra(MainActivity.PARAM_PINTENT);
 //send data to Activity
