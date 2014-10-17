@@ -8,20 +8,41 @@ Cервис может понадобиться, чтобы ваша задач�
 
 **Triggers (lifeCycle)**
 ```java
-void onCreate()     //производим начальную инициализацию
-// срабатывает, когда сервис запущен методом startService(Intent intent) 
-// (intent можно использовать для передачи данных из Activity) 
-//startId - счетчик вызовов startService пока сервис запущен (сбрасывается после остановки сервиса методами stopService, stopSelf и пр.)
-int onStartCommand(Intent intent, int flags, int startId)  
-void onDestroy()   //свобождаем все остающиеся ресурсы
+public class TrackService extends Service {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+       //производим начальную инициализацию
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        // срабатывает, когда сервис запущен методом startService(Intent intent) 
+       // (intent можно использовать для передачи данных из Activity) 
+      //startId - счетчик вызовов startService пока сервис запущен (сбрасывается после остановки сервиса методами stopService, stopSelf и пр.)
+        return super.onStartCommand(intent, flags, startId);
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+   //свобождаем все остающиеся ресурсы
+    }
+}
 ```
 
-Система может убить сервис, если ей будет не хватать памяти. Но в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`.
+Система может убить сервис, если ей будет не хватать памяти. Но в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`. Для этого нужно вернуть нужную константу из `onStartComand`
 
 `onStartCommand` возвращает одну из следующих констант:
-* `START_NOT_STICKY` 
-* `START_STICKY`
-* `START_REDELIVER_INTENT`
+* `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой
+* `START_STICKY` - сервис будет перезапущен после того, как был убит системой
+* `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`
 
 
 **Methods of Context:**
