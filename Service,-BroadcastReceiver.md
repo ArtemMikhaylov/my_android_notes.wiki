@@ -122,7 +122,7 @@ onRebind(Intent intent)
 
 действия представлены как константы в классе [Intent](http://developer.android.com/reference/android/content/Intent.html)
 
-**отправка сообщения в broadcast**
+### отправка сообщения в broadcast
 ```java
 Intent intent = new Intent("ru.alexanderklimov.media.PLAYER"); 
 intent.putExtra(TYPE, ID_ACTION_PLAY); 
