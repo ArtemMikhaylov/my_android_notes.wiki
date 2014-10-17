@@ -6,6 +6,19 @@
 Cервис – это некая задача, которая работает в фоне и не использует UI.
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
 
+Регистрация servic'ов в Manifest
+```xml
+<service android:name=".GCMIntentServiceNew" />
+<service
+    android:name=".MyService"
+    android:label="Поиск задолженностей"
+    android:permission="USE_AVATAR_SERVICE" >
+       <intent-filter>
+           <action android:name=".MyService" />
+       </intent-filter>
+</service>
+```
+
 Чтобы организовать работу сервиса и приложения в разных процессах, для сервиса надо прописать атрибут: `android:process=":newproc"`. Вместо newproc можно использовать свое слово.  
 
 Севису может быть прописан `intent filter`
@@ -127,7 +140,7 @@ public class TrackService extends Service {
     ...
     @Override
     public IBinder onBind(Intent intent) {
-        return null;
+        return new Binder();
     }
 
     @Override
