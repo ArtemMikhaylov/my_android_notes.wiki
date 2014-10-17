@@ -46,7 +46,8 @@ public class TrackService extends Service {
 `onStartCommand` возвращает одну из следующих констант:
 * `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой
 * `START_STICKY` - сервис будет перезапущен после того, как был убит системой. Отработает `onCreate` Но вызов startService, который он получил в прошлый раз, потерян.
-* `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`
+* `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`. Т.е. так же будут отработаны onStartComand(), котрые получат intent'ы и флаги START_FLAG_REDELIVERY
+START_FLAG_RETRY
 
 
  второй параметр `flags` метода `onStartCommand` дает нам понять, что это повторная попытка вызова `onStartCommand`. Mожет принимать значения:
