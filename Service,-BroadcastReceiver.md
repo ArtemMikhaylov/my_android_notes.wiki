@@ -80,6 +80,13 @@ boolean stopSelfResult(int startId);
 ```
 
 
+### Callback from Service to Activity
+
+**Using PendingIntent:**
+
+
+
+
 Подключение устанавливают вызовом метода `Context.bindService()` и закрывают вызовом `Context.unbindService()`. Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
 Если служба разрешает другим приложениям связываться с собой, то привязка осуществляется с помощью дополнительных методов обратного вызова:
