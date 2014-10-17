@@ -232,8 +232,8 @@ public class MainActivity extends Activity {
 
 ### Notifications
 Из сервера можно отправлять уведомления
-[Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
-
+* [Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
+* [StartAndroid скорее всего устаревшая инфа, но кое что почерпнуть можно](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
 
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
