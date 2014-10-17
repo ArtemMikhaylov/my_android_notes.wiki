@@ -230,9 +230,9 @@ public class MainActivity extends Activity {
 }
 ```
 
-
-
-
+### Notifications
+Из сервера можно отправлять уведомления
+[Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
 
 
 ### Broadcast
