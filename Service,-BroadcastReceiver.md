@@ -92,11 +92,16 @@ boolean stopSelfResult(int startId);
 
 * [В Servic'е создаем интент по фильтру бродкаста, и отправляем сообщение](https://github.com/ArtemMikhaylov/myGuide/wiki/Service,-BroadcastReceiver#%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-broadcast)
 
+### Взаимодействие с Service'ом через Binding
 
+[startAndroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/162-urok-97-service-binding-serviceconnection.html)
 
-
-
-Подключение устанавливают вызовом метода `Context.bindService()` и закрывают вызовом `Context.unbindService()`. Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
+Methods of Context по привязке и отвязке от service:
+```java
+public abstract boolean bindService (Intent service, ServiceConnection conn, int flags)
+public abstract void unbindService (ServiceConnection conn)
+```
+ Если служба уже была остановлена, вызов метода `bindService()` может её запустить.
 
 Если служба разрешает другим приложениям связываться с собой, то привязка осуществляется с помощью дополнительных методов обратного вызова:
 
