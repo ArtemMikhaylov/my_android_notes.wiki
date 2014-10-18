@@ -278,6 +278,10 @@ for (int i = 0; i < rs.size(); i++) {
 
 [Кроме создания собственных сервисов, вы можете использовать системные сервисы](http://developer.alexanderklimov.ru/android/theory/services-theory.php)
 
+### Service notes
+* Чтобы получить контекст в `Service` можно воспользоваться `getApplicationContext()`
+
+
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
 В некоторых случаях система начинает рассылать специальные сообщения (Низкий заряд батареи, сетевые подключения, входящие звонки или SMS,  Установка нового приложения). И любая программа, оборудованная специальным приёмником, может поймать это сообщение. 
