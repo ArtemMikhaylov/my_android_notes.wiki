@@ -1,3 +1,5 @@
+* [Handler](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#handler)
+
 [See Also:  Timer](https://github.com/ArtemMikhaylov/myGuide/wiki/Date,-Calendar,-Alarm,-Timer#timer)
 
 * [Android developer Processes and Threads guide](http://developer.android.com/guide/components/processes-and-threads.html)
