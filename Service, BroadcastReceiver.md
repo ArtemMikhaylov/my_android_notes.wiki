@@ -5,7 +5,7 @@
 Cервис – это некая задача, которая работает в фоне и не использует UI.
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
 
-Регистрация servic'ов в Manifest
+[регистрация service в manifest](http://developer.android.com/guide/topics/manifest/service-element.html)
 ```xml
 <service android:name=".GCMIntentServiceNew" />
 <service
