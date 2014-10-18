@@ -1,0 +1,2 @@
+* [Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
+* [StartAndroid скорее всего устаревшая инфа, но кое что почерпнуть можно](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
