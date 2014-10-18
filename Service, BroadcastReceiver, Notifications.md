@@ -94,6 +94,8 @@ boolean stopSelfResult(int startId);
 
 ### Callback from Service to Activity
 
+* [Из service можно отправлять уведомления](https://github.com/ArtemMikhaylov/myGuide/wiki/Notifications)
+
 **Using PendingIntent:**
 * [PendingIntent использование подобно startActivityForResult но при вызове Service](https://github.com/ArtemMikhaylov/myGuide/wiki/Intent,-PendingIntent,-%D0%9F%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2,-%D1%81%D1%81%D1%8B%D0%BB%D0%BE%D0%BA-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%82%D0%B8#pendingintent)
 
@@ -103,6 +105,8 @@ boolean stopSelfResult(int startId);
 * [Создаем ресивер и регистрируем его в активити, задаем ему IntentFilter](https://github.com/ArtemMikhaylov/myGuide/wiki/Service,-BroadcastReceiver#%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%BE)
 
 * [В Servic'е создаем интент по фильтру бродкаста, и отправляем сообщение](https://github.com/ArtemMikhaylov/myGuide/wiki/Service,-BroadcastReceiver#%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-broadcast)
+
+
 
 ### Взаимодействие с Service'ом через Binding
 
@@ -229,11 +233,6 @@ public class MainActivity extends Activity {
    ...
 }
 ```
-
-### Notifications
-Из сервера можно отправлять уведомления
-* [Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
-* [StartAndroid скорее всего устаревшая инфа, но кое что почерпнуть можно](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
 
 ### IntentService
 * [StartAndroid IntentService](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/165-urok-100-service-intentservice-foreground-avtozagruzka-servisa.html)
