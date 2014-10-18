@@ -235,6 +235,10 @@ public class MainActivity extends Activity {
 * [Android Developer, Notifications](http://developer.android.com/guide/topics/ui/notifiers/notifications.html)
 * [StartAndroid скорее всего устаревшая инфа, но кое что почерпнуть можно](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/164-urok-99-service-uvedomlenija-notifications.html)
 
+### IntentService
+* [StartAndroid IntentService](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/165-urok-100-service-intentservice-foreground-avtozagruzka-servisa.html)
+
+
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
 В некоторых случаях система начинает рассылать специальные сообщения (Низкий заряд батареи, сетевые подключения, входящие звонки или SMS,  Установка нового приложения). И любая программа, оборудованная специальным приёмником, может поймать это сообщение. 
