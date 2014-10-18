@@ -29,9 +29,10 @@ import java.util.concurrent.Executors;
 //int'овый параметр определяет в скольки потоках будут выполнятся задачи (задачи ставятся на выполнение последовательно, по мере поступления и высвобождения потоков)
 ExecutorService executorService = Executors.newFixedThreadPool(1);
 MyRun mr = new MyRun(time, startId); //MyRun implements Runnable
+//если нет не одного свободного потока, то задачи попадают в очередь, и ставятся по мере освобождения потоков
 es.execute(mr);
-
 ```
+
 ### Handler
 
 * [StartAndroid Handler](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/143-urok-80-handler-nemnogo-teorii-nagljadnyj-primer-ispolzovanija.html)
