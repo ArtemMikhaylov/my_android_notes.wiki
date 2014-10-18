@@ -237,7 +237,20 @@ public class MainActivity extends Activity {
 
 ### IntentService
 * [StartAndroid IntentService](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/165-urok-100-service-intentservice-foreground-avtozagruzka-servisa.html)
+`IntentService extends Service` создает новый поток для своей работы. Берет все `Intent `пришедшие ему в `onStartCommand` в результате вызовов startService(), и отправляет их на обработку в этот поток в метод `onHandleIntent`, где они поочередно обрабатываются. Когда последний Intent из очереди обработан, сервис сам завершает свою работу.
+```java
+public class TrackService extends IntentService {
+    //требуется конструктор, которому нужно передать имя для наименования потока
+    public TrackService(String name) {
+        super(name);
+    }
 
+    @Override
+    protected void onHandleIntent(Intent intent) {
+        //работа потока
+    }
+}
+```
 
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
