@@ -166,7 +166,8 @@ handler.removeCallbacks(Runnable runnable);
   };
 ```
 
-**Еще несколько способов выполнения кода в UI потоке [startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/148-urok-85-esche-neskolko-sposobov-vypolnenija-koda-v-ui-potoke.html)**
+### Еще несколько способов выполнения кода в UI потоке 
+[startandroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/148-urok-85-esche-neskolko-sposobov-vypolnenija-koda-v-ui-potoke.html)
 ```java
 activity.runOnUiThread(Runnable action)
 view.post(Runnable action)
