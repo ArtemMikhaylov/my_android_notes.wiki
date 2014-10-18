@@ -263,6 +263,20 @@ public class TrackService extends IntentService {
     }
 }
 ```
+### Список всех запущенных служб
+```java
+ActivityManager am = (ActivityManager) this
+		.getSystemService(ACTIVITY_SERVICE);
+List<ActivityManager.RunningServiceInfo> rs = am.getRunningServices(50);
+
+for (int i = 0; i < rs.size(); i++) {
+	ActivityManager.RunningServiceInfo rsi = rs.get(i);
+	Log.i("Service", "Process " + rsi.process + " with component "
+			+ rsi.service.getClassName());
+}
+```
+
+[Кроме создания собственных сервисов, вы можете использовать системные сервисы](http://developer.alexanderklimov.ru/android/theory/services-theory.php)
 
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
