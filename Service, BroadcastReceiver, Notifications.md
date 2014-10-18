@@ -52,8 +52,21 @@ public class TrackService extends Service {
     }
 }
 ```
+Система может убить сервис, если ей будет не хватать памяти.
+* [Android developers Servece startForeground](http://developer.android.com/reference/android/app/Service.html#startForeground(int, android.app.Notification))
+Вы можете сказать системе, что ваш сервис очень важен для пользователя и его нельзя грохать при нехватке памяти. Это актуально, например, для музыкального плеера. В статус-бар при этом будет помещено уведомление.
+Делается это методом `Service` `startForeground `:
+```java
+//На вход он принимает те же параметры, что и NotificationManager.notify – ID и Notification.
+void startForeground (int id, Notification notification)
+//возвращает сервису способность быть убитым системой в случае острой нехватки памяти.
+//boolean param -  удалять уведомление из статус-бара или нет.
+void stopForeground (boolean removeNotification)
+```
+Уведомление также пропадет, когда сервис будет остановлен.
+[See Also Notifications](https://github.com/ArtemMikhaylov/myGuide/wiki/Notifications)
 
-Система может убить сервис, если ей будет не хватать памяти. Но в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`. Для этого нужно вернуть нужную константу из `onStartComand`
+ Так же в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`. Для этого нужно вернуть нужную константу из `onStartComand`
 
 `onStartCommand` возвращает одну из следующих констант:
 * `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой.
