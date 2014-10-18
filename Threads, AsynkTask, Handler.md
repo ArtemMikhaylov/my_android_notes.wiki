@@ -20,7 +20,7 @@
 ```
 
 ### Executor
-[StartAndroid Timer](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/158-urok-93-service-peredacha-dannyh-v-servis-metody-ostanovki-servisa.html)
+[StartAndroid ExecutorService ](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/158-urok-93-service-peredacha-dannyh-v-servis-metody-ostanovki-servisa.html)
 
 ```java
 import java.util.concurrent.ExecutorService;
@@ -31,7 +31,7 @@ import java.util.concurrent.Executors;
 ExecutorService executorService = Executors.newFixedThreadPool(1);
 MyRun mr = new MyRun(time, startId); //MyRun implements Runnable
 //если нет не одного свободного потока, то задачи попадают в очередь, и ставятся по мере освобождения потоков
-es.execute(mr);
+executorService.execute(mr);
 ```
 
 ### Handler
