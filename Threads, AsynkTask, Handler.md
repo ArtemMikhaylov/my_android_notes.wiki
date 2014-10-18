@@ -1,5 +1,6 @@
 * [Handler](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#handler)
 * [AsynkTask](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#asynktask)
+* [Looper, HandlerThread, etc](https://github.com/ArtemMikhaylov/myGuide/wiki/Threads,-AsynkTask,-Handler#looper-handlerthread-etc)
 
 [See Also:  Timer](https://github.com/ArtemMikhaylov/myGuide/wiki/Date,-Calendar,-Alarm,-Timer#timer)
 
