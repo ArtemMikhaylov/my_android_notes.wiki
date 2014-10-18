@@ -289,6 +289,9 @@ asyncTask.getStatus().toString();
 * `FINISHED ` - завершена (не отменена)
 
 
+### Looper, HandlerThread, etc
+
+* [StackOverFlow What is the purpose of Looper and how to use it?](http://stackoverflow.com/questions/7597742/what-is-the-purpose-of-looper-and-how-to-use-it)
 
 
 
