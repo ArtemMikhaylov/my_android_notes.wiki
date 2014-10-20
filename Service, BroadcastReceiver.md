@@ -69,11 +69,10 @@ void stopForeground (boolean removeNotification)
  Так же в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`. Для этого нужно вернуть нужную константу из `onStartComand`
 
 `onStartCommand` возвращает одну из следующих констант:
-* `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой.
+* `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой. , unless there are pending intents to deliver (хз о чем).
 * `START_STICKY` -  (по умолчанию) recreate the service and call `onStartCommand()`, but do not redeliver the last intent (intent will be null). unless there were pending intents to start the service, in which case, those intents are delivered. (Видимо речь идет о `PendingIntent.getSercice`, и затем откуда-нибудь `pendingIntent.send(...)` то ли речь идет, что если до этого service запускался с PendingIntent.getService, то содержание send(...) отправится заново, то ли че, хз)  This is suitable for media players (or similar services) that are not executing commands, but running indefinitely and waiting for a job. 
-* `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`. Т.е. так же будут отработаны onStartComand(), котрые получат intent'ы и флаги START_FLAG_REDELIVERY
-START_FLAG_RETRY
-
+* `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`. Т.е. так же будут отработаны onStartComand(), котрые получат intent'ы и флаги `START_FLAG_REDELIVERY`
+`START_FLAG_RETRY`
 
  второй параметр `flags` метода `onStartCommand` дает нам понять, что это повторная попытка вызова `onStartCommand`. Mожет принимать значения:
 * `0` - На практике я ни разу не встречал значения 0. Постоянно приходит START_FLAG_RETRY. По этому поводу я видел в инете мнение, что это реальный баг системы.
