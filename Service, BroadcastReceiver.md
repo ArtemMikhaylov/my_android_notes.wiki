@@ -66,6 +66,17 @@ void stopForeground (boolean removeNotification)
 Уведомление также пропадет, когда сервис будет остановлен.
 [See Also Notifications](https://github.com/ArtemMikhaylov/myGuide/wiki/Notifications)
 
+For exapmle
+```java
+Notification notification = new Notification(R.drawable.icon, getText(R.string.ticker_text),
+        System.currentTimeMillis());
+Intent notificationIntent = new Intent(this, ExampleActivity.class);
+PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, 0);
+notification.setLatestEventInfo(this, getText(R.string.notification_title),
+        getText(R.string.notification_message), pendingIntent);
+startForeground(ONGOING_NOTIFICATION_ID, notification);
+```
+
  Так же в наших силах сделать так, чтобы наш сервис ожил, когда проблема с памятью будет устранена. И более того, не просто ожил, а еще и снова начал выполнять незавершенные вызовы `startService`. Для этого нужно вернуть нужную константу из `onStartComand`
 
 `onStartCommand` возвращает одну из следующих констант:
