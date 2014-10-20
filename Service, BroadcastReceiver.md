@@ -220,9 +220,12 @@ MyService onUnbind
 ```
 service будет продолжать жить. Т.к. был запущен с помощью `startService`
 
+Multiple clients can connect to the service at once. However, the system calls your service's onBind() method to retrieve the IBinder only when the first client binds. The system then delivers the same IBinder to any additional clients that bind, without calling onBind() again.
+
 По дефолту при связывании/отвязывании с работающим сервисом запущенном с помощью `startService` триггеры `onBind` и `onUnbind` срабатывают только один раз. Далее при вызовах `bindService`, `unbindService ` будет отрабатывать только `onServiceConnected`.
 
 Это поведение можно скорректировать. Для этого необходимо возвращать `true` в методе `onUnbind`. Тогда при повторном связывании вместо 'onBind' будет отрабатывать 'onRebind', все остальное как при первом связывании.
+
 
 ### Локальный Binding 
 работает только если service и приложение выполняются в одном процессе
