@@ -70,7 +70,7 @@ void stopForeground (boolean removeNotification)
 
 `onStartCommand` возвращает одну из следующих констант:
 * `START_NOT_STICKY` - сервис не будет перезапущен после того, как был убит системой.
-* `START_STICKY` -  (по умолчанию) recreate the service and call onStartCommand(), but do not redeliver the last intent (intent will be null). This is suitable for media players (or similar services) that are not executing commands, but running indefinitely and waiting for a job 
+* `START_STICKY` -  (по умолчанию) recreate the service and call `onStartCommand()`, but do not redeliver the last intent (intent will be null). unless there were pending intents to start the service, in which case, those intents are delivered. This is suitable for media players (or similar services) that are not executing commands, but running indefinitely and waiting for a job. 
 * `START_REDELIVER_INTENT` - сервис будет перезапущен после того, как был убит системой. Кроме этого, сервис снова получит все вызовы `startService`, которые не были завершены методом `stopSelf(startId)`. Т.е. так же будут отработаны onStartComand(), котрые получат intent'ы и флаги START_FLAG_REDELIVERY
 START_FLAG_RETRY
 
