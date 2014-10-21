@@ -359,6 +359,9 @@ public class MyReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
 ```
 
+If you don't need to send broadcasts across applications, consider using this class with LocalBroadcastManager instead of the more general facilities described below.
+
+
 **Автостарт Activity или Service при загрузке (перезагрузке) девайса**
 
 ```xml
