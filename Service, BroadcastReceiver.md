@@ -232,7 +232,7 @@ Multiple clients can connect to the service at once. However, the system calls y
 ### Локальный Binding 
 работает только если service и приложение выполняются в одном процессе
 
- Метод `onBind` возвращает объект, наследующий интерфейс `IBinder`, который затем попадает параметром в `onServiceConnected`. Проще всего использовать для этого объект `Binder` и расширить его необходимыми нам методами. 
+ Метод `onBind` возвращает объект, наследующий интерфейс `IBinder`, который затем попадает параметром в `onServiceConnected`. Проще всего использовать для этого объект `Binder` и расширить его необходимыми нам методами.  You should always trap DeadObjectException exceptions, which are thrown when the connection has broken. This is the only exception thrown by remote methods.
 
 Simple exemple:
 ```java
