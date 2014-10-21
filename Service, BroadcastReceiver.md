@@ -143,6 +143,8 @@ public abstract void unbindService (ServiceConnection conn)
 Флаги для `bindService`
 * `BIND_AUTO_CREATE` - если сервис не работает, то он будет запущен
 
+Other possible values are `BIND_DEBUG_UNBIND` and `BIND_NOT_FOREGROUND`, or 0 for none.
+
 Параметр для методов `bindService`, `unbindService`, объект `ServiceConnection`
 ```java
         ServiceConnection serviceConnection = new ServiceConnection() {
