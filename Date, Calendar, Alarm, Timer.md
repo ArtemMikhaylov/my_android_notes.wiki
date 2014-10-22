@@ -65,7 +65,19 @@ Calendar cal = Calendar.getInstance();
 cal.set(2013, Calendar.JANUARY, 9, 10, 11, 12); //Year, month, day of month, hours, minutes and seconds
 Date date = cal.getTime();
 ```
-
+**Date from String UNFO**
+```java
+public static Date getDate(String dat) {
+        Date date = null;
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
+        try {
+            date = format.parse(dat);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return date;
+    }
+```
 
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
