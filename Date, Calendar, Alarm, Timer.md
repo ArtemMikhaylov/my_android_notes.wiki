@@ -51,6 +51,22 @@ String dateString = formatter.format(date);  //= 08/07/2014
 CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
 String str = date.toString(); // 07/08/14 11:20AM
 ```
+**How to create a Date object for a specific date in Java**
+```java
+//Generate a date for Jan. 9, 2013, 10:11:12 AM
+Calendar cal = Calendar.getInstance();
+cal.set(2013, Calendar.JANUARY, 9); //Year, month and day of month
+Date date = cal.getTime();
+```
+If you also need to set the time, you can use the .set() method with the following parameters:
+```java
+//Generate a date for Jan. 9, 2013, 10:11:12 AM
+Calendar cal = Calendar.getInstance();
+cal.set(2013, Calendar.JANUARY, 9, 10, 11, 12); //Year, month, day of month, hours, minutes and seconds
+Date date = cal.getTime();
+```
+
+
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
 * [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
