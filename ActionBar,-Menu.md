@@ -80,8 +80,8 @@ yourapp:showAsAction=""                  //for support v7 необходимо �
 
 ```java
 getActionBar().hide();   //отключить ActionBar
-actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button (речь только об иконке)
-actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (вместе с title)
+actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button 
+actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (?вместе с title)
 actionBar.setDisplayHomeAsUpEnabled(true);         //показать со стрелкой, символизирующей переход на один уровень к корню (не назад)
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
 actionBar.setTitle (CharSequence title)   
@@ -102,8 +102,6 @@ actionBar.setIcon
     }
   
 ```
-
-**Кнопка Home**: "Насколько я понял по хелпу, назначение этой кнопки – перейти в коренное Activity программы, т.е. действительно кнопка «Домой». Также хелп говорит об еще одной логической возможности использования – как кнопка «Вверх». Т.е. не в корневое Activity, а на один логический уровень вверх. Например, из чтения письма переходим к списку писем." - со стартандроид.
 
 
 ```java
