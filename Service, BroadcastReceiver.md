@@ -141,6 +141,7 @@ The Context.bindService() method now requires an explicit Intent, and throws an 
 
 Methods of Context по привязке и отвязке от service:
 ```java
+//If you have successfully bound to the service, true is returned; false is returned if the connection is not made so you will not receive the service object.
 public abstract boolean bindService (Intent service, ServiceConnection conn, int flags)
 public abstract void unbindService (ServiceConnection conn)
 ```
