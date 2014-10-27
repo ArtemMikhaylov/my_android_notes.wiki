@@ -133,6 +133,10 @@ boolean stopSelfResult(int startId);
 
 ### Взаимодействие с Service'ом через Binding
 
+**Note from sdk 5.0:**
+
+The Context.bindService() method now requires an explicit Intent, and throws an exception if given an implicit intent. To ensure your app is secure, use an explicit intent when starting or binding your Service, and do not declare intent filters for the service.
+
 [startAndroid](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/162-urok-97-service-binding-serviceconnection.html)
 
 Methods of Context по привязке и отвязке от service:
