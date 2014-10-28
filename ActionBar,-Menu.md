@@ -21,6 +21,28 @@ setSupportActionBar(toolbar);
 ```
 Начиная с этого момента все элементы меню будут отображаться в вашей панели инструментов, наполняясь с помощью стандартных вызовов настройки меню.
 
+Автономное использование
+
+Отличие автономного режима в том, что вы не задаете Toolbar в качестве ActionBar. Поэтому, вы можете использовать любую тему AppCompat и вам не нужно отключать обычный ActionBar.
+
+В автономном режиме вы можете наполнять Toolbar содержимым или действиями. Например, если вы хотите показать действия, вам нужно внедрить меню:
+
+```java
+// Set an OnMenuItemClickListener to handle menu item clicks
+    toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+        @Override
+        public boolean onMenuItemClick(MenuItem item) {
+            // Handle the menu item
+            return true;
+        }
+    });
+
+    // Inflate a menu to be displayed in the toolbar
+    toolbar.inflateMenu(R.menu.your_toolbar_menu);
+```
+
+
+
 [exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
 
 ```java
