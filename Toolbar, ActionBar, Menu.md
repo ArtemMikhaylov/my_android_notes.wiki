@@ -306,7 +306,7 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
     </style>
 ```
 
-### Solution у лехи, чтобы не расплывались item's menu в action bar'e
+### Solution c unfo, чтобы не расплывались item's menu в action bar'e
 
 ```java
         mActivity.getMenuInflater().inflate(R.menu.filter_menu, menu);
