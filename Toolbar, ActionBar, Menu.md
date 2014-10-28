@@ -1,11 +1,11 @@
-Когда внедряете что-то для отображения в панели (например, SpinnerAdater для навигации), удостоверьтесь, что используете контекст с темой панели, полученный с помощью getSupportActionBar().getThemedContext().
+### Toolbar
 
-Switch (используйте новый класс android.support.v7.widget.SwitchCompat)
+* [android developers Toolbar class](https://developer.android.com/reference/android/support/v7/widget/Toolbar.html)
+* [http://habrahabr.ru/post/241479/](http://habrahabr.ru/post/241479/)
 
-Чтобы использовать Toolbar в качестве ActionBar, во-первых, отключите обычный ActionBar. Самый простой способ сделать это — унаследовать вашу тему от Theme.AppCompat.NoActionBar (или светлого её варианта)
+`Toolbar` в качестве `ActionBar`, во-первых, отключите обычный `ActionBar`. (Самый простой способ сделать это — унаследовать вашу тему от Theme.AppCompat.NoActionBar)
 
 Во-вторых, создайте экземпляр панели инструментов. Например, включив её в ваш xml-файл разметки
-
 ```xml
 <android.support.v7.widget.Toolbar
     android:id="@+id/my_awesome_toolbar"
@@ -14,19 +14,15 @@ Switch (используйте новый класс android.support.v7.widget.S
     android:minHeight="?attr/actionBarSize"
     android:background="?attr/colorPrimary" />
 ```
-
 ```java
 Toolbar toolbar = (Toolbar) findViewById(R.id.my_awesome_toolbar);
 setSupportActionBar(toolbar);
 ```
 Начиная с этого момента все элементы меню будут отображаться в вашей панели инструментов, наполняясь с помощью стандартных вызовов настройки меню.
 
-Автономное использование
+**Автономное использование** вы не задаете `Toolbar` в качестве `ActionBar`. (в таком случае вы можете использовать любую тему `AppCompat` и вам не нужно отключать обычный `ActionBar`). 
 
-Отличие автономного режима в том, что вы не задаете Toolbar в качестве ActionBar. Поэтому, вы можете использовать любую тему AppCompat и вам не нужно отключать обычный ActionBar.
-
-В автономном режиме вы можете наполнять Toolbar содержимым или действиями. Например, если вы хотите показать действия, вам нужно внедрить меню:
-
+### внедрение menu в автономный toolbar  
 ```java
 // Set an OnMenuItemClickListener to handle menu item clicks
     toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
@@ -41,7 +37,11 @@ setSupportActionBar(toolbar);
     toolbar.inflateMenu(R.menu.your_toolbar_menu);
 ```
 
+* **Note:** Когда внедряете что-то для отображения в панели (например, `SpinnerAdater` для навигации), удостоверьтесь, что используете контекст с темой панели, полученный с помощью `getSupportActionBar().getThemedContext()`.
 
+* **Note:** используйте новый класс `android.support.v7.widget.SwitchCompat`
+
+### ActionBar
 
 [exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
 
