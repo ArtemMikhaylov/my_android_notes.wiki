@@ -2,6 +2,25 @@
 
 Switch (используйте новый класс android.support.v7.widget.SwitchCompat)
 
+Чтобы использовать Toolbar в качестве ActionBar, во-первых, отключите обычный ActionBar. Самый простой способ сделать это — унаследовать вашу тему от Theme.AppCompat.NoActionBar (или светлого её варианта)
+
+Во-вторых, создайте экземпляр панели инструментов. Например, включив её в ваш xml-файл разметки
+
+```xml
+<android.support.v7.widget.Toolbar
+    android:id="@+id/my_awesome_toolbar"
+    android:layout_height="wrap_content"
+    android:layout_width="match_parent"
+    android:minHeight="?attr/actionBarSize"
+    android:background="?attr/colorPrimary" />
+```
+
+```java
+Toolbar toolbar = (Toolbar) findViewById(R.id.my_awesome_toolbar);
+setSupportActionBar(toolbar);
+```
+Начиная с этого момента все элементы меню будут отображаться в вашей панели инструментов, наполняясь с помощью стандартных вызовов настройки меню.
+
 [exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
 
 ```java
