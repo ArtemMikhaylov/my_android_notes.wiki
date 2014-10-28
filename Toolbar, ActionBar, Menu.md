@@ -84,6 +84,8 @@ app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
 
 * **Note:** используйте новый класс `android.support.v7.widget.SwitchCompat`
 
+* **Note:** На Lollipop тень под панелью создается с помощью нового API подъема. Чтобы убрать её, вам нужно вызвать `getSupportActionBar().setElevation(0)` или задать значение атрибута `elevation` в описании стиля `Actionbar`.
+
 ### ActionBar
 
 [exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
