@@ -1,5 +1,6 @@
 Когда внедряете что-то для отображения в панели (например, SpinnerAdater для навигации), удостоверьтесь, что используете контекст с темой панели, полученный с помощью getSupportActionBar().getThemedContext().
 
+Switch (используйте новый класс android.support.v7.widget.SwitchCompat)
 
 [exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
 
