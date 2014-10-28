@@ -9,7 +9,7 @@ References:
 * **Статические ссылки**  (garbage collector не отчищает статические ссылки, они живут до тех пор, пока живет приложение).  В частности это касается синглтонов  - используйте только там, где действительно нужно. 
 * **Подписчики (Listener'ы)** - ПРАВИЛО! - если подписался на какое-либо событие, то от него обязательно нужно отписаться.
 
-Подписка на события LocationManager ("LocationManager после удаления listener'a зачем то держал ссылку на него еще минут 10")
+Подписка на события LocationManager ("LocationManager после удаления listener'a зачем то держал ссылку на него еще минут 10", в то время ка listener у них держит ссылку на толстое activity.
 ```java
 LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 LocationProvider provider = locationManager.getProvider(LocationManager.NETWORK_PROVIDER);
@@ -25,7 +25,8 @@ LocationProvider provider = locationManager.getProvider(LocationManager.NETWORK_
 //удаляем listener, но хз почему ссылка в manager'e хранилась еще минут 10
 locationManager.removeUpdates(locationListener); 
 ```
-Решение:
+Решение: (соответственно, если на activity ссылается только listener, то оно будет уничтожено, висеть в памяти 
+останется только сам listener)
 ```java
     private static class NotLeakyLocationListener implements LocationListener {
         private WeakReference<MainActivity> activity;
