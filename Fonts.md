@@ -9,3 +9,4 @@ public static Typeface getRobotoMedium() {
 ...
 date.setTypeface(FrontApp.getRobotoMedium());
 ```
+[StackOverFlow How to set default font family for entire Android app ](http://stackoverflow.com/questions/16404820/how-to-set-default-font-family-for-entire-android-app)
