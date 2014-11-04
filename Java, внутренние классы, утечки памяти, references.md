@@ -73,9 +73,33 @@ locationManager.removeUpdates(locationListener);
 
 * [Борьба с утечкой памяти android habr](http://habrahabr.ru/company/badoo/blog/240479/)
 
+```java
+private Handler mHandler = new Handler();
+    
+    private void someMethod() {
+        mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                tvName.setText("someText");
+            }
+        }, 5000);
+    }
+```
+
 Сообщения предназначенные для Handler содержат ссылку на сам Handler (а следовательно и на Activity). 
 
 Итак, после того как мы поместили `Runnable `или `Message `в `Handler`, он будет хранится в списке сообщений в `LooperThread `до тех пор, пока сообщение не отработает. Вполне очевидно, что если мы поместим отложенное сообщение, то оно будет лежать в памяти до тех пор, пока не настанет его время. Вместе с сообщением в памяти будут лежать все объекты, на которые ссылается сообщение, явно и неявно.
 
 Для избежания утечек нужно обязательно:
+```java
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        mHandler.removeCallbacksAndMessages(null);
+    }
+```
+Пример решения использования static class and weak reference instead removeCallbacksAndMessages:
+Нужно по ситуации сделать или handler или runnable статическим классом с weakReference
+```java
 
+```
