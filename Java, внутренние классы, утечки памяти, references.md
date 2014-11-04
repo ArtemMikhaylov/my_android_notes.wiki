@@ -39,6 +39,8 @@ References:
 * **Подписчики (Listener'ы)** - ПРАВИЛО! - если подписался на какое-либо событие, то от него обязательно нужно отписаться.
 * **Нестатические внутренние классы** - каждый содержит ссылку на внешний. Опасно при юзании хэндлера. 
 
+### Опыт Yandex по применению WeakReference в Listener'e
+
 Подписка на события LocationManager ("LocationManager после удаления listener'a зачем то держал ссылку на него еще минут 10", в то время ка listener у них держит ссылку на толстое activity.
 ```java
 LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
