@@ -109,7 +109,21 @@ app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
 ```xml
 android:background="@null"
 ```
-
+**custom spinner item, that use icon like in google I/O app**
+```xml
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    style="?attr/spinnerDropDownItemStyle"
+    android:singleLine="true"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/dropdownListPreferredItemHeight"
+    android:ellipsize="marquee"
+    android:textColor="@color/white"
+    android:gravity="center_vertical"
+    android:paddingRight="20dp"
+    android:background="@drawable/abc_spinner_mtrl_am_alpha"
+    android:textSize="@dimen/drawer_item_text_size"/>
+```
 
 ### ActionBar
 
