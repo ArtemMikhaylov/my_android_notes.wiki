@@ -301,7 +301,15 @@ asyncTask.getStatus().toString();
 
 * [http://habrahabr.ru/post/142256/](http://habrahabr.ru/post/142256/)
 
+
+* [пример с HandlerThread, Handler, Looper](http://developer.android.com/guide/components/services.html#CreatingStartedService)
 Кажется, что передавая Looper полученный из worker потока (handlerThread.getLooper) в конструктор Handler'a, мы заставляем обрабатывать в порядке очереди сообщения, отправленные из UI потока в хэндлер, в worker потоке, которому принадлежит Looper.  
+
+
+HandlerThread
+
+Handy class for starting a new thread that has a looper. The looper can then be used to create handler classes. Note that start() must still be called.
+
 
 Тогда наверное, при создании хэндлера в Activity, когда мы хотим посылать в активити сообщения из worker потока. Хэндлер берет Looper из Activity, из UI Thread, и соответственно выполняет полученные сообщения по очереди в UI Thread;
 
