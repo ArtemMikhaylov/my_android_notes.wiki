@@ -100,6 +100,23 @@ private Handler mHandler = new Handler();
 ```
 Пример решения использования static class and weak reference instead removeCallbacksAndMessages:
 Нужно по ситуации сделать или handler или runnable статическим классом с weakReference
-```java
 
+Handler, который запускает сам себя через каждую секунду
+```java
+ public static class LeakyHander extends Handler {
+        private WeakReference<Activity> weakActivity;
+
+        public LeakyHander(Activity activity) {
+            weakActivity = new WeakReference<Activity>(activity);
+        }
+
+        @Override
+        public void handleMessage(Message msg) {
+            Activity activity = weakActivity.get();
+            if(activity == null)
+                return;
+            textView.setText("msg" + msg.what);
+            this.sendEmptyMessageDelayed(0, 1000);
+        }
+    }
 ```
