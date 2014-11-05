@@ -2,6 +2,7 @@
 
 * [android developers Toolbar class](https://developer.android.com/reference/android/support/v7/widget/Toolbar.html)
 * [http://habrahabr.ru/post/241479/](http://habrahabr.ru/post/241479/)
+* [How do I make DrawerLayout to display below the Toolbar?](http://stackoverflow.com/questions/26464326/how-do-i-make-drawerlayout-to-display-below-the-toolbar)
 
 `Toolbar` в качестве `ActionBar`, во-первых, отключите обычный `ActionBar`. (Самый простой способ сделать это — унаследовать вашу тему от Theme.AppCompat.NoActionBar)
 
