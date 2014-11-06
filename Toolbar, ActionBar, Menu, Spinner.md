@@ -87,6 +87,8 @@ app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
 
 * **Note:** На Lollipop тень под панелью создается с помощью нового API подъема. Чтобы убрать её, вам нужно вызвать `getSupportActionBar().setElevation(0)` или задать значение атрибута `elevation` в описании стиля `Actionbar`.
 
+* **Note:** Что бы вы не помещали в Toolbar, если 
+
 ### Spinner in Toolbar
 * [StackOverFlow Android Lollipop, add popup menu from title in toolbar](http://stackoverflow.com/questions/26510930/android-lollipop-add-popup-menu-from-title-in-toolbar/26511653#26511653)
 * [Spinner guide](http://developer.android.com/guide/topics/ui/controls/spinner.html#Populate)
