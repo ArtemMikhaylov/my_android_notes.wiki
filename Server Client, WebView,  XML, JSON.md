@@ -1,3 +1,6 @@
+* [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
+* [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
+
 ### HTTP
 
 Status Code:
