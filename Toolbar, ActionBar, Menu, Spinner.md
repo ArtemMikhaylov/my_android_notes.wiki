@@ -87,7 +87,39 @@ app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
 
 * **Note:** На Lollipop тень под панелью создается с помощью нового API подъема. Чтобы убрать её, вам нужно вызвать `getSupportActionBar().setElevation(0)` или задать значение атрибута `elevation` в описании стиля `Actionbar`.
 
-* **Note:** Что бы вы не помещали в Toolbar, если 
+* **Note:** Что бы вы не помещали в Toolbar, если вы собираетесь управлять отображением этого элемента через visibility. Нужно учесть тот факт, что если где-то в toolbar'e используется `searchView`, то при колапсе searchView, система видимо проходится по всем элементам бара, и устанавливает им `visibility` `VISIBLE`
+
+Варианты решения: 
+
+1) мб программно добавлять view в toolbar,  и удалять его (вместо управления через visibility) (не пробовал)
+
+2) повешать слушатель на MenuItem, и при колапсе делать visibility gone для элемента
+```java
+/** Видимо после закрывания serchView система проходится по всем элементам actionBar'a и устанавливает visibility VISIBLE, а нам Spinner нужен только в SPEECHES and MY_SHEDULE */
+    private void fixBugWithShowingSpinnerWhenSearchViewCollapsed(MenuItem item) {
+        MenuItemCompat.setOnActionExpandListener(item, new MenuItemCompat.OnActionExpandListener() {
+            @Override
+            public boolean onMenuItemActionExpand(MenuItem item) {
+                return true;
+            }
+
+            @Override
+            public boolean onMenuItemActionCollapse(MenuItem item) {
+                if (mActivity != null) {
+                    new Handler().post(new Runnable() {
+                        @Override
+                        public void run() {
+                            ((MainActivity) mActivity).setSpinnerHalsVisibility(View.GONE);
+                        }
+                    });
+                }
+                return true;
+            }
+        });
+    }
+```
+note: OnCloseListener не отрабатывает
+
 
 ### Spinner in Toolbar
 * [StackOverFlow Android Lollipop, add popup menu from title in toolbar](http://stackoverflow.com/questions/26510930/android-lollipop-add-popup-menu-from-title-in-toolbar/26511653#26511653)
