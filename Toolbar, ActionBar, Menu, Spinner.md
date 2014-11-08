@@ -23,6 +23,11 @@ setSupportActionBar(toolbar);
 
 **Автономное использование** вы не задаете `Toolbar` в качестве `ActionBar`. (в таком случае вы можете использовать любую тему `AppCompat` и вам не нужно отключать обычный `ActionBar`). 
 
+[Иконка бокового меню из Material Design (как в Google Play)](http://habrahabr.ru/post/242033/)
+```java
+toggle.setDrawerIndicatorEnabled(true);
+```
+
 ### внедрение menu в автономный toolbar  
 ```java
 // Set an OnMenuItemClickListener to handle menu item clicks
