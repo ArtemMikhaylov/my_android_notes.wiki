@@ -1,3 +1,4 @@
+* [5 лучших ORM для Android](http://habrahabr.ru/company/yotadevices/blog/242559/)
 * [http://ormlite.com/](http://ormlite.com/)
 * [ORM в Android c помощью ORMLite](http://habrahabr.ru/post/143431/)
 
