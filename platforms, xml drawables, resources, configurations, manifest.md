@@ -63,6 +63,20 @@ try {
 ```
 
 ### Drawable Resources
+Рамка с закругленными углами
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <stroke android:width="2dp" android:color="@color/theme_grey"/>
+            <corners android:radius="5dp" />
+            <padding android:bottom="7dp" android:left="7dp"
+                android:right="7dp" android:top="7dp" />
+        </shape>
+    </item>
+</selector>
+```
 
 * [Klimov Manifest](http://developer.alexanderklimov.ru/android/theory/AndroidManifestXML.php#meta-data)
 * [Android doc Drawable Resources](http://developer.android.com/guide/topics/resources/drawable-resource.html)
