@@ -1,6 +1,7 @@
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
 * [resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#resources)
 * [Manifest](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#manifest)
+* [drawable resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#drawable-resources)
 
 
 ```java
