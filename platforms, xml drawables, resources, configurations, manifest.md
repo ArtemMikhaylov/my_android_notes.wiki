@@ -1,6 +1,6 @@
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
 * [resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#resources)
-
+* [Manifest](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#manifest)
 
 
 ```java
@@ -34,7 +34,7 @@ getResources().getString(R.string.tvBottomText);
 ```
 
 ### Manifest
-
+* [Klimov Manifest](http://developer.alexanderklimov.ru/android/theory/AndroidManifestXML.php#meta-data)
 * [Get metadata from manifest](http://blog.iangclifton.com/2010/10/08/using-meta-data-in-an-androidmanifest/)
 
 ```xml
@@ -70,7 +70,6 @@ try {
 ```
 
 ### Drawable Resources
-* [Klimov Manifest](http://developer.alexanderklimov.ru/android/theory/AndroidManifestXML.php#meta-data)
 * [Android doc Drawable Resources](http://developer.android.com/guide/topics/resources/drawable-resource.html)
 * [Android XML Drawables](http://megadarja.blogspot.ru/2011/03/android-xml-drawables.html)
 * [klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
