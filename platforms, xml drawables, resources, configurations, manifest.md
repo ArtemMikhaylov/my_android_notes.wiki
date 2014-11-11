@@ -1,4 +1,5 @@
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
+* [resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#resources)
 
 
 
