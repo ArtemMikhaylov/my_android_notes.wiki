@@ -1,1 +1,0 @@
-https://www.bugsense.com/docs/android
