@@ -1,4 +1,6 @@
-* [Android dashboards statistic](https://developer.android.com/about/dashboards/index.html?utm_source=ausdroid.net)
+* [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
+
+
 
 ```java
 if (getResources().getConfiguration().orientation
@@ -6,7 +8,7 @@ if (getResources().getConfiguration().orientation
 ```
 
 ### Platforms
-
+* [Android dashboards statistic](https://developer.android.com/about/dashboards/index.html?utm_source=ausdroid.net)
 * [Supporting Different Platform Versions](https://developer.android.com/training/basics/supporting-devices/platforms.html)
 * [Build.VERSION_CODES](https://developer.android.com/reference/android/os/Build.VERSION_CODES.html)
 
