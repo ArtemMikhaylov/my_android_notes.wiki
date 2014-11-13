@@ -175,9 +175,11 @@ Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the firs
 * [UniversalImageLoader  nostra13](https://github.com/nostra13/Android-Universal-Image-Loader)
 
 ### ImageView
+* [Klimov ImageView](http://developer.alexanderklimov.ru/android/views/imageview.php)
+
 Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
 
-Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. Если же заданы размеры, то ресурс будет ресайзится в соответствии с 
+Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
 
 Решение по растягиванию Image на определенный dp (по высоте или по ширине)
 
