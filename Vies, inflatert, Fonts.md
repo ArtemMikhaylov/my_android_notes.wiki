@@ -116,3 +116,7 @@ To resolve this you can add `android:descendantFocusability="blocksDescendants"`
                   
 </FrameLayout>
 ```
+
+### Fonts
+
+[If you need to set one font for all TextViews](https://gist.github.com/artem-zinnatullin/7749076)
