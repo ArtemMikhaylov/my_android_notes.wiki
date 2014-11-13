@@ -2,6 +2,7 @@
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
+* [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
 КОРОЧ, GITIGNORE сразу запиливать нужно, при первом же коммите, а то потом капец
 
