@@ -10,6 +10,7 @@
 * http://habrahabr.ru/post/241415/
 * http://habrahabr.ru/post/226357/
 * http://habrahabr.ru/post/188860/
+* http://habrahabr.ru/company/e-Legion/blog/216857/
 
 ### Thems To Learn
 
