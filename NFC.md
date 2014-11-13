@@ -1,0 +1,1 @@
+* [http://habrahabr.ru/company/intel/blog/194344/](http://habrahabr.ru/company/intel/blog/194344/)
