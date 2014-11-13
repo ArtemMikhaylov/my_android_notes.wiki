@@ -1,6 +1,7 @@
 ### TO READ
 
 * http://habrahabr.ru/post/144011/
+* http://android-developers.blogspot.ru/2014/10/material-design-on-android-checklist.html
 
 ### Thems To Learn
 
