@@ -1,6 +1,7 @@
+* [ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/Bitmap,-ImageView,-images#imageview)
+
 Каждая точка изображения преставлена в виде 4-байтного целого числа. Сначала идёт байт прозрачности - значение 0 соответствует полной прозрачности, а 255 говорит о полной непрозрачности.
 Следующие три байта отвечают за красный, зелёный и синий цвет.
-
 ```java
 //decodeResource(Resources res, int id)
 Bitmap mBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.catpic); //Bitmap из русурса
@@ -174,6 +175,9 @@ Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the firs
 * [UniversalImageLoader  nostra13](https://github.com/nostra13/Android-Universal-Image-Loader)
 
 ### ImageView
+Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
+
+Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. Если же заданы размеры, то ресурс будет ресайзится в соответствии с 
 
 Решение по растягиванию Image на определенный dp (по высоте или по ширине)
 
