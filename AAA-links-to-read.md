@@ -1,3 +1,8 @@
+### Daily RSS Blogs
+
+* http://android-developers.blogspot.ru/
+* http://androidweekly.net/
+
 ### TO READ
 
 * http://habrahabr.ru/post/144011/
