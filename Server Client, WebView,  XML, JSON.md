@@ -1,4 +1,5 @@
 * [JSON](https://github.com/ArtemMikhaylov/myGuide/wiki/Server-Client,-WebView,--XML,-JSON#json)
+* [RSS reader](https://github.com/nerdability/AndroidRssReader)
 
 
 * [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
