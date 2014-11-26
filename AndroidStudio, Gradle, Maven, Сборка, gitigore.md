@@ -4,7 +4,9 @@
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
-Если не видно устройство, то нужно во-первых, чтоб были настройки разработчика на нем. А во-вторых нужен драйвер под каждое устройство. Можно попросить windows сделать поиск драйвера в интернете [см здесь](http://developer.android.com/tools/extras/oem-usb.html).  
+### Если не видно устройство
+
+то нужно во-первых, чтоб были настройки разработчика на нем. А во-вторых нужен драйвер под каждое устройство. Можно попросить windows сделать поиск драйвера в интернете [см здесь](http://developer.android.com/tools/extras/oem-usb.html).  
  
 
 КОРОЧ, GITIGNORE сразу запиливать нужно, при первом же коммите, а то потом капец
