@@ -16,3 +16,6 @@
 ### Thems To Learn
 
 * http://developer.android.com/reference/android/content/ContentResolver.html
+
+### Patterns links
+* http://www.tutorialspoint.com/design_pattern/mvc_pattern.htm
