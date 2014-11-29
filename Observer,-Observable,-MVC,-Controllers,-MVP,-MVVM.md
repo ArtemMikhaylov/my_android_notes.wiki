@@ -5,7 +5,8 @@
 
 Ну и вообще на форумах какая-то каша по поводу реализации MVC на android.
 
-**Пример `"MVC"` для `Android `** (http://www.youtube.com/watch?v=aFCgLf4CwM0) 
+### Пример `"MVC"` для `Android `
+http://www.youtube.com/watch?v=aFCgLf4CwM0 
 
 Activity (Observer)
 * Act as the `Controller `and as the `View`
