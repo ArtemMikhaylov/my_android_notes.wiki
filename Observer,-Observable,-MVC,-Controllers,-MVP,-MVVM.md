@@ -1,6 +1,18 @@
+### OBSERVER, OBSERVABLE
+* 
+* [http://www.javapractices.com/topic/TopicAction.do?Id=156](http://www.javapractices.com/topic/TopicAction.do?Id=156)
+
+
+### MVC
+
+ВОПРОС ТРЕБУЕТ ДАЛЬНЕЙШЕГО РАЗБОРА с помощью ссылок:
 * [Java mvc pattern (short example)](http://www.tutorialspoint.com/design_pattern/mvc_pattern.htm)
 * http://www.austintek.com/mvc/
 * [Oracle Java MVC  (very Big example)](http://www.oracle.com/technetwork/articles/javase/index-142890.html)
+* [http://tech.pristine.io/another-take-on-mvc-in-android/](http://tech.pristine.io/another-take-on-mvc-in-android/)
+* [http://www.quora.com/Is-there-any-standard-MVC-framework-in-Android-application-development-If-not-is-it-worth-developing-one](http://www.quora.com/Is-there-any-standard-MVC-framework-in-Android-application-development-If-not-is-it-worth-developing-one)
+* [http://stackoverflow.com/questions/4916209/which-design-patterns-are-used-on-android/6770903#6770903](http://stackoverflow.com/questions/4916209/which-design-patterns-are-used-on-android/6770903#6770903)
+* [http://stackoverflow.com/questions/8693815/java-learning-mvc](http://stackoverflow.com/questions/8693815/java-learning-mvc)
 
 ![http://habrahabr.ru/post/202960/](http://hsto.org/getpro/habr/post_images/0a2/a5c/fbd/0a2a5cfbd5e289e13e451222731608fd.png)
 
