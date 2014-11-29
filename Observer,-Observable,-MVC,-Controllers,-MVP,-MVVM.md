@@ -16,4 +16,34 @@ Model (Observable)
 * Contains the data
 * After updating the values of the data, it will notify observers about the changes
 
+```java
+public class Model extends Observable {
+    int someParametr;
 
+    public void setSomeParametr(int i) {
+        someParametr = i;
+        setChanged();
+        notifyObservers();
+    }
+
+}
+```
+```java
+public class MainActivity extends Activity implements Observer {
+    Model model = new Model();
+    TextView someParamOfModel;
+...
+    private void init() {
+        model.addObserver(this);
+    }
+
+    public void onClick(View view) {
+        model.setSomeParametr(0);
+    }
+
+    @Override
+    public void update(Observable observable, Object data) {
+        someParamOfModel.setText(model.someParametr);
+    }
+}
+```
