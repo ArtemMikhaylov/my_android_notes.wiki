@@ -1,10 +1,13 @@
 * http://www.tutorialspoint.com/design_pattern/mvc_pattern.htm
 * http://www.austintek.com/mvc/
+* http://www.oracle.com/technetwork/articles/javase/index-142890.html
 
 ![http://habrahabr.ru/post/202960/](http://hsto.org/getpro/habr/post_images/0a2/a5c/fbd/0a2a5cfbd5e289e13e451222731608fd.png)
 
+Судя по всему MVC в Android'e не используется, потому что, вроде как у контроллера должна быть возможность регистрации нескольких View, отсюда activity не может считаться отдельным от view контроллером. Оно не разрывно связано с одним View. Но не вижу в этом абсолютно ни какой проблемы. Так как активити всегда одно на экране. Я вообще решительно не вижу никакой необходимости создавать прослойку между View и Model в виде Сontroller'a. Модели и так не зависят от UI. Layout'ы, будь они в разметке, или являются View объектами, так же могут быть использованы где угодно сколько угодно раз.  
+
 ### Пример `"MVC"` для `Android `
-http://www.youtube.com/watch?v=aFCgLf4CwM0 
+Activity является и View и Controller'ом http://www.youtube.com/watch?v=aFCgLf4CwM0 
 
 Activity (Observer)
 * Act as the `Controller `and as the `View`
