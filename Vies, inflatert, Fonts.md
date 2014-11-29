@@ -59,13 +59,13 @@ view.performClick();  //smulate a click
 view.performLongClick ();
 ```
 
-Обработка клика через `xml`, работает только для `Activity`
+### Обработка клика через xml (только для Activity)
 ```xml
 android:onClick="onSomeClick"
 ```
-Требования к методу: public, void и на вход принимает View
 ```java
 public void onClickStart(View v) {
+    //Требования к методу: public, void и на вход принимает View
 }
 ```
 
