@@ -1,6 +1,6 @@
-* http://www.tutorialspoint.com/design_pattern/mvc_pattern.htm
+* [Java mvc pattern (short example)](http://www.tutorialspoint.com/design_pattern/mvc_pattern.htm)
 * http://www.austintek.com/mvc/
-* http://www.oracle.com/technetwork/articles/javase/index-142890.html
+* [Oracle Java MVC  (very Big example)](http://www.oracle.com/technetwork/articles/javase/index-142890.html)
 
 ![http://habrahabr.ru/post/202960/](http://hsto.org/getpro/habr/post_images/0a2/a5c/fbd/0a2a5cfbd5e289e13e451222731608fd.png)
 
