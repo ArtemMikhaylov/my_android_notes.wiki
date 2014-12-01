@@ -179,7 +179,26 @@ Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the firs
 
 Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
 
+```xml
+setImageResource(int resId) — загружает изображение по идентификатору ресурса
+setImageBitmap(Bitmap bitmap) — загружает растровое изображение
+setImageDrawable(Drawable drawable) - загружает готовое изображение
+setImageURI(Uri uri) — загружает изображение по его URI
+```
+
+Также вам часто придется использовать методы, связанные с размерами и масштабированием: 
+```java
+setMaxHeight(), 
+setMaxWidth(), 
+getMinimunHeight(), 
+getMinimunWidth(), 
+getScaleType(), 
+setScaleType().
+```
+
 Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
+
+Нужно понять, как ведет себя изображение в ImageView, и как этим отображением можно управлять.
 
 **Решение по растягиванию Image на определенный dp (по высоте или по ширине)**
 
