@@ -1,3 +1,7 @@
+### Tasks
+* основательно разобраться с ImageView, отображением ресурса в нем, управление отображением
+
+
 ### Daily RSS Blogs
 
 * http://android-developers.blogspot.ru/
