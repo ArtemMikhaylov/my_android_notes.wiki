@@ -5,6 +5,8 @@
 
 ### TO READ
 
+* http://java.dzone.com/articles/be-lazy-productive-android-1
+
 * http://habrahabr.ru/post/144011/
 * http://android-developers.blogspot.ru/2014/10/material-design-on-android-checklist.html
 * http://habrahabr.ru/post/241415/
