@@ -40,6 +40,8 @@ res/drawable-xhdpi/my_icon.png        // bitmap for extra-high-density
 res/drawable-xxhdpi/my_icon.png       // bitmap for extra-extra-high-density
 ```
 
+AndroidStudio отображает ресурсы по своему. Поэтому надо сначала создать папку values-land, затем создавать в папке vslues то, что надо.
+
 Доступ к систем иконкам (начинаются с `ic`)
 
 ```xml
