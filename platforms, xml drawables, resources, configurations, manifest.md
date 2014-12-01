@@ -24,6 +24,8 @@ Note: When parsing XML resources, Android ignores XML attributes that aren’t s
 
 ### Resources
 
+Необходимо создать папку `res/layout-land`, а в ней создать layout файл с тем же именем, что и основной. Этот файл будет использован в горизонтальной ориентации.
+
 Доступ к систем иконкам (начинаются с `ic`)
 
 ```xml
