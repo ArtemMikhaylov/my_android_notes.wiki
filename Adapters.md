@@ -1,3 +1,4 @@
+Typical adapter for ListView
 ```java
 public class RecordsAdapter extends BaseAdapter {
     private ArrayList<Record> records;
@@ -37,5 +38,34 @@ public class RecordsAdapter extends BaseAdapter {
         }
         return recordItem;
     }
+}
+```
+Tipical Item
+```java
+public class ChatItem extends LinearLayout {
+    private TextView messIn, dateIn, messOut, dateOut;
+    private ChatMessage message;
+
+    public ChatItem(Context context, ChatMessage message) {
+        super(context);
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        inflater.inflate(R.layout.chat_list_item, this, true);
+        init();
+        updateLayout(message);
+    }
+
+    private void init() {
+        messIn = (TextView) findViewById(R.id.messIn);
+        dateIn = (TextView) findViewById(R.id.dateIn);
+        messOut = (TextView) findViewById(R.id.messOut);
+        dateOut = (TextView) findViewById(R.id.dateOut);
+    }
+
+    public void updateLayout(ChatMessage message) {
+        this.message = message;
+        setVisibilities();
+        setData();
+    }
+    ...
 }
 ```
