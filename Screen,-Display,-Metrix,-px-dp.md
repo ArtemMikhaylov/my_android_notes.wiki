@@ -5,9 +5,7 @@
 * [**Designing for Multiple Screens**](http://developer.android.com/training/multiscreen/index.html)
 * [**Dimension**](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
 
-* http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
-
-* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/10-kontent/pamjatka/40-edinitsy-izmerenija-chem-otlichaetsja-dp-dip-ot-px-screen-density.html
+* [Display.getSize vs Dispaly.getWidth](http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth)
 
 **Page navigation**
 * [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
