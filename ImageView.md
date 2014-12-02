@@ -1,4 +1,6 @@
 **See also**
+* [Разрешение, Display, Metrix, px dp, Screen](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp)
+* [Bitmap, Imgages](https://github.com/ArtemMikhaylov/myGuide/wiki/Bitmap,-images)
 
 
 **Page naviagation**
