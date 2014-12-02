@@ -1,3 +1,16 @@
+* [Supporting Multiple Screens](http://developer.android.com/guide/practices/screens_support.html)
+* [Style / Metrics and Grid](http://developer.android.com/design/style/metrics-grids.html)
+* [Dashboards statistic](http://developer.android.com/about/dashboards/index.html)
+* [Training Supporting Different Screens](http://developer.android.com/training/basics/supporting-devices/screens.html)
+* [Training / Designing for Multiple Screens](http://developer.android.com/training/multiscreen/index.html)
+* [guide / Dimension](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
+
+* http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
+*http://grepcode.com/file/repository.grepcode.com/java/ext/com.google.android/android/2.2_r1.1/android/util/TypedValue.java?av=f
+* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/38-urok-7-layout-parametry-dlja-view-elementov.html
+* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/10-kontent/pamjatka/40-edinitsy-izmerenija-chem-otlichaetsja-dp-dip-ot-px-screen-density.html
+
+
 1. **Разрешение экрана - напр. 480px на 800px** т.е это прямоуголник экрана, картинка с разрешением 480*800px займет весь экран и при этом не будет ни сжата на растянута. **РАЗМЕР ЭКРАНА В ПИКСЕЛЯХ - ЭТО НЕ ФИЗИЧЕСКИЙ РАЗМЕР ЭКРАНА.**  (Galaxy S4 1920x1080)
 
 2. **Физический размер экрана** измеряется в дюймах (диагональ)
@@ -64,19 +77,6 @@ Density не дает масштабирования абсолютно проп
 ARGB цвет. Четыре числа в формате ARGB, по одному для каждого канала(Alpha, Red, Green, Blue).
 Alfa канал задает прозрачность. 
 
-### Links
 
-* http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth
-*http://grepcode.com/file/repository.grepcode.com/java/ext/com.google.android/android/2.2_r1.1/android/util/TypedValue.java?av=f
-* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/38-urok-7-layout-parametry-dlja-view-elementov.html
-* http://startandroid.ru/ru/uroki/vse-uroki-spiskom/10-kontent/pamjatka/40-edinitsy-izmerenija-chem-otlichaetsja-dp-dip-ot-px-screen-density.html
-* http://developer.android.com/guide/practices/screens_support.html
 
-### Google Tutorials and Documantaition
 
-* [Style / Metrics and Grid](http://developer.android.com/design/style/metrics-grids.html)
-* [Dashboards statistic](http://developer.android.com/about/dashboards/index.html)
-* [Training Supporting Different Screens](http://developer.android.com/training/basics/supporting-devices/screens.html)
-* [API Guide / Supporting Multiple Screens](http://developer.android.com/guide/practices/screens_support.html)
-* [Training / Designing for Multiple Screens](http://developer.android.com/training/multiscreen/index.html)
-* [guide / Dimension](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
