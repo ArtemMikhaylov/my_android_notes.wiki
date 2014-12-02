@@ -5,13 +5,20 @@
 * [**Designing for Multiple Screens**](http://developer.android.com/training/multiscreen/index.html)
 * [**Dimension**](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
 
-* [Display.getSize vs Dispaly.getWidth](http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth)
-
 **Page navigation**
 * [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
 * [Theory, Razreshenie, Glubina cveta](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#theory-razreshenie-glubina-cveta)
 * [Formats](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#formats)
 * [RGB](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#rgb)
+
+### Getting screen size
+* [Display.getSize vs Dispaly.getWidth](http://stackoverflow.com/questions/15847556/display-getsize-vs-dispaly-getwidth)
+Получаем полный размер экрана (включая navigation bar). [DisplayMetrics](http://developer.android.com/reference/android/util/DisplayMetrics.html)
+```java
+DisplayMetrics display = this.getResources().getDisplayMetrics();
+int width = display.widthPixels;
+int height = display.heightPixels;
+```
 
 ### Razreshenie screen, desteny coef. android, dp, px, different folders for res
 
@@ -79,6 +86,4 @@ Density не дает масштабирования абсолютно проп
 Цвет представлен классом `android.graphics.Color`
 ARGB цвет. Четыре числа в формате ARGB, по одному для каждого канала(Alpha, Red, Green, Blue).
 Alfa канал задает прозрачность. 
-
-
 
