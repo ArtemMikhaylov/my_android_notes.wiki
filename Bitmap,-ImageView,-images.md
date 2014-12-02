@@ -196,7 +196,11 @@ getScaleType(),
 setScaleType().
 ```
 
-Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
+Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. 
+
+Если один из них match_parent, а другой wrap_content, или оба match_parent
+
+Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
 
 Нужно понять, как ведет себя изображение в ImageView, и как этим отображением можно управлять.
 
