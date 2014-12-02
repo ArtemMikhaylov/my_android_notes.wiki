@@ -19,6 +19,21 @@ DisplayMetrics display = this.getResources().getDisplayMetrics();
 int width = display.widthPixels;
 int height = display.heightPixels;
 ```
+Get Size without statusbar and actionbar (look [here](http://stackoverflow.com/questions/5886615/display-metrics-minus-status-bar) and [here](http://stackoverflow.com/questions/22964368/how-can-i-get-the-screen-height-pixel-without-status-bar-actionbar))
+```java
+View content = getWindow().findViewById(Window.ID_ANDROID_CONTENT);
+Log.d("DISPLAY", content.getWidth() + " x " + content.getHeight());
+```
+**But:** The biggest trick to all of this is that you can't usually gain access to a true value of that view's size until layout is complete. Which means onCreate() (and often onResume() also) are too early in the process to do the calculation. 
+
+You could also obtain a reference to the root layout you set as the content view when the XML is inflated and do the same thing if that layout is set to fill_parent in both dimensions.
+
+A good method where I often make calls like this is onWindowFocusChanged.
+```java
+@Override
+public void onWindowFocusChanged(boolean hasFocus) {
+```
+
 
 ### Razreshenie screen, desteny coef. android, dp, px, different folders for res
 
@@ -86,4 +101,3 @@ Density не дает масштабирования абсолютно проп
 Цвет представлен классом `android.graphics.Color`
 ARGB цвет. Четыре числа в формате ARGB, по одному для каждого канала(Alpha, Red, Green, Blue).
 Alfa канал задает прозрачность. 
-
