@@ -6,6 +6,7 @@
 * [**Dimension**](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
 
 **Page navigation**
+* [Getting density cof of screen](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#getting-density-cof-of-screen)
 * [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
 * [Theory, Razreshenie, Glubina cveta](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#theory-razreshenie-glubina-cveta)
 * [Formats](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#formats)
