@@ -34,6 +34,11 @@ A good method where I often make calls like this is onWindowFocusChanged.
 public void onWindowFocusChanged(boolean hasFocus) {
 ```
 
+### Getting density cof of screen
+[getting the screen density programmatically in android?](http://stackoverflow.com/questions/3166501/getting-the-screen-density-programmatically-in-android)
+```java
+getResources().getDisplayMetrics().density;
+```
 
 ### Razreshenie screen, desteny coef. android, dp, px, different folders for res
 
