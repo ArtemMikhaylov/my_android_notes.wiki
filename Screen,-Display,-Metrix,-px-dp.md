@@ -47,7 +47,7 @@ per inch (точек на дюйм). Android также ранжирует вс�
 группам: ldpi, mdpi, hdpi, xhdpi. Каждой группе соответствует свое значение `коэф. Screen Density`, через который `dp `переводится в `px`:
 
 - low (ldpi) = 0,75
-- medium (mdpi) = 1
+- medium (mdpi) = 1 (This is the baseline density.)
 - tv (tvdpi) = 1,33
 - high (hdpi) = 1,5
 - extra high (xhdpi) = 2
