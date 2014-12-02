@@ -1,4 +1,5 @@
-* [ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/Bitmap,-ImageView,-images#imageview)
+**See also:**
+* [ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/ImageView)
 
 Каждая точка изображения преставлена в виде 4-байтного целого числа. Сначала идёт байт прозрачности - значение 0 соответствует полной прозрачности, а 255 говорит о полной непрозрачности.
 Следующие три байта отвечают за красный, зелёный и синий цвет.
@@ -170,60 +171,3 @@ http://forum.startandroid.ru/viewtopic.php?f=32&t=1434
 
 Если у тебя битмап, то можно вот так:
 Bitmap croppedImage = Bitmap.createBitmap(sourceImage, <x coordinate of the first pixel>, <y coordinate of the first pixel>, width, height);
-
-### Universal Image Loader library
-* [UniversalImageLoader  nostra13](https://github.com/nostra13/Android-Universal-Image-Loader)
-
-### ImageView
-* [Klimov ImageView](http://developer.alexanderklimov.ru/android/views/imageview.php)
-
-Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
-
-```xml
-setImageResource(int resId) — загружает изображение по идентификатору ресурса
-setImageBitmap(Bitmap bitmap) — загружает растровое изображение
-setImageDrawable(Drawable drawable) - загружает готовое изображение
-setImageURI(Uri uri) — загружает изображение по его URI
-```
-
-Также вам часто придется использовать методы, связанные с размерами и масштабированием: 
-```java
-setMaxHeight(), 
-setMaxWidth(), 
-getMinimunHeight(), 
-getMinimunWidth(), 
-getScaleType(), 
-setScaleType().
-```
-
-Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. 
-
-Если один из них match_parent, а другой wrap_content, или оба match_parent
-
-Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
-
-Нужно понять, как ведет себя изображение в ImageView, и как этим отображением можно управлять.
-
-**Решение по растягиванию Image на определенный dp (по высоте или по ширине)**
-
-В данном случае ресурс по высоте будет рстянут/ужат на layout_height. в ширину же он изменится пропорционально изменению высоты (ratio не измениться), т.е. он может вылести за границы.
-
-
-```xml
-<LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:gravity="center_horizontal">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:scaleType="fitCenter"
-            android:adjustViewBounds="true"
-            android:id="@+id/productsPicture"
-            android:src="@drawable/empty_image"
-            android:layout_margin="@dimen/detail_item_side_margin"/>
-
-    </LinearLayout>
-```
