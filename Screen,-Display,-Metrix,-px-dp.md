@@ -1,3 +1,7 @@
+**See Also**
+* [Screen Density and drawable resources for ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/ImageView#screen-density-and-drawable-resources-for-imageview)
+
+**References**
 * [**Supporting Multiple Screens**](http://developer.android.com/guide/practices/screens_support.html)
 * [**Metrics and Grid**](http://developer.android.com/design/style/metrics-grids.html)
 * [**Dashboards statistic Screens**](http://developer.android.com/about/dashboards/index.html#Screens)
