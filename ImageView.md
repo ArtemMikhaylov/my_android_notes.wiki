@@ -16,7 +16,7 @@
 public class ImageView extends View
 ```
 
-### Resources, Drawables, Density
+### Screen Density and drawable resources for ImageView
 Если в папке `drawable-desteny` нету ресурсы для данного dpi девайса, то ресурс будет автоматически ресайзен на коэф dpi девайса из ресуса в другой папке. Ресурсы в папке drawabel без потфикса считаются системой baseline, i.e. mdpi.  (Напр если ресурс лежит только в drawable без постфикса, а девайс hdpi, то ресурс будет автоматически увеличен на коэф. 1,5)
 
 Если же есть ресурс в папке, соответствующей density devic'a, то при imageView width heith wrap_content, и если ему хватает места на экране, то он будет показан без изменений, т.е. будет перенесен на экран попиксельно.
