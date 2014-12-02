@@ -6,26 +6,19 @@
 **Page naviagation**
 
 
+
+**Links**
 * [Klimov ImageView](http://developer.alexanderklimov.ru/android/views/imageview.php)
+* [Klimov, Определяем касания, Получить цвет картинки в месте касания, изменяем размеры картинки двумя пальцами](http://developer.alexanderklimov.ru/android/views/imageview-advanced.php)
+
+### XML ImageView
 
 Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
 
-```xml
-setImageResource(int resId) — загружает изображение по идентификатору ресурса
-setImageBitmap(Bitmap bitmap) — загружает растровое изображение
-setImageDrawable(Drawable drawable) - загружает готовое изображение
-setImageURI(Uri uri) — загружает изображение по его URI
-```
 
-Также вам часто придется использовать методы, связанные с размерами и масштабированием: 
-```java
-setMaxHeight(), 
-setMaxWidth(), 
-getMinimunHeight(), 
-getMinimunWidth(), 
-getScaleType(), 
-setScaleType().
-```
+
+
+
 
 Если with and height - `wrap_content`, тогда `imageView `соответствуют размеру ресурса. 
 
@@ -58,5 +51,25 @@ setScaleType().
 
     </LinearLayout>
 ```
+
+### Java ImageView
+
+```xml
+setImageResource(int resId) — загружает изображение по идентификатору ресурса
+setImageBitmap(Bitmap bitmap) — загружает растровое изображение
+setImageDrawable(Drawable drawable) - загружает готовое изображение
+setImageURI(Uri uri) — загружает изображение по его URI
+```
+
+Также вам часто придется использовать методы, связанные с размерами и масштабированием: 
+```java
+setMaxHeight(), 
+setMaxWidth(), 
+getMinimunHeight(), 
+getMinimunWidth(), 
+getScaleType(), 
+setScaleType().
+```
+
 
 
