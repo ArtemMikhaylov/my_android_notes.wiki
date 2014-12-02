@@ -8,8 +8,13 @@
 
 
 **Links**
+* [Android developers ImageView](http://developer.android.com/reference/android/widget/ImageView.html)
 * [Klimov ImageView](http://developer.alexanderklimov.ru/android/views/imageview.php)
 * [Klimov, Определяем касания, Получить цвет картинки в месте касания, изменяем размеры картинки двумя пальцами](http://developer.alexanderklimov.ru/android/views/imageview-advanced.php)
+
+```java
+public class ImageView extends View
+```
 
 ### XML ImageView
 
