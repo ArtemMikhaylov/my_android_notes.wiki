@@ -39,10 +39,7 @@ public class ImageView extends View
 <ImageView
         android:adjustViewBounds="true"/>
 ```
-Но этого не достаточно, если `android:scaleType="fitCenter"`, все равно идет неадекват. В таком случае можно использовать следующий способ:
-```xml
-в лэйаут с wrap_content
-```
+
 
 
 
