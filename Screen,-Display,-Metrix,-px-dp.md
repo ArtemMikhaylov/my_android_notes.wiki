@@ -11,7 +11,10 @@
 * http://startandroid.ru/ru/uroki/vse-uroki-spiskom/10-kontent/pamjatka/40-edinitsy-izmerenija-chem-otlichaetsja-dp-dip-ot-px-screen-density.html
 
 **Page navigation**
-[Formats](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#formats)
+* [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
+* [Theory, Razreshenie, Glubina cveta](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#theory-razreshenie-glubina-cveta)
+* [Formats](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#formats)
+* [RGB](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#rgb)
 
 ### Razreshenie screen, desteny coef. android, dp, px, different folders for res
 
