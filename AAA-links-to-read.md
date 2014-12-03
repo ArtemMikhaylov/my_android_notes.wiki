@@ -10,6 +10,8 @@
 
 ### TO READ
 
+* https://github.com/hdodenhof/CircleImageView
+
 * http://java.dzone.com/articles/be-lazy-productive-android-1
 
 * http://habrahabr.ru/post/144011/
