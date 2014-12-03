@@ -74,31 +74,7 @@ android:scaleType="fitXY"
 width - `match_parent` height - `wrap_content`  - если мы хотим, чтобы картинки занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта. 
 
 
-**Решение по растягиванию Image на определенный dp (по высоте или по ширине)**
-
-В данном случае ресурс по высоте будет рстянут/ужат на layout_height. в ширину же он изменится пропорционально изменению высоты (ratio не измениться), т.е. он может вылести за границы.
-
-
-```xml
-<LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:gravity="center_horizontal">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:scaleType="fitCenter"
-            android:adjustViewBounds="true"
-            android:id="@+id/productsPicture"
-            android:src="@drawable/empty_image"
-            android:layout_margin="@dimen/detail_item_side_margin"/>
-
-    </LinearLayout>
-```
-
-### Java ImageView
+### Java Code ImageView
 
 ```xml
 setImageResource(int resId) — загружает изображение по идентификатору ресурса
