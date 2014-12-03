@@ -37,34 +37,25 @@ public class ImageView extends View
 [еще про adjustViewBounds](http://developer.alexanderklimov.ru/android/views/imageview.php)
 
 
-**1) match_parent or exact value (dp)** (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута [scaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html):
+### 1) match_parent or exact value (dp) 
+(Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута [scaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html):
+
+* 
 
 
 
-
-1. 
-```xml
-<ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:scaleType="любой/не указан-default(fitCenter)"     
-        android:adjustViewBounds="любой/не указан. default(false)"
-/>
+### wrap_content
 ```
 ПРИ УСЛОВИИ ЧТО ХВАТАЕТ МЕСТА:
 *  SRC отображается без каких-либо изменений
 * Границы `ImageView `соответствуют границам SRC
 
-
-ЕСЛИ МЕСТА НЕ ХВАТАЕТ, и используется `WRAP_CONTENT`, то вся разметка едет:
-
+ЕСЛИ МЕСТА НЕ ХВАТАЕТ, то src ресайзится с сохранением acspect ratio, см attribute adjustViewBounds
 
 
+### Соответственно возможны различные варианты:
 
-
-Соответственно возможны различные варианты:
-
-width - match parent height - wrap_content  - если мы хотим, чтобы картинки были занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта. (т.к есть wrap_content, то нужно не забыть adjustViewBounds="true")
+width - match parent height - wrap_content  - если мы хотим, чтобы картинки занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта. (т.к есть wrap_content, то нужно не забыть adjustViewBounds="true")
 
 
 
