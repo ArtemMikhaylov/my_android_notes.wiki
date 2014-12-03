@@ -36,7 +36,7 @@ public class ImageView extends View
 ```
 В случае `exact size (dp) (or match_parent)` судя по всему этот атрибут игнорируется. Но если хотя бы одна из сторон установлена в wrap_content, то чтобы не поехала разметка, его необходимо установить в `true`. Тогда границы `ImageView `будут подогнаны под границы `src`. Исключения: `scaleType = matrix or center`, в данном случае лчше установить `false`, т.к. в противном случае обрезается больше чем должно по идее.
 
-_**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
+[еще про adjustViewBounds](http://developer.alexanderklimov.ru/android/views/imageview.php)
 
 
 **1) match_parent or exact value (dp)** (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута `scaleType`:
