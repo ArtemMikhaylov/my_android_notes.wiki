@@ -25,9 +25,25 @@ public class ImageView extends View
 
 Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
 
-### Отображение src в ImageView в зависимости от значений атрибутов
+### Performing src in ImageView depends of attributes values
 
 * [ImageView.ScaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html)
+
+### Attribute `adjustViewBounds`
+```xml
+<ImageView         
+        android:adjustViewBounds="false" //default/>
+```
+В случае `exact size (dp) (or match_parent)` судя по всему этот атрибут игнорируется. Но если хотя бы одна из сторон установлена в wrap_content, то чтобы не поехала разметка, его необходимо установить в `true`. Тогда границы `ImageView `будут подогнаны под границы `src`. Исключения: `scaleType = matrix or center`, в данном случае лчше установить `false`, т.к. в противном случае обрезается больше чем должно по идее.
+
+_**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
+
+
+**1) match_parent or exact value (dp)** (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута `scaleType`:
+
+
+
+
 
 1. 
 ```xml
@@ -45,28 +61,9 @@ public class ImageView extends View
 
 ЕСЛИ МЕСТА НЕ ХВАТАЕТ, и используется `WRAP_CONTENT`, то вся разметка едет:
 
-**Не нужно это читать, но если все таки нужно, то едет как то так:** _Если хотябы одна из сторон src не влазит в доступное пространство, то ImageView начинает вести себя довольно странно.  (ImageView ресайзится согласно доступному месту, не сохраняя соотношение сторон, в то время как src в нем  ресайзется соблюдая соотношение сторон, а ImageView по любой из сторон стремиться достич размера который был бы если бы места хватало. Херня получается)_ 
- 
-* ЧТОБЫ РАЗМЕТКА НЕ ЕХАЛА:
-```xml
-<ImageView         
-        android:adjustViewBounds="true"/>
-```
-Если `true`, то границы `ImageView `будут подогнаны под граници `src` (либо в случаях scaleType = matrix or center, границы src могут выходить за границы ImageView, если не хватает места, в данном случае лчше установить false, т.к. в противном случае обрезается больше чем должно по идее)
-
-_**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
 
 
-2.  Заданы жесткие размеры в dp/px 
 
-
-3. 
-```xml
-<ImageVie
-        android:layout_width="match_parent" or dp
-        android:layout_height="match_parent"/>
-```
-в данном случае атрибут adjustViewBounds ни как не влияет на отображение, видимо он игнорируется в случае matchParent. Ну а по scaleTyp'ам ситуация стандартная. 
 
 Соответственно возможны различные варианты:
 
@@ -79,11 +76,6 @@ width - match parent height - wrap_content  - если мы хотим, чтоб
 
 
 
-Если один из них match_parent, а другой wrap_content, или оба match_parent
-
-Если же заданы размеры, то ресурс будет ресайзится в соответствии с атрибутом `android:scaleTyp`
-
-Нужно понять, как ведет себя изображение в ImageView, и как этим отображением можно управлять.
 
 **Решение по растягиванию Image на определенный dp (по высоте или по ширине)**
 
@@ -127,3 +119,6 @@ getMinimunWidth(),
 getScaleType(), 
 setScaleType().
 ```
+
+### How crazy bahaive yourself ImageView 
+**Не нужно это читать, но если все таки нужно, то едет как то так:** _Если хотябы одна из сторон src не влазит в доступное пространство, то ImageView начинает вести себя довольно странно.  (ImageView ресайзится согласно доступному месту, не сохраняя соотношение сторон, в то время как src в нем  ресайзется соблюдая соотношение сторон, а ImageView по любой из сторон стремиться достич размера который был бы если бы места хватало. Херня получается)_ 
