@@ -49,27 +49,23 @@ public class ImageView extends View
  
 * ЧТОБЫ РАЗМЕТКА НЕ ЕХАЛА:
 ```xml
-<ImageView
-        //Set this to true if you want the ImageView to adjust its bounds to preserve the aspect ratio of its drawable. 
+<ImageView         
         android:adjustViewBounds="true"/>
 ```
-Если `true`, то границы `ImageView `будут подогнаны под граници `src`
+Если `true`, то границы `ImageView `будут подогнаны под граници `src` (либо в случаях scaleType = matrix or center, границы src могут выходить за границы ImageView, если не хватает места)
 
 _**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
 
-Т/О пожалуй всегда нужно использовать атрибут `android:adjustViewBounds="true"` для wrap_content, и тогда, при нехватке места, в зависимости от scaleType, отображение такое:
+
+2.  Заданы жесткие размеры в dp/px 
+
+
+3. 
 ```xml
-<ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:adjustViewBounds="true"
-        android:scaleType="centerCrop or fitCenter or fitStart or fitEnd or fitXY or centerInside"
-/>
+<ImageVie
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 ```
-Границы src соответствуют границам ImageView, ресайз при нехватке места с соблюдением aspect ratio
-
-
-
 
 
 
