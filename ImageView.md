@@ -40,7 +40,7 @@ public class ImageView extends View
 ### 1) match_parent or exact value (dp) 
 (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута [scaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html):
 
-* 
+
 
 
 
