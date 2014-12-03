@@ -27,6 +27,8 @@ public class ImageView extends View
 
 ### Отображение src в ImageView в зависимости от значений атрибутов
 
+* [ImageView.ScaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html)
+
 1. 
 ```xml
 <ImageView
