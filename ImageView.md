@@ -63,13 +63,14 @@ _**Note**: В некоторых случаях `android:adjustViewBounds="true"
 3. 
 ```xml
 <ImageVie
-        android:layout_width="match_parent"
+        android:layout_width="match_parent" or dp
         android:layout_height="match_parent"/>
 ```
 в данном случае атрибут adjustViewBounds ни как не влияет на отображение, видимо он игнорируется в случае matchParent. Ну а по scaleTyp'ам ситуация стандартная. 
 
 Соответственно возможны различные варианты:
-width - match parent height - wrap_content  - если мы хотим, чтобы картинки были занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта.
+
+width - match parent height - wrap_content  - если мы хотим, чтобы картинки были занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта. (т.к есть wrap_content, то нужно не забыть adjustViewBounds="true")
 
 
 
