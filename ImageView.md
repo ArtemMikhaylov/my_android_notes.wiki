@@ -43,7 +43,7 @@ public class ImageView extends View
 * Границы `ImageView `соответствуют границам SRC
 
 
-ЕСЛИ МЕСТА НЕ ХВАТАЕТ, и используется `WRAP_CONTENT`, то все едет:
+ЕСЛИ МЕСТА НЕ ХВАТАЕТ, и используется `WRAP_CONTENT`, то вся разметка едет:
 
 **Не нужно это читать, но если все таки нужно, то едет как то так:** _Если хотябы одна из сторон src не влазит в доступное пространство, то ImageView начинает вести себя довольно странно.  (ImageView ресайзится согласно доступному месту, не сохраняя соотношение сторон, в то время как src в нем  ресайзется соблюдая соотношение сторон, а ImageView по любой из сторон стремиться достич размера который был бы если бы места хватало. Херня получается)_ 
  
@@ -56,6 +56,18 @@ public class ImageView extends View
 Если `true`, то границы `ImageView `будут подогнаны под граници `src`
 
 _**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
+
+Т/О пожалуй всегда нужно использовать атрибут `android:adjustViewBounds="true"` для wrap_content, и тогда, при нехватке места, в зависимости от scaleType, отображение такое:
+```xml
+<ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop or fitCenter or fitStart or fitEnd or fitXY or centerInside"
+/>
+```
+Границы src соответствуют границам ImageView, ресайз при нехватке места с соблюдением aspect ratio
+
 
 
 
