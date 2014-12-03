@@ -52,7 +52,7 @@ public class ImageView extends View
 <ImageView         
         android:adjustViewBounds="true"/>
 ```
-Если `true`, то границы `ImageView `будут подогнаны под граници `src` (либо в случаях scaleType = matrix or center, границы src могут выходить за границы ImageView, если не хватает места)
+Если `true`, то границы `ImageView `будут подогнаны под граници `src` (либо в случаях scaleType = matrix or center, границы src могут выходить за границы ImageView, если не хватает места, в данном случае лчше установить false, т.к. в противном случае обрезается больше чем должно по идее)
 
 _**Note**: В некоторых случаях `android:adjustViewBounds="true"` может не сработать, например, если у `ImageView `установлен атрибут `layout_width="0dip"`. В таком случае поместите `ImageView `в `RelativeLayout `или `FrameLayout `и используйте значение 0dip для этих контейнеров._
 
@@ -66,7 +66,10 @@ _**Note**: В некоторых случаях `android:adjustViewBounds="true"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 ```
+в данном случае атрибут adjustViewBounds ни как не влияет на отображение, видимо он игнорируется в случае matchParent. Ну а по scaleTyp'ам ситуация стандартная. 
 
+Соответственно возможны различные варианты:
+width - match parent height - wrap_content  - если мы хотим, чтобы картинки были занимали всю ширину, а на высоту как получится. И наоборот для обратного эффекта.
 
 
 
