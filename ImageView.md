@@ -25,22 +25,19 @@ public class ImageView extends View
 
 Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
 
-### Performing src in ImageView depends of attributes values
-
-* [ImageView.ScaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html)
+## Performing src in ImageView depends of attributes values
 
 ### Attribute `adjustViewBounds`
 ```xml
 <ImageView         
         android:adjustViewBounds="false" //default/>
 ```
-В случае `exact size (dp) (or match_parent)` судя по всему этот атрибут игнорируется. Но если хотя бы одна из сторон установлена в wrap_content, то чтобы не поехала разметка, его необходимо установить в `true`. Тогда границы `ImageView `будут подогнаны под границы `src`. Исключения: `scaleType = matrix or center`, в данном случае лчше установить `false`, т.к. в противном случае обрезается больше чем должно по идее.
+В случае `exact size (dp) (or match_parent)` судя по всему этот атрибут игнорируется. Но если хотя бы одна из сторон установлена в wrap_content, то чтобы не [поехала разметка](https://github.com/ArtemMikhaylov/myGuide/wiki/ImageView#how-crazy-bahaive-yourself-imageview), его необходимо установить в `true`. Тогда границы `ImageView `будут подогнаны под границы `src`. Исключения: `scaleType = matrix or center`, в данном случае лчше установить `false`, т.к. в противном случае обрезается больше чем должно по идее.
 
 [еще про adjustViewBounds](http://developer.alexanderklimov.ru/android/views/imageview.php)
 
 
-**1) match_parent or exact value (dp)** (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута `scaleType`:
-
+**1) match_parent or exact value (dp)** (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута [scaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html):
 
 
 
