@@ -45,7 +45,6 @@ public class ImageView extends View
 
 
 ### wrap_content
-```
 ПРИ УСЛОВИИ ЧТО ХВАТАЕТ МЕСТА:
 *  SRC отображается без каких-либо изменений
 * Границы `ImageView `соответствуют границам SRC
