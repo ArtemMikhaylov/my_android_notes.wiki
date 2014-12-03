@@ -39,7 +39,27 @@ public class ImageView extends View
 
 ### 1) match_parent or exact value (dp) 
 (Для src match_parent это все равно что exact value, просто в данном случае оно равно match_parent) Отображение зависит от атрибута [scaleType](https://developer.android.com/reference/android/widget/ImageView.ScaleType.html):
-
+```xml
+<ImageView
+//сохраняя ratio, ресайзится размещаясь в центре, пока размеры одной из сторон не совпадут
+android:scaleType="fitCenter" //default
+//то же самое, но размещаясь в левом верхнем углу
+android:scaleType="fitStart"
+//то же самое, но размещаясь в правом нижнем углу
+android:scaleType="fitEnd"
+//сохраняя ratio, размещается в центре, но ресайзится только в случае если не влазит (тогда выглядит как fitCenter)
+android:scaleType="centerInside"
+//сохраняя ratio, помещается в центре, не ресайзится, если не влазит, то обрезается
+android:scaleType="center"
+//сохнаняя ratio, помещается в центре, ресайзится пока хотябы один размер не будет совпадать,
+// а второй размер src будет совпадать или выходить за рамки ImageView (и обрезаться)
+android:scaleType="centerCrop"
+//сохраняя ratio, помещается в левом верхнем углу, не ресайзится, если не влазит, то обрезается
+android:scaleType="matrix"
+//не сохраняет ratio, растягивается пока все границы не совпадут
+android:scaleType="fitXY"
+/>
+```
 
 
 
