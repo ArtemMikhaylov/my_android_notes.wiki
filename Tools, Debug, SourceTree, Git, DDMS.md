@@ -15,6 +15,7 @@ tools:text="10 июня - 12 июля"
 
 ### DDMS
 * [Выжимаем максимум из DDMS](http://habrahabr.ru/post/222199/)
+* [Можно что-то черпнуть про dump кучи c помощью ddms и mat](http://habrahabr.ru/post/116163/)
 
 **Note Отличия LogCat Studio/DDMS** 
 * В DDMS более читабельно, за счет разделения по столбикам
