@@ -1,0 +1,29 @@
+* [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
+* [Борьба с утечками памяти в Android](http://habrahabr.ru/company/badoo/blog/240479/)
+* Dump памяти,  MAT, 
+
+```xml
+xmlns:tools="http://schemas.android.com/tools"
+...
+tools:text="10 июня - 12 июля"
+```
+
+### Source Tree
+
+Рекомендации по созданию и использованию ключа с первого раза дл SourceTree, BitBucket, SHH Agent
+
+1) Генерируем !приватный! ключ с !passprase! Обязательно указываем кастомную директорию. Save as Private. Затем не закрывае диалог, load этот ключ. Копируем его, добавляем на Bitbucket. Затем, при клонировании проекта, отвечая на диалоги, опять загружаем данный ключ. И все должно работать )))
+
+### Git
+
+* [http://www.androidteach.com/2013/02/git-bitbucket.html](http://www.androidteach.com/2013/02/git-bitbucket.html)
+* [http://githowto.com/ru](http://githowto.com/ru)
+* [http://crazycode.net/blog/5-versioning/8-git-main-commands](http://crazycode.net/blog/5-versioning/8-git-main-commands)
+
+ERROR: LF will be replaced by CRLF
+* http://stackoverflow.com/questions/5834014/lf-will-be-replaced-by-crlf-in-git-what-is-that-and-is-it-important
+
+After change gitignore
+* http://stackoverflow.com/questions/5834014/lf-will-be-replaced-by-crlf-in-git-what-is-that-and-is-it-important
+
+* [GitHub throug Tor](http://habrahabr.ru/post/244869/)
