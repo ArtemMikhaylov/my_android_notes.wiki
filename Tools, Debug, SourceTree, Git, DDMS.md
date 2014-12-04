@@ -3,7 +3,9 @@
 * Dump памяти,  MAT, 
 
 **Page navigation**
-
+* [DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#ddms)
+* [Source Tree](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#source-tree)
+* [Git](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#git)
 
 ```xml
 xmlns:tools="http://schemas.android.com/tools"
