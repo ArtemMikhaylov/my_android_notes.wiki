@@ -2,6 +2,7 @@
 * [ImageLoaders: Продолжение](http://habrahabr.ru/post/219855/)
 * [github UIL](https://github.com/nostra13/Android-Universal-Image-Loader)
 * [tutorial UIL](http://nostra13android.blogspot.ru/2012/03/5-universal-image-loader-part-2.html)
+* [GitHub Ion ](https://github.com/koush/ion)
 
  `ImageLoader` это singletone, поэтому чтобы получить единственный экземпляр класса надо вызвать метод `getInstance()`. Перед использованием ImageLoader'а , необходимо проинициализировать его конфигурацией - `ImageLoaderConfiguration`, с помощью метода `init(...)`. Ну а дальше можно со спокойной душой юзать все вариации метода `displayImage(...)`.
 
