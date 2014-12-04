@@ -2,11 +2,17 @@
 * [Борьба с утечками памяти в Android](http://habrahabr.ru/company/badoo/blog/240479/)
 * Dump памяти,  MAT, 
 
+**Page navigation**
+
+
 ```xml
 xmlns:tools="http://schemas.android.com/tools"
 ...
 tools:text="10 июня - 12 июля"
 ```
+
+### DDMS
+[Выжимаем максимум из DDMS](http://habrahabr.ru/post/222199/)
 
 ### Source Tree
 
