@@ -9,6 +9,7 @@
 * http://androidweekly.net/
 
 ### TO READ
+* https://www.infinum.co/the-capsized-eight/articles/top-5-android-libraries-every-android-developer-should-know-about
 
 * https://github.com/hdodenhof/CircleImageView
 
