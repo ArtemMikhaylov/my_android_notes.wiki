@@ -1,6 +1,5 @@
-### Tasks
-* основательно разобраться с ImageView, отображением ресурса в нем, управление отображением
-* необходимо пересмотреть вариант с использование BaseAdapter'a, если один фиг данные в ArrayList, то мб более разумно наследоваться от ArrayAdapter'a ???
+### Others
+* [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
 
 
 ### Daily RSS Blogs
