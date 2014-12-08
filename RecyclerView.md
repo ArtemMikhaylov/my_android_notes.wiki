@@ -1,6 +1,39 @@
 * [Внедряем материальный дизайн](http://habrahabr.ru/company/surfingbird/blog/244387/)
 * [**Creating Lists and Cards**](http://developer.android.com/training/material/lists-cards.html)
 
+xml /там ProgressBar, тк не получается вызвать refresh анимацию програмно для RecycleView.
+Полная реализация в проекте UNFO
+```xml
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent">
+
+<android.support.v4.widget.SwipeRefreshLayout
+    android:id="@+id/swipe_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/main_background">
+
+    <!-- A RecyclerView with some commonly used attributes -->
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/eventsRecView"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</android.support.v4.widget.SwipeRefreshLayout>
+
+    <ProgressBar
+        android:indeterminateDrawable="@drawable/blue_progress"
+        android:layout_height="50dp"
+        android:layout_width="50dp" android:layout_gravity="center" android:id="@+id/blue_progress"
+        android:visibility="invisible">
+    </ProgressBar>
+
+</FrameLayout>
+```
+
 RecyclerView.Adapter
 ```java
 public class EventsAdapter extends RecyclerView.Adapter<EventItem> {
@@ -53,37 +86,19 @@ public class EventItem extends RecyclerView.ViewHolder{
 
     private void initUI() {
         tvActionName = (TextView) itemView.findViewById(R.id.tvActionName);
-        tvLocation = (TextView) itemView.findViewById(R.id.tvLocation);
-        tvDates = (TextView) itemView.findViewById(R.id.tvDates);
-        ivLock = (ImageView) itemView.findViewById(R.id.ivLock);
+        ...
     }
 
     private void setListeners() {
-        itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(listener != null)
-                    listener.onItemClick(event);
-            }
-        });
+        ...
     }
 
     public void setData(Event event) {
         this.event = event;
         tvActionName.setText(event.getName());
-        if(event.getLocationCity() != null && !TextUtils.isEmpty(event.getLocationCity()))
-            tvLocation.setText(event.getLocationCity());
-        tvDates.setText(DateHelper.getEventDates(event));
-        setVisabilityForLockImage();
+        ...
     }
-
-    private void setVisabilityForLockImage() {
-        if(event.isPrivate())
-            ivLock.setVisibility(View.VISIBLE);
-        else
-            ivLock.setVisibility(View.INVISIBLE);
-    }
-
+    ...
     public interface OnItemClickListener {
         public void onItemClick(Event event);
     }
