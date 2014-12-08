@@ -1,7 +1,7 @@
 * [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
 * [Борьба с утечками памяти в Android](http://habrahabr.ru/company/badoo/blog/240479/)
 * [Используем Hierarchy Viewer для оптимизации Android приложения](http://habrahabr.ru/post/173109/)
-* Dump памяти,  MAT, 
+* [Утечки, MAT](http://habrahabr.ru/company/sebbia/blog/243537/) 
 
 **Page navigation**
 * [DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#ddms)
