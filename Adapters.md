@@ -1,3 +1,6 @@
+**See Also**
+* [RecyclerView  Adapter](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView)
+
 Typical adapter for ListView
 ```java
 public class RecordsAdapter extends BaseAdapter {
