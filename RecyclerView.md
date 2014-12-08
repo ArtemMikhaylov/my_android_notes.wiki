@@ -1,6 +1,10 @@
 * [Внедряем материальный дизайн](http://habrahabr.ru/company/surfingbird/blog/244387/)
 * [**Creating Lists and Cards**](http://developer.android.com/training/material/lists-cards.html)
 
+Gradle dependencies
+```groovy
+compile 'com.android.support:recyclerview-v7:+'
+```
 xml /там ProgressBar, тк не получается вызвать refresh анимацию програмно для RecycleView.
 Полная реализация в проекте UNFO
 ```xml
