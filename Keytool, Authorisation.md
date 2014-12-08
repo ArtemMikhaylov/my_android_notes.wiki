@@ -56,6 +56,7 @@ jarsigner -keystore mykeys.keystore -storepass spassword -keypass kpassword1 Pac
 * [https://ru.wikipedia.org/wiki/OAuth](https://ru.wikipedia.org/wiki/OAuth)
 * [https://ru.wikipedia.org/wiki/OpenID](https://ru.wikipedia.org/wiki/OpenID)
 * [http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app)
+* [Подключаем FB, VK, G+ в Android. Версия Light](http://habrahabr.ru/post/243411/)
 
 * [GitHub AndroidSocialNetworks library](https://github.com/antonkrasov/AndroidSocialNetworks)
 
@@ -94,3 +95,4 @@ public void printHashKey() {
 ```
 
 [получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
+
