@@ -1,1 +1,2 @@
 * [Документ с информацией о мобильных издателях и возможностях самиздата ](http://habrahabr.ru/post/244275/)
+* [Google: рекомендации для приложений в Google Play](http://habrahabr.ru/company/google/blog/243257/)
