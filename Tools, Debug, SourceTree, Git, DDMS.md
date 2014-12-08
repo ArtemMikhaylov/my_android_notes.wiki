@@ -7,6 +7,7 @@
 * [DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#ddms)
 * [Source Tree](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#source-tree)
 * [Git](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#git)
+* [APK Decompiling, etc](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#apk-decompiling)
 
 ```xml
 xmlns:tools="http://schemas.android.com/tools"
