@@ -1,1 +1,2 @@
 * [http://habrahabr.ru/company/intel/blog/194344/](http://habrahabr.ru/company/intel/blog/194344/)
+* [«Платформа Софт» выпустила библиотеку для считывания данных кредитных карт через NFC](http://apptractor.ru/info/news/platforma-soft-vyipustila-biblioteku-dlya-schityivaniya-dannyih-kreditnyih-kart-cherez-nfc.html)
