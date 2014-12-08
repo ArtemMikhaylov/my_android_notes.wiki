@@ -120,3 +120,5 @@ Handler, который запускает сам себя через кажду
         }
     }
 ```
+* [http://habrahabr.ru/company/sebbia/blog/243537/](http://habrahabr.ru/company/sebbia/blog/243537/)
+Применение WeakReference особенно полезно для наследников класса View — ведь у них нет метода onPause и не совсем понятно, в какой момент они должны отписываться от уведомления. 
