@@ -2,9 +2,10 @@
 * [RSS reader](https://github.com/nerdability/AndroidRssReader)
 * [create your own RSS reader](http://www.androidpit.com/java-guide-2-program-your-own-rss-reader)
 
-
 * [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
 * [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
+
+* [Превращаем html в нативные компоненты](http://habrahabr.ru/company/surfingbird/blog/242911/)
 
 ### HTTP
 
