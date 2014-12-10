@@ -1,0 +1,1 @@
+* [Способы хранения данных в Android](http://habrahabr.ru/post/245417/)
