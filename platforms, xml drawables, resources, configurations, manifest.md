@@ -1,3 +1,6 @@
+* [Описание состояний интерфейса в XML вместо кода для Android (библиотека)](http://habrahabr.ru/post/245273/)
+
+**Page navigation**
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
 * [resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#resources)
 * [Manifest](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#manifest)
