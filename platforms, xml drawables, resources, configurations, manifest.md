@@ -1,4 +1,5 @@
 * [Описание состояний интерфейса в XML вместо кода для Android (библиотека)](http://habrahabr.ru/post/245273/)
+* [Android nine-patch — растягиваем андроида](http://habrahabr.ru/post/113623/)
 
 **Page navigation**
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
