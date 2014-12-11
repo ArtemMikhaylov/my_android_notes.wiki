@@ -1,3 +1,5 @@
+* [Ограничение размеров UI компонентов в Андроид. Overriding OnMeasure](http://www.pandacoder.com/overriding_onmeasure/#comment-794)
+
 ```java 
 public final void measure (int widthMeasureSpec, int heightMeasureSpec)
 ```
