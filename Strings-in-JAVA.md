@@ -78,3 +78,29 @@ public static String getCorrectPhoneNumber(String phone) {
         return sb.toString();
     }
 ```
+
+
+TextView умеет выводить базовый HTML: textView.setText(“<b>Hello!</b>”);
+
+<string-array name="planets_array"> 
+<item>Mercury</item> 
+<item>Venus</item> 
+<item>Earth</item> 
+<item>Mars</item> 
+</string-array> 
+Доступ из кода: 
+Resources res = getResources(); 
+String[] planets = res.getStringArray(R.array.planets_array);
+
+<plurals name="text_stats_playing"> 
+<item quantity="zero">Играют %d человек</item> 
+<item quantity="one">Играет %d человек</item> 
+<item quantity="two">Играют %d человека</item> 
+<item quantity="few">Играют %d человек</item> 
+<item quantity="many">Играют %d человек</item> 
+<item quantity="other">Играют %d человек</item> 
+</plurals> 
++ к сожалению, правильная поддержка русского языка появляется только с Android 3.0. 
+Вызов из кода: 
+15 
+String playing = getResources().getQuantityString(R.string.text_stats_playing, 3);
