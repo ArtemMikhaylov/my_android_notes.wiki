@@ -11,3 +11,9 @@ private static final String DATABASE_CREATE = "create table "
     + TABLE_CITIES + "(" + COLUMN_ID
     + " integer primary key autoincrement, " + COLUMN_CITY + " text not null, 	UNIQUE(" + COLUMN_CITY + ") ON CONFLICT REPLACE);";
 ```
+### Language of SQL requests (somewhere from habr)
+* COUNT - производит номера строк или не-NULL значения полей которые выбрал запрос. 
+* SUM - производит арифметическую сумму всех выбранных значений данного пол. 
+* AVG - производит усреднение всех выбранных значений данного пол. 
+* MAX - производит наибольшее из всех выбранных значений данного пол. 
+* MIN - производит наименьшее из всех выбранных значений данного пол.
