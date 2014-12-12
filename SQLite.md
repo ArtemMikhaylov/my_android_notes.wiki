@@ -32,5 +32,26 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 USING(user_id) INNER JOI
 SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = table2.user_id INNER JOIN table3 ON table2.phone_id = table3.phone_id WHERE table1.username = 'qux';
 ```
 
+### Code snaps
+```java
+class OpenHelper extends SQLiteOpenHelper{
 
+		public OpenHelper(Context context) {
+			super(context, DB_NAME, null, DB_VERSION);
+```
+```java
+OpenHelper openHelper = new OpenHelper(this);
+SQLiteDatabase db = openHelper.getWritableDatabase();
+```
+```java
+public void onCreate(SQLiteDatabase db) {						
+	db.execSQL("create table mytable (" 
+			+ "id integer primary key autoincrement,"
+			+ "name text,"
+			+ "email text" + ");");
+
+```
+```java
+ContentValues contentValues = new ContentValues();                                 contentValues.put("name", name);                                                         contentValues.put("email", email);                                                                     long rowID = sqLiteDataBase.insert("mytable", null, contentValues);
+```
  
