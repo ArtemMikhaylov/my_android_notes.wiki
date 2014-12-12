@@ -17,3 +17,20 @@ private static final String DATABASE_CREATE = "create table "
 * AVG - производит усреднение всех выбранных значений данного пол. 
 * MAX - производит наибольшее из всех выбранных значений данного пол. 
 * MIN - производит наименьшее из всех выбранных значений данного пол.
+
+* `sum(people) as people`  это означает, что суммируются все значения пипл, а само поле результата будет названо пипл. Если не назвать никак, наименование может быть непредсказуемым в данном случае.
+* `SELECT COUNT (*)`  Чтобы подсчитать общее число строк в таблице, используйте функцию COUNT со звездочкой вместо имени пол, как например в следующем примере, вывод из которого показан на Рисунке 6.4:
+
+```sql
+SELECT table3.room_number FROM table1 INNER JOIN table2 USING(user_id) INNER JOIN table3 USING(phone_id) WHERE table1.username = 'qux'
+```
+//выбрать(`select`) поле `room_number` таблицы `table3 `(`table3.room_number`) из таблицы `table1 `(`FROM table1`) объединенной с таблицей `table2` (`INNER JOIN table2`) используя общее поле `user_id `(`USING (user_id)`) которая объединена с таблицей `table3 `используя общее поле `phone_id `где значение по полю `table1.username = ‘qux’`; 
+
+С помощью оператора `USING `мы указываем поле по которому будут связаны таблицы. Его использование возможно только если поля имеют одинаковое название. В противном случае необходимо использовать `ON`, так как показано ниже:
+
+```sql
+SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = table2.user_id INNER JOIN table3 ON table2.phone_id = table3.phone_id WHERE table1.username = 'qux';
+```
+
+
+ 
