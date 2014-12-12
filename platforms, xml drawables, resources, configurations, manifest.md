@@ -1,3 +1,7 @@
+**See Also**
+* [String format](https://github.com/ArtemMikhaylov/my/wiki/Strings-in-JAVA#string-format)
+
+**Links**
 * [Описание состояний интерфейса в XML вместо кода для Android (библиотека)](http://habrahabr.ru/post/245273/)
 * [Android nine-patch — растягиваем андроида](http://habrahabr.ru/post/113623/)
 
