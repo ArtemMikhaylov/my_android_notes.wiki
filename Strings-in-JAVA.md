@@ -3,8 +3,8 @@
 * http://docs.oracle.com/javase/7/docs/api/java/lang/String.html
 
 **Page Navigation**
-* 
-
+* [String format](https://github.com/ArtemMikhaylov/my/wiki/Strings-in-JAVA#string-format)
+* [Regular expressions](https://github.com/ArtemMikhaylov/my/wiki/Strings-in-JAVA#regular-expressions)
 
 
 public final class String
