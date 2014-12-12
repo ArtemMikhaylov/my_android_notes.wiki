@@ -52,6 +52,42 @@ public void onCreate(SQLiteDatabase db) {
 
 ```
 ```java
-ContentValues contentValues = new ContentValues();                                 contentValues.put("name", name);                                                         contentValues.put("email", email);                                                                     long rowID = sqLiteDataBase.insert("mytable", null, contentValues);
+ContentValues contentValues = new ContentValues();               
+contentValues.put("name", name);                                                         contentValues.put("email", email);                    
+long rowID = sqLiteDataBase.insert("mytable", null, contentValues);
 ```
+```java
+Cursor cursor = sqLiteDataBase.query("mytable", null, null, null, null, null, null);
+if(cursor != null){
+	if(cursor.moveToFirst()){
+		Log.d(LOG_TAG, title + ". " + cursor.getCount() + " rows");
+		StringBuilder sb = new StringBuilder();
+		do{
+			sb.setLength(0);
+			for(String columnName : cursor.getColumnNames()){
+				sb.append(columnName + " = " +cursor.getString(cursor.getColumnIndex(columnName)) + "; ");
+					}
+			Log.d(LOG_TAG, sb.toString());
+		} while (cursor.moveToNext());
+```
+```java
+sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
+String[] columns = null;  //список полей, которые мы хотим получить  (то, что обычно перечисляется после слова SELECT в SQL запросе)
+String selection = null;  //строка условия WHERE
+String[] selectionArgs =  null;    //массив аргументов для selection. В selection можно использовать знаки ? , а которые будут заменены этими значениями.
+String groupBy = null;    //группировка 
+String having = null;     //использование условий для агрегатных функций
+String orderBy = null;		//сортировка 
+
+selection = "people > ?";      //назначаем параметру selection (то, что после WHERE в SQL) значение по полю people > ?
+selectionArgs = new String[] {strPeople};     //назначаем параметру selectionArgs аргумент для параметра selection
+
+columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
+groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
+
+columns = new String[]{"region", "sum(people) as people" };
+			groupBy = "region";
+			having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
+```
+
  
