@@ -1,5 +1,5 @@
 **Page navigation**
-* 
+* [TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#textview)
 
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
@@ -73,7 +73,10 @@ public void onClickStart(View v) {
 ```
 
 ### TextView
-
+`TextView `умеет выводить базовый HTML: 
+```java
+textView.setText(“<b>Hello!</b>”);
+```
 ```xml
 <TextView
     android:autoLink="all"
