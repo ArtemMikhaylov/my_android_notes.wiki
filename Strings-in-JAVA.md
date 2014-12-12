@@ -79,12 +79,7 @@ public static String getCorrectPhoneNumber(String phone) {
     }
 ```
 
-
-`TextView `умеет выводить базовый HTML: 
-```xml
-textView.setText(“<b>Hello!</b>”);
-```
-### String format xml
+### String format
 ```xml
 <string name="hello">Уважаемый %s, мы рады приветствовать Вас в нашей 
 системе.</string>
@@ -107,31 +102,3 @@ String helloStr = getResources().getString(R.string.hello, debetSum, myName);
 
 
 
-### Strings array xml
-```xml
-<string-array name="planets_array"> 
-<item>Mercury</item> 
-<item>Venus</item> 
-<item>Earth</item> 
-<item>Mars</item> 
-</string-array> 
-```
-Доступ из кода: 
-```java
-String[] planets = getResources().getStringArray(R.array.planets_array);
-```
-### Strings plurals xml
-```xml
-<plurals name="text_stats_playing"> 
-<item quantity="zero">Играют %d человек</item> 
-<item quantity="one">Играет %d человек</item> 
-<item quantity="two">Играют %d человека</item> 
-<item quantity="few">Играют %d человек</item> 
-<item quantity="many">Играют %d человек</item> 
-<item quantity="other">Играют %d человек</item> 
-</plurals> 
-```
-Вызов из кода: 
-```java
-String playing = getResources().getQuantityString(R.string.text_stats_playing, 3);
-```
