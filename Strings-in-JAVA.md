@@ -84,7 +84,7 @@ public static String getCorrectPhoneNumber(String phone) {
 ```xml
 textView.setText(“<b>Hello!</b>”);
 ```
-
+### String array xml
 ```xml
 <string-array name="planets_array"> 
 <item>Mercury</item> 
@@ -97,8 +97,8 @@ textView.setText(“<b>Hello!</b>”);
 ```java
 String[] planets = getResources().getStringArray(R.array.planets_array);
 ```
-
-
+### String plurals xml
+```xml
 <plurals name="text_stats_playing"> 
 <item quantity="zero">Играют %d человек</item> 
 <item quantity="one">Играет %d человек</item> 
@@ -107,7 +107,8 @@ String[] planets = getResources().getStringArray(R.array.planets_array);
 <item quantity="many">Играют %d человек</item> 
 <item quantity="other">Играют %d человек</item> 
 </plurals> 
-+ к сожалению, правильная поддержка русского языка появляется только с Android 3.0. 
+```
 Вызов из кода: 
-15 
+```java
 String playing = getResources().getQuantityString(R.string.text_stats_playing, 3);
+```
