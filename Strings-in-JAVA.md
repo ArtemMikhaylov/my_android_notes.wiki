@@ -1,6 +1,10 @@
+**Links**
 * http://docs.oracle.com/javase/7/docs/api/java/lang/CharSequence.html
-
 * http://docs.oracle.com/javase/7/docs/api/java/lang/String.html
+
+**Page Navigation**
+* 
+
 
 
 public final class String
@@ -94,7 +98,6 @@ public static String getCorrectPhoneNumber(String phone) {
         return sb.toString();
     }
 ```
-
 
 
 
