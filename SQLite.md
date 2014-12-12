@@ -89,5 +89,43 @@ columns = new String[]{"region", "sum(people) as people" };
 			groupBy = "region";
 			having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
 ```
+```java
+int clearCount = sqLiteDataBase.delete("mytable", null, null);
+int delCount = sqLiteDataBase.delete("mytable", "id = " + id, null);
+int updCount = sqLiteDataBase.update("mytable", contentValues, "id = ?", new String[] {id});
+cursor.close();
+sqLiteDataBase.close();
+```
+```java
+Cursor cursor = db.rawQuery("select * from people", null);
+String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary "
+		+ "from people as PL "
+		+ "inner join position as PS "
+		+ "on PL.posid = PS.id ";
+cursor = db.rawQuery(sqlQuery, null);
+contentValues.clear();
+```
+```java
+public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+	if(oldVersion == 1 && newVersion == 2) {
+```
+```java
+db.beginTransaction();
+try{
+…
+db.setTransactionSuccessful();
+} finally {
+		db.endTransaction();
+}
+```
+```java
+db.execSQL("alter table people add column posid integer;");
+db.update("people", contentValues, "position = ?", new String[] {position_name[i]});
+db.execSQL("create temporary table people_tmp ("
++ "id integer, name text, position text, posid integer);");
+db.execSQL("insert into people_tmp select id, name, position, posid from people;");
+db.execSQL("drop table people;");
+```
+
 
  
