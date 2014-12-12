@@ -56,6 +56,35 @@ android:icon="@android:drawable/ic_menu_view"
 getResources().getString(R.string.tvBottomText);
 ```
 
+### Strings array xml
+```xml
+<string-array name="planets_array"> 
+<item>Mercury</item> 
+<item>Venus</item> 
+<item>Earth</item> 
+<item>Mars</item> 
+</string-array> 
+```
+Доступ из кода: 
+```java
+String[] planets = getResources().getStringArray(R.array.planets_array);
+```
+### Strings plurals xml
+```xml
+<plurals name="text_stats_playing"> 
+<item quantity="zero">Играют %d человек</item> 
+<item quantity="one">Играет %d человек</item> 
+<item quantity="two">Играют %d человека</item> 
+<item quantity="few">Играют %d человек</item> 
+<item quantity="many">Играют %d человек</item> 
+<item quantity="other">Играют %d человек</item> 
+</plurals> 
+```
+Вызов из кода: 
+```java
+String playing = getResources().getQuantityString(R.string.text_stats_playing, 3);
+```
+
 ### Manifest
 * [Klimov Manifest](http://developer.alexanderklimov.ru/android/theory/AndroidManifestXML.php#meta-data)
 * [Get metadata from manifest](http://blog.iangclifton.com/2010/10/08/using-meta-data-in-an-androidmanifest/)
