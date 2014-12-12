@@ -19,9 +19,25 @@ String[] tokens = lineToParse.split("/");  //разбиваем строку п�
 
 ```java
 string.contains("image")  //returns boolean
-
-
 TextUtils.isEmpty(string);
+```
+### String format
+```xml
+<string name="hello">Уважаемый %s, мы рады приветствовать Вас в нашей 
+системе.</string>
+```
+```java
+String myName = …… // получаем имя 
+String helloStr = getResources().getString(R.string.hello, myName);
+```
+```xml
+<string name="hello" formatted="false">Уважаемый %s, на ваш счет поступило 
+%1.2f руб. Спасибо за пользование нашей системой!</string> 
+```
+```java
+String myName = …… // получаем имя 
+double debetSum = …. // получаем сумму
+String helloStr = getResources().getString(R.string.hello, debetSum, myName); 
 ```
 
 ### Regular expressions
@@ -79,24 +95,6 @@ public static String getCorrectPhoneNumber(String phone) {
     }
 ```
 
-### String format
-```xml
-<string name="hello">Уважаемый %s, мы рады приветствовать Вас в нашей 
-системе.</string>
-```
-```java
-String myName = …… // получаем имя 
-String helloStr = getResources().getString(R.string.hello, myName);
-```
-```xml
-<string name="hello" formatted="false">Уважаемый %s, на ваш счет поступило 
-%1.2f руб. Спасибо за пользование нашей системой!</string> 
-```
-```java
-String myName = …… // получаем имя 
-double debetSum = …. // получаем сумму
-String helloStr = getResources().getString(R.string.hello, debetSum, myName); 
-```
 
 
 
