@@ -80,17 +80,24 @@ public static String getCorrectPhoneNumber(String phone) {
 ```
 
 
-TextView умеет выводить базовый HTML: textView.setText(“<b>Hello!</b>”);
+`TextView `умеет выводить базовый HTML: 
+```xml
+textView.setText(“<b>Hello!</b>”);
+```
 
+```xml
 <string-array name="planets_array"> 
 <item>Mercury</item> 
 <item>Venus</item> 
 <item>Earth</item> 
 <item>Mars</item> 
 </string-array> 
+```
 Доступ из кода: 
-Resources res = getResources(); 
-String[] planets = res.getStringArray(R.array.planets_array);
+```java
+String[] planets = getResources().getStringArray(R.array.planets_array);
+```
+
 
 <plurals name="text_stats_playing"> 
 <item quantity="zero">Играют %d человек</item> 
