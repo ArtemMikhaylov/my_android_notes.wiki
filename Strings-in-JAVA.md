@@ -84,7 +84,30 @@ public static String getCorrectPhoneNumber(String phone) {
 ```xml
 textView.setText(“<b>Hello!</b>”);
 ```
-### String array xml
+### String format xml
+```xml
+<string name="hello">Уважаемый %s, мы рады приветствовать Вас в нашей 
+системе.</string>
+```
+```java
+String myName = …… // получаем имя 
+String helloStr = getResources().getString(R.string.hello, myName);
+```
+```xml
+<string name="hello" formatted="false">Уважаемый %s, на ваш счет поступило 
+%1.2f руб. Спасибо за пользование нашей системой!</string> 
+```
+```java
+String myName = …… // получаем имя 
+double debetSum = …. // получаем сумму
+String helloStr = getResources().getString(R.string.hello, debetSum, myName); 
+```
+
+
+
+
+
+### Strings array xml
 ```xml
 <string-array name="planets_array"> 
 <item>Mercury</item> 
@@ -97,7 +120,7 @@ textView.setText(“<b>Hello!</b>”);
 ```java
 String[] planets = getResources().getStringArray(R.array.planets_array);
 ```
-### String plurals xml
+### Strings plurals xml
 ```xml
 <plurals name="text_stats_playing"> 
 <item quantity="zero">Играют %d человек</item> 
