@@ -4,7 +4,7 @@
 **Links**
 * [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/)
 * [SQLite на Android (очень хорошая вводная информация)](http://alfalavista.ru/index.php/2013-06-18-22-25-47/373-sqlite-android)
-* [Android SQLite database and content provider - Tutorial (Vogella)](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
+* [**Android SQLite database and content provider - Tutorial (Vogella)**](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
 
 
