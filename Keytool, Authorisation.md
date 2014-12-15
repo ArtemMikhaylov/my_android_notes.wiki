@@ -1,6 +1,6 @@
 * [Android Doc singing your app](http://developer.android.com/tools/publishing/app-signing.html)
-
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
+* [Как я потерял пароль от Android keystore, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
 
 В процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат. (далее все это - ключ)
 
