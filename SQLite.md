@@ -37,7 +37,13 @@ public class PlayersData extends SQLiteOpenHelper {
    }
 }
 ```
-The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode.
+The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode. 
+
+`SQLiteDatabase` is the base class for working with a SQLite database in Android and provides methods:
+```java
+
+```
+
 
 
 ### Some issues
