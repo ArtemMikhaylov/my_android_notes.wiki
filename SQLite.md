@@ -8,6 +8,38 @@
 
 
 
+To create and upgrade a database in your Android application you create a subclass of the `SQLiteOpenHelper` class 
+```java
+public class PlayersData extends SQLiteOpenHelper {
+   private static final String DATABASE_NAME = "players.db";
+   private static final int DATABASE_VERSION = 1;
+
+   // Database creation sql statement
+  private static final String DATABASE_CREATE = "create table "
+      + TABLE_NAME + "(" + COLUMN_ID
+      + " integer primary key autoincrement, " + COLUMN_COMMENT
+      + " text not null);";
+   
+   public PlayersData(Context ctx) { 
+      super(ctx, DATABASE_NAME, null, DATABASE_VERSION);
+   }
+
+   @Override  //Both methods receive an SQLiteDatabase object as parameter which is the Java representation of the database.
+   public void onCreate(SQLiteDatabase db) { 
+      db.execSQL(DATABASE_CREATE);
+   }
+
+   @Override
+   public void onUpgrade(SQLiteDatabase db, int oldVersion, 
+         int newVersion) {
+      db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+      onCreate(db);
+   }
+}
+```
+The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode.
+
+
 ### Some issues
 
 **Исключение дубликатов в полях Базы Данных** то есть поддержка уникальных полей. Например можно сделать чтобы Города в списке не повторялись, а если будет попытка добавления города с таким же именем, то поле перезапишется. В данном примере COLUMN_CITY уникальное поле  (взято [отсюда](http://habrahabr.ru/post/245417/))
