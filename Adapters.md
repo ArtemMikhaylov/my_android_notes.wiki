@@ -72,3 +72,8 @@ public class ChatItem extends LinearLayout {
     ...
 }
 ```
+### ArrayAdapter
+http://www.vogella.com/tutorials/AndroidSQLite/article.html
+```java
+adapter.remove(comment);
+```
