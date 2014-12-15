@@ -1,3 +1,8 @@
+**See Also**
+* [Keytool, Authorisation](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation)
+* [Tools, Debug, SourceTree, Git, DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS)
+
+**Links**
 * [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
