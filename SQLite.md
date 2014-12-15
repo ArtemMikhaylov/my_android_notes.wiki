@@ -44,7 +44,10 @@ The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWritea
 
 ```
 
+Activity
+```
 
+```
 
 ### Some issues
 
