@@ -105,6 +105,26 @@ textView.setText(“<b>Hello!</b>”);
 
 To resolve this you can add `android:descendantFocusability="blocksDescendants"` you your ListView's rows layout xml. - тогда клик не обрабатывается, только если попадает на `TextView` c `android:linksClickable="true`
 
+**Context menu for item**
+
+```java
+// добавляем контекстное меню к списку
+ registerForContextMenu(lvData);
+...
+public void onCreateContextMenu(ContextMenu menu, View v,
+      ContextMenuInfo menuInfo) {
+    super.onCreateContextMenu(menu, v, menuInfo);
+    menu.add(0, CM_DELETE_ID, 0, R.string.delete_record);
+  }
+
+public boolean onContextItemSelected(MenuItem item) {
+    if (item.getItemId() == CM_DELETE_ID) {
+      // получаем из пункта контекстного меню данные по пункту списка
+      AdapterContextMenuInfo acmi = (AdapterContextMenuInfo) item
+          .getMenuInfo();
+...
+```
+
 ### ProgressBar
 
 * [Klimov ProgressBar](http://developer.alexanderklimov.ru/android/views/progressbar.php)
