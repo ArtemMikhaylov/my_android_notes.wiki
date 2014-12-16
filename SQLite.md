@@ -9,9 +9,7 @@
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
-public class TodoTable {
-
-  // Database table
+public class SomeTable {
   public static final String TABLE_TODO = "todo";
   public static final String COLUMN_ID = "_id";
   public static final String COLUMN_CATEGORY = "category";
@@ -19,7 +17,7 @@ public class TodoTable {
   public static final String COLUMN_DESCRIPTION = "description";
 
   // Database creation SQL statement
-  private static final String DATABASE_CREATE = "create table " 
+  private static final String SOME_TABLE_CREATE = "create table " 
       + TABLE_TODO
       + "(" 
       + COLUMN_ID + " integer primary key autoincrement, " 
@@ -36,9 +34,8 @@ public class TodoTable {
   public static void onUpgrade(SQLiteDatabase database, int oldVersion,
       int newVersion) {
     Log.w(TodoTable.class.getName(), "Upgrading database from version "
-        + oldVersion + " to " + newVersion
-        + ", which will destroy all old data");
-    database.execSQL("DROP TABLE IF EXISTS " + TABLE_TODO);
+        + oldVersion + " to " + newVersion + ", which will destroy all old data");
+    database.execSQL("DROP TABLE IF EXISTS " + TABLE_TODO); 
     onCreate(database);
   }
 } 
