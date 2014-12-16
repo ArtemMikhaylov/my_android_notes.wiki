@@ -43,32 +43,28 @@ public class SomeTable {
 
 To create and upgrade a database in your Android application you create a subclass of the `SQLiteOpenHelper` class 
 ```java
-public class PlayersData extends SQLiteOpenHelper {
-   private static final String DATABASE_NAME = "players.db";
-   private static final int DATABASE_VERSION = 1;
+public class TodoDatabaseHelper extends SQLiteOpenHelper {
+  private static final String DATABASE_NAME = "todotable.db";
+  private static final int DATABASE_VERSION = 1;
 
-   // Database creation sql statement
-  private static final String DATABASE_CREATE = "create table "
-      + TABLE_NAME + "(" + COLUMN_ID
-      + " integer primary key autoincrement, " + COLUMN_COMMENT
-      + " text not null);";
-   
-   public PlayersData(Context ctx) { 
-      super(ctx, DATABASE_NAME, null, DATABASE_VERSION);
-   }
+  public TodoDatabaseHelper(Context context) {
+    super(context, DATABASE_NAME, null, DATABASE_VERSION);
+  }
 
-   @Override  //Both methods receive an SQLiteDatabase object as parameter which is the Java representation of the database.
-   public void onCreate(SQLiteDatabase db) { 
-      db.execSQL(DATABASE_CREATE);
-   }
+  @Override
+  public void onCreate(SQLiteDatabase database) {
+    SomeTable.onCreate(database);
+  }
 
-   @Override
-   public void onUpgrade(SQLiteDatabase db, int oldVersion, 
-         int newVersion) {
-      db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
-      onCreate(db);
-   }
+  // Method is called during an upgrade of the database,
+  // e.g. if you increase the database version
+  @Override
+  public void onUpgrade(SQLiteDatabase database, int oldVersion,
+      int newVersion) {
+    SomeTable.onUpgrade(database, oldVersion, newVersion);
+  }
 }
+ 
 ```
 The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode. 
 
