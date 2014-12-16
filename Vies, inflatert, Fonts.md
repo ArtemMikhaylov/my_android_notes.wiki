@@ -1,5 +1,6 @@
 **Page navigation**
 * [TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#textview)
+* [ListView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#listview)
 
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
