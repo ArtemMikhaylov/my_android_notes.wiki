@@ -129,7 +129,7 @@ String[] columns = null;  //список полей, которые мы хот�
 String selection = null;  //строка условия WHERE
 String[] selectionArgs =  null;    //массив аргументов для selection. В selection можно использовать знаки ? , которые будут заменены этими значениями.
 String groupBy = null;    //группировка 
-String having = null;     //использование условий для агрегатных функций
+String having = null;     //использование условий для агрегатных функций//фильтр для группировки
 String orderBy = null;		//сортировка 
 
 //получаем все данные
@@ -140,13 +140,31 @@ selectionArgs = new String[] {strPeople};     //назначаем параме�
 
 columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
 groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
-having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
+having = "sum(people) > " + strRegionPeople; //фильтр для группировки
 ```
+`SQLiteQueryBuilder ` is a convenience class that helps to build SQL queries. [see here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
+
+### Cursor
+
+```java
+getCount() //gets the number of elements of the resulting query 
+//o move between individual data rows, you can use
+moveToFirst()
+moveToNext()
+moveToNext() //to check if the end of the query result has been reached
+getColumnIndexOrThrow(String) // get the column index for a column name of the table
+getLong(columnIndex) //getString(columnIndex), etc 
+close() //needs to be closed 
+```
+
 
 
 ### Some Architecter thinking
 По идее методы по работе с таблицей (вставка, апдейт, запрос, и пр.) правельнее разместить в классе таблицы. Но так же могут быть методы, которые нельзя будет отнести к одной конкретной таблице (например если надо получить сджоиный какой-то курсор), тогда получается нужен класс типа DataSource, в котором будут прописаны эти методы. 
 Этот класс может так же инкапсулировать работу с SQLiteOpenHelper'om (как во многих примерах, через методы open(), close()). Насколько я понимаю, необходимо работать с одним объектом SQLiteDataBase, поэтому в методы таблицы нужно передовать этот объект параметром. Тогда метод open() из DataSource должен возвращать объект SQLiteDataBase видимо. Так же встает вопрос, какими должны быть методы? статическими или динамическими? (у нас с Лехой все методы по работе с БД были статическими, однако во всех примерах, которые я видел, эти методы динамические). Если методы динамические, то можно рассмотреть вариант вызова всех методов по работе с БД через DataSource, тогда open() не должен ничего возвращать, а сам класс DataSource будет хранить в себе ссылку на SQLiteDataBase, а при вызов методов из таблиц будет проходить как то так: `DataSource.getPersonTable.getPersonById(id)`. DataSource тогда должен хранить ссылки на объекты таблиц, и возвращать их (по необходимости создавая, и передавая в них объект SQLiteDataBase). Тогда при закрытии нужно будет обнулять все ссылки, чтобы лишние объекты не держались в памяти.   (К/того, возможно сам Helper должен быть синглтоном, дабы не допостить изменение несколькими потоками, либо возможно просто нужно использовать DB транзакции, если с базой работают несколько потоков). 
+
+
+
 
 
 ### SQLite clear
@@ -197,9 +215,6 @@ if(cursor != null){
 		} while (cursor.moveToNext());
 ```
 
-```java
-cursor.close();
-```
 ```java
 contentValues.clear();
 ```
