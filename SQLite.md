@@ -357,7 +357,16 @@ public class MyContentProvider extends ContentProvider {
 
     @Override
     public Uri insert(Uri uri, ContentValues values) {
-        return null;
+        Log.d(LOG_TAG, "insert, " + uri.toString());
+    if (uriMatcher.match(uri) != URI_CONTACTS)
+      throw new IllegalArgumentException("Wrong URI: " + uri);
+
+    db = dbHelper.getWritableDatabase();
+    long rowID = db.insert(CONTACT_TABLE, null, values);
+    Uri resultUri = ContentUris.withAppendedId(CONTACT_CONTENT_URI, rowID);
+    // уведомляем ContentResolver, что данные по адресу resultUri изменились
+    getContext().getContentResolver().notifyChange(resultUri, null);
+    return resultUri;
     }
 
     @Override
