@@ -172,7 +172,7 @@ getColumnIndexOrThrow(String) // get the column index for a column name of the t
 getLong(columnIndex) //getString(columnIndex), etc 
 close() //needs to be closed 
 ```
-
+Каждый раз, когда вы редактируете очередное значение из базы данных, нужно вызывать метод `refreshQuery()` для всех курсоров, которые имеют отношение к редактируемой таблице.
 
 
 
