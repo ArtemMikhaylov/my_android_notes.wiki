@@ -84,8 +84,9 @@ public class DB {
     }
 }
 ```
+Открытие/закрытие обычно делается в onCreate/onDestroy или (onCreate +) onResume/onPause
 
-`SQLiteDatabase` is the base class for working with a SQLite database in Android and provides methods:
+Далее через `SQLiteDatabase` можно работать с базой :
 ```java
 
 ```
