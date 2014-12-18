@@ -296,7 +296,52 @@ A content provider must be declared in the AndroidManifest.xml file
             android:name=".contentprovider.MyTodoContentProvider"
             android:exported="true"/>
 ```
+**Thread Safety** [look here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
+Для обработки различных Uri запросов удобно использовать [UriMatcher](http://developer.android.com/reference/android/content/UriMatcher.html)
 
-In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
+```java
+private static final UriMatcher uriMatcher;
+  static {
+    uriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
+    uriMatcher.addURI(AUTHORITY, CONTACT_PATH, URI_CONTACTS);
+    uriMatcher.addURI(AUTHORITY, CONTACT_PATH + "/#", URI_CONTACTS_ID);
+  }
+```
+`UriMatcher `– это что-то типа парсера. В методе `addURI `мы даем ему комбинацию: `authority`, `path `и константа. Причем, мы можем использовать спецсимволы: * - строка любых символов любой длины, # - строка цифр любой длины. На вход провайдеру будут поступать Uri, и мы будем сдавать их в UriMatcher на проверку. Если Uri будет подходить под комбинацию authority и path, ранее добавленных в addURI, то UriMatcher вернет константу из того же набора: authority, path, константа.
+
+Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
+```java
+public class MyContentProvider extends ContentProvider {
+    @Override
+    public boolean onCreate() {
+        return false;
+    }
+
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+        return null;
+    }
+
+    @Override
+    public String getType(Uri uri) {
+        return null;
+    }
+
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        return null;
+    }
+
+    @Override
+    public int delete(Uri uri, String selection, String[] selectionArgs) {
+        return 0;
+    }
+
+    @Override
+    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+        return 0;
+    }
+}
+```
  
