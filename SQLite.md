@@ -293,7 +293,8 @@ A content provider must be declared in the AndroidManifest.xml file
 ```xml
 <provider
             android:authorities="de.vogella.android.todos.contentprovider"
-            android:name=".contentprovider.MyTodoContentProvider"/>
+            android:name=".contentprovider.MyTodoContentProvider"
+            android:exported="true"/>
 ```
 
 
