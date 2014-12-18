@@ -112,16 +112,6 @@ int delCount = sqLiteDatabase.delete("mytable", "id = " + id, null); //// уда
 int update (String table, ContentValues values, String whereClause, String[] whereArgs)
 int updCount = sqLiteDatabase.update("mytable", contentValues, "id = ?", new String[] { id }); // обновляем по id
 ```
-```java
-//это сырой запрос, как есть, т.е. пишется строка запроса, как это обычно делается в SQL
-public Cursor rawQuery (String sql, String[] selectionArgs)
-String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary "
-        + "from people as PL "
-        + "inner join position as PS "
-        + "on PL.posid = PS.id " 
-        + "where salary > ?";
-cursor = sqLiteDataBase.rawQuery(sqlQuery, new String[] {"12000"});
-```
 `query()` provides a structured interface for specifying the SQL query. [startandroid пример](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/76-urok-36-sqlite-podrobnee-pro-metod-query-uslovie-sortirovka-gruppirovka.html)
 ```java
 sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
@@ -149,6 +139,25 @@ limit // - строковый параметр, указывается в фор
  //записей, начиная с четвертой (НЕ с третьей).
 distinct  // -  это boolean-параметр, удаление дубликатов. Может быть true или false.
 ```
+
+```java
+//это сырой запрос, как есть, т.е. пишется строка запроса, как это обычно делается в SQL
+public Cursor rawQuery (String sql, String[] selectionArgs)
+String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary "
+        + "from people as PL "
+        + "inner join position as PS "
+        + "on PL.posid = PS.id " 
+        + "where salary > ?";
+cursor = sqLiteDataBase.rawQuery(sqlQuery, new String[] {"12000"});
+
+//подобный запрос, но с использованием query
+String table = "people as PL inner join position as PS on PL.posid = PS.id";
+String columns[] = { "PL.name as Name", "PS.name as Position", "salary as Salary" }; 
+String selection = "salary < ?";
+String[] selectionArgs = {"12000"};
+cursor = db.query(table, columns, selection, selectionArgs, null, null, null);
+```
+
 `SQLiteQueryBuilder ` is a convenience class that helps to build SQL queries. [see here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
 ### Cursor
