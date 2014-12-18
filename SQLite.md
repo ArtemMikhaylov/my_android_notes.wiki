@@ -96,6 +96,7 @@ public class DataSource {
 //ассоциативный массив с именами столбцов и значениями, которые им соответствуют.
 ContentValues contentValues = new ContentValues();
 contentValues.put(COLUMN_POSITION, position);
+contentValues.clear(); //cтоит использовать этот метод в циклах с заполнением записей, чтобы не плодить объекты ContentValues
 ```
 ```java
 //allows to execute an SQL statement directly// that is NOT a SELECT or any other SQL statement that returns data.
@@ -161,6 +162,22 @@ cursor = db.query(table, columns, selection, selectionArgs, null, null, null);
 
 `SQLiteQueryBuilder ` is a convenience class that helps to build SQL queries. [see here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
+
+### Sample of changing db structure onUpgrade
+```java
+public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+	if(oldVersion == 1 && newVersion == 2) {
+```
+[пример.](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/79-urok-39-onupgrade-obnovljaem-bd-v-sqlite.html) . Интересные запросы из него
+```java
+db.execSQL("alter table people add column posid integer;");
+db.update("people", contentValues, "position = ?", new String[] {position_name[i]});
+db.execSQL("create temporary table people_tmp ("
++ "id integer, name text, position text, posid integer);");
+db.execSQL("insert into people_tmp select id, name, position, posid from people;");
+db.execSQL("drop table people;");
+```
+
 БД-транзакция используется при работе с данными по принципу «все или ничего». Т.е., например, вам нужно вставить пачку данных. Но вставить надо так, чтобы или все вставилось или ничего не вставилось. 
 
 Транзакция при открытии ставит блокировку на базу.
@@ -188,6 +205,21 @@ close() //needs to be closed
 ```
 Каждый раз, когда вы редактируете очередное значение из базы данных, нужно вызывать метод `refreshQuery()` для всех курсоров, которые имеют отношение к редактируемой таблице.
 
+Вывод таблицы в `StringBuilder`
+```java
+Cursor cursor = sqLiteDataBase.query("mytable", null, null, null, null, null, null);
+if(cursor != null){
+	if(cursor.moveToFirst()){
+		Log.d(LOG_TAG, title + ". " + cursor.getCount() + " rows");
+		StringBuilder sb = new StringBuilder();
+		do{
+			sb.setLength(0);
+			for(String columnName : cursor.getColumnNames()){
+				sb.append(columnName + " = " +cursor.getString(cursor.getColumnIndex(columnName)) + "; ");
+					}
+			Log.d(LOG_TAG, sb.toString());
+		} while (cursor.moveToNext());
+```
 
 
 ### Some Architecter thinking
@@ -230,38 +262,8 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 USING(user_id) INNER JOI
 SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = table2.user_id INNER JOIN table3 ON table2.phone_id = table3.phone_id WHERE table1.username = 'qux';
 ```
 
-### Code snaps
-```java
-Cursor cursor = sqLiteDataBase.query("mytable", null, null, null, null, null, null);
-if(cursor != null){
-	if(cursor.moveToFirst()){
-		Log.d(LOG_TAG, title + ". " + cursor.getCount() + " rows");
-		StringBuilder sb = new StringBuilder();
-		do{
-			sb.setLength(0);
-			for(String columnName : cursor.getColumnNames()){
-				sb.append(columnName + " = " +cursor.getString(cursor.getColumnIndex(columnName)) + "; ");
-					}
-			Log.d(LOG_TAG, sb.toString());
-		} while (cursor.moveToNext());
-```
 
-```java
-contentValues.clear();
-```
-```java
-public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-	if(oldVersion == 1 && newVersion == 2) {
-```
 
-```java
-db.execSQL("alter table people add column posid integer;");
-db.update("people", contentValues, "position = ?", new String[] {position_name[i]});
-db.execSQL("create temporary table people_tmp ("
-+ "id integer, name text, position text, posid integer);");
-db.execSQL("insert into people_tmp select id, name, position, posid from people;");
-db.execSQL("drop table people;");
-```
 
 
  
