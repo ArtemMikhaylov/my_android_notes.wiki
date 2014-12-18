@@ -107,6 +107,7 @@ Clear cokie befor load webView (for example, if we want to input password manual
 
 
 ### URL Parsing
+* [See Also: uri (intent theme)](https://github.com/ArtemMikhaylov/my/wiki/Intent,-PendingIntent,-%D0%9F%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2,-%D1%81%D1%81%D1%8B%D0%BB%D0%BE%D0%BA-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%82%D0%B8#uri-intent-theme)
 * [http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java](http://stackoverflow.com/questions/17736681/hot-to-parse-or-split-url-address-in-java)
 ```java
 Uri uri = Uri.parse("https://graph.facebook.com/me/home?limit=25&since=1374196005");
