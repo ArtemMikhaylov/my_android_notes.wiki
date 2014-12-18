@@ -90,10 +90,29 @@ public class DataSource {
 ```
 Открытие/закрытие обычно делается в onCreate/onDestroy или (onCreate +) onResume/onPause
 
-Далее через `SQLiteDatabase` можно работать с базой :
+Далее через `SQLiteDatabase` можно работать с базой:
 ```java
-
+//ассоциативный массив с именами столбцов и значениями, которые им соответствуют.
+ContentValues contentValues = new ContentValues();
+contentValues.put(COLUMN_POSITION, position);
 ```
+```java
+//allows to execute an SQL statement directly// that is NOT a SELECT or any other SQL statement that returns data.
+void execSQL (String sql)   //void execSQL (String sql, Object[] bindArgs)
+```
+```java
+long rowId = sqLiteDatabase.insert(TABLE_NAME, null, contentValues); //returns -1 if an error occurred
+```
+```java
+int delete (String table, String whereClause, String[] whereArgs)
+int clearCount = sqLiteDatabase.delete(TABLE_NAME, null, null); //удаляем все записи
+int delCount = sqLiteDatabase.delete("mytable", "id = " + id, null); //// удаляем по id
+```
+```java
+int update (String table, ContentValues values, String whereClause, String[] whereArgs)
+int updCount = sqLiteDatabase.update("mytable", contentValues, "id = ?", new String[] { id }); // обновляем по id
+```
+
 
 Activity
 ```
