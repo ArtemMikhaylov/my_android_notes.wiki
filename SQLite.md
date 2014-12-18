@@ -282,12 +282,12 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 * [See Also: parse URL (Uri)](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#url-parsing)
 
 `Content Provider` – это способ расшарить для общего пользования данные вашего приложения. Обычно это данные из БД. При работе с провайдером используется `Uri` - `content://<authority>/<path>/<id>`. С помощью Uri система понимает, какой именно провайдер нужен, c какими данными необходимо работать и с какой конкретно записью.
-```xml
-content://ru.startandroid.provider.AdressBook/contacts/7
-content:// - это стандартное начало для адреса провайдера.
-ru.startandroid.provider.AdressBook/ – это authority. Определяет провайдера (если проводить аналогию с базой данных, то это имя базы).
-contacts/ – это path. Какие данные от провайдера нужны (таблица).
-7 – это ID. Какая конкретно запись нужна (ID записи)
+```java
+"content://ru.startandroid.provider.AdressBook/contacts/7"
+"content://" //- это стандартное начало для адреса провайдера.
+"ru.startandroid.provider.AdressBook/" //– это authority. Определяет провайдера (если проводить аналогию с базой данных, то это имя базы).
+"contacts/" //– это path. Какие данные от провайдера нужны (таблица).
+"7" //– это ID. Какая конкретно запись нужна (ID записи)
 ```
 
 
