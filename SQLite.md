@@ -318,9 +318,36 @@ public class MyContentProvider extends ContentProvider {
         return false;
     }
 
+//projection - столбцы, selection - условие, selectionArgs – аргументы для условия, sortOrder – сортировка
     @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
-        return null;
+        switch (uriMatcher.match(uri)) {
+    case URI_CONTACTS: // общий Uri
+      Log.d(LOG_TAG, "URI_CONTACTS");
+      // если сортировка не указана, ставим свою - по имени
+      if (TextUtils.isEmpty(sortOrder)) {
+        sortOrder = CONTACT_NAME + " ASC";
+      }
+      break;
+    case URI_CONTACTS_ID: // Uri с ID
+      String id = uri.getLastPathSegment();
+      Log.d(LOG_TAG, "URI_CONTACTS_ID, " + id);
+      // добавляем ID к условию выборки
+      if (TextUtils.isEmpty(selection)) {
+        selection = CONTACT_ID + " = " + id;
+      } else {
+        selection = selection + " AND " + CONTACT_ID + " = " + id;
+      }
+      break;
+    default:
+      throw new IllegalArgumentException("Wrong URI: " + uri);
+    }
+    db = dbHelper.getWritableDatabase();
+    Cursor cursor = db.query(CONTACT_TABLE, projection, selection,
+        selectionArgs, null, null, sortOrder);
+       // Регистрируем этот cursor, чтобы он получал уведомления, когда будут меняться данные, соответствующие общему Uri - CONTACT_CONTENT_URI
+       cursor.setNotificationUri(getContext().getContentResolver(), CONTACT_CONTENT_URI); 
+       return cursor;
     }
 
     @Override
