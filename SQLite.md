@@ -160,6 +160,19 @@ cursor = db.query(table, columns, selection, selectionArgs, null, null, null);
 
 `SQLiteQueryBuilder ` is a convenience class that helps to build SQL queries. [see here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
+БД-транзакция используется при работе с данными по принципу «все или ничего». Т.е., например, вам нужно вставить пачку данных. Но вставить надо так, чтобы или все вставилось или ничего не вставилось. 
+
+Транзакция при открытии ставит блокировку на базу.
+```java
+db.beginTransaction();
+try{
+…  // do some stuff
+   db.setTransactionSuccessful(); //записываем транзакцию
+} finally {
+   db.endTransaction();  //в любом случае закрываем транзакцию
+}
+```
+
 ### Cursor
 
 ```java
@@ -239,15 +252,7 @@ contentValues.clear();
 public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 	if(oldVersion == 1 && newVersion == 2) {
 ```
-```java
-db.beginTransaction();
-try{
-…
-db.setTransactionSuccessful();
-} finally {
-		db.endTransaction();
-}
-```
+
 ```java
 db.execSQL("alter table people add column posid integer;");
 db.update("people", contentValues, "position = ?", new String[] {position_name[i]});
