@@ -289,6 +289,13 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 "contacts/" //– это path. Какие данные от провайдера нужны (таблица). Может быть составным ("contacts/phones")
 "7" //– это ID (ID записи). может быть не указан, значит будем работать со всеми записями из path
 ```
+A content provider must be declared in the AndroidManifest.xml file
+```xml
+<provider
+            android:authorities="de.vogella.android.todos.contentprovider"
+            android:name=".contentprovider.MyTodoContentProvider"/>
+```
 
 
+In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
  
