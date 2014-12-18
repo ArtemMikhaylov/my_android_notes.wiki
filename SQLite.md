@@ -286,8 +286,8 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 "content://ru.startandroid.provider.AdressBook/contacts/7"
 "content://" //- это стандартное начало для адреса провайдера.
 "ru.startandroid.provider.AdressBook/" //– это authority. Определяет провайдера (если проводить аналогию с базой данных, то это имя базы).
-"contacts/" //– это path. Какие данные от провайдера нужны (таблица).
-"7" //– это ID. Какая конкретно запись нужна (ID записи)
+"contacts/" //– это path. Какие данные от провайдера нужны (таблица). Может быть составным ("contacts/phones")
+"7" //– это ID (ID записи). может быть не указан, значит будем работать со всеми записями из path
 ```
 
 
