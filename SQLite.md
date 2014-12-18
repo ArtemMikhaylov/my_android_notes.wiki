@@ -112,6 +112,40 @@ int delCount = sqLiteDatabase.delete("mytable", "id = " + id, null); //// уда
 int update (String table, ContentValues values, String whereClause, String[] whereArgs)
 int updCount = sqLiteDatabase.update("mytable", contentValues, "id = ?", new String[] { id }); // обновляем по id
 ```
+```java
+//это сырой запрос, как есть, т.е. пишется строка запроса, как это обычно делается в SQL
+public Cursor rawQuery (String sql, String[] selectionArgs)
+String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary "
+        + "from people as PL "
+        + "inner join position as PS "
+        + "on PL.posid = PS.id " 
+        + "where salary > ?";
+cursor = sqLiteDataBase.rawQuery(sqlQuery, new String[] {"12000"});
+```
+`query()` provides a structured interface for specifying the SQL query
+```java
+sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
+String[] columns = null;  //список полей, которые мы хотим получить  (то, что обычно перечисляется после слова SELECT в SQL запросе)
+String selection = null;  //строка условия WHERE
+String[] selectionArgs =  null;    //массив аргументов для selection. В selection можно использовать знаки ? , которые будут заменены этими значениями.
+String groupBy = null;    //группировка 
+String having = null;     //использование условий для агрегатных функций
+String orderBy = null;		//сортировка 
+
+//получаем все данные
+Cursor cursor = sqLiteDataBase.query("mytable", null, null, null, null, null, null);
+
+selection = "people > ?";      //назначаем параметру selection (то, что после WHERE в SQL) значение по полю people > ?
+selectionArgs = new String[] {strPeople};     //назначаем параметру selectionArgs аргумент для параметра selection
+
+columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
+groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
+
+columns = new String[]{"region", "sum(people) as people" };
+			groupBy = "region";
+			having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
+```
+
 
 
 Activity
@@ -158,29 +192,6 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 
 ### Code snaps
 ```java
-class OpenHelper extends SQLiteOpenHelper{
-
-		public OpenHelper(Context context) {
-			super(context, DB_NAME, null, DB_VERSION);
-```
-```java
-OpenHelper openHelper = new OpenHelper(this);
-SQLiteDatabase db = openHelper.getWritableDatabase();
-```
-```java
-public void onCreate(SQLiteDatabase db) {						
-	db.execSQL("create table mytable (" 
-			+ "id integer primary key autoincrement,"
-			+ "name text,"
-			+ "email text" + ");");
-
-```
-```java
-ContentValues contentValues = new ContentValues();               
-contentValues.put("name", name);                                                         contentValues.put("email", email);                    
-long rowID = sqLiteDataBase.insert("mytable", null, contentValues);
-```
-```java
 Cursor cursor = sqLiteDataBase.query("mytable", null, null, null, null, null, null);
 if(cursor != null){
 	if(cursor.moveToFirst()){
@@ -194,25 +205,7 @@ if(cursor != null){
 			Log.d(LOG_TAG, sb.toString());
 		} while (cursor.moveToNext());
 ```
-```java
-sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
-String[] columns = null;  //список полей, которые мы хотим получить  (то, что обычно перечисляется после слова SELECT в SQL запросе)
-String selection = null;  //строка условия WHERE
-String[] selectionArgs =  null;    //массив аргументов для selection. В selection можно использовать знаки ? , а которые будут заменены этими значениями.
-String groupBy = null;    //группировка 
-String having = null;     //использование условий для агрегатных функций
-String orderBy = null;		//сортировка 
 
-selection = "people > ?";      //назначаем параметру selection (то, что после WHERE в SQL) значение по полю people > ?
-selectionArgs = new String[] {strPeople};     //назначаем параметру selectionArgs аргумент для параметра selection
-
-columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
-groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
-
-columns = new String[]{"region", "sum(people) as people" };
-			groupBy = "region";
-			having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
-```
 ```java
 int clearCount = sqLiteDataBase.delete("mytable", null, null);
 int delCount = sqLiteDataBase.delete("mytable", "id = " + id, null);
