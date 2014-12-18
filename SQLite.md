@@ -275,6 +275,8 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 USING(user_id) INNER JOI
 SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = table2.user_id INNER JOIN table3 ON table2.phone_id = table3.phone_id WHERE table1.username = 'qux';
 ```
 
+### ContentProvider
+* [Создаем свой ContentProvider](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/166-urok-101-sozdaem-svoj-contentprovider.html)
 
 
 
