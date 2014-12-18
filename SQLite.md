@@ -68,6 +68,10 @@ public class TodoDatabaseHelper extends SQLiteOpenHelper {
 ```
 Перед взаимодействием с БД необходимо получить доступ к ней. The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode.  А после взаимодействия обязательно закрыть доступ. 
 
+```txt
+Вызов метода getWritableDatabase() может завершиться неудачно из-за проблем с полномочиями или нехваткой места на диске, поэтому лучше предусмотреть откат к методу getReadableDatabase().
+```
+
 Здесь пример инкапсулирования открытия закртия доступа через класс DB (DataSource, whatever). 
 ```java
 public class DataSource {
