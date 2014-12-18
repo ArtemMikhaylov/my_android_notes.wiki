@@ -311,6 +311,8 @@ private static final UriMatcher uriMatcher;
 `UriMatcher `– это что-то типа парсера. В методе `addURI `мы даем ему комбинацию: `authority`, `path `и константа. Причем, мы можем использовать спецсимволы: * - строка любых символов любой длины, # - строка цифр любой длины. На вход провайдеру будут поступать Uri, и мы будем сдавать их в UriMatcher на проверку `uriMatcher.match(uri)`. Если Uri будет подходить под комбинацию authority и path, ранее добавленных в addURI, то UriMatcher вернет константу из того же набора: authority, path, константа.
 
 Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
+
+В принципе это еще одна прослойка над DB, методы обертки, в которых реализован доступ в ДБ, через DataSource. Так же в конце всех методов есть код по уведомлению клиента в случае изменений в БД.
 ```java
 public class MyContentProvider extends ContentProvider {
     @Override
