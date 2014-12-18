@@ -308,7 +308,7 @@ private static final UriMatcher uriMatcher;
     uriMatcher.addURI(AUTHORITY, CONTACT_PATH + "/#", URI_CONTACTS_ID);
   }
 ```
-`UriMatcher `– это что-то типа парсера. В методе `addURI `мы даем ему комбинацию: `authority`, `path `и константа. Причем, мы можем использовать спецсимволы: * - строка любых символов любой длины, # - строка цифр любой длины. На вход провайдеру будут поступать Uri, и мы будем сдавать их в UriMatcher на проверку. Если Uri будет подходить под комбинацию authority и path, ранее добавленных в addURI, то UriMatcher вернет константу из того же набора: authority, path, константа.
+`UriMatcher `– это что-то типа парсера. В методе `addURI `мы даем ему комбинацию: `authority`, `path `и константа. Причем, мы можем использовать спецсимволы: * - строка любых символов любой длины, # - строка цифр любой длины. На вход провайдеру будут поступать Uri, и мы будем сдавать их в UriMatcher на проверку `uriMatcher.match(uri)`. Если Uri будет подходить под комбинацию authority и path, ранее добавленных в addURI, то UriMatcher вернет константу из того же набора: authority, path, константа.
 
 Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
 ```java
