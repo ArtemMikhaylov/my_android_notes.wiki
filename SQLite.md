@@ -281,6 +281,14 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 * [See also: uri (Intent theme)](https://github.com/ArtemMikhaylov/my/wiki/Intent,-PendingIntent,-%D0%9F%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2,-%D1%81%D1%81%D1%8B%D0%BB%D0%BE%D0%BA-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%82%D0%B8#uri-intent-theme)
 * [See Also: parse URL (Uri)](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#url-parsing)
 
+`Content Provider` – это способ расшарить для общего пользования данные вашего приложения. Обычно это данные из БД. При работе с провайдером используется `Uri` - `content://<authority>/<path>/<id>`. С помощью Uri система понимает, какой именно провайдер нужен, c какими данными необходимо работать и с какой конкретно записью.
+```xml
+content://ru.startandroid.provider.AdressBook/contacts/7
+content:// - это стандартное начало для адреса провайдера.
+ru.startandroid.provider.AdressBook/ – это authority. Определяет провайдера (если проводить аналогию с базой данных, то это имя базы).
+contacts/ – это path. Какие данные от провайдера нужны (таблица).
+7 – это ID. Какая конкретно запись нужна (ID записи)
+```
 
 
  
