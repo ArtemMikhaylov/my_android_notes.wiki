@@ -92,12 +92,15 @@ public class DataSource {
 Открытие/закрытие обычно делается в onCreate/onDestroy или (onCreate +) onResume/onPause
 
 Далее через `SQLiteDatabase` можно работать с базой:
+
+### ContentValues
 ```java
 //ассоциативный массив с именами столбцов и значениями, которые им соответствуют.
 ContentValues contentValues = new ContentValues();
 contentValues.put(COLUMN_POSITION, position);
 contentValues.clear(); //cтоит использовать этот метод в циклах с заполнением записей, чтобы не плодить объекты ContentValues
 ```
+### execSQL, insert, delete, update
 ```java
 //allows to execute an SQL statement directly// that is NOT a SELECT or any other SQL statement that returns data.
 void execSQL (String sql)   //void execSQL (String sql, Object[] bindArgs)
@@ -114,6 +117,7 @@ int delCount = sqLiteDatabase.delete("mytable", "id = " + id, null); //// уда
 int update (String table, ContentValues values, String whereClause, String[] whereArgs)
 int updCount = sqLiteDatabase.update("mytable", contentValues, "id = ?", new String[] { id }); // обновляем по id
 ```
+### query
 `query()` provides a structured interface for specifying the SQL query. [startandroid пример](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/76-urok-36-sqlite-podrobnee-pro-metod-query-uslovie-sortirovka-gruppirovka.html)
 ```java
 sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
@@ -141,7 +145,7 @@ limit // - строковый параметр, указывается в фор
  //записей, начиная с четвертой (НЕ с третьей).
 distinct  // -  это boolean-параметр, удаление дубликатов. Может быть true или false.
 ```
-
+### rawQuery
 ```java
 //это сырой запрос, как есть, т.е. пишется строка запроса, как это обычно делается в SQL
 public Cursor rawQuery (String sql, String[] selectionArgs)
@@ -178,6 +182,7 @@ db.execSQL("insert into people_tmp select id, name, position, posid from people;
 db.execSQL("drop table people;");
 ```
 
+### DataBase Transactions
 БД-транзакция используется при работе с данными по принципу «все или ничего». Т.е., например, вам нужно вставить пачку данных. Но вставить надо так, чтобы или все вставилось или ничего не вставилось. 
 
 Транзакция при открытии ставит блокировку на базу.
@@ -233,15 +238,13 @@ if(cursor != null){
 ### SQLite clear
 ```В создаваемых таблицах базы данных поле _ID должно иметь тип INTEGER PRIMARY KEY AUTOINCREMENT. Описатель AUTOINCREMENT является необязательным. Часто в других примерах идентификатор создаётся вручную, смотрите как вам удобнее.```
 
-### Some issues
-
 **Исключение дубликатов в полях Базы Данных** то есть поддержка уникальных полей. Например можно сделать чтобы Города в списке не повторялись, а если будет попытка добавления города с таким же именем, то поле перезапишется. В данном примере COLUMN_CITY уникальное поле  (взято [отсюда](http://habrahabr.ru/post/245417/))
 ```java
 private static final String DATABASE_CREATE = "create table "
     + TABLE_CITIES + "(" + COLUMN_ID
     + " integer primary key autoincrement, " + COLUMN_CITY + " text not null, 	UNIQUE(" + COLUMN_CITY + ") ON CONFLICT REPLACE);";
 ```
-### Language of SQL requests (somewhere from habr)
+
 * COUNT - производит номера строк или не-NULL значения полей которые выбрал запрос. 
 * SUM - производит арифметическую сумму всех выбранных значений данного пол. 
 * AVG - производит усреднение всех выбранных значений данного пол. 
