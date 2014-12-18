@@ -17,6 +17,7 @@
 * [Cursor](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursor)
 * [Some Architecter thinking](https://github.com/ArtemMikhaylov/my/wiki/SQLite#some-architecter-thinking)
 * [SQLite clear](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-clear)
+* [ContentProvider](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentprovider)
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
