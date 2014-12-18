@@ -7,6 +7,16 @@
 * [**Android SQLite database and content provider - Tutorial (Vogella)**](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 * [Android. Особенности работы с SQLite.](http://www.enterra.ru/blog/android_issues_with_sqlite/)
 
+**Page navigation**
+* [ContentValues](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentvalues)
+* [execSQL, insert, delete, update](https://github.com/ArtemMikhaylov/my/wiki/SQLite#execsql-insert-delete-update)
+* [query](https://github.com/ArtemMikhaylov/my/wiki/SQLite#query)
+* [rawQuery](https://github.com/ArtemMikhaylov/my/wiki/SQLite#rawquery)
+* [Sample of changing db structure onUpgrade](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sample-of-changing-db-structure-onupgrade)
+* [DataBase Transactions](https://github.com/ArtemMikhaylov/my/wiki/SQLite#database-transactions)
+* [Cursor](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursor)
+* [Some Architecter thinking](https://github.com/ArtemMikhaylov/my/wiki/SQLite#some-architecter-thinking)
+* [SQLite clear](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-clear)
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
