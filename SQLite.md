@@ -68,9 +68,21 @@ public class TodoDatabaseHelper extends SQLiteOpenHelper {
 ```
 Перед взаимодействием с БД необходимо получить доступ к ней. The `SQLiteOpenHelper` class provides the `getReadableDatabase()` and `getWriteableDatabase()` methods to get access to an `SQLiteDatabase` object; either in read or write mode.  А после взаимодействия обязательно закрыть доступ. 
 
-Здесь пример инкапсулирования открытия закртия доступа через класс DataSource. 
+Здесь пример инкапсулирования открытия закртия доступа через класс DB (DataSource, whatever). 
 ```java
+public class DB {
+    private DBHelper dbHelper;
+    private SQLiteDatabase sqLiteDatabase;
 
+    public void open(Context context) {
+        dbHelper = new DBHelper(context);
+        sqLiteDatabase = dbHelper.getWritableDatabase();
+    }
+
+    public void close() {
+        if (dbHelper != null) dbHelper.close();
+    }
+}
 ```
 
 `SQLiteDatabase` is the base class for working with a SQLite database in Android and provides methods:
