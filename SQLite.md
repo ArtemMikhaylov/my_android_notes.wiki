@@ -122,10 +122,11 @@ String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary
         + "where salary > ?";
 cursor = sqLiteDataBase.rawQuery(sqlQuery, new String[] {"12000"});
 ```
-`query()` provides a structured interface for specifying the SQL query
+`query()` provides a structured interface for specifying the SQL query. [startandroid пример](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/76-urok-36-sqlite-podrobnee-pro-metod-query-uslovie-sortirovka-gruppirovka.html)
 ```java
 sqLiteDataBase.query(table, columns, selection, selectionArgs, groupBy, having, orderBy)
-String[] columns = null;  //список полей, которые мы хотим получить  (то, что обычно перечисляется после слова SELECT в SQL запросе)
+ //список полей, которые мы хотим получить  (то, что обычно перечисляется после слова SELECT в SQL запросе)
+String[] columns = null;  //так же здесь можно указать функцию (SUM, MIN, MAX, COUNT) //напр count(*) as Count - кол-во запесей будет выведено как Count
 String selection = null;  //строка условия WHERE
 String[] selectionArgs =  null;    //массив аргументов для selection. В selection можно использовать знаки ? , которые будут заменены этими значениями.
 String groupBy = null;    //группировка 
@@ -141,6 +142,12 @@ selectionArgs = new String[] {strPeople};     //назначаем параме�
 columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
 groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
 having = "sum(people) > " + strRegionPeople; //фильтр для группировки
+
+//есть реализация с дополнительными параметрами:
+limit // - строковый параметр, указывается в формате [offset], rows. Т.е. если в query в качестве limit передать 
+// строку "5" -  то запрос выдаст только пять первых записей. Если же передать "3,5", то запрос выдаст пять
+ //записей, начиная с четвертой (НЕ с третьей).
+distinct  // -  это boolean-параметр, удаление дубликатов. Может быть true или false.
 ```
 `SQLiteQueryBuilder ` is a convenience class that helps to build SQL queries. [see here](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 
@@ -149,7 +156,7 @@ having = "sum(people) > " + strRegionPeople; //фильтр для группи�
 ```java
 getCount() //gets the number of elements of the resulting query 
 //o move between individual data rows, you can use
-moveToFirst()
+boolean moveToFirst() //This method will return false if the cursor is empty
 moveToNext()
 isAfterLast() //to check if the end of the query result has been reached
 getColumnIndexOrThrow(String) // get the column index for a column name of the table
