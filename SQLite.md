@@ -140,18 +140,9 @@ selectionArgs = new String[] {strPeople};     //назначаем параме�
 
 columns = new String[] {"region", "sum(people) as people"};   //выводим поля region и сумму по полю people как people 
 groupBy = "region";   //группируем по значеиям поля регион. Т/о сумма расчитывается отдельно для каждой группы
-
-columns = new String[]{"region", "sum(people) as people" };
-			groupBy = "region";
-			having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
+having = "sum(people) > " + strRegionPeople; //услови для агрегатной функции передаем в параметре having, а не в selection! - так не сработает
 ```
 
-
-
-Activity
-```
-
-```
 
 ### Some Architecter thinking
 По идее методы по работе с таблицей (вставка, апдейт, запрос, и пр.) правельнее разместить в классе таблицы. Но так же могут быть методы, которые нельзя будет отнести к одной конкретной таблице (например если надо получить сджоиный какой-то курсор), тогда получается нужен класс типа DataSource, в котором будут прописаны эти методы. 
@@ -207,19 +198,9 @@ if(cursor != null){
 ```
 
 ```java
-int clearCount = sqLiteDataBase.delete("mytable", null, null);
-int delCount = sqLiteDataBase.delete("mytable", "id = " + id, null);
-int updCount = sqLiteDataBase.update("mytable", contentValues, "id = ?", new String[] {id});
 cursor.close();
-sqLiteDataBase.close();
 ```
 ```java
-Cursor cursor = db.rawQuery("select * from people", null);
-String sqlQuery = "select PL.name as Name, PS.name as Position, salary as Salary "
-		+ "from people as PL "
-		+ "inner join position as PS "
-		+ "on PL.posid = PS.id ";
-cursor = db.rawQuery(sqlQuery, null);
 contentValues.clear();
 ```
 ```java
