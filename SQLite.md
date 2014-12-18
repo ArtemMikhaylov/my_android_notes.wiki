@@ -151,11 +151,12 @@ getCount() //gets the number of elements of the resulting query
 //o move between individual data rows, you can use
 moveToFirst()
 moveToNext()
-moveToNext() //to check if the end of the query result has been reached
+isAfterLast() //to check if the end of the query result has been reached
 getColumnIndexOrThrow(String) // get the column index for a column name of the table
 getLong(columnIndex) //getString(columnIndex), etc 
 close() //needs to be closed 
 ```
+
 
 
 
