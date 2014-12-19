@@ -236,7 +236,14 @@ if(cursor != null){
 			Log.d(LOG_TAG, sb.toString());
 		} while (cursor.moveToNext());
 ```
-
+### Cursor and SimpleCursorAdapter
+```java
+ String from[] = { "name", "email" };
+ int to[] = { android.R.id.text1, android.R.id.text2 };
+ SimpleCursorAdapter adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2, cursor, from, to);
+ListView lvContact = (ListView) findViewById(R.id.lvContact);
+lvContact.setAdapter(adapter);
+```
 
 ### Some Architecter thinking
 По идее методы по работе с таблицей (вставка, апдейт, запрос, и пр.) правельнее разместить в классе таблицы. Но так же могут быть методы, которые нельзя будет отнести к одной конкретной таблице (например если надо получить сджоиный какой-то курсор), тогда получается нужен класс типа DataSource, в котором будут прописаны эти методы. 
@@ -334,4 +341,17 @@ getContext().getContentResolver().notifyChange(uri, null);  // Система п
 ```
 Полную реализацию можно посмотреть [здесь ](http://www.vogella.com/tutorials/AndroidSQLite/article.html) или [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/166-urok-101-sozdaem-svoj-contentprovider.html)
 
- 
+ В `Activity` //из примера с ListView и SimpleCursorAdapter (без лоадера)
+```java
+final Uri CONTACT_URI = Uri.parse("content://ru.startandroid.providers.AdressBook/contacts");
+...
+Cursor cursor = getContentResolver().query(CONTACT_URI, null, null, null, null);
+startManagingCursor(cursor); // курсор мы передаем в Activity на управление
+...
+Uri newUri = getContentResolver().insert(CONTACT_URI, cv);
+...
+Uri uri = ContentUris.withAppendedId(CONTACT_URI, 2);
+int cnt = getContentResolver().update(uri, cv, null, null);
+...
+int cnt = getContentResolver().delete(uri, null, null);
+```
