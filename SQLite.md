@@ -455,3 +455,8 @@ public class MyActivity extends ListActivity implements LoaderManager.LoaderCall
 **Custom CursorLoader**
 
 Если мы работаем с БД не через провайдер. То нужно создать наследник CursorLoader'a, и в методе `loadInBackground()` реализовать логику получения курсора.  Посмотреть реализацию можно [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/278-urok-136-cursorloader.html)
+
+### Adding filled sqlite db in android app
+* [Как добавить в приложение готовую базу SQLite ](http://vlad8.com/tech/android-add-existing-own-database/)
+* [Использование базы данных с приложением Android*](https://software.intel.com/ru-ru/android/articles/using-a-database-with-your-android-app)
+* [Как подключить уже готовую и заполненную базу данных SQLite в Android?](http://hashcode.ru/questions/300596/%D0%BA%D0%B0%D0%BA-%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C-%D1%83%D0%B6%D0%B5-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%83%D1%8E-%D0%B8-%D0%B7%D0%B0%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%BD%D1%83%D1%8E-%D0%B1%D0%B0%D0%B7%D1%83-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-sqlite-%D0%B2-android)
