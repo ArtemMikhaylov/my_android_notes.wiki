@@ -18,6 +18,7 @@
 * [Some Architecter thinking](https://github.com/ArtemMikhaylov/my/wiki/SQLite#some-architecter-thinking)
 * [SQLite clear](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-clear)
 * [ContentProvider](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentprovider)
+* [CursorLoader](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursorloader)
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
@@ -386,6 +387,7 @@ private Cursor getContacts() {
 ```
 
 ### CursorLoader
+* [See also: Loaders](https://github.com/ArtemMikhaylov/my/wiki/Loaders)
 CursorLoader extends AsyncTaskLoader<Cursor>. По сути мы его и получаем, и как обычно реализуем асинхронное получение данных в `loadInBackground()`, у которого в данном случае возвратный тип `Cursor`. Однако кроме асинхронной загрузки CursorLoader:
 * закрывает старый курсор при успешном получении нового
 * закрывает курсор при уничтожении лоадера (т.е. и при выходе из приложения)
