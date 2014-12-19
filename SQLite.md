@@ -454,4 +454,4 @@ public class MyActivity extends ListActivity implements LoaderManager.LoaderCall
 
 **Custom CursorLoader**
 
-Если мы работаем с БД не через провайдер. То нужно создать наследник CursorLoader'a, и в методе `loadInBackground()` реализовать логику получения курсора. 
+Если мы работаем с БД не через провайдер. То нужно создать наследник CursorLoader'a, и в методе `loadInBackground()` реализовать логику получения курсора.  Посмотреть реализацию можно [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/278-urok-136-cursorloader.html)
