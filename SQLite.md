@@ -236,6 +236,16 @@ if(cursor != null){
 			Log.d(LOG_TAG, sb.toString());
 		} while (cursor.moveToNext());
 ```
+или так, взято с volega
+```java
+while (cursor.moveToNext()) {
+      String displayName = cursor.getString(cursor
+          .getColumnIndex(ContactsContract.Data.DISPLAY_NAME));
+      contactView.append("Name: ");
+      contactView.append(displayName);
+      contactView.append("\n");
+}
+```
 ### Cursor and SimpleCursorAdapter
 ```java
  String from[] = { "name", "email" };
@@ -354,4 +364,23 @@ Uri uri = ContentUris.withAppendedId(CONTACT_URI, 2);
 int cnt = getContentResolver().update(uri, cv, null, null);
 ...
 int cnt = getContentResolver().delete(uri, null, null);
+```
+### Requst for contacts through ContentProvider
+[взято отсюда (Vogela)](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
+```java
+private Cursor getContacts() {
+    // Run query
+    Uri uri = ContactsContract.Contacts.CONTENT_URI;
+    String[] projection = new String[] { ContactsContract.Contacts._ID,
+        ContactsContract.Contacts.DISPLAY_NAME };
+    String selection = ContactsContract.Contacts.IN_VISIBLE_GROUP + " = '"
+        + ("1") + "'";
+    String[] selectionArgs = null;
+    String sortOrder = ContactsContract.Contacts.DISPLAY_NAME
+        + " COLLATE LOCALIZED ASC";
+
+    
+    return managedQuery(uri, projection, selection, selectionArgs,
+        sortOrder);
+}
 ```
