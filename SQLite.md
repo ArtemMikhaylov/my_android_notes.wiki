@@ -405,20 +405,53 @@ private void checkColumns(String[] projection) {
 ### CursorLoader
 * [See also: Loaders](https://github.com/ArtemMikhaylov/my/wiki/Loaders)
 
-You must build the `CursorLoader `using its constructor method, which requires the complete set of information needed to perform a query to the `ContentProvider`.
+CursorLoader extends AsyncTaskLoader<Cursor>
+
+`CursorLoader `по умолчанию заточен на работу с `ContentProvider`:
 ```java
 CursorLoader(Context context, Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)
-
+//uri — The URI for the content to retrieve
+//projection — A list of which columns to return. Passing null will return all columns
+//selection — A filter declaring which rows to return, formatted as an SQL WHERE clause 
+//selectionArgs — You may include ?s in the selection, which will be replaced by the values from selectionArgs
+//sortOrder — How to order the rows, formatted as an SQL ORDER BY clause (excluding the ORDER BY itself)
 ```
+CursorLoader содержит так сетеры/геттеры для каждого отдельного параметра (`setProjection(String[] projection)`, и т.д.)
 
-
-
-CursorLoader extends AsyncTaskLoader<Cursor>. По сути мы его и получаем, и как обычно реализуем асинхронное получение данных в `loadInBackground()`, у которого в данном случае возвратный тип `Cursor`. Однако кроме асинхронной загрузки CursorLoader:
+Так же CursorLoader хэнделит следующие моменты:
 * закрывает старый курсор при успешном получении нового
 * закрывает курсор при уничтожении лоадера (т.е. и при выходе из приложения)
 * при переходе в состояние «стартован» проверяет метку, которую ставит Observer и запускает работу, если данные изменились
 * при переходе в состояние «стартован» стартует работу, если еще не было получено никаких результатов (например при первом запуске).
 
+
 ```java
-public class MyActivity ... implements LoaderManager.LoaderCallbacks<Cursor> {
+public class MyActivity extends ListActivity implements LoaderManager.LoaderCallbacks<Cursor> {
+...
+ getLoaderManager().initLoader(0, null, this); //работаем как с обычным лоадером (restartLoader, forceLoad, etc)
+ adapter = new SimpleCursorAdapter(this, R.layout.todo_row, null, from, to, 0);
+ setListAdapter(adapter);
+...
+
+
+@Override
+  public Loader<Cursor> onCreateLoader(int id, Bundle args) {
+    CursorLoader cursorLoader = new CursorLoader(this, CONTENT_URI, projection, null, null, null);
+    return cursorLoader;
+  }
+
+  @Override
+  public void onLoadFinished(Loader<Cursor> loader, Cursor data) {
+    adapter.swapCursor(data);
+  }
+
+  @Override
+  public void onLoaderReset(Loader<Cursor> loader) {    
+    adapter.swapCursor(null);  // data is not available anymore, delete reference
+  }
 ```
+
+
+**Custom CursorLoader**
+
+Если мы работаем с БД не через провайдер. То нужно создать наследник CursorLoader'a, и в методе `loadInBackground()` реализовать логику получения курсора. 
