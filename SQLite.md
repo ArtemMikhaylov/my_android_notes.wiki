@@ -404,8 +404,21 @@ private void checkColumns(String[] projection) {
 
 ### CursorLoader
 * [See also: Loaders](https://github.com/ArtemMikhaylov/my/wiki/Loaders)
+
+You must build the `CursorLoader `using its constructor method, which requires the complete set of information needed to perform a query to the `ContentProvider`.
+```java
+CursorLoader(Context context, Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)
+
+```
+
+
+
 CursorLoader extends AsyncTaskLoader<Cursor>. По сути мы его и получаем, и как обычно реализуем асинхронное получение данных в `loadInBackground()`, у которого в данном случае возвратный тип `Cursor`. Однако кроме асинхронной загрузки CursorLoader:
 * закрывает старый курсор при успешном получении нового
 * закрывает курсор при уничтожении лоадера (т.е. и при выходе из приложения)
 * при переходе в состояние «стартован» проверяет метку, которую ставит Observer и запускает работу, если данные изменились
 * при переходе в состояние «стартован» стартует работу, если еще не было получено никаких результатов (например при первом запуске).
+
+```java
+public class MyActivity ... implements LoaderManager.LoaderCallbacks<Cursor> {
+```
