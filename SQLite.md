@@ -329,7 +329,8 @@ public int update(Uri uri, ContentValues values, String selection, String[] sele
 // просим ContentResolver уведомлять этот курсор об изменениях данных в CONTACT_CONTENT_URI
 cursor.setNotificationUri(getContext().getContentResolver(), uri); //перед возвратом курсора в методе query
 //в конце методов insert, update, delete уведомляем ContentResolver, что данные по адресу uri изменились
-getContext().getContentResolver().notifyChange(uri, null);
+getContext().getContentResolver().notifyChange(uri, null);  // Система посмотрит, не зарегистрировано ли 
+//слушателей на этот Uri. Увидит, что мы регистрировали курсор, и даст ему знать, что данные обновились.
 ```
 Полную реализацию можно посмотреть [здесь ](http://www.vogella.com/tutorials/AndroidSQLite/article.html) или [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/166-urok-101-sozdaem-svoj-contentprovider.html)
 
