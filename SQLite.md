@@ -280,6 +280,7 @@ SELECT table3.room_number FROM table1 INNER JOIN table2 ON table1.user_id = tabl
 * [Создаем свой ContentProvider](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/166-urok-101-sozdaem-svoj-contentprovider.html)
 * [See also: uri (Intent theme)](https://github.com/ArtemMikhaylov/my/wiki/Intent,-PendingIntent,-%D0%9F%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2,-%D1%81%D1%81%D1%8B%D0%BB%D0%BE%D0%BA-%D0%BC%D0%B5%D0%B6%D0%B4%D1%83-%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%82%D0%B8#uri-intent-theme)
 * [See Also: parse URL (Uri)](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#url-parsing)
+* [ContentProvider android developers](http://developer.android.com/reference/android/content/ContentProvider.html)
 
 `Content Provider` – это способ расшарить для общего пользования данные вашего приложения. Обычно это данные из БД. При работе с провайдером используется `Uri` - `content://<authority>/<path>/<id>`. С помощью Uri система понимает, какой именно провайдер нужен, c какими данными необходимо работать и с какой конкретно записью.
 ```java
@@ -314,20 +315,22 @@ private static final UriMatcher uriMatcher;
 
 Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`. Methods: 
 ```java
-public class MyContentProvider extends ContentProvider {
-    @Override
-    public boolean onCreate() {
-    @Override //projection - столбцы, selection - условие, selectionArgs – аргументы для условия, sortOrder – сортировка
-    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)  
-    @Override
-    public String getType(Uri uri) {
-    @Override
-    public Uri insert(Uri uri, ContentValues values) {        
-    @Override
-    public int delete(Uri uri, String selection, String[] selectionArgs) {
-    @Override
-    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
-}
+//здесь обычно получается экземпляр DBHelper'a (или DataSource)
+public boolean onCreate()  //Returns true if the provider was successfully loaded, false otherwise
+//projection - столбцы, selection - условие, selectionArgs – аргументы для условия, sortOrder – сортировка
+public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)  
+public String getType(Uri uri) //returns the MIME type of data in the content provider
+public Uri insert(Uri uri, ContentValues values)   //Returns The URI for the newly inserted item     
+public int delete(Uri uri, String selection, String[] selectionArgs) //Returns The number of rows affected.
+public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs)  //Returns the number of rows affected
 ```
-Методы insert, delete, update, qu
+В методах `insert`, `delete`, `update`, `query ` в примерах получается getWritableDataBase(), и производятся соответствующие действия (однако не вижу, чтоб где-либо закрывалось соединение с БД). Единственная отличительная особенность от обычной работы с БД:
+```java
+// просим ContentResolver уведомлять этот курсор об изменениях данных в CONTACT_CONTENT_URI
+cursor.setNotificationUri(getContext().getContentResolver(), uri); //перед возвратом курсора в методе query
+//в конце методов insert, update, delete уведомляем ContentResolver, что данные по адресу uri изменились
+getContext().getContentResolver().notifyChange(uri, null);
+```
+Полную реализацию можно посмотреть [здесь ](http://www.vogella.com/tutorials/AndroidSQLite/article.html) или [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/166-urok-101-sozdaem-svoj-contentprovider.html)
+
  
