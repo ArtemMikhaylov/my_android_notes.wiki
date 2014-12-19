@@ -310,9 +310,9 @@ private static final UriMatcher uriMatcher;
 ```
 `UriMatcher `– это что-то типа парсера. В методе `addURI `мы даем ему комбинацию: `authority`, `path `и константа. Причем, мы можем использовать спецсимволы: * - строка любых символов любой длины, # - строка цифр любой длины. На вход провайдеру будут поступать Uri, и мы будем сдавать их в UriMatcher на проверку `uriMatcher.match(uri)`. Если Uri будет подходить под комбинацию authority и path, ранее добавленных в addURI, то UriMatcher вернет константу из того же набора: authority, path, константа.
 
-Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`
+В принципе `Provider `еще одна прослойка над DB, методы обертки. `Activity `из данного или сторонних приложений работают через `ContentProvider`, а он уже в свою очередь через `DataSource`. 
 
-В принципе это еще одна прослойка над DB, методы обертки, в которых реализован доступ в ДБ, через DataSource. Так же в конце всех методов есть код по уведомлению клиента в случае изменений в БД.
+Your content provider must implement several methods. In case you do not support certain methods its good practice to `throw `an `UnsupportedOperationException()`. Methods: 
 ```java
 public class MyContentProvider extends ContentProvider {
     @Override
@@ -322,34 +322,8 @@ public class MyContentProvider extends ContentProvider {
 
 //projection - столбцы, selection - условие, selectionArgs – аргументы для условия, sortOrder – сортировка
     @Override
-    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
-        switch (uriMatcher.match(uri)) {
-    case URI_CONTACTS: // общий Uri
-      Log.d(LOG_TAG, "URI_CONTACTS");
-      // если сортировка не указана, ставим свою - по имени
-      if (TextUtils.isEmpty(sortOrder)) {
-        sortOrder = CONTACT_NAME + " ASC";
-      }
-      break;
-    case URI_CONTACTS_ID: // Uri с ID
-      String id = uri.getLastPathSegment();
-      Log.d(LOG_TAG, "URI_CONTACTS_ID, " + id);
-      // добавляем ID к условию выборки
-      if (TextUtils.isEmpty(selection)) {
-        selection = CONTACT_ID + " = " + id;
-      } else {
-        selection = selection + " AND " + CONTACT_ID + " = " + id;
-      }
-      break;
-    default:
-      throw new IllegalArgumentException("Wrong URI: " + uri);
-    }
-    db = dbHelper.getWritableDatabase();
-    Cursor cursor = db.query(CONTACT_TABLE, projection, selection,
-        selectionArgs, null, null, sortOrder);
-       // Регистрируем этот cursor, чтобы он получал уведомления, когда будут меняться данные, соответствующие общему Uri - CONTACT_CONTENT_URI
-       cursor.setNotificationUri(getContext().getContentResolver(), CONTACT_CONTENT_URI); 
-       return cursor;
+    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)  {
+          
     }
 
     @Override
@@ -359,16 +333,7 @@ public class MyContentProvider extends ContentProvider {
 
     @Override
     public Uri insert(Uri uri, ContentValues values) {
-        Log.d(LOG_TAG, "insert, " + uri.toString());
-    if (uriMatcher.match(uri) != URI_CONTACTS)
-      throw new IllegalArgumentException("Wrong URI: " + uri);
-
-    db = dbHelper.getWritableDatabase();
-    long rowID = db.insert(CONTACT_TABLE, null, values);
-    Uri resultUri = ContentUris.withAppendedId(CONTACT_CONTENT_URI, rowID);
-    // уведомляем ContentResolver, что данные по адресу resultUri изменились
-    getContext().getContentResolver().notifyChange(resultUri, null);
-    return resultUri;
+        
     }
 
     @Override
@@ -382,4 +347,5 @@ public class MyContentProvider extends ContentProvider {
     }
 }
 ```
+
  
