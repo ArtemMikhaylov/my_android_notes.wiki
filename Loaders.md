@@ -1,3 +1,7 @@
+**See also**
+* [CursorLoader](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursorloader)
+
+
 ### Loader 
 
 * [Loaders guide android developer](http://developer.android.com/guide/components/loaders.html)
