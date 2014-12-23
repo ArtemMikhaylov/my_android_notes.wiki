@@ -1,3 +1,10 @@
+**Page Navigation**
+
+
+### Application
+
+
+### use finish() instead onBackPressed()
 SourceCode, Activity class
 ```java
 public void onBackPressed() {
