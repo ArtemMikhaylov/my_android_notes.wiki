@@ -2,3 +2,4 @@
 * [Маршруты на картах Google в Android-приложении](http://habrahabr.ru/post/244229/)
 * [Библиотека, используется в Тюмень.Транспорт](https://github.com/nutiteq)
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
+* [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
