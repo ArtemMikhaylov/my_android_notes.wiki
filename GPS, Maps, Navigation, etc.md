@@ -15,6 +15,7 @@
 
 ```java
 LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+//returns true if the provider exists and is enabled
 locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
 ```
 ```java
