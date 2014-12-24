@@ -1,5 +1,6 @@
 **Page navigation**
-
+* [MediaPlayer](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#mediaplayer)
+* [Get all exist media files in System](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#get-all-exist-media-files-in-system)
 
 **Links**
 * [Работа с потоковым аудио (запись)](http://habrahabr.ru/post/137708/)
