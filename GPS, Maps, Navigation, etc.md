@@ -1,10 +1,15 @@
+**Page Navigation**
+
+
+**Links**
 * [GPS контроль для персонального использования (часть 2. Обзор систем)](http://habrahabr.ru/company/euler2012/blog/244731/)
 * [Маршруты на картах Google в Android-приложении](http://habrahabr.ru/post/244229/)
 * [Библиотека, используется в Тюмень.Транспорт](https://github.com/nutiteq)
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
-* [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
+
 
 ### GPS, Network providers, LocationManager, LocationListener
+* [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
 
 ```xml
 <!-- дает доступ только к Network-провайдеру. -->
@@ -67,3 +72,7 @@ public double getAltitude () //высота над уровнем моря в м
 public float getSpeed () //скорость движения в м/с
 public float getBearing () //насколько я понял, это угол, на который текущая траектория движения отклоняется от траектории на север.
 ```
+
+### Google Maps
+* [Google maps. Создание и настройка проекта. Карта, камера, события](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/306-urok-139-google-maps-sozdanie-i-nastrojka-proekta-karta-kamera-sobytija.html)
+* [ Google maps. Свои объекты на карте](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/307-urok-140-google-maps-svoi-obekty-na-karte.html)
