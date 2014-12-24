@@ -4,6 +4,15 @@
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
 * [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
 
+### GPS, Network providers, LocationManager, LocationListener
+
+```xml
+<!-- дает доступ только к Network-провайдеру. -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<!-- позволит нам использовать и Network и GPS -->
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+```
+
 ```java
 LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
@@ -18,7 +27,13 @@ public void requestLocationUpdates (String provider, long minTime, float minDist
 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000 * 10, 10, locationListener);
 locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000 * 10, 10, locationListener);
 ```
-
+```java
+ @Override
+  protected void onPause() {
+    super.onPause();
+    locationManager.removeUpdates(locationListener); //отключаем слушателя 
+  }
+```
 
 ```java
 private void showLocation(Location location) {
@@ -32,4 +47,8 @@ private void showLocation(Location location) {
 String.format(
     "Coordinates: lat = %1$.4f, lon = %2$.4f, time = %3$tF %3$tT",
      location.getLatitude(), location.getLongitude(), new Date(location.getTime()));
+```
+открываем настройки, чтобы пользователь мог включить или выключить провайдер
+```java
+startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
 ```
