@@ -1,6 +1,23 @@
+**Page navigation**
+
+
+**Links**
 * [Работа с потоковым аудио (запись)](http://habrahabr.ru/post/137708/)
-* [**Медиа. MediaPlayer – аудио/видео плеер, основные возможности**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/236-urok-126-media-mediaplayer-audiovideo-pleer-osnovnye-vozmozhnosti.html)
 * [**Managing Audio Playback** (android developers)](http://developer.android.com/training/managing-audio/index.html)
+* [Supported Media Formats (android developers)](http://developer.android.com/guide/appendix/media-formats.html)
+
+### MediaPlayer
+* [**Медиа. MediaPlayer – аудио/видео плеер, основные возможности**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/236-urok-126-media-mediaplayer-audiovideo-pleer-osnovnye-vozmozhnosti.html)
+
+простой пример:
+```java
+mediaPlayer = new MediaPlayer();
+mediaPlayer.setDataSource(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "/music.mp3";);
+mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+mediaPlayer.prepare();
+mediaPlayer.start();
+```
+Далее подробнее:
 
 Создайте папку res/raw и положите в нее какой-нить звуковой файл *.mp3 (видимо такой путь должен быть к аудио файлам в ресурсах...)
 
@@ -11,7 +28,8 @@ audioManager.getStreamVolume(AudioManager.STREAM_MUSIC); //получить ур
 ```
 ```java
 MediaPlayer mediaPlayer = new MediaPlayer();
-public void setLooping (boolean looping) //Sets the player to be looping or non-looping
+mediaPlayer.setDataSource(DATA_HTTP); //задаем источник данных для проигрывания
+mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC); //задаем аудио-поток для проигрывания
 ```
 `MediaPlayer` умеет работать с различными источниками, это может быть: путь к файлу (на SD или в инете), адрес потока, Uri или файл из папки res/raw.
 ```java
@@ -21,5 +39,87 @@ String DATA_HTTP = "http://dl.dropboxusercontent.com/u/6197740/explosion.mp3";
 String DATA_SD = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "/music.mp3";
 ```
 ```java
-
+public void setDataSource (Context context, Uri uri) 
+Uri DATA_URI = ContentUris.withAppendedId(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, 13359);
+```
+```java
+mediaPlayer = MediaPlayer.create(this, R.raw.explosion); //enstead setDataSource if using файл из папки res/raw.
+//К/т в данном методе уже выполнен метод prepear(). Поэтому можно сразу стартовать плеер
+```
+`prepare `или `prepareAsync `(в паре с `OnPreparedListener`). Эти методы подготавливают плеер к проигрыванию. И, как понятно из названия, prepareAsync делает это асинхронно, и, когда все сделает, сообщит об этом слушателю из метода `setOnPreparedListener`. А метод prepare работает синхронно. Соотвественно, если хотим прослушать файл из инета, то используем `prepareAsync`
+```java
+mediaPlayer.prepare();
+```
+```java
+mediaPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override
+                public void onPrepared(MediaPlayer mp) {
+                    
+                }
+            });
+mediaPlayer.prepareAsync()
+```
+```java
+mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(MediaPlayer mp) {
+                    //получит уведомление, когда проигрывание закончится.
+                }
+            });
+```
+Другие методы MediaPlayer:
+```java
+public void setLooping (boolean looping) //Sets the player to be looping or non-looping
+public void pause () //Pauses playback. Call start() to resume
+public void start () //Starts or resumes playback
+public void stop ()  //Stops playback after playback has been stopped or paused.
+public void seekTo (int msec) //Seeks to specified time position
+public int getCurrentPosition ()  //the current position in milliseconds
+public int getDuration () //duration in milliseconds, if no duration is available (for example, if streaming live content), -1 is returned.
+public boolean isLooping ()  //true if the MediaPlayer is currently looping, false otherwise
+public int getStreamVolume (int streamType) //Returns the current volume index for a particular stream
+//сбрасывает плеер в начальное состояние, после него необходимо снова вызвать setDataSource
+// и prepare. Похож на onRelease, но позволяет продолжить работу с этим же объектом
+public void reset () 
+//устанавливает слушателя буферизации проигрываемого потока. По идее слушатель будет получать процент 
+//буферизации, но у меня оно как-то странно работает - показывает или 0 или 100.
+public void setOnBufferingUpdateListener (MediaPlayer.OnBufferingUpdateListener listener)
+//устанавливает слушателя для получения ошибок.
+public void setOnErrorListener (MediaPlayer.OnErrorListener listener)
+//позволяет ставить стандартную (PowerManager.WakeLock) блокировку на время проигрывания, указав тип блокировки
+public void setWakeMode (Context context, int mode)
+```
+В методе onDestroy обязательно освобождаем ресурсы проигрывателя.
+```java
+public void release () //его рекомендуется вызывать когда вы закончили работу с плеером
+```
+Некоторые методы связанные с проигрыванием видео
+```java
+//позволяет указать плееру, куда выводить изображение. Размещаете на экране компонент SurfaceView 
+//(вкладка Advanced), вызываете его метод getHolder и полученный объект передаете в setDisplay. 
+//Плеер выведет изображение на этот компонент.
+public void setDisplay (SurfaceHolder sh) 
+public int getVideoHeight () //Returns the height of the video
+public int getVideoWidth () //Returns the width of the video.
+```
+### Get all exist media files in System
+```java
+ContentResolver contentResolver = getContentResolver();
+    Uri uri = android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+    Cursor cursor = contentResolver.query(uri, null, null, null, null);
+    if (cursor == null) {
+      // query failed, handle error.
+    } else if (!cursor.moveToFirst()) {
+      // no media on the device
+    } else {
+      int titleColumn = cursor
+          .getColumnIndex(android.provider.MediaStore.Audio.Media.TITLE);
+      int idColumn = cursor
+          .getColumnIndex(android.provider.MediaStore.Audio.Media._ID);
+      do {
+        long thisId = cursor.getLong(idColumn);
+        String thisTitle = cursor.getString(titleColumn);
+        // ...process entry...
+      } while (cursor.moveToNext());
+    }
 ```
