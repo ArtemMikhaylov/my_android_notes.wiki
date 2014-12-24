@@ -3,3 +3,33 @@
 * [Библиотека, используется в Тюмень.Транспорт](https://github.com/nutiteq)
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
 * [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
+
+```java
+LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+```
+```java
+public void requestLocationUpdates (String provider, long minTime, float minDistance, LocationListener listener)
+//minTime - minimum time interval between location updates, in milliseconds.
+//Если хотите получать координаты без задержек – передавайте 0. Но учитывайте, 
+//что это только минимальное время. Реальное ожидание может быть дольше. 
+//minDiatance - minimum distance between location updates, in meters
+// Т.е. если ваше местоположение изменилось на указанное кол-во метров, то вам придут новые координаты.
+locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000 * 10, 10, locationListener);
+locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000 * 10, 10, locationListener);
+```
+
+
+```java
+private void showLocation(Location location) {
+    if (location == null)
+        return;
+    if (location.getProvider().equals(LocationManager.GPS_PROVIDER)) {
+        ...
+```
+Преобразуем Location в String
+```java
+String.format(
+    "Coordinates: lat = %1$.4f, lon = %2$.4f, time = %3$tF %3$tT",
+     location.getLatitude(), location.getLongitude(), new Date(location.getTime()));
+```
