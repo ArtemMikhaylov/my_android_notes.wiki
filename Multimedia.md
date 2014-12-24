@@ -217,12 +217,21 @@ AUDIOFOCUS_REQUEST_FAILED //= 0 – фокус не получен
 AUDIOFOCUS_REQUEST_GRANTED //= 1 – фокус получен
 ```
 
-
 ```java
 AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener = new AudioManager.OnAudioFocusChangeListener() {
-            @Override //получает сообщения о потере/восстановлении фокуса
+            @Override //получает на вход статус фокуса этого приложения.
             public void onAudioFocusChange(int focusChange) {
-                
+AUDIOFOCUS_LOSS //фокус потерян в результате того, что другое приложение запросило фокус AUDIOFOCUS_GAIN.
+AUDIOFOCUS_LOSS_TRANSIENT //фокус потерян в результате того, что другое приложение запросило фокус AUDIOFOCUS_GAIN_TRANSIENT
+AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK //фокус потерян в результате того, что другое приложение запросило фокус 
+//AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK. Нам дают понять, что другое приложение собирается воспроизводить что-то 
+//небольшое, и мы можем просто убавить звук, не приостанавливая воспроизведение   
+AUDIOFOCUS_GAIN //– другое приложение закончило воспроизведение, звук снова наш               
             }
         };
+```
+```java
+//сообщаем системе, что больше не претендуем на аудио-фокус. 
+//На вход методу передаем того же слушателя, который давали при запросе фокуса.
+public int abandonAudioFocus (AudioManager.OnAudioFocusChangeListener l)
 ```
