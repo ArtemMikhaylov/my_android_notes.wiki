@@ -43,7 +43,11 @@ String myName = …… // получаем имя
 double debetSum = …. // получаем сумму
 String helloStr = getResources().getString(R.string.hello, debetSum, myName); 
 ```
-
+```java
+String.format(
+   "Coordinates: lat = %1$.4f, lon = %2$.4f, time = %3$tF %3$tT",
+    location.getLatitude(), location.getLongitude(), new Date(location.getTime()));
+```
 ### Regular expressions
 
 [Good post on quisful.net](http://www.quizful.net/post/Java-RegExp)
@@ -98,7 +102,6 @@ public static String getCorrectPhoneNumber(String phone) {
         return sb.toString();
     }
 ```
-
 
 
 
