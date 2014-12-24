@@ -53,3 +53,17 @@ String.format(
 ```java
 startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
 ```
+Есть еще третий тип провайдера - PASSIVE_PROVIDER. Сам по себе этот провайдер никакие данные не вернет. Но повесив на него слушателя, вы сможете получать данные о местоположении, когда кто-то еще в системе пытается определить местоположение через обычные провайдеры. Система будет дублировать результаты и вам.
+
+Еще методы LocationManager'a
+```java
+public List<String> getAllProviders () //вернет вам список всех доступных провайдеров.
+public List<String> getProviders (boolean enabledOnly) //вернет либо все, либо только включенные
+```
+Объект Location кроме координат, времени и провайдера имеет еще несколько атрибутов, которые могут прийти и пустыми:
+```java
+public float getAccuracy () //точность показания в метрах
+public double getAltitude () //высота над уровнем моря в метрах
+public float getSpeed () //скорость движения в м/с
+public float getBearing () //насколько я понял, это угол, на который текущая траектория движения отклоняется от траектории на север.
+```
