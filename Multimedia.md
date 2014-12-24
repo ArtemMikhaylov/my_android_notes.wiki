@@ -131,3 +131,18 @@ ContentResolver contentResolver = getContentResolver();
 
 Поместим explosion.ogg в папку assets, а shot.ogg в папку res/raw
 
+Как то так начиная с api 21 (не знаю, есть ли в support library)
+```java
+AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                .setLegacyStreamType(AudioManager.STREAM_MUSIC)
+                .build();
+
+SoundPool soundPool = new SoundPool.Builder()
+                .setMaxStreams(5)
+                .setAudioAttributes(audioAttributes)
+                .build();
+```
+А раньше так:
+```java
+
+```
