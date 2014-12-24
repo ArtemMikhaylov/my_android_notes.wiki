@@ -2,6 +2,62 @@
 
 
 ### Application
+* [Klimov: Класс Application и глобальные переменные](http://developer.alexanderklimov.ru/android/application.php)
+```java
+public class MyApplication extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate(); //Вызывается при создании приложения
+        //DBManager.getInstance().init(getApplicationContext());  //напр при работе с ORMLite здесь инициализируется DBManager
+    }
+
+    // Может быть вызван при преждевременном завершении работы объекта Application. Хотя нет никакой
+    // гарантии, что так всё и будет, имейте это в виду. Если работа приложения прерывается ядром,
+    // чтобы освободить ресурсы для других программ, процесс завершится без предупреждения и без
+    // вызова метода onTerminate из объекта Application.
+    @Override
+    public void onTerminate() {
+        super.onTerminate();
+        //DBManager.getInstance().release();  //напр при работе c ORMLite
+    }
+
+    //если вам необходимо обрабатывать изменения конфигурации на уровне приложения.
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+    }
+
+    //Предоставляет возможность хорошо оптимизированным приложениям освобождать дополнительную память,
+    // когда система работает в условиях ограниченных ресурсов. Как правило, вызывается в ситуациях,
+    // когда фоновые процессы уже закрыты, а памяти для приложений, находящихся на переднем плане,
+    // все еще не хватает. Переопределяйте этот метод, чтобы очищать кэш или освобождать ненужные ресурсы.
+    @Override
+    public void onLowMemory() {
+        super.onLowMemory();
+    }
+
+    //альтернатива методу onLowMemory(). Появилась в Android 4.0 (API 14). Вызывается, когда
+    // система решает, что данное приложение должно освободить занимаемую им избыточную память,
+    // например, при переходе в фоновый режим. Содержит параметр level, с помощью которого
+    // предоставляется контекст относительно запроса.
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+    }
+}
+```
+```xml
+<application 
+    android:icon="@drawable/icon"
+    android:name="MyApplication">
+  [... Вложенные в манифест теги ...]
+</application>
+```
+Доступ к объекту `Application `из любой `Activity`
+```java
+MyApp app = ((MyApp) getApplicationContext());
+```
 
 
 ### use finish() instead onBackPressed()
@@ -13,5 +69,3 @@ public void onBackPressed() {
 ```
 
 if you realize go to privious activity through call `onBackpressed()`, it might throw IlligalStateException if activity notStarted state at this moment. To avoid exception, use `finish()` instead.
-
-
