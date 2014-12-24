@@ -193,3 +193,35 @@ public final void setRate (int streamID, float rate)
 public final boolean unload (int soundID) //выгрузит указанный звук из памяти. На вход требует ID звука, который возвращал метод load.
 public final void release () //освобождает все ресурсы SoundPool, более он не сможет быть используемым и ссылку на него необходимо об-null-ить
 ```
+### Audio Focus
+* [Audio Focus](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/240-urok-128-media-audio-focus.html)
+
+Сообщения от системы к приложениям о том, что фокус потерян/восстановлен являются просто уведомительными. И разработчик приложения сам решает, как он будет это обрабатывать: проигнорит, убавит звук или приостановит воспроизведение. Аудио фокус для приложения нужно запрашивать самим (я так понял) с помощью следующего метода.
+```java
+int requestResult = audioManager.requestAudioFocus(afListenerMusic,
+                       AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
+```
+```java
+public int requestAudioFocus (AudioManager.OnAudioFocusChangeListener l, int streamType, int durationHint)
+//durationHint -  насколько долго приложение собирается воспроизводить свой звук и 
+//насколько важно, чтобы другое приложение при этом замолчал:
+AUDIOFOCUS_GAIN // - приложение дает понять, что оно собирается долго воспроизводить свой звук, 
+               //и текущее воспроизведение должно приостановиться на это время
+AUDIOFOCUS_GAIN_TRANSIENT //- воспроизведение будет коротким, и текущее воспроизведение должно
+                          // приостановиться на это время
+AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK //-воспроизведение будет коротким, но текущее воспроизведение 
+                                    //может просто на это время убавить звук и продолжать играть
+//Метод requestAudioFocus возвращает статус:
+AUDIOFOCUS_REQUEST_FAILED //= 0 – фокус не получен
+AUDIOFOCUS_REQUEST_GRANTED //= 1 – фокус получен
+```
+
+
+```java
+AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener = new AudioManager.OnAudioFocusChangeListener() {
+            @Override //получает сообщения о потере/восстановлении фокуса
+            public void onAudioFocusChange(int focusChange) {
+                
+            }
+        };
+```
