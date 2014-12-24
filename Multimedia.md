@@ -2,6 +2,7 @@
 * [MediaPlayer](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#mediaplayer)
 * [Get all exist media files in System](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#get-all-exist-media-files-in-system)
 * [SoundPool](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#soundpool)
+* [AudioFocus](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#audio-focus)
 
 **Links**
 * [Работа с потоковым аудио (запись)](http://habrahabr.ru/post/137708/)
