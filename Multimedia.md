@@ -124,3 +124,10 @@ ContentResolver contentResolver = getContentResolver();
       } while (cursor.moveToNext());
     }
 ```
+### SoundPool
+* [SoundPool](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/239-urok-127-media-soundpool.html)
+
+ SoundPool же подходит для случая, когда вам необходимо многократное воспроизведение небольших файлов. Самый простой пример – игры. Когда есть короткий звук какого-либо действия (прыжка, выстрела и т.п.) и этот звук достаточно часто необходимо воспроизводить. SoundPool один раз загружает этот звук в память и оттуда его воспроизводит, что, конечно, неплохо в плане производительности.
+
+Поместим explosion.ogg в папку assets, а shot.ogg в папку res/raw
+
