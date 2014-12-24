@@ -144,5 +144,51 @@ SoundPool soundPool = new SoundPool.Builder()
 ```
 А раньше так:
 ```java
+SoundPool soundPool = new SoundPool(MAX_STREAMS, AudioManager.STREAM_MUSIC, 0);
+//MAX_STREAMS - максимальное кол-во одновременно воспроизводимых файлов
+//AudioManager.STREAM_MUSIC - аудио-поток, который будет использоваться
+//0 - некий параметр качества, который пока что игнорируется системой. Рекомендуется передавать туда 0
+```
+```java
+//Загрузка аудио-файлов происходит асинхронно, и по ее окончании срабатывает метод onLoadComplete
+soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
+            @Override
+            public void onLoadComplete(SoundPool soundPool, int sampleId, int status) {
+//SoundPool, ID файла (тот же, что и load возвращал) и статус (0, если успешно)
+            }
+        });
+//Метод load возвращает нам ID загруженного файла. Используя этот ID, мы будем проигрывать файл.
+//3-ий парам - Приоритет пока что также игнорируется системой, рекомендуется передавать туда 1.
+int shotSoundId = soundPool.load(this, R.raw.shot, 1); //есть много реализаций 
+try {
+//1-ый парам - AssetFileDescriptor можно получить, используя метод openFd класса AssetManager, указав имя файла
+      soundIdExplosion = soundPool.load(getAssets().openFd("explosion.ogg"), 1); 
+} catch (IOException e) {
+      e.printStackTrace();
+}
 
+//Метод `play ` возвращает ID потока, используемого для проигрывания файла. Этот ID можно использовать для 
+//дальнейшего изменения настроек в процессе проигрывания файла, а также для паузы.
+soundPool.play(soundIdShot, 1, 1, 0, 0, 1);
+//ID файла. Тот самый, который мы получили от метода load.
+//1 - громкость левого канала (от 0.0 до 1.0)
+//1 - громкость правого канала (от 0.0 до 1.0)
+//0 -приоритет. используется, когда кол-во звуков, которое необходимо воспроизводить в данный момент, превышает максимально допустимое кол-во
+//0 - количество повторов. Т.е. файл будет воспроизведен один раз точно + то количество раз, которое вы здесь укажете
+//1 - скорость воспроизведения. Можно задать от половины нормальной скорости до двойной (0.5 - 2).
+sp.pause(streamIDShot);
+sp.resume(streamIDShot);
+sp.autoPause();  //ставим на паузу все звуки
+sp.autoResume();
+```
+Пока звук воспроизводится, вы можете повлиять на его характеристики, которые были заданы в методе play. На вход методам идет ID потока (который вернул play) и необходимое вам значение параметра.
+```java
+public final void setVolume (int streamID, float leftVolume, float rightVolume)
+public final void setPriority (int streamID, int priority)
+public final void setLoop (int streamID, int loop)
+public final void setRate (int streamID, float rate)
+```
+```java
+public final boolean unload (int soundID) //выгрузит указанный звук из памяти. На вход требует ID звука, который возвращал метод load.
+public final void release () //освобождает все ресурсы SoundPool, более он не сможет быть используемым и ссылку на него необходимо об-null-ить
 ```
