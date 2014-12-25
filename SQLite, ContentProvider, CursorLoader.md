@@ -2,7 +2,7 @@
 * [ORM, ORMLite](https://github.com/ArtemMikhaylov/my/wiki/ORM,-ORMLite)
 
 **Links**
-* [jgilfelt/android-sqlite-asset-helper библиотека, рекомендуют ее использовать для работы со sqlite](https://github.com/jgilfelt/android-sqlite-asset-helper)
+* [**jgilfelt/android-sqlite-asset-helper** библиотека, рекомендуют ее использовать для работы со sqlite](https://github.com/jgilfelt/android-sqlite-asset-helper)
 * [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/)
 * [SQLite на Android (очень хорошая вводная информация)(есть пример с переводом image в байтовый массив)](http://alfalavista.ru/index.php/2013-06-18-22-25-47/373-sqlite-android)
 * [**Android SQLite database and content provider - Tutorial (Vogella)**](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
