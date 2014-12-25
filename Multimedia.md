@@ -239,7 +239,13 @@ public int abandonAudioFocus (AudioManager.OnAudioFocusChangeListener l)
 
 ### MediaRecorder
 * [**Медиа. Запись звука с помощью MediaRecorder**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/244-urok-129-media-zapis-zvuka-s-pomoschju-mediarecorder.html)
-* **[MediaRecorder** (android developers)](http://developer.android.com/reference/android/media/MediaRecorder.html)
+* [**MediaRecorder** (android developers)](http://developer.android.com/reference/android/media/MediaRecorder.html)
+
+В манифесте необходимо прописать права на запись звука и работу с SD:
+```xml
+<uses-permission android:name="android.permission.RECORD_AUDIO"></uses-permission>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"></uses-permission>
+```
 
 Если вкратце, то кодек – это способ сжатия данных. А под форматом, я так понимаю, здесь подразумевается контейнер, т.е. способ хранения. Я не буду углубляться в эти вопросы, т.к. не являюсь специалистом. В инете сейчас очень много статей на эту тему.
 
@@ -249,7 +255,38 @@ public int abandonAudioFocus (AudioManager.OnAudioFocusChangeListener l)
 //задаем имя файла, куда будет записываться звук
 String fileName = Environment.getExternalStorageDirectory() + "/record.3gpp";
 ```
-
+```java
+mediaRecorder = new MediaRecorder();
+```
+Указываем [источник звука](http://developer.android.com/reference/android/media/MediaRecorder.AudioSource.html)
+```java
+mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC); 
+MIC //- микрофон
+VOICE_CALL //- звук при голосовом разговоре по телефону
+VOICE_DOWNLINK //- только входящая часть VOICE_CALL
+VOICE_UPLINK //- только исходящая часть VOICE_CALL
+CAMCORDER //- микрофон, связанный с веб-камерой
+VOICE_RECOGNITION //- с микрофона будет записываться исходный аудио поток без преобразований, чтобы получить максимальное качество. Используется для распознавания речи
+VOICE_COMMUNICATION //– аудио поток с микрофона будет "заточен" под VoIP
+//Если три последних варианта не поддерживаются текущим устройством, то будет использован микрофон по умолчанию.
+```
+Устанавливаем [формат](http://developer.android.com/reference/android/media/MediaRecorder.OutputFormat.html)
+```java
+mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
+```
+Указываем [кодек для сжатия аудио](http://developer.android.com/reference/android/media/MediaRecorder.AudioEncoder.html)
+```java
+mediaRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+```
+```java
+mediaRecorder.setOutputFile(fileName); //Указываем имя файла, в который будет вести запись.
+mediaRecorder.prepare(); //подготовит рекордер к записи
+mediaRecorder.start(); //стартуем запись
+```
+```java
+//После этого метода необходимо заново настроить рекордер, если вы снова хотите его использовать.
+mediaRecorder.stop();
+```
 ```java
 private void releaseRecorder() {
     if (mediaRecorder != null) {
@@ -258,3 +295,24 @@ private void releaseRecorder() {
     }
 }
 ```
+Еще методы:
+```java
+//сбрасывает все настройки рекордера и после него необходимо заново указывать источник. 
+//формат, кодек, файл. Но объект новый создавать необязательно.
+mediaRecorder.reset();
+// можно задать режим записи 1 (моно) или 2 (стерео)
+public void setAudioChannels (int numChannels) 
+//задает битрейт. вкратце, то битрейт – это насколько качественно пишется звук
+public void setAudioEncodingBitRate (int bitRate)
+//сэмплрейт – как часто считываются данные с микрофона.
+public void setAudioSamplingRate (int samplingRate)
+//позволяет указать максимальную длительность записи. По достижении этого времени (в мсек), 
+//запись остановится, а слушатель, указанный в MediaRecorder.OnInfoListener, 
+//получит код what =  MEDIA_RECORDER_INFO_MAX_DURATION_REACHED.
+public void setMaxDuration (int max_duration_ms)
+// позволяет указать максимальный размер файла. По достижении указанного размера (в байтах), 
+//запись остановится, а слушатель, указанный в MediaRecorder.OnInfoListener, 
+//получит код what =  MEDIA_RECORDER_INFO_MAX_FILESIZE_REACHED
+public void setMaxFileSize (long max_filesize_bytes)
+```
+Разумеется, эти методы надо вызывать перед вызовом `prepare`
