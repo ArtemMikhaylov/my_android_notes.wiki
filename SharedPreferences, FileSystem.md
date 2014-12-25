@@ -1,7 +1,8 @@
-* [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/)
 
 
 ### File System Basic
+* [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/) - взято отсюда
+
 
 Файловая система. Можно использовать для кэширования данных из сети. URL преобразуется в имя файла
 ```java
@@ -55,6 +56,68 @@ public String getFileData(String filename){
     return text.toString();
 }
 ```
+
+**Comment к данной статье касательно FileSystem:**
+
+Не надо гадить в корень + extsd может не быть/быть реадонли
+Плохо парсить файл по /n
+Шрифт надо задавать как sp
+```java
+ /**
+     * @return True if the external storage is available. False otherwise.
+     */
+    public static boolean isAvailable() {
+        String state = Environment.getExternalStorageState();
+        if (Environment.MEDIA_MOUNTED.equals(state) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * @return True if the external storage is writable. False otherwise.
+     */
+    public static boolean isWritable() {
+        String state = Environment.getExternalStorageState();
+        if (Environment.MEDIA_MOUNTED.equals(state)) {
+            return true;
+        }
+        return false;
+
+    }
+```
+Дополнение: сериализуемые объекты (например ArrayList с данными) удобно скидывать/считывать в бинарном формате
+```java
+public static boolean writeObject(String filename, Context context, Object o) {
+        boolean success = false;
+        try {
+            FileOutputStream fos = context.openFileOutput(filename, Context.MODE_PRIVATE);
+            ObjectOutputStream os = new ObjectOutputStream(fos);
+            os.writeObject(o);
+            fos.flush();
+            os.close();
+            success = true;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return success;
+    }
+
+    public static Object readObject(String filename, Context context) {
+        Object t = null;
+        try {
+            FileInputStream fis = context.openFileInput(filename);
+            ObjectInputStream os = new ObjectInputStream(fis);
+            t = (Object) os.readObject();
+            os.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return t;
+    }
+```
+
+
 ### File System other samples
 ```java
 String fileName = Environment.getExternalStorageDirectory() + "/record.3gpp";
