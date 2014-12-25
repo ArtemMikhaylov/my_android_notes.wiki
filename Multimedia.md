@@ -366,4 +366,18 @@ audioRecord.release(); //освобождаем ресурсы, занятые A
 
 ### AudioRecorder and frame listening
 Когда AudioRecorder отдает нам данные, он ведет подсчет отданных фреймов. Фрейм – это единица записи звука. Сколько байт занимает один фрейм? Это мы уже считали чуть раньше – формат * режим каналов. Т.е. если мы пишем звук в формате 16 бит/моно, то фрейм займет 16 * 1 = 16 бит = 2 байта.
+```java
+//устанавливает кол-во фреймов для срабатывания onPeriodicNotification
+audioRecord.setPositionNotificationPeriod(1000);
+//кол-во фреймов для срабатывания onMarkerReached.
+audioRecord.setNotificationMarkerPosition(10000)
+audioRecord.setRecordPositionUpdateListener(new AudioRecord.OnRecordPositionUpdateListener() {
+            @Override //разово по достижению определенного кол-ва отданных фреймов
+            public void onMarkerReached(AudioRecord recorder) {
+            }
 
+            @Override //периодически через каждое указанное кол-во отданных фреймов
+            public void onPeriodicNotification(AudioRecord recorder) {
+            }
+});
+```
