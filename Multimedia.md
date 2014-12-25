@@ -316,3 +316,6 @@ public void setMaxDuration (int max_duration_ms)
 public void setMaxFileSize (long max_filesize_bytes)
 ```
 Разумеется, эти методы надо вызывать перед вызовом `prepare`
+
+### AudioRecorder
+* [Медиа. Запись звука с помощью AudioRecorder](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/247-urok-130-media-zapis-zvuka-s-pomoschju-audiorecorder.html)
