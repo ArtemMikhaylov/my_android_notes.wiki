@@ -3,6 +3,7 @@
 * [Get all exist media files in System](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#get-all-exist-media-files-in-system)
 * [SoundPool](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#soundpool)
 * [AudioFocus](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#audio-focus)
+* [MediaRecorder](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#mediarecorder)
 
 **Links**
 * [Работа с потоковым аудио (запись)](http://habrahabr.ru/post/137708/)
@@ -243,3 +244,15 @@ public int abandonAudioFocus (AudioManager.OnAudioFocusChangeListener l)
 
 В хелпе есть пример, в котором используется кодек AMR-NB и формат 3GPP. Их я и буду использовать в своем примере.
 
+```java
+String fileName = Environment.getExternalStorageDirectory() + "/record.3gpp";
+```
+
+```java
+private void releaseRecorder() {
+    if (mediaRecorder != null) {
+      mediaRecorder.release();
+      mediaRecorder = null;
+    }
+}
+```
