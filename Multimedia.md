@@ -320,3 +320,46 @@ public void setMaxFileSize (long max_filesize_bytes)
 
 ### AudioRecorder
 * [Медиа. Запись звука с помощью AudioRecorder](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/247-urok-130-media-zapis-zvuka-s-pomoschju-audiorecorder.html)
+* [AudioRecorder (android developers)](http://developer.android.com/reference/android/media/AudioRecord.html)
+
+ AudioRecorder не пишет данные, а позволяет нам их получать в приложении. Когда мы стартуем запись,  AudioRecorder начинает получать данные с микрофона и хранит их у себя во внутреннем буфере. Мы можем при создании AudioRecorder указать желаемый размер этого буфера и далее запрашивать из него данные методом read. 
+
+Т.е. AudioRecorder будет полезен, если вы хотите как-то обработать данные перед записью в файл или, если вы хотите отправлять данные не в файл, а куда-либо еще.
+
+```java
+void createAudioRecorder() {
+    int sampleRate = 8000; //
+    int channelConfig = AudioFormat.CHANNEL_IN_MONO; //режим каналов моно/стерео
+    int audioFormat = AudioFormat.ENCODING_PCM_16BIT; //Формат аудио – 16 бит
+//исходя из переданных ему на вход данных о формате аудио, возвращает минимально-возможный 
+//размер буфера, с которым сможет работать AudioRecorder
+    int minInternalBufferSize = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
+// Такой размер буфера поместим в AudioRecord
+    int internalBufferSize = minInternalBufferSize * 4;
+    audioRecord = new AudioRecord(MediaRecorder.AudioSource.MIC,
+        sampleRate, channelConfig, audioFormat, internalBufferSize);
+}
+```
+```java
+audioRecord.getState()  // STATE_INITIALIZED и STATE_UNINITIALIZED //готов и не готов к работе
+//RECORDSTATE_RECORDING (запись идет) и RECORDSTATE_STOPPED (запись остановлена)
+public int getRecordingState ()
+audioRecord.startRecording(); //стартуем запись
+```
+Мы создаем свой буфер размером myBufferSize и читаем в него данные методом read
+```java
+int myBufferSize = 8192;
+byte[] myBuffer = new byte[myBufferSize];
+readCount = audioRecord.read(myBuffer, 0, myBufferSize);
+//public int read (byte[] audioData, int offsetInBytes, int sizeInBytes)
+// audioData - массив (в который будут помещены данные),
+//offsetInBytes - отступ (если вам надо прочесть данные не сначала, а с какой-то позиции)
+//sizeInBytes - размер порции получаемых данных
+//возвращает число байт, которые он нам отдал
+```
+У метода read есть и другие реализации. 
+```java
+audioRecord.stop();  //останавливаем запись
+audioRecord.release(); //освобождаем ресурсы, занятые AudioRecord
+```
+Полную реализацию, а так же сколько байт занимает секунда звука(связь между время, сэмплрейт, формат, каналы, байты) смотри [здесь](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/247-urok-130-media-zapis-zvuka-s-pomoschju-audiorecorder.html)
