@@ -239,12 +239,14 @@ public int abandonAudioFocus (AudioManager.OnAudioFocusChangeListener l)
 
 ### MediaRecorder
 * [**Медиа. Запись звука с помощью MediaRecorder**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/244-urok-129-media-zapis-zvuka-s-pomoschju-mediarecorder.html)
+* **[MediaRecorder** (android developers)](http://developer.android.com/reference/android/media/MediaRecorder.html)
 
 Если вкратце, то кодек – это способ сжатия данных. А под форматом, я так понимаю, здесь подразумевается контейнер, т.е. способ хранения. Я не буду углубляться в эти вопросы, т.к. не являюсь специалистом. В инете сейчас очень много статей на эту тему.
 
 В хелпе есть пример, в котором используется кодек AMR-NB и формат 3GPP. Их я и буду использовать в своем примере.
 
 ```java
+//задаем имя файла, куда будет записываться звук
 String fileName = Environment.getExternalStorageDirectory() + "/record.3gpp";
 ```
 
