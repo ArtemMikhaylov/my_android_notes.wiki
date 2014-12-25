@@ -19,7 +19,7 @@
 * [SQLite clear](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-clear)
 * [ContentProvider](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentprovider)
 * [CursorLoader](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursorloader)
-* [Add filled sqlite db to app](https://github.com/ArtemMikhaylov/my/wiki/SQLite#adding-filled-sqlite-db-in-android-app)
+* [Add filled sqlite db to app](https://github.com/ArtemMikhaylov/my/wiki/SQLite,-ContentProvider,-CursorLoader#adding-filled-sqlite-db-in-android-app)
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
