@@ -4,6 +4,7 @@
 * [SoundPool](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#soundpool)
 * [AudioFocus](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#audio-focus)
 * [MediaRecorder](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#mediarecorder)
+* [AudioRecorder](https://github.com/ArtemMikhaylov/my/wiki/Multimedia#audiorecorder)
 
 **Links**
 * [Работа с потоковым аудио (запись)](http://habrahabr.ru/post/137708/)
