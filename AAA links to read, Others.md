@@ -1,5 +1,6 @@
 ### Others
 * [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
+* [Простое решение для использования ЭЦП](http://habrahabr.ru/post/246467/)
 
 
 ### Daily RSS Blogs
