@@ -7,6 +7,7 @@
 * [SQLite на Android (очень хорошая вводная информация)(есть пример с переводом image в байтовый массив)](http://alfalavista.ru/index.php/2013-06-18-22-25-47/373-sqlite-android)
 * [**Android SQLite database and content provider - Tutorial (Vogella)**](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 * [Android. Особенности работы с SQLite.](http://www.enterra.ru/blog/android_issues_with_sqlite/)
+* [Realm видимо какая-то nosql библиотека](http://realm.io/news/realm-for-android/)
 
 **Page navigation**
 * [ContentValues](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentvalues)
