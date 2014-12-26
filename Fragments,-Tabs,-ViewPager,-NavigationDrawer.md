@@ -248,6 +248,13 @@ if (isAdded())
 ```
 application crashes.
 
+
+### ListFragment note
+устанавливаем надпись в центр, если ничего не загрузится.
+```java
+setEmptyText(getResources().getString(R.string.error));
+```
+
 ### Tabs, ViewPager
 
 [AndroidDevelopers Creating Swipe Views with Tabs](http://developer.android.com/training/implementing-navigation/lateral.html)
