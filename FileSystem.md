@@ -1,6 +1,24 @@
 
 
 * [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
+* [Форум startandroid, 1-ые посты - good manual](http://forum.startandroid.ru/viewtopic.php?f=26&t=860)
+
+разрешение работать с файлами на SD карте
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+```
+```java
+//проверяем доступность sd карты
+public static boolean isSDcardAvailable() {
+    String state = Environment.getExternalStorageState();
+    if (Environment.MEDIA_MOUNTED.equals(state) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+        return true;
+    }
+    return false;
+}
+```
+
+
 
 
 ### File System Basic
