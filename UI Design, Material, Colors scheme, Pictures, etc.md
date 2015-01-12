@@ -4,6 +4,8 @@
 * [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
 * http://www.materialup.com/
 * http://www.materialpalette.com/
+* [android dev blog: Material Design on Android Checklist (можно показать дизайнеру) ](http://android-developers.blogspot.ru/2014/10/material-design-on-android-checklist.html)
+
 
 Размерности иконок в папке google Для android:
 * mdpi  32x32
