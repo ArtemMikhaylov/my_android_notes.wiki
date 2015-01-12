@@ -4,3 +4,8 @@
 * [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
 * http://www.materialup.com/
 * http://www.materialpalette.com/
+
+Размерности иконок в папке google Для android:
+* mdpi  32x32
+* hdpi 48x48
+* xhdpi 64x64
