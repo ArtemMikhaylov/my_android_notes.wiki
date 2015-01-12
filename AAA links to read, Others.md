@@ -29,3 +29,6 @@
 
 ### Patterns links
 * [MVC](https://github.com/ArtemMikhaylov/myGuide/wiki/Observer,-Observable,-MVC,-Controllers,-MVP,-MVVM)
+
+### Other links
+* [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
