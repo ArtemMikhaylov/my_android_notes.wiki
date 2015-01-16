@@ -11,3 +11,4 @@
 * mdpi  32x32
 * hdpi 48x48
 * xhdpi 64x64
+* xxhdpi 96x96
