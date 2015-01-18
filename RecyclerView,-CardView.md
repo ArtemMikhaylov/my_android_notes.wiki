@@ -2,6 +2,7 @@
 * [**Creating Lists and Cards**](http://developer.android.com/training/material/lists-cards.html)
 
 **Page navigation**
+* [recyclerview headerfooter issue](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#recyclerview-headerfooter-issue)
 
 ### RecyclerView
 
@@ -152,3 +153,5 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 
 * [StackOverFlow: Is there an addHeaderView equivalent for RecyclerView?](http://stackoverflow.com/questions/26530685/is-there-an-addheaderview-equivalent-for-recyclerview)
 * [GitHub mheras / HeaderFooterRecyclerViewAdapter.java](https://gist.github.com/mheras/0908873267def75dc746)
+
+### CardView
