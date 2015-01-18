@@ -159,3 +159,4 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 ```groovy
 compile 'com.android.support:cardview-v7:21.0.+'
 ```
+
