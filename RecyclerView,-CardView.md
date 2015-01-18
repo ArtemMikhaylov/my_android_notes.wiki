@@ -156,6 +156,7 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 * [GitHub mheras / HeaderFooterRecyclerViewAdapter.java](https://gist.github.com/mheras/0908873267def75dc746)
 
 ### CardView
+CardView extends the FrameLayout class 
 ```groovy
 compile 'com.android.support:cardview-v7:21.0.+'
 ```
