@@ -1,11 +1,15 @@
 * [Внедряем материальный дизайн](http://habrahabr.ru/company/surfingbird/blog/244387/)
 * [**Creating Lists and Cards**](http://developer.android.com/training/material/lists-cards.html)
 
+**Page navigation**
+
+### RecyclerView
+
 Gradle dependencies
 ```groovy
 compile 'com.android.support:recyclerview-v7:+'
 ```
-xml /там ProgressBar, тк не получается вызвать refresh анимацию програмно для RecycleView.
+xml /там ProgressBar, тк не получается вызвать refresh анимацию для нового SwipeRefreshLayout'a програмно.
 Полная реализация в проекте UNFO
 ```xml
 <FrameLayout
@@ -143,3 +147,8 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 ...
 }
 ```
+
+### RecyclerView header/footer issue
+
+* [StackOverFlow: Is there an addHeaderView equivalent for RecyclerView?](http://stackoverflow.com/questions/26530685/is-there-an-addheaderview-equivalent-for-recyclerview)
+* [GitHub mheras / HeaderFooterRecyclerViewAdapter.java](https://gist.github.com/mheras/0908873267def75dc746)
