@@ -3,6 +3,7 @@
 
 **Page navigation**
 * [recyclerview headerfooter issue](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#recyclerview-headerfooter-issue)
+* [CardView](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#cardview)
 
 ### RecyclerView
 
@@ -155,3 +156,6 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 * [GitHub mheras / HeaderFooterRecyclerViewAdapter.java](https://gist.github.com/mheras/0908873267def75dc746)
 
 ### CardView
+```groovy
+compile 'com.android.support:cardview-v7:21.0.+'
+```
