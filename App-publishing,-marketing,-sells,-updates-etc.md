@@ -3,3 +3,6 @@
 * [Google: рекомендации для приложений в Google Play](http://habrahabr.ru/company/google/blog/243257/)
 * [Борьба за души игроков или как я пытался выйти на мобильный рынок](http://habrahabr.ru/post/246805/)
 * [Первый месяц раскрутки бесплатного неигрового приложения: грабли, шишки, удачи, выводы](http://habrahabr.ru/post/246575/)
+
+* [Автоматическое обновление приложений не из Google Play. Как?](http://toster.ru/q/31957)
+* [Install and Uninstall Android applications with PackageInstaller](http://android.amberfog.com/?p=98)
