@@ -6,3 +6,5 @@
 
 * [Автоматическое обновление приложений не из Google Play. Как?](http://toster.ru/q/31957)
 * [Install and Uninstall Android applications with PackageInstaller](http://android.amberfog.com/?p=98)
+
+https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
