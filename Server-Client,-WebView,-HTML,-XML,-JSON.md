@@ -1,5 +1,6 @@
 **Page navigation**
 * [URL parsing (Uri)](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#url-parsing)
+* [Architecture](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#architecture-rest-loaders-caching-operation-callbacks-etc)
 
 **Links**
 * [JSON](https://github.com/ArtemMikhaylov/myGuide/wiki/Server-Client,-WebView,--XML,-JSON#json)
