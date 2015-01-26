@@ -1,6 +1,7 @@
 **Page Navigation**
 * [GPS, Network providers, LocationManager, LocationListener](https://github.com/ArtemMikhaylov/my/wiki/GPS,-Maps,-Navigation,-etc#gps-network-providers-locationmanager-locationlistener)
 * [Google Maps](https://github.com/ArtemMikhaylov/my/wiki/GPS,-Maps,-Navigation,-etc#google-maps)
+* [Define adress, city, country, etc](https://github.com/ArtemMikhaylov/my/wiki/GPS,-Maps,-Navigation,-etc#define-address-city-country)
 
 
 **Links**
