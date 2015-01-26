@@ -76,6 +76,29 @@ public float getSpeed () //скорость движения в м/с
 public float getBearing () //насколько я понял, это угол, на который текущая траектория движения отклоняется от траектории на север.
 ```
 
+### Define Address (City, country)
+
+```java
+public void defineLocation() {
+        LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        Location location = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+        if(location != null) {
+            Geocoder gcd = new Geocoder(getBaseContext(), Locale.getDefault());
+            List<Address> addresses = null;
+            try {
+                addresses = gcd.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            if (addresses.size() > 0)
+                Log.d("CITY: " ,  addresses.get(0).getLocality());
+        }
+    }
+```
+
+
+
+
 ### Google Maps
 * [Google maps. Создание и настройка проекта. Карта, камера, события](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/306-urok-139-google-maps-sozdanie-i-nastrojka-proekta-karta-kamera-sobytija.html)
 * [ Google maps. Свои объекты на карте](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/307-urok-140-google-maps-svoi-obekty-na-karte.html)
