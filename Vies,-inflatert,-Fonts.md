@@ -83,7 +83,8 @@ textView.setText(“<b>Hello!</b>”);
     android:autoLink="all"
     android:linksClickable="true" />
 ```
-
+* [Stackoverflow: How do I make links in a TextView clickable?](http://stackoverflow.com/questions/2734270/how-do-i-make-links-in-a-textview-clickable)
+* [StackOverFlow: Android: textview hyperlink](http://stackoverflow.com/questions/9852184/android-textview-hyperlink)
 
 ### EditText
 
