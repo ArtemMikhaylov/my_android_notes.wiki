@@ -1,6 +1,7 @@
 **Page navigation**
 * [TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#textview)
 * [ListView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#listview)
+* [EditText](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#edittext)
 
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
@@ -89,6 +90,13 @@ textView.setText(“<b>Hello!</b>”);
 ### EditText
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
+
+Убрать выдвижение клавиатуры при создании активити
+[stackoverflow](http://stackoverflow.com/questions/1555109/stop-edittext-from-gaining-focus-at-activity-startup)
+```xml
+ <activity android:name=".activities.AuthActivity"
+            android:windowSoftInputMode="stateHidden"
+```
 
 ### ListView
 
