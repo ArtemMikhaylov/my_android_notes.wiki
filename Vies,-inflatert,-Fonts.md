@@ -87,6 +87,19 @@ textView.setText(“<b>Hello!</b>”);
 * [Stackoverflow: How do I make links in a TextView clickable?](http://stackoverflow.com/questions/2734270/how-do-i-make-links-in-a-textview-clickable)
 * [StackOverFlow: Android: textview hyperlink](http://stackoverflow.com/questions/9852184/android-textview-hyperlink)
 
+**Можно установить отсуп для каждой первой страки абзаца:**
+```java
+content.setText(createIndentedText(post.fulltext,80,0)); //отступ примерно 3 - 3,5 символа
+...
+public SpannableString createIndentedText(String text, int marginFirstLine, int marginNextLines) {
+        SpannableString result=new SpannableString(text);
+        result.setSpan(new LeadingMarginSpan.Standard(marginFirstLine, marginNextLines),0,text.length(),0);
+        return result;
+}
+```
+
+
+
 ### EditText
 
 [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
