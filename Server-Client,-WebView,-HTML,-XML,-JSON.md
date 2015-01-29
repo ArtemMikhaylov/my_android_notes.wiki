@@ -46,6 +46,7 @@ https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BA%D0%BE%
 * [Klimov WebView - создай свой браузер](http://developer.alexanderklimov.ru/android/mybrowser.php)
 * [Klimov WebView](http://developer.alexanderklimov.ru/android/views/webview.php)
 * [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
+* See Also [Formating text for showing in WebView instead of TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#formating-text-for-showing-in-webview-instead-of-textview)
 
 
 ```xml
@@ -59,8 +60,9 @@ https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BA%D0%BE%
 WebView webView = (WebView) findViewById(R.id.webView);
 Uri data = getIntent().getData(); //For example whet call using intentFilter
 webView.loadUrl(data.toString());
-
-// OR, you can also load from an HTML string:
+```
+```java
+//you can also load from an HTML string:
  String summary = "<html><body>You scored <b>192</b> points.</body></html>";
  webview.loadData(summary, "text/html", null);
 // ... although note that there are restrictions on what this HTML can do.
