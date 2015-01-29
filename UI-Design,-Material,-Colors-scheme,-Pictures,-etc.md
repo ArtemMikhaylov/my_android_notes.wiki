@@ -1,3 +1,5 @@
+* [http://materialdesignicons.com/](http://materialdesignicons.com/)
+
 * https://github.com/navasmdc/MaterialDesignLibrary
 
 * [10 анти-паттернов навигации в Android](http://habrahabr.ru/post/213097/)
