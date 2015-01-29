@@ -47,8 +47,6 @@ https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BA%D0%BE%
 * [Klimov WebView - создай свой браузер](http://developer.alexanderklimov.ru/android/mybrowser.php)
 * [Klimov WebView](http://developer.alexanderklimov.ru/android/views/webview.php)
 * [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
-* See Also [Formating text for showing in WebView instead of TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#formating-text-for-showing-in-webview-instead-of-textview)
-
 
 ```xml
 <WebView
@@ -69,6 +67,48 @@ webView.loadUrl(data.toString());
 // ... although note that there are restrictions on what this HTML can do.
  // See the JavaDocs for loadData() and loadDataWithBaseURL() for more info.
 ```
+### Formating text for showing in WebView instead of TextView
+Предварительные меры, для того, чтобы был прозрачный фон, и экран автомат не скролился к webVIew
+```java
+contentWebView.setBackgroundColor(0); //установить прозрач бэкграунд (в html так же надо (см ниже))
+//вызов данного метода возможно так же необходим, чтобы установился бэкграунд из атрибута xml)
+```
+```java
+contentWebView.setFocusable(false); //предотвращаем скролинг к webView, про показывании экрана
+```
+```java
+//Так не работала кодировка, выводились иероглифы
+//contentWebView.loadData(getHtmlString(post.fulltext), "text/html", "utf-8");
+//так сработало, хех, забавно, но s-burger - это не тот сайт, 
+contentWebView.loadDataWithBaseURL("http://s-burger.ru/", getHtmlString(getHtmlFormattedString(post.fulltext)), "text/html", "UTF-8", "");
+```
+```java
+//text-align:justify; (выравнивание по ширине)  //text-indent:40px; (отступ абзаца(pharagraph)))
+public String getHtmlString(String str) {
+        String htmlString = String.valueOf(Html
+                .fromHtml("<![CDATA[<body  style=\"text-align:left;color:#222222; background-color:transparent; \">" 
+                        + str
+                        + "</body>]]>"));
+        return htmlString;
+}
+```
+Пример из RuNews, когда пришлось парсить строку, для того, чтобы были отступы между абзацами, и первый был жирным курсивом
+```java
+    public String getHtmlFormattedString(String str) {
+        String[] tokens = str.split("\\n");
+        StringBuilder result = new StringBuilder();
+        for(int i = 0; i < tokens.length; i++) {
+            Log.d("myLogs", tokens[i]);
+            if(i == 2) {
+                result.append("<p><i><b>" + tokens[i] + "</b></i></p>");
+            } else {
+                result.append("<p>" + tokens[i] + "</p>");
+            }
+        }
+        return result.toString();
+    }
+```
+
 
 Используем кнопку back для навигации webView
 ```java
