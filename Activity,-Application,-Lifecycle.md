@@ -1,6 +1,7 @@
 **Page Navigation**
 * [Application](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#application)
 * [use finish() instead onBackPressed()](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#use-finish-instead-onbackpressed)
+* [Double back press to exit](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#double-back-press-to-exit)
 
 ### Application
 * [Klimov: Класс Application и глобальные переменные](http://developer.alexanderklimov.ru/android/application.php)
