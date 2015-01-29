@@ -75,6 +75,7 @@ public void onClickStart(View v) {
 ```
 
 ### TextView
+* [See Also showing text in WebView instead of TextView](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#formating-text-for-showing-in-webview-instead-of-textview)
 `TextView `умеет выводить базовый HTML: 
 ```java
 textView.setText(“<b>Hello!</b>”);
@@ -97,8 +98,6 @@ public SpannableString createIndentedText(String text, int marginFirstLine, int 
         return result;
 }
 ```
-
-### Formating text for showing in WebView instead of TextView
 
 
 
