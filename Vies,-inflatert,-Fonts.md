@@ -98,6 +98,8 @@ public SpannableString createIndentedText(String text, int marginFirstLine, int 
 }
 ```
 
+### Formating text for showing in WebView instead of TextView
+
 
 
 ### EditText
