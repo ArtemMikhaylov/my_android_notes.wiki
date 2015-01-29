@@ -70,3 +70,16 @@ public void onBackPressed() {
 ```
 
 if you realize go to privious activity through call `onBackpressed()`, it might throw IlligalStateException if activity notStarted state at this moment. To avoid exception, use `finish()` instead.
+
+### Double back press to exit
+
+```java
+private static long back_pressed;
+@Override
+public void onBackPressed()
+{
+        if (back_pressed + 2000 > System.currentTimeMillis()) super.onBackPressed();
+        else Toast.makeText(getBaseContext(), "Press once again to exit!", Toast.LENGTH_SHORT).show();
+        back_pressed = System.currentTimeMillis();
+}
+```
