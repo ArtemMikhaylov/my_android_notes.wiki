@@ -4,7 +4,7 @@
 **Page navigation**
 * [recyclerview headerfooter issue](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#recyclerview-headerfooter-issue)
 * [CardView](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#cardview)
-* [SwipeRefreshLayout](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView,-SwipeRefreshLayout)
+* [SwipeRefreshLayout](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView,-SwipeRefreshLayout#swiperefreshlayout)
 
 ### RecyclerView
 
