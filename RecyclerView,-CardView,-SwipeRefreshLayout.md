@@ -161,3 +161,15 @@ CardView extends the FrameLayout class
 compile 'com.android.support:cardview-v7:21.0.+'
 ```
 
+### SwipeRefreshLayout
+Start refreshing onCreate screen
+```java
+    private void startRefreshAnimation() {
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if(cities.size() < 1)swipeLayout.setRefreshing(true);
+            }
+        }, 100);
+    }
+```
