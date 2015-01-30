@@ -147,3 +147,22 @@ try {
     </item>
 </selector>
 ```
+Пунктирная горизонтальная линия
+```xml
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="line">
+            <stroke android:width="2dip"
+                android:dashGap="3dip"
+                android:dashWidth="8dip"
+                android:color="@color/my_balck" />
+        </shape>
+    </item>
+</selector>
+```
+```xml
+<ImageView
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:src="@drawable/scissors_line"/>
+```
