@@ -11,7 +11,9 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"                
                 android:adjustViewBounds="true"  //для ImageView
-                android:maxWidth="400dp"/>  //не работает в данной ситуации
+                android:maxWidth="400dp"/>  //не работает в данной ситуации, ограничить расширение 
+                                            //до неприемлимого размера так не получится
+                                            //решение состоит в том, чтобы использовать дргой лэйаут для -land, -large, etc 
 
         <Element
             android:layout_width="150dp" //or "wrap_content"
