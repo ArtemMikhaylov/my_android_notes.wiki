@@ -11,8 +11,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"                
                 android:adjustViewBounds="true"  //для ImageView
-                android:maxWidth="400dp"/>  //так можно ограничить растяжение этого элемента,
-                                            //чтобы он не становился неприемлемо большим на больших экранах 
+                android:maxWidth="400dp"/>  //не работает в данной ситуации
 
         <Element
             android:layout_width="150dp" //or "wrap_content"
