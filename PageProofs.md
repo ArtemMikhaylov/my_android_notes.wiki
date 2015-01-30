@@ -15,7 +15,7 @@
                                             //чтобы он не становился неприемлемо большим на больших экранах 
 
         <Element
-            android:layout_width="wrap_content" //or exact value (100 dp etc.)
+            android:layout_width="150dp" //or "wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="0"
             android:maxWidth="200dp">  //можно прописать, если у нас правый элемент "wrap_content"
