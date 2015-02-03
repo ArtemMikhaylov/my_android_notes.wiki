@@ -24,7 +24,16 @@ public class ImageView extends View
 
 ### XML ImageView
 
-Судя по всему нет разницы устанавливать изображение через атрибут `src `или `backgraound`. Но по идее правильно через `src`.
+```xml
+<ImageView
+                    android:id="@+id/ivFb"
+                    android:layout_width="@dimen/social_circle_btn"
+                    android:layout_height="@dimen/social_circle_btn"
+                    android:padding="10dp"
+                    android:src="@drawable/fb_icon"
+                    android:background="@drawable/social_circle_btn"/>
+```
+c помощью background, src, padding, можно поставить одно изображение поверх другого.
 
 ## Performing src in ImageView depends of attributes values
 
