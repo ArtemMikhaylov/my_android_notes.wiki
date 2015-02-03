@@ -75,6 +75,8 @@ contentWebView.setBackgroundColor(0); //установить прозрач бэ
 ```
 ```java
 contentWebView.setFocusable(false); //предотвращаем скролинг к webView, про показывании экрана
+        contentWebView.setVerticalScrollBarEnabled(false);  //отключаем scroll, если webview находится в scrollview, то он не к чему
+        contentWebView.setHorizontalScrollBarEnabled(false);
 ```
 ```java
 //Так не работала кодировка, выводились иероглифы
