@@ -166,3 +166,10 @@ try {
                 android:layout_height="3dp"
                 android:src="@drawable/scissors_line"/>
 ```
+Прямоугольник с закругленными краями
+```xml
+<shape>
+            <solid android:color="@color/my_white"/>
+            <corners android:radius="10dp" />
+</shape>
+```
