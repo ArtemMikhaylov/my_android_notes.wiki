@@ -133,6 +133,15 @@ try {
 * [klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
 * [http://stackoverflow.com/questions/15333529/how-to-provide-shadow-to-button](http://stackoverflow.com/questions/15333529/how-to-provide-shadow-to-button)
 
+Рабочий (возможно за искл. закомменченого) background selector (проверено на LinearLayout'е)
+```xml
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--<item android:drawable="@color/selector_item_pressed" android:state_selected="true"></item>-->
+    <item android:drawable="@color/selector_item_pressed" android:state_pressed="true"></item>
+    <item android:drawable="@color/main_bkgr"></item>
+</selector>``
+```
+
 Рамка с закругленными углами
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
