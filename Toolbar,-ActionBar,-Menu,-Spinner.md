@@ -169,8 +169,6 @@ android:background="@null"
 
 ### ActionBar
 
-[exit twice click onBackPressed](http://stackoverflow.com/questions/6413700/android-proper-way-to-use-onbackpressed)
-
 ```java
 // remove title
 requestWindowFeature(Window.FEATURE_NO_TITLE);
