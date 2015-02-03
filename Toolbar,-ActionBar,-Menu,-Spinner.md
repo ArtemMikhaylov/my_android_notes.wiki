@@ -1,3 +1,6 @@
+**Page navigation**
+* 
+
 ### Toolbar
 
 * [android developers Toolbar class](https://developer.android.com/reference/android/support/v7/widget/Toolbar.html)
@@ -183,6 +186,30 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 <-----
 ` Theme.Holo.NoActionBar` - without actionbar
 
+```java
+getActionBar().hide();   //отключить ActionBar
+actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button 
+actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (?вместе с title)
+actionBar.setDisplayHomeAsUpEnabled(true);         //показать со стрелкой, символизирующей переход на один уровень к корню (не назад)
+actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
+actionBar.setTitle (CharSequence title)   
+actionBar.setSubtitle (CharSequence subtitle) 
+actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать title
+actionBar.setIcon
+
+    //обработка нажатий
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:    //button home
+                onBackPressed();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }  
+```
+
 ### Menu
 
 ```java
@@ -235,83 +262,37 @@ yourapp:showAsAction=""                  //for support v7 необходимо �
 **NOTE**:  Элементы, которые не влезли, или для которых было указано showAsAction="never", по умолчанию будут показаны при нажатии кнопки меню как стандартные меню элементы.  
 **NOTE**:  Если для элемента показана только иконка, то долгим нажатием на нее можно добиться показа текста
 
+
+
+
+### Adding custom view in actionbar as menu item
+onOptionsItemSelected не будет отрабатывать, поэтому назначаем случатель для view
 ```java
-@Override
-    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
-        MenuItem itemTag = menu.add(Menu.NONE, MENU_TAG, Menu.NONE, "Tag");
-        itemTag.setIcon(R.drawable.ic_launcher);
-        MenuCompat.setShowAsAction(itemTag, 2);   //deprecated (использовать, если нужна поддержка api < 11)  
-        super.onCreateOptionsMenu(menu, inflater);
-    }
-
-```
-
-```java
-getActionBar().hide();   //отключить ActionBar
-actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button 
-actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (?вместе с title)
-actionBar.setDisplayHomeAsUpEnabled(true);         //показать со стрелкой, символизирующей переход на один уровень к корню (не назад)
-actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
-actionBar.setTitle (CharSequence title)   
-actionBar.setSubtitle (CharSequence subtitle) 
-actionBar.setDisplayShowTitleEnabled (boolean showTitle)   //скрыть/показать title
-actionBar.setIcon
-
-    //обработка нажатий
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case android.R.id.home:    //button home
-                onBackPressed();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
-        }
-    }
-  
-```
-
-
-```java
-actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
-ActionBar.Tab tab1 = actionBar.newTab();
-tab1.setText("tab1");
-tab1.setTabListener(tabListener);
-
-ActionBar.TabListener tabListener = new ActionBar.TabListener() {
-        @Override
-        public void onTabSelected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
-             Log.d(LOG_TAG, "reselected tab: " + tab.getText());
-        }
-
-        @Override
-        public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
-        }
-
-        @Override
-        public void onTabReselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
-        }
-    };
-```
-
-```java
-actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
-//Для выпадающего списка необходимо создать адаптер, реализующий SpinnerAdapter.
-ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, data);
-adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-actionBar.setListNavigationCallbacks(adapter, new ActionBar.OnNavigationListener() {
+ @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menuStar = getLayoutInflater().inflate(R.layout.star_menu_item, null);
+        tvStars = (TextView) menuStar.findViewById(R.id.tvStars);
+        tvStars.setText("15");
+        getMenuInflater().inflate(R.menu.menu_star, menu);
+        MenuItem menuItem = menu.findItem(R.id.itemStar);
+        menuItem.setActionView(menuStar);
+        menuStar.setOnClickListener(new View.OnClickListener() {
             @Override
-            public boolean onNavigationItemSelected(int i, long l) {
-                return false;
+            public void onClick(View v) {
+                Log.d("myLogs", "menuStars click");
             }
-});
+        });
+        return super.onCreateOptionsMenu(menu);
+    }
 ```
 
-Для обоих видов навигации мы всегда можем получить текущий выбранный элемент с помощью метода `getSelectedNavigationIndex`
 
-для навигации с табами есть также метод `getSelectedTab`, возвращающий текущий выбранный таб.
+
+
+
 
 Начиная с четвертой версии Андроид, можно использовать атрибут uiOptions для Activity или Application в манифесте. Если присвоить ему значение splitActionBarWhenNarrow, то при нехватке места actio item'ы уйдут в нижний actionbar (Правда, при этом почему-то перестает работать withText в showAsAction. - startandroid)
+
 
 ### [Overlay actionbar](http://developer.android.com/training/basics/actionbar/overlaying.html)
 ActionBar  прорисовывается поверх основного лэйаута (по умолч если тема Dark, то прозрачный но с линией внизу, а если Light, то не прозрачный)
@@ -399,7 +380,6 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
 
 Для списка в режиме CHOICE_MODE_MULTIPLE_MODAL есть еще один способ, кроме долгого нажатия на пункт, вызвать ActionMode. Это метод setItemChecked. Если выделить этим методом какой-либо пункт, то ActionMode появится.
 
-
 У ActionMode, как и у ActionBar есть методы:
 
 `setTitle`- установить свой заголовок
@@ -407,27 +387,60 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
 `setSubtitle`- установить свой подзаголовок 
 
 
-### Sherlock
+### Depricated
 
-Задание размера и цвета title через стили. Для actionbarsherlock необходимо дублирование атрибутов, где это возможно. Некоторые атрибуты может подчеркивать IDE красным т.к. они для API > 11. Пофиг на это
-```xml
-<style name="MyTheme" parent="@style/Theme.Sherlock">
-        <item name="actionBarStyle">@style/MyTheme.ActionBarStyle</item>
-        <item name="android:actionBarStyle">@style/MyTheme.ActionBarStyle</item>
-    </style>
+**УСТАР програмное добавление меню с помощью MenuCompat**
+```java
+@Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        MenuItem itemTag = menu.add(Menu.NONE, MENU_TAG, Menu.NONE, "Tag");
+        itemTag.setIcon(R.drawable.ic_launcher);
+        MenuCompat.setShowAsAction(itemTag, 2);   //deprecated (использовать, если нужна поддержка api < 11)  
+        super.onCreateOptionsMenu(menu, inflater);
+    }
 
-    <style name="MyTheme.ActionBarStyle" parent="@style/Widget.Sherlock.ActionBar">
-        <item name="background">@color/white</item>
-        <item name="android:background">@color/white</item>
-        <item name="titleTextStyle">@style/MyTheme.TitleTextStyle</item>
-        <item name="android:titleTextStyle">@style/MyTheme.TitleTextStyle</item>
-    </style>
-
-    <style name="MyTheme.TitleTextStyle" parent="@style/TextAppearance.Sherlock.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/black</item>
-        <item name="android:textSize">20sp</item>
-    </style>
 ```
+**УСТАР табы**
+```java
+actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
+ActionBar.Tab tab1 = actionBar.newTab();
+tab1.setText("tab1");
+tab1.setTabListener(tabListener);
+
+ActionBar.TabListener tabListener = new ActionBar.TabListener() {
+        @Override
+        public void onTabSelected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+             Log.d(LOG_TAG, "reselected tab: " + tab.getText());
+        }
+
+        @Override
+        public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+        }
+
+        @Override
+        public void onTabReselected(ActionBar.Tab tab, FragmentTransaction fragmentTransaction) {
+        }
+    };
+```
+**УСТАР Navigation mode**
+```java
+actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
+//Для выпадающего списка необходимо создать адаптер, реализующий SpinnerAdapter.
+ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, data);
+adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+actionBar.setListNavigationCallbacks(adapter, new ActionBar.OnNavigationListener() {
+            @Override
+            public boolean onNavigationItemSelected(int i, long l) {
+                return false;
+            }
+});
+```
+
+Для обоих видов навигации мы всегда можем получить текущий выбранный элемент с помощью метода `getSelectedNavigationIndex`
+
+для навигации с табами есть также метод `getSelectedTab`, возвращающий текущий выбранный таб.
+
+
 
 ### Solution c unfo, чтобы не расплывались item's menu в action bar'e
 
@@ -469,15 +482,3 @@ filter_menu
         android:icon="@drawable/filtr" android:showAsAction="ifRoom|withText"/>
 </menu>
 ```
-
-### Links
-* http://mobile-developer.ru/uncategorized/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-i/
-* http://mobile-developer.ru/tools/actionbarsherlock-udobnaya-realizaciya-ui-patterna-actionbar-dlya-android-prilozhenij-chast-ii/
-* http://actionbarsherlock.com/theming.html
-* [StartAndroid  ActionBar lesson](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/177-urok-107-android-3-actionbar-razmeschenie-elementov.html)
-* http://www.grokkingandroid.com/migrating-actionbarsherlock-actionbarcompat/
-* http://blog.xamarin.com/android-support-library-v7-hello-actionbarcompat/
-
-* [documantation/ menu-resource](http://developer.android.com/guide/topics/resources/menu-resource.html)
-* [Doc actionBar guide](http://developer.android.com/guide/topics/ui/actionbar.html#Adding)
-* http://developer.android.com/guide/topics/ui/menus.html#context-menu
