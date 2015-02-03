@@ -33,6 +33,50 @@ d.setOnShowListener(new DialogInterface.OnShowListener() {
     }
 });
 ```
+Пример диалога по отправке комментария из RuNews
+```xml
+private void showAddCommentDialog() {
+        AlertDialog.Builder alertDialog = new AlertDialog.Builder(mActivity);
+        // Setting Dialog Title
+        alertDialog.setTitle("Новый комментарий");
+        // Setting Dialog Message
+        alertDialog.setMessage("Ваш комментарий:");
+        final EditText input = new EditText(mActivity);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.MATCH_PARENT);
+        input.setLayoutParams(lp);
+//        int maxLength = 140;
+//        input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(maxLength)});
+        alertDialog.setView(input);
+        // Setting Icon to Dialog
+//        alertDialog.setIcon(R.drawable.button_reply_red);
+        // Setting Positive "Yes" Button
+        alertDialog.setPositiveButton("Отправить",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (input.getText().length() > 0) {
+                            sendComment(input.getText().toString());
+                            mActivity.showProgressDialog();
+                            dialog.cancel();
+                        }
+
+                    }
+                });
+        // Setting Negative "NO" Button
+        alertDialog.setNegativeButton("Отмена",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        // Write your code here to execute after dialog
+                        dialog.cancel();
+                    }
+                });
+        AlertDialog dialog = alertDialog.create();
+        dialog.getWindow().setSoftInputMode(    
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE); //показываем клавиатуру при появлении диалога
+        dialog.show();
+    }
+```
 
 
 ### Toasts
