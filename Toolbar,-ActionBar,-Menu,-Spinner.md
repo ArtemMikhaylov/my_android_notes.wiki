@@ -1,5 +1,5 @@
 **Page navigation**
-* 
+* [Menu](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#menu)
 
 ### Toolbar
 
