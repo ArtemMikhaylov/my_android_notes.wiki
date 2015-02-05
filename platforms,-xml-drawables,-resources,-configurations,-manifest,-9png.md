@@ -35,7 +35,7 @@ Note: When parsing XML resources, Android ignores XML attributes that aren’t s
 
 Необходимо создать папку `res/layout-land`, а в ней создать layout файл с тем же именем, что и основной. Этот файл будет использован в горизонтальной ориентации.
 
-* [**Android doc screens_support **](http://developer.android.com/guide/practices/screens_support.html)
+* [**Android doc screens_support**](http://developer.android.com/guide/practices/screens_support.html)
 
 ```xml
 res/layout/my_layout.xml              // layout for normal screen size ("default")
