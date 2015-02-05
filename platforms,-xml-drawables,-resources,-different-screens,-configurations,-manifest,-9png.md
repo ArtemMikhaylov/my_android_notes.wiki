@@ -8,7 +8,7 @@
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
 * [resources (different screens)](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#resources-different-screens)
 * [Strings array xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#strings-array-xml)
-* [Strings plurals xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#strings-plurals-xml)
+* [Strings plurals xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#strings-plurals-xml)
 * [Manifest](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#manifest)
 * [drawable resources](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#drawable-resources)
 * [9 png](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#9-png)
