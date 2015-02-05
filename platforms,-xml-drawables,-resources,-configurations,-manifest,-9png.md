@@ -6,7 +6,7 @@
 
 **Page navigation**
 * [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
-* [resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#resources)
+* [resources](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest,-9png#resources)
 * [Strings array xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#strings-array-xml)
 * [Strings plurals xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#strings-plurals-xml)
 * [Manifest](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#manifest)
