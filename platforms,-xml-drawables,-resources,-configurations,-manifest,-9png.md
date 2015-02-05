@@ -60,15 +60,17 @@ w720dp   //Available screen width  //ширина экрана в текущей
 h720dp   // Available screen height   //то же как предыдущее, но с высотой
 ```
 
-Для разных плотностей экрана, более подробно 
-* [Screen Density and drawable resources for ImageView](https://github.com/ArtemMikhaylov/my/wiki/ImageView#screen-density-and-drawable-resources-for-imageview)
-* [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/my/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
+Для разных плотностей экрана: 
 ```xml
 res/drawable-mdpi/my_icon.png         // bitmap for medium-density
 res/drawable-hdpi/my_icon.png         // bitmap for high-density
 res/drawable-xhdpi/my_icon.png        // bitmap for extra-high-density
 res/drawable-xxhdpi/my_icon.png       // bitmap for extra-extra-high-density
 ```
+более подробно о разных плотностях экрана и ресурсах для них
+* [Screen Density and drawable resources for ImageView](https://github.com/ArtemMikhaylov/my/wiki/ImageView#screen-density-and-drawable-resources-for-imageview)
+* [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/my/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
+
 
 Доступ к систем иконкам (начинаются с `ic`)
 
