@@ -25,3 +25,5 @@
 
 </LinearLayout>
 ```
+
+weight не работает, если LinearLayout заключен в ScrollView !!!
