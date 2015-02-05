@@ -5,7 +5,7 @@
 * [Описание состояний интерфейса в XML вместо кода для Android (библиотека)](http://habrahabr.ru/post/245273/)
 
 **Page navigation**
-* [platforms](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#platforms)
+* [platforms](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#platforms)
 * [resources (different screens)](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#resources-different-screens)
 * [Strings array xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#strings-array-xml)
 * [Strings plurals xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#strings-plurals-xml)
