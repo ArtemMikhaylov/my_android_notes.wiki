@@ -35,21 +35,28 @@ Note: When parsing XML resources, Android ignores XML attributes that aren’t s
 
 Необходимо создать папку `res/layout-land`, а в ней создать layout файл с тем же именем, что и основной. Этот файл будет использован в горизонтальной ориентации.
 
-http://developer.android.com/guide/practices/screens_support.html
+* [**Android doc screens_support **](http://developer.android.com/guide/practices/screens_support.html)
 
 ```xml
 res/layout/my_layout.xml              // layout for normal screen size ("default")
-res/layout-large/my_layout.xml        // layout for large screen size
-res/layout-xlarge/my_layout.xml       // layout for extra-large screen size
-res/layout-xlarge-land/my_layout.xml  // layout for extra-large in landscape orientation
+res/layout-normal                      //at least 470dp x 320dp
+res/layout-large/my_layout.xml        // layout for large screen size ( at least 640dp x 480dp)
+res/layout-xlarge/my_layout.xml       // layout for extra-large screen size (at least 960dp x 720dp)
+res/layout-small  //(at least426dp x 320dp) 
+```
+```xml
+res/layout-xlarge-land/my_layout.xml  // layout for extra-large in landscape orientation 
+```
 
+
+
+
+```xml
 res/drawable-mdpi/my_icon.png         // bitmap for medium-density
 res/drawable-hdpi/my_icon.png         // bitmap for high-density
 res/drawable-xhdpi/my_icon.png        // bitmap for extra-high-density
 res/drawable-xxhdpi/my_icon.png       // bitmap for extra-extra-high-density
 ```
-
-AndroidStudio отображает ресурсы по своему. Поэтому надо сначала создать папку values-land, затем создавать в папке vslues то, что надо.
 
 Доступ к систем иконкам (начинаются с `ic`)
 
@@ -191,5 +198,3 @@ try {
 
 Если у изображение не должно быть контента, то отмечать зону контента(снизу и справа) не обязательно! 
 Достаточно отметить зоны растяжения (верх/низ). Можно отметить по обеим сторонам, чтобы центр изображения находился на месте. А растяжение шло в обе стороны. (Пример в SBurger)
-
-
