@@ -47,10 +47,22 @@ res/layout-small  //(at least426dp x 320dp)
 ```xml
 res/layout-xlarge-land/my_layout.xml  // layout for extra-large in landscape orientation 
 ```
+Но не всегада эти модификаторы удовлетворяют требованиям (Наример мне в S-Burger нужно было разделение на значении где-то 500dp, а не 470(normal)). И система может получится слишком громоздкой и сложно поддерживаемой.
 
+**ЛУЧШЕ ИСПОЛЬЗОВАТЬ:**
 
+```xml
+sw720dp  //smallestWidth  //меньшая из сторон экрана должна быть от 720dp и больше
 
+w720dp   //Available screen width  //ширина экрана в текущей ориентации должна быть от 720dp и больше
+//т.е. не надо делать -land и , система будет переключать лэйауты в зависимости от доступной ширины, а не ориентации, что более удобно и универсально
 
+h720dp   // Available screen height   //то же как предыдущее, но с высотой
+```
+
+Для разных плотностей экрана, более подробно 
+* [Screen Density and drawable resources for ImageView](https://github.com/ArtemMikhaylov/my/wiki/ImageView#screen-density-and-drawable-resources-for-imageview)
+* [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/my/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
 ```xml
 res/drawable-mdpi/my_icon.png         // bitmap for medium-density
 res/drawable-hdpi/my_icon.png         // bitmap for high-density
