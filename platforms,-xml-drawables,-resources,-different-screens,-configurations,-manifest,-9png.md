@@ -11,7 +11,7 @@
 * [Strings plurals xml](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#strings-plurals-xml)
 * [Manifest](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#manifest)
 * [drawable resources](https://github.com/ArtemMikhaylov/myGuide/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest#drawable-resources)
-* [9 png](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-configurations,-manifest,-9png#9-png)
+* [9 png](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#9-png)
 
 ```java
 if (getResources().getConfiguration().orientation
