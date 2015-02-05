@@ -65,6 +65,8 @@ h720dp   // Available screen height   //то же как предыдущее, �
 Nexux one (3.7" hdpi 480*800px)  // width = 320dp
 Nexux s  (4.0" hdpi 480*800)    //width = 320dp
 Galaxy nexus (4.7"  xhdpi 720*1280 px)  //width = 360dp
+Nexus 5 (5.0" xxhdpi 1080*1920)  //width = 360dp
+Nexus 6 (6.0"  1440*2560px)   //width = 410dp
 ```
 Чтобы определить начиная с какого размера делать переход, можно так же использовать превью, и ограничивать лэйаут контента (или целевое view) через dp.
 
