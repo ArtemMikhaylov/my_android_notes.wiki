@@ -205,7 +205,8 @@ try {
 <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="3dp"
-                android:src="@drawable/scissors_line"/>
+                android:src="@drawable/scissors_line"
+                android:layerType="software"/>
 ```
 Прямоугольник с закругленными краями
 ```xml
