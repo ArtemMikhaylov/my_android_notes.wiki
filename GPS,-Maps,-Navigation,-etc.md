@@ -103,3 +103,4 @@ public void defineLocation() {
 ### Google Maps
 * [Google maps. Создание и настройка проекта. Карта, камера, события](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/306-urok-139-google-maps-sozdanie-i-nastrojka-proekta-karta-kamera-sobytija.html)
 * [ Google maps. Свои объекты на карте](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/307-urok-140-google-maps-svoi-obekty-na-karte.html)
+* [Android map v2 zoom to show all the markers](http://stackoverflow.com/questions/14828217/android-map-v2-zoom-to-show-all-the-markers)
