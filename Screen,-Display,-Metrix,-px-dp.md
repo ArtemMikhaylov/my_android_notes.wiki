@@ -10,7 +10,7 @@
 * [**Dimension**](http://developer.android.com/guide/topics/resources/more-resources.html#Dimension)
 
 **Page navigation**
-* [Getting density cof of screen](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#getting-density-cof-of-screen)
+* [Getting density cof of screen, convert dp to px](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#getting-density-cof-of-screen)
 * [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
 * [Theory, Razreshenie, Glubina cveta](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#theory-razreshenie-glubina-cveta)
 * [Formats](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp#formats)
@@ -44,6 +44,14 @@ public void onWindowFocusChanged(boolean hasFocus) {
 ```java
 getResources().getDisplayMetrics().density;
 ```
+convert dp to px
+```java
+    public static int dpToPx(Context context, int dp){
+        float density = context.getResources().getDisplayMetrics().density;
+        return Math.round((float)dp * density);
+    }
+```
+
 
 ### Razreshenie screen, desteny coef. android, dp, px, different folders for res
 
