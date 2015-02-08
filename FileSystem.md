@@ -1,4 +1,7 @@
+Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. 
+https://www.dropbox.com/s/ag5nkj14fmpt00f/%D1%88%D0%BF%D0%BE%D1%80%D0%B0.docx?dl=0 
 
+Во-вторых в android, файл можно сохранить либо на SD-карту, либо во внутреннюю память. 
 
 * [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
 * [Форум startandroid, 1-ые посты - good manual](http://forum.startandroid.ru/viewtopic.php?f=26&t=860)
