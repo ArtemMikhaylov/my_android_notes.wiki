@@ -1,3 +1,7 @@
+**Links**
+* [Транзакции фрагментов и потеря состояния активности (короч выполнение отсроченного Runnabl'a, так чтобы не крэшилось, и чтобы когда активити восстановится, выполнелось)](http://habrahabr.ru/post/247561/)
+
+
 **Page Navigation**
 * [Application](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#application)
 * [use finish() instead onBackPressed()](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#use-finish-instead-onbackpressed)
