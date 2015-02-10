@@ -17,3 +17,6 @@ SocialNetworkManager extends Fragment, видимо так сделано, чт�
 ### Instagram
 
 * [Instagram api, follow user](http://instagram.com/developer/endpoints/relationships/)
+
+### VK
+* [VK api (groups.invite кстати нету в vk sdk под android)](https://vk.com/dev/groups.invite)
