@@ -1,6 +1,7 @@
 ### Others
 * [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
 * [Простое решение для использования ЭЦП](http://habrahabr.ru/post/246467/)
+* [Легковесная библиотека для Warning сообщений от javac через аннотацию](http://habrahabr.ru/post/247509/)
 
 
 ### Daily RSS Blogs
