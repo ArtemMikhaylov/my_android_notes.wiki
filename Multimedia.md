@@ -12,6 +12,7 @@
 * [Supported Media Formats (android developers)](http://developer.android.com/guide/appendix/media-formats.html)
 * [Работа со звуком и библиотека SuperPowered](http://habrahabr.ru/post/246491/)
 * [Хабр Не используйте MediaPlayer и MediaMetadataRetriever в Android](http://habrahabr.ru/post/249051/)
+* [Как я писал клиент PeerJS(WebRTC) под Android (видеосвязь, сокеты)](http://habrahabr.ru/post/247079/)
 
 ### MediaPlayer
 * [**Медиа. MediaPlayer – аудио/видео плеер, основные возможности**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/236-urok-126-media-mediaplayer-audiovideo-pleer-osnovnye-vozmozhnosti.html)
