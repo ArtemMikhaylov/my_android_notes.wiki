@@ -1,7 +1,7 @@
 * [Android Doc singing your app](http://developer.android.com/tools/publishing/app-signing.html)
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 * [Как я потерял пароль от Android keystore, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
-* [Flickr API в Android App. Авторизация](http://habrahabr.ru/post/249961/)
+
 
 В процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат. (далее все это - ключ)
 
@@ -51,34 +51,10 @@ jarsigner -keystore mykeys.keystore -storepass spassword -keypass kpassword1 Pac
 
 После этого приложение будет подписано и система примет его к установке.
 
-
-* [OAuth 2.0 простым и понятным языком](http://habrahabr.ru/company/mailru/blog/115163/)
-* [https://vk.com/dev/auth_mobile](https://vk.com/dev/auth_mobile)
-* [https://ru.wikipedia.org/wiki/OAuth](https://ru.wikipedia.org/wiki/OAuth)
-* [https://ru.wikipedia.org/wiki/OpenID](https://ru.wikipedia.org/wiki/OpenID)
-* [http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app)
-* [Подключаем FB, VK, G+ в Android. Версия Light](http://habrahabr.ru/post/243411/)
-
-* [GitHub AndroidSocialNetworks library](https://github.com/antonkrasov/AndroidSocialNetworks)
-
-* [GitHub Android-VKontakte-SDK library](https://github.com/thest1/Android-VKontakte-SDK)
-
-Авторизация происходит через WebViw, так что первый раз придется все равно логинится вконтакте.
-
-
-
-* [GitHub Vkontakte, Twitter, FaceBook...  library](https://github.com/gorbin/ASNE)
-* http://habrahabr.ru/post/237095/ 
-
 http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate
 
-[Авторизация через Google в Android и проверка токена на сервере](http://habrahabr.ru/post/229039/)
 
-* [Внутренняя ошибка при авторизации google+. Нужно заполнить consent screen в консоли!!! ](http://stackoverflow.com/questions/15762904/an-internal-error-occurred-with-integration-of-google-plus-login)
-
-
-### Получить программно key
-
+### Get App Key Programmaticaly 
 ```java
 public void printHashKey() {
    try {
