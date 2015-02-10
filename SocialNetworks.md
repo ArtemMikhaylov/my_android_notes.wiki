@@ -13,3 +13,7 @@
 SocialNetworkManager extends Fragment, видимо так сделано, что бы как-то коррелировать с жизненным циклом активити.
 
 Однако судя по всему помимо общего интерфейса, можно напрямую взаимодействовать с sdk конкретной соц-сети. Токены хранятся в Preferences.  По сути сами SocialNetwrk'и являются оболочками, общими интерфейсами, методы которых реализуют взаимодействие с соц-сетями через sdk этих соц-сетей. 
+
+### Instagram
+
+* [Instagram api, follow user](http://instagram.com/developer/endpoints/relationships/)
