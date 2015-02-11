@@ -7,8 +7,6 @@
 **See Also**
 * [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation#get-app-key-programmaticaly)
 
-Помимо sdk, и стандартного android sharing'а, соц-сети (мб не все) предоставляют возможность выполнять намерения в браузере (как будет показано дальше, на примере шаринга). И мб даже, если запускать эти намерения в WebView, то можно распарсить ответный url, и таким образом отловить было намерение выполнино или нет.
-
 ### Sharing
 Стандартный шаринг, который по IntentFiltram предложит приложения, готовые выполнить намерение. Можно передавать не только текст (подробнее в документации)
 ```java
@@ -35,7 +33,6 @@ public void share() {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, URL_TO_SHARE);
-
         boolean socialAppFound = false;
         List<ResolveInfo> matches = getPackageManager().queryIntentActivities(intent, 0);
         for (ResolveInfo info : matches) {
@@ -44,17 +41,33 @@ public void share() {
                 socialAppFound = true;
                 break;
             }
-        }
-
-        // As fallback, launch sharer.php in a browser (exemple for facebook)
-        if (!socialAppFound) {
-            String sharerUrl = "https://www.facebook.com/sharer/sharer.php?u=" + URL_TO_SHARE;
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse(sharerUrl));
-        }
-        startActivity(intent);
+        }        
+        if (socialAppFound) {
+            startActivity(intent); 
+        } else {  // As fallback, realize sharing through browser
+            shareWithWebIntent(socialNetwrkId);
+        }        
     }
 ```
-По крайней мере для соц-сетей отловить успешность операции не представляется возможным, для этого придется регистрировать юзера в приложении, и действовать через sdk, либо мб парсить url в своем webView, в котором будет открыт сайт сети
+По крайней мере для соц-сетей отловить успешность операции не представляется возможным, для этого придется регистрировать юзера в приложении, и действовать через sdk, либо мб парсить url в своем webView, в котором будет открыт сайт сети.
+
+Помимо sdk, и стандартного android sharing'а, соц-сети (мб не все) предоставляют возможность выполнять намерения в браузере (как будет показано дальше, на примере шаринга). И мб даже, если запускать эти намерения в WebView, то можно распарсить ответный url, и таким образом отловить было намерение выполнино или нет.
+```java
+    private void shareWithWebIntent(int socialNetwrkId) {
+        String shareUrl = null;
+        switch (socialNetwrkId) {
+            case GetMoreBonusesItem.FB:
+                shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + URL_TO_SHARE;
+                break;
+            case GetMoreBonusesItem.TW:
+                shareUrl = "https://twitter.com/intent/tweet?text=" + URL_TO_SHARE;
+                break;
+        }
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(shareUrl));
+        startActivity(intent);
+    }
+
+```
 
 
 ### ASNE Library
