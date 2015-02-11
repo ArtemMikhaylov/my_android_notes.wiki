@@ -62,6 +62,9 @@ public void share() {
             case GetMoreBonusesItem.TW:
                 shareUrl = "https://twitter.com/intent/tweet?text=" + URL_TO_SHARE;
                 break;
+            case GetMoreBonusesItem.VK:
+                shareUrl = "http://vkontakte.ru/share.php?url=" + URL_TO_SHARE;
+                break;
         }
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(shareUrl));
         startActivity(intent);
