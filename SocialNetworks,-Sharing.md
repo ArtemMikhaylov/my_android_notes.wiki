@@ -78,8 +78,10 @@ SocialNetworkManager extends Fragment, видимо так сделано, чт�
 Однако судя по всему помимо общего интерфейса, можно напрямую взаимодействовать с sdk конкретной соц-сети. Токены хранятся в Preferences.  По сути сами SocialNetwrk'и являются оболочками, общими интерфейсами, методы которых реализуют взаимодействие с соц-сетями через sdk этих соц-сетей. 
 
 ### Instagram
-
 * [Instagram api, follow user](http://instagram.com/developer/endpoints/relationships/)
 
 ### VK
 * [VK api (groups.invite кстати нету в vk sdk под android)](https://vk.com/dev/groups.invite)
+
+### Twitter
+* [web intent (tweet)](https://dev.twitter.com/web/tweet-button/web-intent)
