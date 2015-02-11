@@ -71,7 +71,19 @@ public void share() {
     }
 
 ```
-
+### OpenPage (Instagram)
+```java
+    private void openInstagramPage() {
+        Uri uri = Uri.parse("http://instagram.com/_u/sburgerru");
+        Intent likeIng = new Intent(Intent.ACTION_VIEW, uri);
+        likeIng.setPackage("com.instagram.android");
+        try {
+            startActivity(likeIng);
+        } catch (ActivityNotFoundException e) {
+            startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("http://instagram.com/sburgerru")));
+        }
+    }
+```
 
 ### ASNE Library
 * [https://github.com/gorbin/ASNE](https://github.com/gorbin/ASNE)
