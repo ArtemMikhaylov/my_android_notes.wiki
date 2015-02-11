@@ -85,6 +85,7 @@ SocialNetworkManager extends Fragment, видимо так сделано, чт�
 
 ### VK
 * [VK api (groups.invite кстати нету в vk sdk под android)](https://vk.com/dev/groups.invite)
+* [Sharing External Pages  (Web Intent)](https://vk.com/pages?oid=-17680044&p=Sharing_External_Pages)
 
 ### Twitter
 * [web intent (tweet)](https://dev.twitter.com/web/tweet-button/web-intent)
