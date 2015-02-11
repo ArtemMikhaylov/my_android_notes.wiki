@@ -7,12 +7,24 @@
 **See Also**
 * [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation#get-app-key-programmaticaly)
 
-### Sharing
-Отловить успешность операции не представляется возможным, для этого придется регистрировать юзера в приложении,
-и действовать через sdk, либо парсить url в своем webView, в котором будет открыт сайт сети
-* [Share Application Through Facebook, Twitter, Email, and Messaging Only](http://stackoverflow.com/questions/7089105/share-application-through-facebook-twitter-email-and-messaging-only/8950207#8950207)
+Помимо sdk, и стандартного android sharing'а, соц-сети (мб не все) предоставляют возможность выполнять намерения в браузере (как будет показано дальше, на примере шаринга). И мб даже, если запускать эти намерения в WebView, то можно распарсить ответный url, и таким образом отловить было намерение выполнино или нет.
 
+### Sharing
+Стандартный шаринг, который по IntentFiltram предложит приложения, готовые выполнить намерение. Можно передавать не только текст (подробнее в документации)
+```java
+public void share() {
+        Intent sendIntent = new Intent();
+        sendIntent.setAction(Intent.ACTION_SEND);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, post.url);
+        sendIntent.setType("text/plain");
+        startActivity(sendIntent);
+    }
+```
+
+### Custom Sharing
+* [Share Application Through Facebook, Twitter, Email, and Messaging Only](http://stackoverflow.com/questions/7089105/share-application-through-facebook-twitter-email-and-messaging-only/8950207#8950207)
 * [Share Intent to open a specific app?](http://stackoverflow.com/questions/8308666/how-to-force-share-intent-to-open-a-specific-app)
+
 ```java
     public static final String URL_TO_SHARE = "http://stackoverflow.com/questions/7545254";
     public static final String FB_PACHAGE_NAME = "com.facebook.katana";
@@ -42,7 +54,7 @@
         startActivity(intent);
     }
 ```
-
+По крайней мере для соц-сетей отловить успешность операции не представляется возможным, для этого придется регистрировать юзера в приложении, и действовать через sdk, либо мб парсить url в своем webView, в котором будет открыт сайт сети
 
 
 ### ASNE Library
