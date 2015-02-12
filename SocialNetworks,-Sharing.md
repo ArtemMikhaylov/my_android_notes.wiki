@@ -84,6 +84,36 @@ public void share() {
         }
     }
 ```
+### Sharing through SMS only
+```java
+    private void shareThroughSMS() {
+        try {
+            Intent sendIntent = new Intent(Intent.ACTION_VIEW);
+            sendIntent.setData(Uri.parse("sms:"));
+            sendIntent.putExtra("sms_body", URL_TO_SHARE);
+            startActivity(sendIntent);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+```
+
+### Launch sms default app (without atached msg)
+```java
+if(android.os.Build.VERSION.SDK_INT >= 19) {
+            String defaultApplication = Settings.Secure.getString(getContentResolver(),  SMS_DEFAULT_APPLICATION);
+            PackageManager pm = getPackageManager();
+            Intent intent = pm.getLaunchIntentForPackage(defaultApplication );
+            if (intent != null) {
+                startActivity(intent);
+            }
+        } else {
+            Intent intent = new Intent(Intent.ACTION_MAIN);
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
+            intent.setType("vnd.android-dir/mms-sms");
+            startActivity(intent);
+        }
+```
 
 ### ASNE Library
 * [https://github.com/gorbin/ASNE](https://github.com/gorbin/ASNE)
