@@ -219,6 +219,20 @@ try {
             <corners android:radius="10dp" />
 </shape>
 ```
+круг
+```xml
+<shape
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:shape="oval">
+
+        <solid
+            android:color="@color/drawer_header_bkgr"/>
+
+        <size
+            android:width="10dp"
+            android:height="10dp"/>
+    </shape>
+```
 
 ### 9 png
 ВАЖНО!!! 9.png если изображение слишком большое, то оно не тянется, оно УЖИМАЕТСЯ, и никакие 9.png правила тут не работают. !!!  
