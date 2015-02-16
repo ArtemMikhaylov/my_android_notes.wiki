@@ -34,21 +34,28 @@ d.setOnShowListener(new DialogInterface.OnShowListener() {
 });
 ```
 Пример диалога по отправке комментария из RuNews
-```xml
+```java
 private void showAddCommentDialog() {
         AlertDialog.Builder alertDialog = new AlertDialog.Builder(mActivity);
         // Setting Dialog Title
-        alertDialog.setTitle("Новый комментарий");
+        alertDialog.setTitle("Ваш комментарий:");
         // Setting Dialog Message
-        alertDialog.setMessage("Ваш комментарий:");
-        final EditText input = new EditText(mActivity);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT);
-        input.setLayoutParams(lp);
+//        alertDialog.setMessage("Ваш комментарий:");
+
+        final View customView = getActivity().getLayoutInflater().inflate(R.layout.add_comment_dialog, null);
+        final EditText input = (EditText) customView.findViewById(R.id.etComment);
+
+//        final EditText input = new EditText(mActivity);
+//        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+//                LinearLayout.LayoutParams.MATCH_PARENT,
+//                LinearLayout.LayoutParams.MATCH_PARENT);
+//        input.setLayoutParams(lp);
+
+
+        if(comment != null) input.setText(comment);
 //        int maxLength = 140;
 //        input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(maxLength)});
-        alertDialog.setView(input);
+        alertDialog.setView(customView);
         // Setting Icon to Dialog
 //        alertDialog.setIcon(R.drawable.button_reply_red);
         // Setting Positive "Yes" Button
@@ -56,8 +63,8 @@ private void showAddCommentDialog() {
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         if (input.getText().length() > 0) {
-                            sendComment(input.getText().toString());
                             mActivity.showProgressDialog();
+                            sendComment(input.getText().toString());
                             dialog.cancel();
                         }
 
@@ -72,7 +79,7 @@ private void showAddCommentDialog() {
                     }
                 });
         AlertDialog dialog = alertDialog.create();
-        dialog.getWindow().setSoftInputMode(    
+        dialog.getWindow().setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE); //показываем клавиатуру при появлении диалога
         dialog.show();
     }
