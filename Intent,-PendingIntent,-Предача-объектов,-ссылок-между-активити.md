@@ -234,7 +234,7 @@ PendingIntent содержит информацию о том, что надо �
 
 `intent` – этот Intent будет впоследствии использован для вызова activity/broadcast/service (в зависимости от метода создания)
 
-`flags` – флаги, влияющие на поведение и создание PendingIntent
+`flags` – флаги, влияющие на поведение и создание PendingIntent (0 - дефолтное поведение)
 
 ```java
 //методы PendingIntent для получение объекта PendingIntent
