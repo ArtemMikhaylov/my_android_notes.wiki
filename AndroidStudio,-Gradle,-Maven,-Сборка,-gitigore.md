@@ -9,6 +9,21 @@
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
+### Android Studio 
+**Не видит ресурсы, generated problem, после изменения пакета, папка build problem**
+
+* http://stackoverflow.com/questions/17893372/error-building-project-in-android-studio-error-no-resource-found-that-matches
+
+Alright, so after fussing with the rebuild for hours trying different methods (renaming particular files [i.e. those with the problems], rebuilding the app after renaming folders inside the build folder, etc) I finally decided that I would go to the source of the problem and see if it worked like other IDE's. Indeed it did, this is how I performed the fix:
+
+Find the location of the problem - For me, all four of the errors I had were inside the 'build' folder of the project.
+Close any open instances of the project
+While the project is closed, rename this folder from windows explorer (or other if youre using a different OS) (i.e. If the folders name is "build", rename it to "build.old")
+Open the project once more
+Go to Build > Rebuild Project
+You should not have any issues doing this, like I did.
+
+
 ### Если не видно устройство
 
 то нужно во-первых, чтоб были настройки разработчика на нем. А во-вторых нужен драйвер под каждое устройство. Можно попросить windows сделать поиск драйвера в интернете [см здесь](http://developer.android.com/tools/extras/oem-usb.html).  
