@@ -233,6 +233,27 @@ try {
             android:height="10dp"/>
     </shape>
 ```
+Button Ripple effect (drawable-v21) (для обычного drawable просто меняем ripple на selector)
+```xml
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:colorControlHighlight">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#6621425d"/>
+            <corners android:radius="3dp"/>
+        </shape>
+    </item>
+    <item android:state_pressed="false">
+        <shape android:shape="rectangle">
+            <solid android:color="#E3E3E3"/>
+            <corners android:radius="3dp"/>
+        </shape>
+    </item>
+</ripple>
+```
+
+
+
 
 ### 9 png
 ВАЖНО!!! 9.png если изображение слишком большое, то оно не тянется, оно УЖИМАЕТСЯ, и никакие 9.png правила тут не работают. !!!  
