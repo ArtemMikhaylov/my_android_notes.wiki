@@ -10,9 +10,12 @@
 * [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
 ### Android Studio 
+* [ВАЖНО как удалить проект, иначе потом пиздец](http://www.youtube.com/watch?v=lvFCRl_zxsw)
 **Не видит ресурсы, generated problem, после изменения пакета, папка build problem**
 
 * http://stackoverflow.com/questions/17893372/error-building-project-in-android-studio-error-no-resource-found-that-matches
+
+Помогает только на раз, после первого ребилда опять крэш. Лучше создать новый проект с другим именем и пакетом
 
 Alright, so after fussing with the rebuild for hours trying different methods (renaming particular files [i.e. those with the problems], rebuilding the app after renaming folders inside the build folder, etc) I finally decided that I would go to the source of the problem and see if it worked like other IDE's. Indeed it did, this is how I performed the fix:
 
