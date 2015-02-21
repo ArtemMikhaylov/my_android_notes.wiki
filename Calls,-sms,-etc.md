@@ -3,6 +3,10 @@
 При звонке возможна реализация, когда по нажатию открывается звонилка, и туда вставляется номер, но звонок 
 только по воле юзера. И тогда это не требует отпугивающих разрешений. [stackoverflow](http://stackoverflow.com/questions/16236504/no-activity-found-to-handle-intent-with-action-dial)
 
+```xml
+android:autoLink="phone" //если телефон в разметке, то достаточно прописать атрибут для TextView
+```
+
 ```java
 private void startDialActivity(String phone){
     Intent intent = new Intent(Intent.ACTION_DIAL);
@@ -17,6 +21,9 @@ private boolean isTelephonyEnabled(){
     return tm != null && tm.getSimState()==TelephonyManager.SIM_STATE_READY
 }
 ```
+
+
+
 Если же сразу осуществлять звонок, то
 ```xml
  <uses-permission android:name="android.permission.CALL_PHONE"/> 
