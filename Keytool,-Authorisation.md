@@ -2,6 +2,31 @@
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 * [Как я потрл парль от кэйстор, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
 
+**Есть ключ, но подписать не удается через IDE, Ошибка Keystore was tampered with, or password was incorrect**
+
+Решение: подписывать через командную строку!
+
+Cначала нужно сгенерировать <your_module_name>-unsigned.apk.  
+
+http://developer.android.com/tools/building/building-cmdline.html#ReleaseMode
+
+Вызываем следующую команду в AndoidStudio (дирректория проекта (не модуля, а в которой все модули))
+```xml
+> gradlew.bat assembleRelease
+```
+Затем в папке build главного модуля находим это apk, и подписываем его ключом:
+
+Переходим в папку C ProgramFiles Java jdk bin где находятся утилиты jarsigner и keytool
+и отсюда выполняем команду jarsigner
+
+Внимание, у ключа могут быть разные разрешения, они в данном случае как и имя, обчно .keystore .jks .key
+```xml
+jarsigner -keystore C:\путь_к_файлу\key.keystore -storepass yourkeystorepassword -keypass yourkeypassword C:\путь_к_файлу\yourapp.apk yourkeyallias
+```
+apk должен находится в дерректории, где его можно менять (т.е. не в таких папках как jdk bin, иначе будет ошибка)
+
+
+**ОБщая инфа и некоторые полезные команды, Генерация ключа**
 
 В процессе подписи и верификации участвуют закрытый/открытый ключи и сертификат. (далее все это - ключ)
 
@@ -9,8 +34,7 @@ IDE сама подписывает приложения debug ключом (в 
 
 Для создания ключа используется утилита [keytool](http://docs.oracle.com/javase/6/docs/technotes/tools/windows/keytool.html)
 
-(чтобы добраться до `keytool` нужно попасть в `Java jdk bin` вроде бы,  чтобы на `Mac OS` попасть туда, 
-нужно сначала перейти в корень диска. Но судя по всему для всех действий нужно будет находится в папке .android, в которой находится debug.keystore по умолчанию)
+чтобы добраться до `keytool` нужно попасть в `Java jdk bin` 
 
 Файл `debug.keystore` может содержать в себе несколько ключей. Для того чтобы обратится к конкретному ключу внутри хранилища используется `alias`
 
@@ -72,4 +96,3 @@ public void printHashKey() {
 ```
 
 [получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
-
