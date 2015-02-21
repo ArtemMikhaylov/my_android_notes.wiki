@@ -25,6 +25,18 @@ jarsigner -keystore C:\путь_к_файлу\key.keystore -storepass yourkeysto
 ```
 apk должен находится в дерректории, где его можно менять (т.е. не в таких папках как jdk bin, иначе будет ошибка)
 
+Если после этого попытаться загрузить apk, то гугл выдаст такую ошибку: "Архив APK-файла не оптимизирован."
+
+Необходимо проделать следующие операции с apk:
+```xml
+jarsigner -verify -verbose -certs C:\путь_к_файлу\my_application.apk
+```
+далее перейти в папку sdk  build-tools и выполнить команду утилитой zipalign
+```xml
+zipalign -v 4 С:\путь_к_файлу\your_project_name-unaligned.apk С:\путь_к_файлу\your_project_name.apk
+```
+После этого apk можно выкладывать на google play
+
 
 **ОБщая инфа и некоторые полезные команды, Генерация ключа**
 
