@@ -480,3 +480,12 @@ filter_menu
         android:icon="@drawable/filtr" android:showAsAction="ifRoom|withText"/>
 </menu>
 ```
+
+### Transparent Status bar
+
+http://www.androprogrammer.com/2015/01/navigation-drawer-with-transparent.html
+
+http://stackoverflow.com/questions/26440879/how-do-i-use-drawerlayout-to-display-over-the-actionbar-toolbar-and-under-the-st
+
+http://stackoverflow.com/questions/26745300/navigation-drawer-semi-transparent-over-status-bar-not-working
+
