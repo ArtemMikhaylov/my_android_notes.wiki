@@ -127,7 +127,8 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
     private void initUI() {
         ...
         eventsRecyclerV = (RecyclerView) getView().findViewById(R.id.eventsRecView);
-        layoutManager = new LinearLayoutManager(getActivity());
+        layoutManager = new LinearLayoutManager(getActivity());  
+//layoutManager = new GridLayoutManager(getActivity(), 3);  //3 - count of columns
         eventsRecyclerV.setLayoutManager(layoutManager);
         ...
     }
