@@ -1,4 +1,5 @@
 ### Others
+* [Android developers samples (можно скачать или посмотреть, так же они есть в sdk)](http://developer.android.com/samples/SlidingTabsBasic/src/com.example.android.common/activities/SampleActivityBase.html)
 * [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
 * [Простое решение для использования ЭЦП](http://habrahabr.ru/post/246467/)
 * [Легковесная библиотека для Warning сообщений от javac через аннотацию](http://habrahabr.ru/post/247509/)
