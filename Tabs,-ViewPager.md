@@ -2,9 +2,12 @@
 * [stackoverflow actionmode depricated](http://stackoverflow.com/questions/26540078/use-tab-with-new-toolbar-appcompat-v7-21)
 * [http://stackoverflow.com/questions/24473213/action-bar-navigation-modes-are-deprecated-in-android-l](http://stackoverflow.com/questions/24473213/action-bar-navigation-modes-are-deprecated-in-android-l)
 
+Если надо как d PlayPress, чтобы выбранный таб находился по центру(хоть он первый, хоть последний), подходит библиотека: 
+* [/astuetz/PagerSlidingTabStrip библиатека для табов, как в RuNews](https://github.com/astuetz/PagerSlidingTabStrip)
 
+Если нужно чтобы табы были от левого края всегда. (как googleplay, googleIO) тогда нужно брать примеры на android developer, или google IO, добавлять классы оттуда, и реализовывать.
 
-
+Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
 
 ### Old
 
