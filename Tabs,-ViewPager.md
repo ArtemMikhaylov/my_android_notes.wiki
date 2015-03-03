@@ -9,7 +9,35 @@
 
 Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
 
+### ViewPager
 
+view pager height = wrap_content
+```java
+public class ViewPagerHeightWrapContent  extends ViewPager {
+
+    public ViewPagerHeightWrapContent(Context context) {
+        super(context);
+    }
+
+    public ViewPagerHeightWrapContent(Context context, AttributeSet attrs){
+        super(context, attrs);
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        int height = 0;
+        for(int i = 0; i < getChildCount(); i++) {
+            View child = getChildAt(i);
+            child.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            int h = child.getMeasuredHeight();
+            if(h > height) height = h;
+        }
+        heightMeasureSpec = MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY);
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+}
+```
 
 ### Old
 
