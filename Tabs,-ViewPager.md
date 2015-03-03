@@ -9,6 +9,8 @@
 
 Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
 
+
+
 ### Old
 
 * [AndroidDevelopers Creating Swipe Views with Tabs](http://developer.android.com/training/implementing-navigation/lateral.html)
