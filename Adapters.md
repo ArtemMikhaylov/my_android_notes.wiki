@@ -72,6 +72,13 @@ public class ChatItem extends LinearLayout {
     ...
 }
 ```
+To set list items not clickable, ovverride this method in adapter
+```java
+@Override
+    public boolean isEnabled(int position) {
+        return false;
+    }
+```
 ### ArrayAdapter
 http://www.vogella.com/tutorials/AndroidSQLite/article.html
 ```java
