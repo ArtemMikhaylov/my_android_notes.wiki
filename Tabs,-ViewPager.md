@@ -5,7 +5,11 @@
 Если надо как d PlayPress, чтобы выбранный таб находился по центру(хоть он первый, хоть последний), подходит библиотека: 
 * [/astuetz/PagerSlidingTabStrip библиатека для табов, как в RuNews](https://github.com/astuetz/PagerSlidingTabStrip)
 
-Если нужно чтобы табы были от левого края всегда. (как googleplay, googleIO) тогда нужно брать примеры на android developer, или google IO, добавлять классы оттуда, и реализовывать.
+Если нужно чтобы табы были от левого края всегда. (как googleplay) тогда нужно брать примеры на android developer, добавлять классы оттуда, и реализовывать. Табы не заполняют всю ширину, если таба всего 2, то их ширина по содержимому, и они оба прижаты к левому краю.
+
+Если нужно чтоб 2 таба равномерно заполняли TabLayout, то пример googleIO
+* https://github.com/google/iosched/blob/master/android/src/main/java/com/google/samples/apps/iosched/ui/widget/SlidingTabLayout.java
+* https://github.com/google/iosched/blob/master/android/src/main/res/layout/activity_my_schedule_narrow.xml
 
 Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
 
