@@ -11,6 +11,11 @@
 * https://github.com/google/iosched/blob/master/android/src/main/java/com/google/samples/apps/iosched/ui/widget/SlidingTabLayout.java
 * https://github.com/google/iosched/blob/master/android/src/main/res/layout/activity_my_schedule_narrow.xml
 
+В googleIO за равномерность табов отвечает метод
+```java
+mSlidingTabLayout.setDistributeEvenly(true);
+```
+
 Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
 
 ### ViewPager
