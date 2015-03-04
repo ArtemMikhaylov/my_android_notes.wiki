@@ -7,6 +7,7 @@
 * [Tabs without swipe](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#tabs-without-swipe)
 * [ViewPager](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#viewpager)
 * [Old](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#old)
+* [FragmetnPagerAdapter FragmentPagerStateAdapter](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#fragmentpageradapter--vs-fragmentstatepageradapter)
 
 
 ### Tabs
