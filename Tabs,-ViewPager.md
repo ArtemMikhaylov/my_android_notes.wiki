@@ -1,12 +1,19 @@
+**Page navigation**
 
+
+
+### Tabs
 * [stackoverflow actionmode depricated](http://stackoverflow.com/questions/26540078/use-tab-with-new-toolbar-appcompat-v7-21)
 * [http://stackoverflow.com/questions/24473213/action-bar-navigation-modes-are-deprecated-in-android-l](http://stackoverflow.com/questions/24473213/action-bar-navigation-modes-are-deprecated-in-android-l)
 
-Если надо как d PlayPress, чтобы выбранный таб находился по центру(хоть он первый, хоть последний), подходит библиотека: 
+### Google Press Tabs
+Если надо как в PlayPress, чтобы выбранный таб находился по центру(хоть он первый, хоть последний), подходит библиотека: 
 * [/astuetz/PagerSlidingTabStrip библиатека для табов, как в RuNews](https://github.com/astuetz/PagerSlidingTabStrip)
 
+### Google Play Tabs
 Если нужно чтобы табы были от левого края всегда. (как googleplay) тогда нужно брать примеры на android developer, добавлять классы оттуда, и реализовывать. Табы не заполняют всю ширину, если таба всего 2, то их ширина по содержимому, и они оба прижаты к левому краю.
 
+### GoogleIO tabs
 Если нужно чтоб 2 таба равномерно заполняли TabLayout, то пример googleIO
 * https://github.com/google/iosched/blob/master/android/src/main/java/com/google/samples/apps/iosched/ui/widget/SlidingTabLayout.java
 * https://github.com/google/iosched/blob/master/android/src/main/res/layout/activity_my_schedule_narrow.xml
@@ -15,8 +22,36 @@
 ```java
 mSlidingTabLayout.setDistributeEvenly(true);
 ```
+### Colors, styles, etc for google tabs
+```java
+//color of tablayout
+mSlidingTabLayout.setBackgroundColor(getResources().getColor(R.color.theme_primary)); 
+//color of selected tab underline
+mSlidingTabLayout.setSelectedIndicatorColors(getResources().getColor(R.color.tab_selected_strip));
+```
+```java
+//style of text in tabview
+mSlidingTabLayout.setCustomTabView(R.layout.tab_indicator, android.R.id.text1);
+```
+```xml
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TabIndicator"
+    android:id="@android:id/text1"
+    android:background="?android:selectableItemBackground"
+    android:layout_width="wrap_content"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:layout_height="48dp"
+    android:gravity="center"
+    android:textColor="@color/tab_text_color"
+    android:textSize="12sp"
+    android:textStyle="@integer/font_textStyle_medium"
+    android:fontFamily="@string/font_fontFamily_medium"
+    android:textAllCaps="true" />
+```
 
-Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc).  
+### Tabs without swipe
+Если нужны табы, так чтобы контент не свайпился (напр. в случае конфликтов свайпа), тогда видимо придется брать гугловские примеры, и переделывать их (передавать слушателем активити, как то заменять взаимодействие с viewpager, etc). По умолчанию, в примпре googleIO, если TabLayout'у не назанчить viewPager, то tablayout не отображается в принципе.  
 
 ### ViewPager
 
