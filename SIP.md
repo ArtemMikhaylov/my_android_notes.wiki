@@ -1,3 +1,15 @@
+* [sip client with video (open source), Макс скинул](https://code.google.com/p/imsdroid/)
+
+Из переписки с максом, по поводу инициации открытия двери для проекта домофоны
+"90%, что это тональный сигнал, вот этот метод http://developer.android.com/reference/android/net/sip/SipAudioCall.html#sendDtmf(int, android.os.Message)
+[13:56:55] Max Menshenin: но есть вероятность, что это какой то отдельно сформированный специальный пакет"
+
+"для теста можно использовать вот этот sip - сервер http://www.3cx.ru/ip-pbx/free-edition/
+[13:33:44] Max Menshenin: бесплатный + быстро настраивается
+[13:34:22] Max Menshenin: но это уже вопрос вкусов, можно и asterisk"
+
+
+
 **Кратко, как понял**
 
 SIP - это протокол для IP-телефонии(в т.ч. видео и прочее), ниже находится VoIP(в плане уровней протоколов типа). 
