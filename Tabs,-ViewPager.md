@@ -1,5 +1,12 @@
 **Page navigation**
-
+* [Tabs](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#tabs)
+* [GooglePress tabs](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#google-press-tabs)
+* [GooglePlay tabs](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#google-play-tabs)
+* [GoogleIO tabs](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#googleio-tabs)
+* [Colors, styles, etc for google tabs](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#colors-styles-etc-for-google-tabs)
+* [Tabs without swipe](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#tabs-without-swipe)
+* [ViewPager](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#viewpager)
+* [Old](https://github.com/ArtemMikhaylov/my/wiki/Tabs,-ViewPager#old)
 
 
 ### Tabs
