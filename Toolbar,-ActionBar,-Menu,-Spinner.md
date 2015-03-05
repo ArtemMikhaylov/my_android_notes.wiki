@@ -1,6 +1,7 @@
 **Page navigation**
 * [Menu](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#menu)
 * [adding-custom-view-in-actionbar-as-menu-item](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#adding-custom-view-in-actionbar-as-menu-item)
+* [transparent-status-bar](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#transparent-status-bar)
 
 ### Toolbar
 
@@ -386,6 +387,15 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
 `setSubtitle`- установить свой подзаголовок 
 
 
+### Transparent Status bar
+
+http://www.androprogrammer.com/2015/01/navigation-drawer-with-transparent.html
+
+http://stackoverflow.com/questions/26440879/how-do-i-use-drawerlayout-to-display-over-the-actionbar-toolbar-and-under-the-st
+
+http://stackoverflow.com/questions/26745300/navigation-drawer-semi-transparent-over-status-bar-not-working
+
+
 ### Depricated
 
 **УСТАР програмное добавление меню с помощью MenuCompat**
@@ -482,11 +492,4 @@ filter_menu
 </menu>
 ```
 
-### Transparent Status bar
-
-http://www.androprogrammer.com/2015/01/navigation-drawer-with-transparent.html
-
-http://stackoverflow.com/questions/26440879/how-do-i-use-drawerlayout-to-display-over-the-actionbar-toolbar-and-under-the-st
-
-http://stackoverflow.com/questions/26745300/navigation-drawer-semi-transparent-over-status-bar-not-working
 
