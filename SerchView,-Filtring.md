@@ -1,5 +1,6 @@
 **Page navigation**
-
+* [Filtering in adapter by String](https://github.com/ArtemMikhaylov/my/wiki/SerchView,-Filtring#filtering-in-adapter-by-string)
+* [Styles for SearchView](https://github.com/ArtemMikhaylov/my/wiki/SerchView,-Filtring#styles-for-searchview)
 
 
 
