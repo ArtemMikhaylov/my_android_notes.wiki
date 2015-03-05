@@ -1,3 +1,6 @@
+**See Also**
+* [SearchVIew Filtring](https://github.com/ArtemMikhaylov/my/wiki/SerchView,-Filtring)
+
 **Page navigation**
 * [Menu](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#menu)
 * [adding-custom-view-in-actionbar-as-menu-item](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#adding-custom-view-in-actionbar-as-menu-item)
@@ -61,33 +64,6 @@ toggle.setDrawerIndicatorEnabled(true);
 app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
 app:popupTheme="@style/ThemeOverlay.AppCompat.Light" 
 ```
-
-### Styles for SearchView
-Вам не нужно указывать все (или вообще какие-то) из аттрибутов. Значения по-умолчанию должны подойти большинству приложений.
-```xml
-<style name="Theme.MyTheme" parent="Theme.AppCompat">
-    <item name="searchViewStyle">@style/MySearchViewStyle</item>
-</style>
-<style name="MySearchViewStyle" parent="Widget.AppCompat.SearchView">
-    <!-- Background for the search query section (e.g. EditText) -->
-    <item name="queryBackground">...</item>
-    <!-- Background for the actions section (e.g. voice, submit) -->
-    <item name="submitBackground">...</item>
-    <!-- Close button icon -->
-    <item name="closeIcon">...</item>
-    <!-- Search button icon -->
-    <item name="searchIcon">...</item>
-    <!-- Go/commit button icon -->
-    <item name="goIcon">...</item>
-    <!-- Voice search button icon -->
-    <item name="voiceIcon">...</item>
-    <!-- Commit icon shown in the query suggestion row -->
-    <item name="commitIcon">...</item>
-    <!-- Layout for query suggestion rows -->
-    <item name="suggestionRowLayout">...</item>
-</style>
-```
-
 
 ### Toolbar Notes
 
