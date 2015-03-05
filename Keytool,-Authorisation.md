@@ -2,6 +2,8 @@
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 * [Как я потрл парль от кэйстор, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
 
+**Пут к debag.keystore**  C:\Users\Artem\.android
+
 **Есть ключ, но подписать не удается через IDE, Ошибка Keystore was tampered with, or password was incorrect**
 
 Решение: подписывать через командную строку!
