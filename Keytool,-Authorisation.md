@@ -2,7 +2,14 @@
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 * [Как я потрл парль от кэйстор, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
 
-**Пут к debag.keystore**  C:\Users\Artem\.android
+**Пут к debag.keystore**  
+[получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
+```xml
+C:\Users\Artem\.android
+//получаем fingerprint for vk or googleplay (SHA1)
+keytool -list -v -keystore C:\Users\Artem\.android\debug.keystore -alias androiddebugkey -storepass android -keypass android
+```
+
 
 **Есть ключ, но подписать не удается через IDE, Ошибка Keystore was tampered with, or password was incorrect**
 
@@ -108,5 +115,3 @@ public void printHashKey() {
    }
    }
 ```
-
-[получаем fingerprint для android для vk or googleplus](http://stackoverflow.com/questions/15727912/sha-1-fingerprint-of-keystore-certificate)
