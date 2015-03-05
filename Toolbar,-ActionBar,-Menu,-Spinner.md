@@ -1,5 +1,6 @@
 **Page navigation**
 * [Menu](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#menu)
+* [adding-custom-view-in-actionbar-as-menu-item](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#adding-custom-view-in-actionbar-as-menu-item)
 
 ### Toolbar
 
