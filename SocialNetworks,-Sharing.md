@@ -19,6 +19,24 @@ public void share() {
     }
 ```
 
+**Реализация через меню экшн бара**
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:runews="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/itemShare"
+        android:icon="@drawable/share"
+        android:title="@string/share"
+        android:showAsAction="always"
+        runews:showAsAction="always"/>
+
+</menu>
+```
+```java
+
+```
+
 ### Custom Sharing
 * [Share Application Through Facebook, Twitter, Email, and Messaging Only](http://stackoverflow.com/questions/7089105/share-application-through-facebook-twitter-email-and-messaging-only/8950207#8950207)
 * [Share Intent to open a specific app?](http://stackoverflow.com/questions/8308666/how-to-force-share-intent-to-open-a-specific-app)
