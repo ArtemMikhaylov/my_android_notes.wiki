@@ -214,6 +214,13 @@ And for the second case, every time you go online, you can retrieve the same jso
 
 Сериализация судя по всему на android'e доступна только в SD карту.
 
+### Fake json file on dropbox
+Correct link to file to get json response
+```groovy
+https://dl.dropboxusercontent.com/s/jk6q901ludhyz5s/unfoSpeeches?dl=0#
+```
+
+
 
 ### Architecture REST, Loaders, Caching, Operation Callbacks, etc
 
