@@ -1,4 +1,5 @@
 ### Others
+* http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
 * [https://www.genymotion.com/#!/ типа быстрые эмуляторы для тестов](https://www.genymotion.com/#!/)
 * [Android developers samples (можно скачать или посмотреть, так же они есть в sdk)](http://developer.android.com/samples/SlidingTabsBasic/src/com.example.android.common/activities/SampleActivityBase.html)
 * [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
