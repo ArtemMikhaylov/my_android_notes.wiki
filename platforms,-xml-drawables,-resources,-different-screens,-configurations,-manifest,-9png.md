@@ -164,6 +164,7 @@ try {
 ```
 
 ### Drawable Resources
+* http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
 * [Android doc Drawable Resources](http://developer.android.com/guide/topics/resources/drawable-resource.html)
 * [Android XML Drawables](http://megadarja.blogspot.ru/2011/03/android-xml-drawables.html)
 * [klimov xml drawable](http://developer.alexanderklimov.ru/android/theory/shape.php)
