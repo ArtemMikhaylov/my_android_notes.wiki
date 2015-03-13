@@ -2,6 +2,7 @@
 * [http://materialdesignicons.com/](http://materialdesignicons.com/)
 * https://github.com/navasmdc/MaterialDesignLibrary
 * [youtube видео про наиболее удачную библиотеку для floating button](http://www.youtube.com/watch?v=i_HwX5CEL6g)
+* [youtube action button menu как в Evernote](http://www.youtube.com/watch?v=kiHHloCOs_Y)
 * [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
 * http://www.materialup.com/
 * http://www.materialpalette.com/
