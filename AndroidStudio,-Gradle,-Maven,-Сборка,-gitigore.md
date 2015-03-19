@@ -163,6 +163,25 @@ repositories {
 }
 ```
 
+**Все время работать с релизным ключом**
+```groovy
+signingConfigs {
+release {
+storeFile file('/Users/petropavel/Projects/android_key/mykeys.keystore')
+storePassword "Iajai4hi"
+keyAlias "its"
+keyPassword "Iajai4hi"
+}
+}
+buildTypes {
+release {
+minifyEnabled false
+proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+signingConfig signingConfigs.release
+}
+}
+```
+
 ### Exemples of Dependencies
 
 ASNE googleplus
