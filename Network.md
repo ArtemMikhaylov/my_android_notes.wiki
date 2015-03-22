@@ -15,3 +15,4 @@
 
 **Links**
 * [Что такое STUN и зачем он нужен?](http://mt-ftc.ru/stati/2012-12-03-09-25-57/chto-takoe-stun-i-zachem-on-nuzhen)
+* [МАЛОИЗВЕСТНЫЕ ПОДРОБНОСТИ РАБОТЫ NAT](http://www.cyberguru.ru/networks/network-security/nat-details-page2.html)
