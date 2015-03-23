@@ -30,6 +30,8 @@
 * http://habrahabr.ru/company/e-Legion/blog/216857/
 * http://habrahabr.ru/post/237043/
 
+* http://apptractor.ru/develop/kak-poluchit-2-3-milliona-skachivaniy-ne-potrativ-ni-tsenta-na-marketing.html
+
 ### Thems To Learn
 
 * http://developer.android.com/reference/android/content/ContentResolver.html
