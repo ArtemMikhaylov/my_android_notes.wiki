@@ -42,10 +42,13 @@ jarsigner -verify -verbose -certs C:\путь_к_файлу\my_application.apk
 ```
 далее перейти в папку sdk  build-tools и выполнить команду утилитой zipalign
 ```xml
-zipalign -v 4 С:\путь_к_файлу\your_project_name-unaligned.apk С:\путь_к_файлу\your_project_name.apk
+zipalign -v 4 С:\путь_к_файлу\your_project_name-unsigned.apk С:\путь_к_файлу\your_project_name.apk
 ```
 После этого apk можно выкладывать на google play
 
+ВНИМАНИЕ: у key обязат нужно указывать расширение (оно может не отображаться в windows, но оно есть в любом случае)
+
+ВНИМАНИЕ: не стоит указывать директорию готового apk при выполнении ziplign в корень C:\, потому что перекидывает apk хз куда, а не в C.
 
 **ОБщая инфа и некоторые полезные команды, Генерация ключа**
 
