@@ -165,21 +165,34 @@ repositories {
 
 **Все время работать с релизным ключом**
 ```groovy
-signingConfigs {
-release {
-storeFile file('/Users/petropavel/Projects/android_key/mykeys.keystore')
-storePassword "Iajai4hi"
-keyAlias "its"
-keyPassword "Iajai4hi"
-}
-}
-buildTypes {
-release {
-minifyEnabled false
-proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-signingConfig signingConfigs.release
-}
-}
+    defaultConfig {
+        applicationId "ru.happymexanik.barnabasfund"
+        minSdkVersion 15
+        targetSdkVersion 21
+        versionCode 2
+        versionName "1.0.1"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('C:/MailCloud/101010111/amdev.jks')
+            storePassword "192837"
+            keyAlias "barnabasfund"
+            keyPassword "192837"
+        }
+    }
+
+    buildTypes {
+        release {
+            debuggable true
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
 ```
 
 ### Exemples of Dependencies
