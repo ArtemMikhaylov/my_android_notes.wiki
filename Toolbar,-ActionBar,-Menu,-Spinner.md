@@ -165,6 +165,8 @@ Use (or extend) one of the Theme.AppCompat themes for your activity. For example
 ```java
 getActionBar().hide();   //отключить ActionBar
 actionBar.setDisplayShowHomeEnabled (boolean showHome)   //показывать или нет home button 
+//установить action home icon (чтобы сработало, нужно вызывать после setDisplayShowHomeEnabled(true))
+actionBar.setHomeAsUpIndicator(R.drawable.icon_service_drawyer_normal);
 actionBar.setHomeButtonEnabled (boolean enabled)         // кликабельна или нет home button (?вместе с title)
 actionBar.setDisplayHomeAsUpEnabled(true);         //показать со стрелкой, символизирующей переход на один уровень к корню (не назад)
 actionBar.setBackgroundDrawable(getResources().getDrawable(R.color.white));  //set color backgraund
@@ -178,7 +180,7 @@ actionBar.setIcon
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case android.R.id.home:    //button home
-                onBackPressed();
+                finish();
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
@@ -467,5 +469,4 @@ filter_menu
         android:icon="@drawable/filtr" android:showAsAction="ifRoom|withText"/>
 </menu>
 ```
-
 
