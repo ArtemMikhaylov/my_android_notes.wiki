@@ -13,7 +13,17 @@
 
 
 **Links**
+* [Session Initiation Protocol](http://developer.android.com/guide/topics/connectivity/sip.html)
 
+### CODE
+manifest
+```xml
+<uses-permission android:name="android.permission.USE_SIP" />
+
+<uses-feature android:name="android.hardware.sip.voip" android:required="true" />
+<uses-feature android:name="android.hardware.wifi" android:required="true" />
+<uses-feature android:name="android.hardware.microphone" android:required="true" />
+```
 
 
 **SIP server client registration settings**
