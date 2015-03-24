@@ -1,5 +1,6 @@
 **Page Navigation**
-
+* [Get current Locale](https://github.com/ArtemMikhaylov/my/wiki/Locale,-change-language#get-current-locale)
+* [Changing language programatically](https://github.com/ArtemMikhaylov/my/wiki/Locale,-change-language#changing-language-programatically)
 
 **links**
 * http://snowpard-android-ru.blogspot.ru/2013/03/android.html
