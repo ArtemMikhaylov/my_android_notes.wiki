@@ -1,3 +1,7 @@
+**Page Navigation**
+
+
+**links**
 * http://snowpard-android-ru.blogspot.ru/2013/03/android.html
 * http://android-helper.com.ua/multilanguage/
 * http://developer.alexanderklimov.ru/android/locale.php
@@ -15,9 +19,39 @@
 
 локализовать можно не только строковые ресурсы. В разных странах принято рисовать какой-нибудь объект в соответствии со своими традициями, например, изображение почтового ящика. В этом случае вы можете создать каталог /res/drawable-de, в котором будут находиться изображения, предназначенные для немцев.
 
+### Get current Locale
+* [What is the list of supported languages/locales on Android?](http://stackoverflow.com/questions/7973023/what-is-the-list-of-supported-languages-locales-on-android)
+
+Из УНФО (судя по всему сильно избыточный код, но работает, проверено)
+```java
+public static boolean isRusLocation(Context context) {
+        Locale locale = context.getResources().getConfiguration().locale;
+        String language = locale.getLanguage();
+        if((locale.equals("русский") || locale.equals("ru") ||
+                locale.equals("ru_RU") || locale.equals(new Locale("ru")) || locale.equals(new Locale("ru_RU"))
+                || language.equals("русский")) || locale.getLanguage().equals("ru_RU") || language.equals("ru")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+```
+Из Барнабаса (не проверено)
+```java
+//get locale param for request
+public String getLocaleParam(Context context) {
+        Locale locale = context.getResources().getConfiguration().locale;
+        switch (locale.getLanguage()) {
+            case "Ru_ru":
+                return "RU";
+            default:
+                return "";
+        }
+    }
+```
+
+
 ### Changing language programatically
-
-
 
 There's two ways to reflect changes:
 
