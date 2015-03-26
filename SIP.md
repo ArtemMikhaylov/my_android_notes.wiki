@@ -3,7 +3,8 @@
 * [SIP, Android developers](http://developer.android.com/guide/topics/connectivity/sip.html)
 
 **Page Navigation**
-
+* [SIP Main points, how I got it](https://github.com/ArtemMikhaylov/my/wiki/SIP#sip-main-points-how-i-got-it)
+* [IP-telephony, SIP (general information)](https://github.com/ArtemMikhaylov/my/wiki/SIP#ip-telephony-sip-general-information)
 
 ### SIP Main points, how I got it
 
