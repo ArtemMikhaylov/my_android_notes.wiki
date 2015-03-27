@@ -44,6 +44,10 @@ manifest
 
 ### SIP in detail, others
 
+Удалось зарегаться на локальном сервере. Там phones -> add -> Extention -> и регаешь юзера, берешь оттуда extention number, id-login, password. Указываешь на клиенте локальный ip машины, на которой сервер работает.  
+
+Надо еще через внешнюю сеть пробнуть.
+
   
 * [sip client with video (open source), Макс скинул](https://code.google.com/p/imsdroid/)
 
