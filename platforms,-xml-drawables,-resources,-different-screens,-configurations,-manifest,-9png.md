@@ -83,6 +83,18 @@ res/drawable-hdpi/my_icon.png         // bitmap for high-density
 res/drawable-xhdpi/my_icon.png        // bitmap for extra-high-density
 res/drawable-xxhdpi/my_icon.png       // bitmap for extra-extra-high-density
 ```
+Размерности иконок в папке google Для android:
+* mdpi  32x32
+* hdpi 48x48
+* xhdpi 64x64
+* xxhdpi 96x96
+
+Недавно появились так же папки mipmap-hdpi..  etc, не понятно зачем, мб для того, чтобы собирать спецефичные apk для разных разрешений. Ссылки по mipmap folders:
+* http://stackoverflow.com/questions/28065267/mipmap-vs-drawable-folders
+* http://stackoverflow.com/questions/23935810/mipmap-drawables-for-icons
+* http://android-developers.blogspot.co.uk/2014/10/getting-your-apps-ready-for-nexus-6-and.html
+
+
 более подробно о разных плотностях экрана и ресурсах для них
 * [Screen Density and drawable resources for ImageView](https://github.com/ArtemMikhaylov/my/wiki/ImageView#screen-density-and-drawable-resources-for-imageview)
 * [Razreshenie screen, desteny coef. android, dp, px, different folders for res](https://github.com/ArtemMikhaylov/my/wiki/Screen,-Display,-Metrix,-px-dp#razreshenie-screen-desteny-coef-android-dp-px-different-folders-for-res)
