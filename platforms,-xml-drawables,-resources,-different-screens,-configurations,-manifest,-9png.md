@@ -264,7 +264,15 @@ Button Ripple effect (drawable-v21) (для обычного drawable прост
     </item>
 </ripple>
 ```
-
+Градиент по горизонтали (задается углом)
+```java
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:type="linear"
+        android:endColor="@color/main_gray"
+        android:startColor="@color/dark_gray"
+        android:angle="0.0" />
+</shape>
+```
 
 
 
