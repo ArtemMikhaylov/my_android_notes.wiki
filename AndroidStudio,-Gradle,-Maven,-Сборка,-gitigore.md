@@ -308,9 +308,25 @@ For disision look first note
 
 [Запуск gradlew команд из command line on mac](http://stackoverflow.com/questions/17028009/android-studio-build-clean)
 
+
+Была такая проблема, когдав одном layout'е были элементы с одинаковыми id
+```groovy
+Fix the issues identified by lint, or add the following to your build script to proceed with errors:
+...
+android {
+    lintOptions {
+        abortOnError false
+    }
+}
+...
+```
+
+
+
 ### Templates
 
 Чето мега сложно template project создавать 
 [Custom project in android studio](http://www.i-programmer.info/projects/215-mobile/6843-custom-projects-in-android-studio.html)
 
 Поэтому архивирую проект, потом разархивирую, положу в нужную локацию, импортирую, переименую пакет в манифесте, и имя приложения в стрингах. Готово.
+
