@@ -17,6 +17,30 @@
 * Firewall (Брандмауер) - сетевой экран - Программное или аппаратное средство для контроля и фильтрации сетевых соединений. Реализует набор правил, определяющих условия прохождения пакетов из одной части в другую.
 
 
+### RTSP (Real Time Streaming Protocol)
+* [RTSP Wiki](https://ru.wikipedia.org/wiki/RTSP)
+* используется при работе с медиа-данными, предоставляя клиенту возможность выполнения команд, таких как «Старт», «Стоп», etc
+* Большинство серверов RTSP используют для передачи данных RTP
+* Напр:
+```java
+private void init() {
+        VideoView vidView = (VideoView)findViewById(R.id.myVideo);
+        String vidAddress = "rtsp://r2---sn-4g57kuek.c.youtube.com/CiILENy73wIaGQki2oE9To5TMBMYDSANFEgGUgZ2aWRlb3MM/0/0/0/video.3gp";
+
+        //http://gdata.youtube.com/feeds/mobile/videos/VIDEO_ID метод открытого YouTube api, 
+//который возвращает много данных о видео, в т.ч. картинки-placeholder'ы, rtsp ссылку, описание и.т.д.
+        //и в VideoView поидее надо проигрывать rtsp, но у меня там только звук идет почему-то (исли вместо видио картинка, то картинка пока
+        // зывается, а видео нет, хз       
+
+        Uri vidUri = Uri.parse(vidAddress);
+        vidView.setVideoURI(vidUri);
+        vidView.start();
+    }
+```
+
+### RTP (Real-time Transport Protocol)
+* [RTP Wiki](https://ru.wikipedia.org/wiki/RTP)
+
 ### NAT PROXY
 * [Что такое прокси?](http://2ip.ru/article/proxy/)
 * [Прокси-сервер](https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80)
