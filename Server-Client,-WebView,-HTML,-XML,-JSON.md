@@ -4,6 +4,7 @@
 * [Architecture](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#architecture-rest-loaders-caching-operation-callbacks-etc)
 
 **Links**
+* [Stackoverflow android HttpClient is deprecated in api 21](http://stackoverflow.com/questions/29058727/i-need-an-option-to-httpclient-in-android-to-send-data-to-php-as-it-is-deprecate)
 * [JSON](https://github.com/ArtemMikhaylov/myGuide/wiki/Server-Client,-WebView,--XML,-JSON#json)
 * [RSS reader](https://github.com/nerdability/AndroidRssReader)
 * [create your own RSS reader](http://www.androidpit.com/java-guide-2-program-your-own-rss-reader)
