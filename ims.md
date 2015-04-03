@@ -59,3 +59,12 @@ public enum ConnectionState{
     }
 ...
 ```
+Далее в библиотеке
+```java
+/**
+ * Generic INVITE session. Could be either audio/video or MSRP session.
+ * This is an abstract class and you should only used it if you want to define
+ * you own session.
+ */
+public abstract class NgnInviteSession extends NgnSipSession{
+```
