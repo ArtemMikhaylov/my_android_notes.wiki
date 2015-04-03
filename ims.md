@@ -31,3 +31,31 @@ public class NgnSipStack extends SipStack{
 		super(callback, realmUri, impiUri, impuUri);
 ...
 ```
+В библиотеке есть класс NgnSipSession который в конструктор принимает NgnSipStack
+```java
+/**
+ * Abstract class defining a SIP Session (Registration, Subscription, Publication, Call, ...)
+ */
+public abstract class NgnSipSession extends NgnObservableObject...
+...
+public enum ConnectionState{
+        NONE,
+        CONNECTING,
+        CONNECTED,
+        TERMINATING,
+        TERMINATED,
+    }
+...
+/**
+     * Creates new SIP session
+     * @param sipStack the sip stack to use to create the session
+     */
+    protected NgnSipSession(NgnSipStack sipStack){
+        mSipStack = sipStack;
+        mOutgoing = false;
+        mConnectionState = ConnectionState.NONE;
+        /* init must be called by the child class after session_create() */
+        /* this.init(); */
+    }
+...
+```
