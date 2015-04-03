@@ -1,0 +1,33 @@
+DOUNBANGO/imsdroid open source рабочее видео
+
+https://code.google.com/p/imsdroid/
+
+Для проекта привязывается одна проектная библиотека (android-ngn-stack), которая так же содержит в себе simple-xml jar библиотеку
+
+проект собран на eclipse, на AndroidStudio самостоятельно хрен портируешь походу.
+
+В android-ngn-stack есть класс org.doubango.tinyWRAP.SipStack который общается с tinyWRAPJNI , там jni native методы.  Судя по всему весь пакет org.doubango.tinyWRAP сгенерирован автоматически с помощью 
+
+http://www.swig.org/ - SWIG is a software development tool that connects programs written in C and C++ with a variety of high-level programming languages… , Java including Android, ...
+
+
+В библиотеке от SipStack наследуется
+org.doubango.ngn.sip.NgnSipStack   ( * SIP/IMS Stack)
+```java
+public class NgnSipStack extends SipStack{
+
+	public enum STACK_STATE {
+	     NONE, STARTING, STARTED, STOPPING, STOPPED, DISCONNECTED
+	}
+...
+/**
+	 * Creates new SIP/IMS Stack. You should use
+	 * @param callback
+	 * @param realmUri
+	 * @param impiUri
+	 * @param impuUri
+	 */
+	public NgnSipStack(SipCallback callback, String realmUri, String impiUri, String impuUri){
+		super(callback, realmUri, impiUri, impuUri);
+...
+```
