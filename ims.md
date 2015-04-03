@@ -128,7 +128,7 @@ protected INgnConfigurationService mConfigurationService;
 public class Engine extends NgnEngine{
 ...
 
-по мимо всего прочего предоставляет досуп к объекту ScreenService
+по мимо всего прочего предоставляет досуп к объекту ScreenService в приложении
 public IScreenService getScreenService(){
 		if(mScreenService == null){
 			mScreenService = new ScreenService();
@@ -136,6 +136,8 @@ public IScreenService getScreenService(){
 		return mScreenService;
 	}
 ```
+
+Скорее всего ScreenService отвечает за смену activity в классе Main(ActivityGroup)
 
 
 В самом приложении в package org.doubango.imsdroid.Screens; содержатся все "Экраны", наследники BaseScreen, который в свою очередь наследует Activity.
