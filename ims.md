@@ -100,4 +100,27 @@ This class was deprecated in API level 13.
 Use the new Fragment and FragmentManager APIs instead; these are also available on older platforms through the Android compatibility package.
 
 
+Далее в библиотеке
+org.doubango.ngn.NgnEngine
+```java
+/**
+ * Next Generation Network Engine.
+ * This is the main entry point to have access to all services (SIP, XCAP, MSRP, History, ...).
+ * Anywhere in the code you can get an instance of the engine by calling @ref getInstance() function.
+ */
+public class NgnEngine { 
+...
+хост содержит ссылку на главное активити
 
+и все сервисы, запускает и остонавливает их
+protected INgnConfigurationService mConfigurationService;
+	protected INgnStorageService mStorageService;
+	protected INgnNetworkService mNetworkService;
+	protected INgnHttpClientService mHttpClientService;
+	protected INgnContactService mContactService;
+	protected INgnHistoryService mHistoryService;
+	protected INgnSipService mSipService;
+	protected INgnSoundService mSoundService;
+```
+
+В самом приложении в package org.doubango.imsdroid.Screens; содержатся все "Экраны", наследники BaseScreen, который в свою очередь наследует Activity.
