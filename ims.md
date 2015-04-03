@@ -123,4 +123,19 @@ protected INgnConfigurationService mConfigurationService;
 	protected INgnSoundService mSoundService;
 ```
 
+В самом приложении есть наследник этого класса
+```java
+public class Engine extends NgnEngine{
+...
+
+по мимо всего прочего предоставляет досуп к объекту ScreenService
+public IScreenService getScreenService(){
+		if(mScreenService == null){
+			mScreenService = new ScreenService();
+		}
+		return mScreenService;
+	}
+```
+
+
 В самом приложении в package org.doubango.imsdroid.Screens; содержатся все "Экраны", наследники BaseScreen, который в свою очередь наследует Activity.
