@@ -1,3 +1,8 @@
+http://stackoverflow.com/questions/2785485/is-there-a-unique-android-device-id/2853253#2853253
+
+see last updated answer
+
+
 Galaxy s4 test
 ```java
 ((TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE)).getDeviceId() //= 357138050807822
