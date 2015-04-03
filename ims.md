@@ -92,3 +92,12 @@ public class NgnAVSession extends NgnInviteSession{
     	return avSession.makeCall(NgnUriUtils.makeValidSipUri(remoteUri));
     }
 ```
+
+В самом приложении в качестве главного Activity Используется ActivityGroup
+A screen that contains and runs multiple embedded activities.
+
+This class was deprecated in API level 13.
+Use the new Fragment and FragmentManager APIs instead; these are also available on older platforms through the Android compatibility package.
+
+
+
