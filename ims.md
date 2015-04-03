@@ -68,3 +68,27 @@ public enum ConnectionState{
  */
 public abstract class NgnInviteSession extends NgnSipSession{
 ```
+Далее в библиотеке
+```java
+/**
+ * Audio/Video call session
+ */
+public class NgnAVSession extends NgnInviteSession{
+... 
+содержит множество методов типа:
+/**
+     * Places an audio/video call. Event if the NGN engine supports multi-line calls it's recommended
+     * to check that there is no active call before trying to make new one. You can use @ref hasActiveSession()
+     * function to check there is already an active audio/video session. Putting the current active active call
+     * in hold before placing the new one could also be a recommended solution.
+     * @param remoteUri the remote party uri. Could be a SIP/TEL uri, nomadic number, MSISDN number, ...
+     * example: sip:test@doubango.org, tel:+33600000000, 78888667, ...
+     * @param sipStack the SIP/IMS stack to use
+     * @return true if the call has been successfully placed and false otherwise
+     * @sa @ref createOutgoingSession() @ref makeAudioCall()
+     */
+    public static boolean makeAudioVideoCall(String remoteUri, NgnSipStack sipStack){
+    	NgnAVSession avSession = NgnAVSession.createOutgoingSession(sipStack, NgnMediaType.AudioVideo);
+    	return avSession.makeCall(NgnUriUtils.makeValidSipUri(remoteUri));
+    }
+```
