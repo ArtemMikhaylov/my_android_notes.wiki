@@ -51,11 +51,13 @@ private void init() {
         vidView.start();
     }
 ```
+* https://github.com/fyhertz/libstreaming
+* http://www.androidhive.info/2014/06/android-streaming-live-camera-video-to-web-page/
+
+
 
 ### RTP (Real-time Transport Protocol)
 * [RTP Wiki](https://ru.wikipedia.org/wiki/RTP)
 
 ### WebRTC (web real-time communications)
 * [WebRTC Wiki](https://ru.wikipedia.org/wiki/WebRTC)
-
-
