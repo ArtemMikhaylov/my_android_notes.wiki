@@ -183,3 +183,4 @@ intentFilter.addAction(NgnRegistrationEventArgs.ACTION_REGISTRATION_EVENT);
 		intentFilter.addAction(NgnMsrpEventArgs.ACTION_MSRP_EVENT);
 		registerReceiver(mBroadcastReceiver, intentFilter);
 ```
+Этот broadcast ловит события связанные с регистрацией, и входящим аудио/видио вызовом, как раз то, что нужно, и другие.
