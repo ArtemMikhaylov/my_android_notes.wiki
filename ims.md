@@ -6,6 +6,36 @@ https://code.google.com/p/imsdroid/
 
 проект собран на eclipse, на AndroidStudio самостоятельно хрен портируешь походу.
 
+Проект имеет один android.app.Service, объявленный в манифесте
+```xml
+<service android:name=".NativeService"></service>
+```
+Все остальные классы ***Service в проекте, не являются android.app.Service, а просто так называются
+Это сервисы которые "cоздаются/хостятся/стартуются" в Engine, и ScreenService. NativeService так же стартуется 
+в Engine (а так же из BOOT_COMPLETE ресивера)
+```java
+success &= getConfigurationService().start();
+		success &= getStorageService().start();
+		success &= getNetworkService().start();
+		success &= getHttpClientService().start();
+		success &= getHistoryService().start();
+		success &= getContactService().start();
+		success &= getSipService().start();
+		success &= getSoundService().start();
+		
+		if(success){
+			success &= getHistoryService().load();
+			/* success &=*/ getContactService().load();
+			
+			NgnApplication.getContext().startService(
+					new Intent(NgnApplication.getContext(), getNativeServiceClass()));
+```
+
+
+
+
+
+
 В android-ngn-stack есть класс org.doubango.tinyWRAP.SipStack который общается с tinyWRAPJNI , там jni native методы.  Судя по всему весь пакет org.doubango.tinyWRAP сгенерирован автоматически с помощью 
 
 http://www.swig.org/ - SWIG is a software development tool that connects programs written in C and C++ with a variety of high-level programming languages… , Java including Android, ...
