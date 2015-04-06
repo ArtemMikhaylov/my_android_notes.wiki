@@ -171,3 +171,15 @@ public IScreenService getScreenService(){
 
 
 В самом приложении в package org.doubango.imsdroid.Screens; содержатся все "Экраны", наследники BaseScreen, который в свою очередь наследует Activity.
+
+
+NativeService единственный в проекте  android.app.Service , который работает постоянно.
+
+В onStart он регистрирует в себе ресивер с экшанами
+```java
+intentFilter.addAction(NgnRegistrationEventArgs.ACTION_REGISTRATION_EVENT);
+		intentFilter.addAction(NgnInviteEventArgs.ACTION_INVITE_EVENT);
+		intentFilter.addAction(NgnMessagingEventArgs.ACTION_MESSAGING_EVENT);
+		intentFilter.addAction(NgnMsrpEventArgs.ACTION_MSRP_EVENT);
+		registerReceiver(mBroadcastReceiver, intentFilter);
+```
