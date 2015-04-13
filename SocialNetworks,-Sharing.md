@@ -18,6 +18,15 @@ public void share() {
         startActivity(sendIntent);
     }
 ```
+```java
+//offer only email apps
+    private void sendToEmail() {
+        Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
+                "mailto","happymexanik@gmail.com", null));
+        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Пользователь " + getResources().getString(R.string.app_name));
+        startActivity(Intent.createChooser(emailIntent, "Отправка письма..."));
+    }
+```
 
 **Реализация через меню экшн бара**
 ```xml
