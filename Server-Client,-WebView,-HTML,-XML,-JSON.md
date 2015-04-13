@@ -222,6 +222,11 @@ https://dl.dropboxusercontent.com/s/jk6q901ludhyz5s/unfoSpeeches?dl=0#
 ```
 
 
+### AsyncHttpClient
+
+**Note:**  когда статус ответа 200, но ответ не содержит никаких данных, то вызывается onFailure (возможно нужно переопределить еще какие-ниубдь onSuccess, не знаю)
+
+
 
 ### Architecture REST, Loaders, Caching, Operation Callbacks, etc
 
