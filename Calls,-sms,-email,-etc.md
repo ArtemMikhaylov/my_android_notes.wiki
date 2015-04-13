@@ -22,8 +22,6 @@ private boolean isTelephonyEnabled(){
 }
 ```
 
-
-
 Если же сразу осуществлять звонок, то
 ```xml
  <uses-permission android:name="android.permission.CALL_PHONE"/> 
@@ -33,3 +31,4 @@ Intent callIntent = new Intent(Intent.ACTION_CALL);
 callIntent.setData(Uri.parse("tel:123456789"));
 startActivity(callIntent);
 ```
+
