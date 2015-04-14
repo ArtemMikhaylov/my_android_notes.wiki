@@ -100,6 +100,13 @@ public SpannableString createIndentedText(String text, int marginFirstLine, int 
 }
 ```
 
+```java
+//создаем доп перенос (расстояние между параграфами)
+public static String addParagraphMargin(String str) {
+        String result = str.replace("\n", "\n\n");
+        return result;
+    }
+```
 
 
 ### EditText
