@@ -285,3 +285,11 @@ Button Ripple effect (drawable-v21) (для обычного drawable прост
 
 Если у изображение не должно быть контента, то отмечать зону контента(снизу и справа) не обязательно! 
 Достаточно отметить зоны растяжения (верх/низ). Можно отметить по обеим сторонам, чтобы центр изображения находился на месте. А растяжение шло в обе стороны. (Пример в SBurger)
+
+### Outlines
+* http://stackoverflow.com/questions/24480425/android-l-fab-button-shadow
+* http://stackoverflow.com/questions/26472955/how-to-use-setoutlineprovider-instead-of-setoutline-in-lollipop
+* http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
+
+### Elevation
+Работает только в android L, судя повсему, если тема установлена из support library, то уже никакой elevation не работает даже на api>20.  нужна тема видимо именно не из support library.
