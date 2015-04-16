@@ -227,6 +227,16 @@ https://dl.dropboxusercontent.com/s/jk6q901ludhyz5s/unfoSpeeches?dl=0#
 
 **Note:**  когда статус ответа 200, но Response does not contain any data., то вызывается onFailure. Видимо это связано с тем, что JsonHttpResponseHandler ожидает json, и выбрасывает org.json.JSONException: Response cannot be parsed as JSON data.   Если есть необходимость обрабатывать status 200 without response data, то возможно поможет использование другого ResponseHandler'a 
 
+```java
+ //when server no response (timeout):  errorResonse == null, headers == null,
+                // throwable =  java.net.SocketException: sendto failed: EPIPE (Broken pipe), statusCode = 0
+                @Override
+                public void onFailure(int statusCode, Header[] headers, Throwable throwable, JSONObject errorResponse) {
+                    if (errorResponse != null) Log.e(LOG_TAG, "SOme onFailUre: " + errorResponse.toString());
+                    callback.notifyError(new ServerError(statusCode, errorResponse));
+                }
+```
+
 
 ### Architecture REST, Loaders, Caching, Operation Callbacks, etc
 
