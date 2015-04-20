@@ -15,7 +15,6 @@
 
 ### TO READ
 
-* http://robolectric.org/
 * https://github.com/ACRA/acra
 * https://www.infinum.co/the-capsized-eight/articles/top-5-android-libraries-every-android-developer-should-know-about
 
