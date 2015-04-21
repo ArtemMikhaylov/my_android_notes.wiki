@@ -80,38 +80,6 @@ contentWebView.setFocusable(false); //предотвращаем скролин�
         contentWebView.setVerticalScrollBarEnabled(false);  //отключаем scroll, если webview находится в scrollview, то он не к чему
         contentWebView.setHorizontalScrollBarEnabled(false);
 ```
-```java
-//Так не работала кодировка, выводились иероглифы
-//contentWebView.loadData(getHtmlString(post.fulltext), "text/html", "utf-8");
-//так сработало, хех, забавно, но s-burger - это не тот сайт, 
-contentWebView.loadDataWithBaseURL("http://s-burger.ru/", getHtmlString(getHtmlFormattedString(post.fulltext)), "text/html", "UTF-8", "");
-```
-```java
-//text-align:justify; (выравнивание по ширине)  //text-indent:40px; (отступ абзаца(pharagraph)))
-public String getHtmlString(String str) {
-        String htmlString = String.valueOf(Html
-                .fromHtml("<![CDATA[<body  style=\"text-align:left;color:#222222; background-color:transparent; \">" 
-                        + str
-                        + "</body>]]>"));
-        return htmlString;
-}
-```
-Пример из RuNews, когда пришлось парсить строку, для того, чтобы были отступы между абзацами, и первый был жирным курсивом
-```java
-    public String getHtmlFormattedString(String str) {
-        String[] tokens = str.split("\\n");
-        StringBuilder result = new StringBuilder();
-        for(int i = 0; i < tokens.length; i++) {
-            Log.d("myLogs", tokens[i]);
-            if(i == 2) {
-                result.append("<p><i><b>" + tokens[i] + "</b></i></p>");
-            } else {
-                result.append("<p>" + tokens[i] + "</p>");
-            }
-        }
-        return result.toString();
-    }
-```
 
 
 Используем кнопку back для навигации webView
