@@ -1,4 +1,4 @@
-Status Code:
+### Status Code:
 
 * 1xx Informational («Информационный»)
 
