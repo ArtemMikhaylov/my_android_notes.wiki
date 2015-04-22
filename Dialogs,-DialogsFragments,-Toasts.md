@@ -84,7 +84,10 @@ private void showAddCommentDialog() {
         dialog.show();
     }
 ```
-
+```java
+dialog.setCancelable(false); //To prevent dismiss dialog box on back key pressed
+dialog.setCanceledOnTouchOutside(false); //To prevent dismiss dialog box on outside touch
+```
 
 ### Toasts
 ```java
