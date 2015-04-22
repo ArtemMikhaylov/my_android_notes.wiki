@@ -1,6 +1,9 @@
 * [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
 * [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
 
+**Page navigation**
+* [authorisation](https://github.com/ArtemMikhaylov/my/wiki/HTTP#authorisation)
+
 ### Status Code:
 
 * 1xx Informational («Информационный»)
