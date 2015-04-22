@@ -31,6 +31,6 @@
 **Note:** Если был создан ресурс, то серверу следует вернуть ответ 201 (Created) с указанием URI нового ресурса в заголовке Location.
 
 ### Authorisation
-* [Basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
+[**Basic access authentication**](http://en.wikipedia.org/wiki/Basic_access_authentication)
 
 HTTP Basic authentication (BA) implementation is the simplest technique for enforcing access controls to web resources because it doesn't require cookies, session identifier and login pages. Rather, HTTP Basic authentication uses static, standard HTTP headers... 
