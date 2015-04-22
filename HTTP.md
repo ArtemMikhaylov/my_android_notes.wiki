@@ -1,5 +1,6 @@
 * [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
 * [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
+* [Basic access authentication](http://en.wikipedia.org/wiki/Basic_access_authentication)
 
 ### Status Code:
 
