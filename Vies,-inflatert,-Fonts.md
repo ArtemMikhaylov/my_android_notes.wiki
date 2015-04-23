@@ -111,7 +111,8 @@ public static String addParagraphMargin(String str) {
 
 ### EditText
 
-[Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
+* [Курсор EditText](http://stackoverflow.com/questions/11649234/change-edittext-cursor-color)
+* [Кастомный ](http://devcolibri.com/4703)
 
 Убрать выдвижение клавиатуры при создании активити
 [stackoverflow](http://stackoverflow.com/questions/1555109/stop-edittext-from-gaining-focus-at-activity-startup)
