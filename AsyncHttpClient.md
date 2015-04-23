@@ -19,3 +19,12 @@
 ### Cookie
 
 * [http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies](http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies)
+
+```java
+client = new AsyncHttpClient();
+        PersistentCookieStore myCookieStore = new PersistentCookieStore(context);
+        client.setCookieStore(myCookieStore);
+        
+        HttpContext httpContext = client.getHttpContext();
+        CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
+```
