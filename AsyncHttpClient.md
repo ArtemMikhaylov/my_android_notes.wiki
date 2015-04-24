@@ -22,9 +22,13 @@
 
 ```java
 client = new AsyncHttpClient();
-        PersistentCookieStore myCookieStore = new PersistentCookieStore(context);
-        client.setCookieStore(myCookieStore);
-        
-        HttpContext httpContext = client.getHttpContext();
-        CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
+PersistentCookieStore myCookieStore = new PersistentCookieStore(context);
+client.setCookieStore(myCookieStore);                
+```
+To see current cookie
+```java
+HttpContext httpContext = client.getHttpContext();
+CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
+List<Cookie> listCookies = cookieStore.getCookies();
+String strListCookie = listCookies.toString();
 ```
