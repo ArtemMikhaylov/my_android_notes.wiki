@@ -22,13 +22,17 @@
 
 ```java
 client = new AsyncHttpClient();
+//has to be done, before any requests. Тогда содержание заголовка Set-Cookie: будет сохранятся в client, 
+//и затем отправляться каждый раз в последующих запросах, без необходимости каких-либо доп действий.
 PersistentCookieStore myCookieStore = new PersistentCookieStore(context);
 client.setCookieStore(myCookieStore);                
 ```
-To see current cookie
+To handle current cookie
 ```java
 HttpContext httpContext = client.getHttpContext();
 CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
 List<Cookie> listCookies = cookieStore.getCookies();
 String strListCookie = listCookies.toString();
+cookieStore.clear(); 
 ```
+
