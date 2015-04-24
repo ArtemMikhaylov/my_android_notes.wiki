@@ -31,14 +31,17 @@
 **Note:** Если был создан ресурс, то серверу следует вернуть ответ 201 (Created) с указанием URI нового ресурса в заголовке Location.
 
 ### Authorisation
-**Basic access authentication**
+### Basic access authentication
 * http://en.wikipedia.org/wiki/Basic_access_authentication
 
 HTTP Basic authentication (BA) implementation is the simplest technique for enforcing access controls to web resources because it doesn't require cookies, session identifier and login pages. Rather, HTTP Basic authentication uses static, standard HTTP headers... 
 
-**HTTP cookie ("JSESSIONID")**
+### HTTP cookie ("JSESSIONID")
 
 header при ответе с сервера
 ```http
 Set-Cookie: JSESSIONID=446F6C5531147FBAC680307ECB1E523E; Domain=.phonematica.com; Path=/ 
 ```
+Нужно сохранить эти куки, и передавать в последующих запросах. Видимо если куки удовлетворяют сервер, то в ответе не будет приходить Set-Cookie заголовок. Возможно, если сервер захочет изменить куки клиента, тогда вновь вернется заголовок Set-Cookie, и куки на клиенте нужно будет переписать.  
+
+В AsyncHttpClient все это делается автоматически [см. здесь](https://github.com/ArtemMikhaylov/my/wiki/AsyncHttpClient#cookie)
