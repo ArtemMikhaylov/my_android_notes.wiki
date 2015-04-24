@@ -51,8 +51,8 @@ private void init() {
         vidView.start();
     }
 ```
-* https://github.com/fyhertz/libstreaming
-* http://www.androidhive.info/2014/06/android-streaming-live-camera-video-to-web-page/
+* https://github.com/fyhertz/libstreaming (судя по всему стриминг с андроида, а не на андроид)
+* http://www.androidhive.info/2014/06/android-streaming-live-camera-video-to-web-page/ (с дроида на веб стран)
 
 
 
