@@ -54,6 +54,8 @@ private void init() {
 * https://github.com/fyhertz/libstreaming (судя по всему стриминг с андроида, а не на андроид)
 * http://www.androidhive.info/2014/06/android-streaming-live-camera-video-to-web-page/ (с дроида на веб стран)
 
+* [Stackoverflow одни rtsp стримятся, другие нет. (сетевые проблемы)](http://stackoverflow.com/questions/6503977/problem-with-android-streaming-with-rtsp)
+
 
 
 ### RTP (Real-time Transport Protocol)
