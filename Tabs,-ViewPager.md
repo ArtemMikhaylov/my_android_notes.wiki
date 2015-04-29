@@ -111,7 +111,6 @@ public class ViewPagerHeightWrapContent  extends ViewPager {
 ### FragmentPagerAdapter  vs FragmentStatePagerAdapter
 
 **ЕСЛИ ВЫЛЕТАЕТ !!! НУЖНО ПОПРОБОВАТЬ ПОМЕНЯТЬ ОДИН НА ДРУГОЙ**
-ХЗ, чисто эксперементально использую тот, с которым не вылетает, то один то другой
 
 
 **issue** вылетает с таким логом при повороте экрана в TimePlanner, если использовать  `FragmentStatePagerAdapter`.  Там `ViewPager` в nested фрагменте. который соответственно не `setRetainInstance`, 
