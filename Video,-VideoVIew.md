@@ -30,14 +30,14 @@ String vidAddress = "rtsp://a2047.v1412b.c1412.g.vq.akamaistream.net/5/2047/1412
 ```
 
 
-
-
-
-
-
 ### YouTube
 
 ```java
 http://gdata.youtube.com/feeds/mobile/videos/VIDEO_ID
 ```
 метод открытого YouTube api, который возвращает много данных о видео, в т.ч. картинки-placeholder'ы, rtsp ссылку, описание и.т.д.и в VideoView поидее надо проигрывать rtsp, но у меня там только звук идет почему-то (исли вместо видио картинка, то картинка показывается, а видео нет, хз, вообщем времени нет экспериментировать, решил использовать youtube library)
+
+
+### Alternative libraries for streaming
+
+rtsp крайне хреново стримится, c домофона rtsp поток удалось простримить только через vitimeo (но там была большая задержка перед проигрыванием видео, и vitimeo вроде платный) и через rtsp viewr https://play.google.com/store/apps/details?id=com.gst_sdk_tutorials.rtspviewersf&hl=ru  на github'e есть исходники. Основан на GStreamer, https://github.com/jaroslavas/Gstreamer-Android-example, на нем тоже стримится, и лехче собрать на android studio.  
