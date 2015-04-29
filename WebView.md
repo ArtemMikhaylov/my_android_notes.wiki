@@ -1,3 +1,14 @@
+### Fast and Simple
+```xml
+<WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+```
+```java
+((WebView) findViewById(R.id.webView)).loadUrl(Constants.SERVER_WITHOUT_LAST_SPLASH + protocol.imgUrl);
+```
+
 ### Example from RuNews/SMU  to show html formatted string in transparent webview in scroll container (ListView, ScrollView, etc)
 
 ```xml
@@ -52,4 +63,3 @@ public String getHtmlString(String str) {
         return result.toString();
     }
 ```
-
