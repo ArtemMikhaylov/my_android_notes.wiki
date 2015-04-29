@@ -1,4 +1,6 @@
-https://www3.ntu.edu.sg/home/ehchua/programming/java/JavaNativeInterface.html
+**References**
+* [Using custom Android.mk with Gradle](http://blog.gaku.net/ndk/)
+* https://www3.ntu.edu.sg/home/ehchua/programming/java/JavaNativeInterface.html
 
 ### Problems of Building
 
