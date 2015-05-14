@@ -8,3 +8,9 @@
 * [Install and Uninstall Android applications with PackageInstaller](http://android.amberfog.com/?p=98)
 
 https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
+
+### Screenshots
+
+1. Run app from android studio (not debug, just run)
+2. Click Screen Capture icon in left side of bottom panel, add frame, etc
+3. To resize img, http://www.simpleimageresizer.com/  (I did 65% smaller for brainstorage with galaxy s4) 
