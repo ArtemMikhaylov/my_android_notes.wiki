@@ -14,6 +14,7 @@ public class RecordsAdapter extends BaseAdapter {
 
     public void setData(ArrayList<Record> records) {
         this.records = records;
+        notifyDataSetChanged();
     }
 
     @Override
@@ -54,7 +55,7 @@ public class ChatItem extends LinearLayout {
         LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         inflater.inflate(R.layout.chat_list_item, this, true);
         init();
-        updateLayout(message);
+        updateItem(message);
     }
 
     private void init() {
@@ -64,7 +65,7 @@ public class ChatItem extends LinearLayout {
         dateOut = (TextView) findViewById(R.id.dateOut);
     }
 
-    public void updateLayout(ChatMessage message) {
+    public void updateItem(ChatMessage message) {
         this.message = message;
         setVisibilities();
         setData();
