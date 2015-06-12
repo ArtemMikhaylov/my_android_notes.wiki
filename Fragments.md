@@ -8,7 +8,7 @@
 Чтобы в старой версии `Android` использовать фрагменты из `Support Library`, нам необходимо использовать не стандартное `Activity`, а также из библиотеки – `android.support.v4.app.FragmentActivity`.
 `FragmentActivity` использует метод `getSupportFragmentManager` (а не `getFragmentManager`) для получения `FragmentManager`.
 
-LiviCycle
+LifeCycle
 ```java
 onAttach(Activity activity)  //фрагмент прикреплен к Activity и получает ссылку на него. В дальнейшем мы всегда можем получить ссылку на Activity, вызвав метод getActivity()
 onCreate(Bundle savedInstanceState)  //это аналог метода onCreate у Activity, но здесь мы пока не имеет доступа к UI-элементам
