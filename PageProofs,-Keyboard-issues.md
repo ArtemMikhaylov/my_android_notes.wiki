@@ -28,7 +28,9 @@
 
 weight не работает, если LinearLayout заключен в ScrollView !!!
 
-Чобы нижнее вью (в моем случае в LinearLayout, прижатое к низу) не поднималось вместе с клавиатурой, и не заслоняло editText
+### KeyBoard
+
+To prevent keyboard from pushing view up
 ```xml
 <activity
    ...
