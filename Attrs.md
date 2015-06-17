@@ -8,7 +8,7 @@ public FilterSpinner(Context context, AttributeSet attrs) {
                 android.R.attr.background, // 2
                 android.R.attr.layout_width, // 3
         };
-    TypedArray ta = context.obtainStyledAttributes(atrSet, attrsArray);
+    TypedArray ta = context.obtainStyledAttributes(attrs, attrsArray);
     String hint = ta.getString(0 /* index of attribute in attrsArray */);
     int id = ta.getResourceId(1, View.NO_ID);
     Drawable background = ta.getDrawable(2);
