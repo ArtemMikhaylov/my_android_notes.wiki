@@ -27,3 +27,18 @@ The first generic parameter specifies the type of the entity and the second gene
 ```java
 Dao<Account, String> accountDao = getDao(Account.class);
 ```
+
+delete records by field value
+```java
+    public static void deleteStepsForInstruction(String id) {
+        try {
+            Dao<Step, String> stepsDao = DBManager.getInstance().getHelper().getStepDao();
+            DeleteBuilder deleteBuilder = stepsDao.deleteBuilder();
+            deleteBuilder.where().eq("instructionId", id);
+            stepsDao.delete(deleteBuilder.prepare());
+        } catch (SQLException e) {
+            Log.e(LOG_TAG, "deleteStepsForInstruction ex: " + e.toString());
+            e.printStackTrace();
+        }
+    }
+```
