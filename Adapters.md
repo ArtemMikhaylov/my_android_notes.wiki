@@ -50,33 +50,36 @@ public class StepsAdapter extends BaseAdapter {
     }
 }
 ```
-Tipical Item
+Typical Item for listView
 ```java
-public class ChatItem extends LinearLayout {
-    private TextView messIn, dateIn, messOut, dateOut;
-    private ChatMessage message;
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    public ChatItem(Context context, ChatMessage message) {
+import ru.hemdal.R;
+import ru.hemdal.models.Step;
+
+public class StepItem  extends LinearLayout {
+    private TextView tvName;
+    private Step step;
+
+    public StepItem(Context context) {
         super(context);
         LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        inflater.inflate(R.layout.chat_list_item, this, true);
+        inflater.inflate(R.layout.item_step, this, true);
         init();
-        updateItem(message);
     }
 
     private void init() {
-        messIn = (TextView) findViewById(R.id.messIn);
-        dateIn = (TextView) findViewById(R.id.dateIn);
-        messOut = (TextView) findViewById(R.id.messOut);
-        dateOut = (TextView) findViewById(R.id.dateOut);
+        tvName = (TextView) findViewById(R.id.tvName);
     }
 
-    public void updateItem(ChatMessage message) {
-        this.message = message;
-        setVisibilities();
-        setData();
+    public void setData(Step step) {
+        this.step = step;
+        tvName.setText(step.name);
     }
-    ...
+
 }
 ```
 To set list items not clickable, ovverride this method in adapter
