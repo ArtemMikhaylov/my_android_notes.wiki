@@ -2,7 +2,9 @@
 * [RecyclerView  Adapter](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView)
 
 **Page navigation**
+* [Typical adapter for listView with OnItemClickListener](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Adapters#typical-adapter-for-listview-with-onitemclicklistener)
 * 
+
 
 Typical adapter for ListView
 ```java
