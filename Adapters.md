@@ -3,28 +3,35 @@
 
 Typical adapter for ListView
 ```java
-public class RecordsAdapter extends BaseAdapter {
-    private ArrayList<Record> records;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+
+import java.util.ArrayList;
+
+public class StepsAdapter extends BaseAdapter {
+    private ArrayList<Step> data;
     private Context context;
 
-    public RecordsAdapter(Context context, ArrayList<Record> records) {
+    public StepsAdapter(Context context, ArrayList<Step> data) {
         this.context = context;
-        this.records = records;
+        this.data = data;
     }
 
-    public void setData(ArrayList<Record> records) {
-        this.records = records;
+    public void setData(ArrayList<Step> data) {
+        this.data = data;
         notifyDataSetChanged();
     }
 
     @Override
     public int getCount() {
-        return records.size();
+        return data.size();
     }
 
     @Override
     public Object getItem(int position) {
-        return records.get(position);
+        return data.get(position);
     }
 
     @Override
@@ -34,13 +41,12 @@ public class RecordsAdapter extends BaseAdapter {
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
-        RecordItem recordItem = (RecordItem) convertView;
-        if(recordItem == null) {
-            recordItem = new RecordItem(context, records.get(position));
-        } else {
-            recordItem.updateItem(records.get(position));
+        StepItem item = (StepItem) convertView;
+        if(item == null) {
+            item = new StepItem(context);
         }
-        return recordItem;
+        item.setData(data.get(position));
+        return item;
     }
 }
 ```
