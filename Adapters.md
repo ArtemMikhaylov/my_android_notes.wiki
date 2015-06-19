@@ -3,7 +3,8 @@
 
 **Page navigation**
 * [Typical adapter for listView with OnItemClickListener](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Adapters#typical-adapter-for-listview-with-onitemclicklistener)
-* 
+* [Typical item for listView with OnItemClickListener](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Adapters#typical-item-for-listview-with-onitemclicklistener)
+* [ArrayAdapter](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Adapters#arrayadapter)
 
 
 Typical adapter for ListView
