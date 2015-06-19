@@ -89,6 +89,102 @@ To set list items not clickable, ovverride this method in adapter
         return false;
     }
 ```
+
+### Typical adapter for listView with OnItemClickListener
+```java
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+
+import java.util.ArrayList;
+
+public class StepsAdapter extends BaseAdapter {
+    private ArrayList<Step> data;
+    private Context context;
+    private StepItem.OnItemClickListener listener;
+
+    public StepsAdapter(Context context, ArrayList<Step> data, StepItem.OnItemClickListener listener) {
+        this.context = context;
+        this.data = data;
+        this.listener = listener;
+    }
+
+    public void setData(ArrayList<Step> data) {
+        this.data = data;
+        notifyDataSetChanged();
+    }
+
+    @Override
+    public int getCount() {
+        return data.size();
+    }
+
+    @Override
+    public Object getItem(int position) {
+        return data.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        StepItem item = (StepItem) convertView;
+        if(item == null) {
+            item = new StepItem(context, listener);
+        }
+        item.setData(data.get(position));
+        return item;
+    }
+}
+```
+
+### Typical item for listView with OnItemClickListener
+```java
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+public class StepItem  extends LinearLayout {
+    private TextView tvName;
+    private Step step;
+    private OnItemClickListener listener;
+
+    public StepItem(Context context, OnItemClickListener listener) {
+        super(context);
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        inflater.inflate(R.layout.item_step, this, true);
+        this.listener = listener;
+        init();
+    }
+
+    private void init() {
+        tvName = (TextView) findViewById(R.id.tvName);
+        setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(listener != null) listener.onClick(step);
+            }
+        });
+    }
+
+    public void setData(Step step) {
+        this.step = step;
+        tvName.setText(step.name);
+    }
+
+    public interface OnItemClickListener {
+        void onClick(Step step);
+    }
+
+}
+```
+
 ### ArrayAdapter
 http://www.vogella.com/tutorials/AndroidSQLite/article.html
 ```java
