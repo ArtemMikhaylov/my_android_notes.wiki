@@ -42,3 +42,18 @@ delete records by field value
         }
     }
 ```
+query between two values
+```java
+public static ArrayList<WorkRequest> getWorkRequests(CalendarDay day, long low, long high) {
+        ArrayList<WorkRequest> result = new ArrayList<>();
+        try {
+            Dao<WorkRequest, String> dao = DBManager.getInstance().getHelper().getWorkRequestDao();
+            List<WorkRequest> meetings = dao.queryBuilder().where().between("dateBegin", low, high).query();
+            result.addAll(meetings);
+        } catch (SQLException e) {
+            Log.e(LOG_TAG, "getWorkRequests ex: " + e.toString());
+            e.printStackTrace();
+        }
+        return result;
+    }
+```
