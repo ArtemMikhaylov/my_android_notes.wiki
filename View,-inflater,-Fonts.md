@@ -1,8 +1,8 @@
 **Page navigation**
-* [TextView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#textview)
-* [ListView](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#listview)
-* [EditText](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#edittext)
-* [ProgressBar](https://github.com/ArtemMikhaylov/my/wiki/Vies,-inflatert,-Fonts#progressbar)
+* [TextView](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#textview)
+* [ListView](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#listview)
+* [EditText](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#edittext)
+* [ProgressBar](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#progressbar)
 
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
