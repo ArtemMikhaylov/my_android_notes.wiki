@@ -29,10 +29,19 @@ client.setCookieStore(myCookieStore);
 ```
 To handle current cookie
 ```java
+//AsyncHttpClient client = ...
 HttpContext httpContext = client.getHttpContext();
 CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
 List<Cookie> listCookies = cookieStore.getCookies();
 String strListCookie = listCookies.toString();
 cookieStore.clear(); 
 ```
-
+```java
+public static void writeCookiesToLog(AsyncHttpClient client) {
+        HttpContext httpContext = client.getHttpContext();
+        CookieStore cookieStore = (CookieStore) httpContext.getAttribute(ClientContext.COOKIE_STORE);
+        List<Cookie> listCookies = cookieStore.getCookies();
+        String strListCookie = listCookies.toString();
+        Log.d(LOG_TAG, "writeCookiesToLog: " + strListCookie);
+    }
+```
