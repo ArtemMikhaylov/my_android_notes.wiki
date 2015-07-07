@@ -1,3 +1,7 @@
+**Page navigation**
+* [DialogFragment](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#dialogfragments)
+
+
 ### Dialogs
 
 * [android dev Dialogs](http://developer.android.com/guide/topics/ui/dialogs.html)
