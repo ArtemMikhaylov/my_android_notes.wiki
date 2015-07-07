@@ -41,3 +41,43 @@ To set keyboard pushing view up (also its automatically open keyboard on activit
 <activity ...
     android:windowSoftInputMode="adjustResize"/>
 ```
+### To Catch back press event when keyboard is visible
+```java
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.KeyEvent;
+import android.widget.EditText;
+
+public class BackPressCatcherEditText extends EditText {
+    private OnBackPressedListener listener;
+
+    public BackPressCatcherEditText(Context context) {
+        super(context);
+    }
+
+    public BackPressCatcherEditText(Context context, AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    public BackPressCatcherEditText(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+
+    public void setOnBackPressedListener(OnBackPressedListener listener) {
+        this.listener = listener;
+    }
+
+    @Override
+    public boolean onKeyPreIme(int keyCode, KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_UP && keyCode == KeyEvent.KEYCODE_BACK) {
+            if(listener != null) listener.onBackPressedWhenKeyboardVisible();
+            return true;
+        }
+        return super.onKeyPreIme(keyCode, event);
+    }
+
+    public interface OnBackPressedListener {
+        void onBackPressedWhenKeyboardVisible();
+    }
+}
+```
