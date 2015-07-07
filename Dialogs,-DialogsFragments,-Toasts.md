@@ -96,6 +96,8 @@ dialog.setCanceledOnTouchOutside(false); //To prevent dismiss dialog box on outs
 ### DialogFragments
 
 Можно испльзовать `onCreateView`,  отдаваемое view при этом будет помещено в content area диалога. Видимо словно мы добавили бы его через метод `setView` принадлежащий `AlertDialog.Builder`, или через метод `setContentView `принадлежащий `Dialog`
+
+**Dialog without dialog buttons and dialog title**
 ```java
 import android.app.Activity;
 import android.os.Bundle;
