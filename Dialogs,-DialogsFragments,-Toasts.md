@@ -89,6 +89,10 @@ dialog.setCancelable(false); //To prevent dismiss dialog box on back key pressed
 dialog.setCanceledOnTouchOutside(false); //To prevent dismiss dialog box on outside touch
 ```
 
+### DialogFragments
+
+
+
 ### Toasts
 ```java
  Toast.makeText(this, "Нажата кнопка ОК", Toast.LENGTH_LONG).show();
