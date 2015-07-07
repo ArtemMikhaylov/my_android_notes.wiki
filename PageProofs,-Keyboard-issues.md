@@ -34,6 +34,10 @@ To prevent keyboard from pushing view up
 ```xml
 <activity
    ...
-   android:windowSoftInputMode="adjustPan"> 
-</activity>``
+   android:windowSoftInputMode="adjustPan"/> 
+```
+To set keyboard pushing view up (also its automatically open keyboard on activity start if EditText gets focus)
+```xml
+<activity ...
+    android:windowSoftInputMode="adjustResize"/>
 ```
