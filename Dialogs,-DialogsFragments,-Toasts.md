@@ -135,6 +135,20 @@ public class SetStatusDialog extends DialogFragment {
 
 }
 ```
+```java
+public class WorkRequestActivity ... implements SetStatusDialog.OnStatusPickedListener
+
+private void showSetStatusDialog() {
+        SetStatusDialog dialog = new SetStatusDialog();
+        dialog.setArguments(getArgsForSetStatusDialog());  //set Bundle args to dialog if needed
+        dialog.show(getSupportFragmentManager(), "SetStatusDialog");
+}
+
+@Override
+public void onStatusPicked() {
+
+}
+```
 
 ### Toasts
 ```java
