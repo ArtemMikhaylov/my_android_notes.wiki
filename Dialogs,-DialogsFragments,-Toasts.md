@@ -91,7 +91,46 @@ dialog.setCanceledOnTouchOutside(false); //To prevent dismiss dialog box on outs
 
 ### DialogFragments
 
+Можно испльзовать `onCreateView`,  отдаваемое view при этом будет помещено в content area диалога. Видимо словно мы добавили бы его через метод `setView` принадлежащий `AlertDialog.Builder`, или через метод `setContentView `принадлежащий `Dialog`
+```java
+import android.app.Activity;
+import android.os.Bundle;
+import android.support.annotation.Nullable;
+import android.support.v4.app.DialogFragment;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 
+import ru.hemdal.R;
+
+public class SetStatusDialog extends DialogFragment {
+    private OnStatusPickedListener listener;
+
+    @Override
+    public void onAttach(Activity activity) {
+        super.onAttach(activity);
+        try {
+            listener = (OnStatusPickedListener) activity;
+        } catch (ClassCastException e) {
+            throw new ClassCastException(activity.toString() + " must implement OnStatusPickedListener");
+        }
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.dialog_set_status, container);
+        getDialog().requestWindowFeature(Window.FEATURE_NO_TITLE); //don't show dialog title
+        return view;
+    }
+
+    public interface OnStatusPickedListener {
+        void onStatusPicked();
+    }
+
+}
+```
 
 ### Toasts
 ```java
