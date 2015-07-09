@@ -50,12 +50,15 @@ Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
 
 ### Sample system camera, capture photo, display in imageView
 See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my_android_notes/wiki/UIL,-Picasso#sample-using-displayoptions)
+
+**Attention** Для отображения в UIL требуется полны URI (with shema) `file:///storage/emulated/0/Hemdal/img/photo_1436457564616.jpg` получается из `uri.toString()` .  В то время как File работает только с path `/storage/emulated/0/Hemdal/img/photo_1436457564616.jpg` получается из `uri.getPath()`
 ```java
     private Uri photoUri;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ...  //sometimes activity destroys when camera working, so it's necessary
+             //+1 to keep address of file in Uri, couse Uri is parcelable (в отличии от File)
         if(savedInstanceState != null) {
             photoUri = savedInstanceState.getParcelable("photoUri");
         }
