@@ -33,11 +33,11 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 **С указанием явной дирректории**
 ```java
 //туда будет сохранен результат работы камеры (полноразмерное изображение)
-intent.putExtra(MediaStore.EXTRA_OUTPUT, generateFileUri()); 
+intent.putExtra(MediaStore.EXTRA_OUTPUT, Uri.fromFile(MyFileSystem.createImageFile())); 
 ```
 **Attention!** в метод onActivityResult() не будет передана миниатюра, Intent data == null
 
-
+See Also:  [generate file to save photo](https://github.com/ArtemMikhaylov/my_android_notes/wiki/FileSystem#generate-file-to-save-photo-for-example)
 
 ### Using system app. Capture Video
 ```java
