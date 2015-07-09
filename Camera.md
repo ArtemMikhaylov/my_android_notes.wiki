@@ -46,6 +46,7 @@ Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
 Остальное так же как с фото. Как пишет Startandroid, вне зависимости от того, указываем мы дирректорию или нет, в `onActivityResult` возвращается `Intent data`. и `data.getData()` содержит путь к видео. (Пожалуй лучше все таки не полагаться на intent, а испльзовать явное указание дирректории).
 
 ### Sample system camera, capture photo, display in imageView
+See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my_android_notes/wiki/UIL,-Picasso#sample-using-displayoptions)
 ```java
     private Uri photoUri;
 
