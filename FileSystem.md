@@ -53,6 +53,19 @@
     }
 ```
 
+### File System other samples
+```java
+// if working with Uri:  deleteFile(uri.getPath());
+    public static void deleteFile(String filePath) {
+        File file = new File(filePath);
+        if (isSDCardAvailable() && isSDCardWritable()) {
+            if (file.exists()) {
+                file.delete();
+            }
+        }
+    }
+```
+
 
 ### File System Basic
 * [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/) - взято отсюда
@@ -144,13 +157,3 @@ public static boolean writeObject(String filename, Context context, Object o) {
 ```
 
 
-### File System other samples
-```java
-String fileName = Environment.getExternalStorageDirectory() + "/record.3gpp";
-```
-```java
-File outFile = new File(fileName);  
-if (outFile.exists()) {
-    outFile.delete();
-}
-```
