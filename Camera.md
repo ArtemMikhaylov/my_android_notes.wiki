@@ -3,6 +3,14 @@
 * [ Startandroid. Камера. Используем системное приложение](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/254-urok-131-kamera-ispolzuem-sistemnoe-prilozhenie.html)
 * [Климов, работаем с камерой](http://developer.alexanderklimov.ru/android/photocamera.php)
 
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="ANDROID.PERMISSION.READ_EXTERNAL_STORAGE" /> //если будем читать с дирректории
+```
+```xml
+<uses-feature android:name="android.hardware.camera" />  //приложение в маркете будет видно только устройствам с камерой
+```
+
 **Без указания директории сохранения**  (Так лучше не делать!)
 ```java
 Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE); 
