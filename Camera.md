@@ -8,7 +8,7 @@
 <uses-permission android:name="ANDROID.PERMISSION.READ_EXTERNAL_STORAGE" /> //если будем читать с дирректории
 ```
 ```xml
-<uses-feature android:name="android.hardware.camera" />  //приложение в маркете будет видно только устройствам с камерой
+<uses-feature android:name="android.hardware.camera" android:required="true"/>  //приложение в маркете будет видно только устройствам с камерой
 ```
 
 **Без указания директории сохранения**  (Так лучше не делать!)
