@@ -5,22 +5,50 @@
 * [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
 * [Форум startandroid, 1-ые посты - good manual](http://forum.startandroid.ru/viewtopic.php?f=26&t=860)
 
+
+
 разрешение работать с файлами на SD карте
 ```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
+Проверяем доступность SD карты
 ```java
-//проверяем доступность sd карты
-public static boolean isSDcardAvailable() {
-    String state = Environment.getExternalStorageState();
-    if (Environment.MEDIA_MOUNTED.equals(state) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
-        return true;
+   public static boolean isSDCardAvailable() {
+        String state = Environment.getExternalStorageState();
+        if (Environment.MEDIA_MOUNTED.equals(state) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+            return true;
+        }
+        return false;
     }
-    return false;
-}
+
+    public static boolean isSDCardWritable() {
+        String state = Environment.getExternalStorageState();
+        if (Environment.MEDIA_MOUNTED.equals(state)) {
+            return true;
+        }
+        return false;
+
+    }
 ```
 
+### Generate file (to save photo for example)
+```java
+    public static File createImageFile() {
+        if(isSDCardAvailable() && isSDCardWritable()) {
+            File file = new File(getImgDirectory().getPath() + "/" + "photo_" +
+                    + System.currentTimeMillis() + ".jpg");
+            return file;
+        }
+        return null;
+    }
 
+    private static File getImgDirectory() {
+        File directory = new File(Environment.getExternalStorageDirectory(), "Hemdal/img");
+        if (!directory.exists()) directory.mkdirs();
+        return directory;
+    }
+```
 
 
 ### File System Basic
@@ -80,35 +108,7 @@ public String getFileData(String filename){
 }
 ```
 
-**Comment к данной статье касательно FileSystem:**
 
-Не надо гадить в корень + extsd может не быть/быть реадонли
-Плохо парсить файл по /n
-Шрифт надо задавать как sp
-```java
- /**
-     * @return True if the external storage is available. False otherwise.
-     */
-    public static boolean isAvailable() {
-        String state = Environment.getExternalStorageState();
-        if (Environment.MEDIA_MOUNTED.equals(state) || Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
-            return true;
-        }
-        return false;
-    }
-
-    /**
-     * @return True if the external storage is writable. False otherwise.
-     */
-    public static boolean isWritable() {
-        String state = Environment.getExternalStorageState();
-        if (Environment.MEDIA_MOUNTED.equals(state)) {
-            return true;
-        }
-        return false;
-
-    }
-```
 Дополнение: сериализуемые объекты (например ArrayList с данными) удобно скидывать/считывать в бинарном формате
 ```java
 public static boolean writeObject(String filename, Context context, Object o) {
