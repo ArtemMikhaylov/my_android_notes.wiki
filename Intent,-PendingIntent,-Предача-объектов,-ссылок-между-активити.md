@@ -119,6 +119,8 @@ uri.getAuthority(): developer.android.com
 uri.getHost(): developer.android.com
 uri.getPath(): /reference/android/net/Uri.html
 uri.getLastPathSegment(): Uri.html
+// выводит полный путь, напр для файла
+uri.toString();  //file:///mnt/sdcard/image.png
 ```
 http://startandroid.ru/ru/uroki/vse-uroki-spiskom/70-urok-31-zachem-u-intent-est-atribut-data-chto-takoe-uri-vyzyvaem-sistemnye-prilozhenija.html - другие примеры c Uri
 
