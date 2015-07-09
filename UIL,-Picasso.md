@@ -29,3 +29,22 @@ String imageUrl = ... // URL картинки (н-р: "http://site.com/image.png
 ImageLoader imageLoader = ImageLoader.getInstance(); // Получили экземпляр
 imageLoader.displayImage(imageUrl, imageView); // Запустили асинхронный показ картинки
 ```
+### Sample using displayOptions
+```java
+    private ImageLoader imageLoader;
+    private DisplayImageOptions imageOptions;
+
+    private void setDisplayImageOptions() {
+        imageLoader = ImageLoader.getInstance();
+        imageOptions = new DisplayImageOptions.Builder()
+//                .showImageOnLoading(R.drawable.placeholder_272)
+//                .showImageOnFail(R.drawable.placeholder_272)
+//                .showImageForEmptyUri(R.drawable.placeholder_272)
+                .cacheInMemory(true)
+                .cacheOnDisk(true)
+                .resetViewBeforeLoading(true)
+                .build();
+    }
+
+    imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);
+```
