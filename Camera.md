@@ -1,3 +1,6 @@
+**Page navigation**
+* [sample system camera capture photo display in imageview (UIL)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#sample-system-camera-capture-photo-display-in-imageview)
+
 
 ### Using system app. Capture photo
 * [ Startandroid. Камера. Используем системное приложение](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/254-urok-131-kamera-ispolzuem-sistemnoe-prilozhenie.html)
