@@ -22,10 +22,14 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 **Attention** Ввиду того, что startandroid пишет, что у него фото без явного указания директории не сохранилось вовсе никуда. А у меня setImageBitmap вообще не отрабатывает. А UIL для отображения все равно требует дирректорию (а не Bitmap), то надежнее использовать явное указание дирректории:
 
+**С указанием явной дирректории**
 ```java
-//вы можете поместить путь к файлу и туда будет сохранен результат работы камеры
+//туда будет сохранен результат работы камеры (полноразмерное изображение)
 intent.putExtra(MediaStore.EXTRA_OUTPUT, generateFileUri()); 
 ```
+**Attention!** в метод onActivityResult() не будет передана миниатюра, Intent data == null
+
+
 
 ### Using system app. Capture Video
 ```java
