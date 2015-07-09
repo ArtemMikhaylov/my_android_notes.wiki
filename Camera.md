@@ -11,7 +11,7 @@
 <uses-feature android:name="android.hardware.camera" android:required="true"/>  //приложение в маркете будет видно только устройствам с камерой
 ```
 
-**Без указания директории сохранения**  (Так лучше не делать!)
+**Без указания директории сохранения** 
 ```java
 Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE); 
 startActivityForResult(intent, REQUEST_CODE_PHOTO_CAPTURE);
