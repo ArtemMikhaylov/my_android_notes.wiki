@@ -1,23 +1,33 @@
 
-### Using system app
-* [ Камера. Используем системное приложение](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/254-urok-131-kamera-ispolzuem-sistemnoe-prilozhenie.html)
+### Using system app. Capture photo
+* [ Startandroid. Камера. Используем системное приложение](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/254-urok-131-kamera-ispolzuem-sistemnoe-prilozhenie.html)
+* [Климов, работаем с камерой](http://developer.alexanderklimov.ru/android/photocamera.php)
 
+**Без указания директории сохранения**  (Так лучше не делать!)
 ```java
-Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE); //фото
-Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE); //видео
-```
-```java
-//вы можете поместить путь к файлу и туда будет сохранен результат работы камеры
-intent.putExtra(MediaStore.EXTRA_OUTPUT, generateFileUri()); 
-```
-```java
+Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE); 
 startActivityForResult(intent, REQUEST_CODE_PHOTO_CAPTURE);
 ```
 ```java
 @Override
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     if(requestCode == REQUEST_CODE_PHOTO_CAPTURE && resultCode == RESULT_OK) {
-
+        // возвращает место сохранения фото
+        data.getData() // content://media/external/images/media/5827  
+        //получаем миниатюру изображения  
+        Bitmap thumbnailBitmap = (Bitmap) data.getExtras().get("data");
+        mImageView.setImageBitmap(thumbnailBitmap);
     }
 }
+```
+**Attention** Ввиду того, что startandroid пишет, что у него фото без явного указания директории не сохранилось вовсе никуда. А у меня setImageBitmap вообще не отрабатывает. А UIL для отображения все равно требует дирректорию (а не Bitmap), то надежнее использовать явное указание дирректории:
+
+```java
+//вы можете поместить путь к файлу и туда будет сохранен результат работы камеры
+intent.putExtra(MediaStore.EXTRA_OUTPUT, generateFileUri()); 
+```
+
+### Using system app. Capture Video
+```java
+Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE); 
 ```
