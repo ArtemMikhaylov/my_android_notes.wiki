@@ -1,13 +1,16 @@
 **Page navigation**
 * [Generate file (to save photo for example)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/FileSystem#generate-file-to-save-photo-for-example)
 
+**References**
+* [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
+* [Форум startandroid, 1-ые посты - good manual](http://forum.startandroid.ru/viewtopic.php?f=26&t=860)
+* [Klimov Файловая система для приложения](http://developer.alexanderklimov.ru/android/filesystem.php)
+* [Klimov Файловый менеджер](http://developer.alexanderklimov.ru/android/fileexplorer.php)
+* [Klimov SD-карта](http://developer.alexanderklimov.ru/android/sdcard.php)
+
 Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. (см dropbox java)
 
 Во-вторых в android, файл можно сохранить либо на SD-карту, либо во внутреннюю память. 
-
-* [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
-* [Форум startandroid, 1-ые посты - good manual](http://forum.startandroid.ru/viewtopic.php?f=26&t=860)
-
 
 
 разрешение работать с файлами на SD карте
@@ -155,5 +158,4 @@ public static boolean writeObject(String filename, Context context, Object o) {
         return t;
     }
 ```
-
 
