@@ -287,31 +287,7 @@ Button Ripple effect (drawable-v21) (для обычного drawable прост
 Достаточно отметить зоны растяжения (верх/низ). Можно отметить по обеим сторонам, чтобы центр изображения находился на месте. А растяжение шло в обе стороны. (Пример в SBurger)
 
 
-### MATERIAL
-* [http://materialdesignicons.com/](http://materialdesignicons.com/)
-* http://www.icons4android.com/
-* [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
-* http://www.materialup.com/
-* http://www.materialpalette.com/
-* [android dev blog: Material Design on Android Checklist (можно показать дизайнеру) ](http://android-developers.blogspot.ru/2014/10/material-design-on-android-checklist.html)
 
-**Material design libraries**
-
-* **https://github.com/wasabeef/awesome-android-ui**
-
-* https://github.com/navasmdc/MaterialDesignLibrary
-* https://github.com/rey5137/material
-* https://github.com/afollestad/material-dialogs
-
-
-* [youtube видео про наиболее удачную библиотеку для floating button](http://www.youtube.com/watch?v=i_HwX5CEL6g)
-* [youtube action button menu как в Evernote](http://www.youtube.com/watch?v=kiHHloCOs_Y)
-
-
-
-**OTHER LINKS**
-* [10 анти-паттернов навигации в Android](http://habrahabr.ru/post/213097/)
-* [Чистый Android: частые ошибки портирования с iOS](http://habrahabr.ru/company/istodo/blog/221335/)
 
 ### Outlines
 * http://stackoverflow.com/questions/24480425/android-l-fab-button-shadow
