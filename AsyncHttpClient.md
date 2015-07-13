@@ -17,6 +17,19 @@
 ### Status code 200, onFailure
 когда статус ответа 200, но Response does not contain any data., то вызывается onFailure. Видимо это связано с тем, что JsonHttpResponseHandler ожидает json, и выбрасывает org.json.JSONException: Response cannot be parsed as JSON data.   Если есть необходимость обрабатывать status 200 without response data, то возможно поможет использование другого ResponseHandler'a 
 
+### Upload file
+```java
+//filePath is: "/storage/emulated/0/Hemdal/img/photo_1436457564616.jpg" ,  uri.getPath(); 
+File photo = new File(filePath);
+try {
+  params.put("img", photo);
+} catch (FileNotFoundException ex) {
+   Log.e(LOG_TAG, "file not found");
+   ex.printStackTrace();
+   callback.notifyError(new ServerError("file not found"));
+   return;
+}
+```
 
 ### Cookie
 
