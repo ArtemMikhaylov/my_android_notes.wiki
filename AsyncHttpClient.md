@@ -2,6 +2,7 @@
 * [https://github.com/loopj/android-async-http](https://github.com/loopj/android-async-http)
 
 
+### Behaviour on server no response (timeout)
 ```java
  //when server no response (timeout):  errorResonse == null, headers == null,
                 // throwable =  java.net.SocketException: sendto failed: EPIPE (Broken pipe), statusCode = 0
@@ -13,7 +14,8 @@
 ```
 
 
-**Note:**  когда статус ответа 200, но Response does not contain any data., то вызывается onFailure. Видимо это связано с тем, что JsonHttpResponseHandler ожидает json, и выбрасывает org.json.JSONException: Response cannot be parsed as JSON data.   Если есть необходимость обрабатывать status 200 without response data, то возможно поможет использование другого ResponseHandler'a 
+### Status code 200, onFailure
+когда статус ответа 200, но Response does not contain any data., то вызывается onFailure. Видимо это связано с тем, что JsonHttpResponseHandler ожидает json, и выбрасывает org.json.JSONException: Response cannot be parsed as JSON data.   Если есть необходимость обрабатывать status 200 without response data, то возможно поможет использование другого ResponseHandler'a 
 
 
 ### Cookie
