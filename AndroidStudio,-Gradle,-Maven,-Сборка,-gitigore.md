@@ -325,8 +325,5 @@ android {
 
 ### Templates
 
-Чето мега сложно template project создавать 
 [Custom project in android studio](http://www.i-programmer.info/projects/215-mobile/6843-custom-projects-in-android-studio.html)
-
-Поэтому архивирую проект, потом разархивирую, положу в нужную локацию, импортирую, переименую пакет в манифесте, и имя приложения в стрингах. Готово.
 
