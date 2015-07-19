@@ -51,6 +51,12 @@ String dateString = formatter.format(date);  //= 08/07/2014
 CharSequence date = DateFormat.format("MM/dd/yy h:mmaa", System.currentTimeMillis());
 String str = date.toString(); // 07/08/14 11:20AM
 ```
+```java
+    public static String getStringTime(long unix) {
+        CharSequence date = DateFormat.format("dd MMM yyyy    k:mm", unix);
+        return date.toString();  //17 Июл 2015  19:08
+    }
+```
 **How to create a Date object for a specific date in Java**
 ```java
 //Generate a date for Jan. 9, 2013, 10:11:12 AM
