@@ -90,6 +90,6 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         Log.d(LOG_TAG, "onSaveInstanceState");
-        outState.putParcelable("photoUri", photoUri);
+        
     }
 ``` 
