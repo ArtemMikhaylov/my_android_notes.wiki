@@ -17,7 +17,7 @@
 * http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html
 * http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#sort(java.util.List)
 
-### Решение задач
+### Samples
 
 **По умолчанию String.compareTo() перемещает пустые String "" в начало, нужно чтоб в конец.** 
 Решение: 
@@ -45,4 +45,6 @@ Comparable on long time created (earlier first)
             return -1;
         }
     }
+
+Collections.sort(comments);
 ```
