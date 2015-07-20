@@ -93,3 +93,16 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
         outState.putParcelable("photoUri", photoUri);
     }
 ``` 
+**Attention Bug**  sometimes, after onActivityResult is done, activity recreates.  (Galaxy S4). 
+That was my activity in manifest
+```xml
+<activity android:name=".gui.activities.MyActivity"
+            android:configChanges="keyboardHidden|orientation"
+            android:screenOrientation="portrait"/>
+```
+Solution: add to configChanges  screenSize
+```xml
+<activity android:name=".gui.activities.MyActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="portrait"/>
+```
