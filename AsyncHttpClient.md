@@ -66,3 +66,12 @@ public static void writeCookiesToLog(AsyncHttpClient client) {
 client.addHeader("Content-Type", "application/x-www-form-urlencoded");
 ```
 добавленные таким образом заголовки затем можно увидеть на дебаге `client -> clientHeaderMap`
+
+```java
+ private void logResponseHeaders(Header[] headers) {
+        for (int i = 0; i < headers.length; i++) {
+            Log.d(LOG_TAG, "response header: " + "name " + headers[i].getName() + ", value " + headers[i].getValue());
+        }
+    }
+```
+Как посмотреть все request заголовки  вообще не понятно
