@@ -41,10 +41,14 @@ imageLoader.displayImage(imageUrl, imageView); // Запустили асинх�
 //                .showImageOnFail(R.drawable.placeholder_272)
 //                .showImageForEmptyUri(R.drawable.placeholder_272)
                 .cacheInMemory(true)
-                .cacheOnDisk(true)
+                .cacheOnDisk(true)                
                 .resetViewBeforeLoading(true)
                 .build();
     }
 
     imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);
+```
+Also for DisplayImageOptions: 
+```java
+.considerExifParams(false) // default
 ```
