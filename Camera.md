@@ -58,13 +58,13 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ...  //sometimes activity destroys when camera working, so it's necessary
-             //+1 to keep address of file in Uri, couse Uri is parcelable (в отличии от File)
+        ...  
+       //sometimes activity destroys when camera working
+       //then activity creates, first onCreate works, we restore photoUri
+       //then onActivityResult works, in which we display photo
         if(savedInstanceState != null) {
             photoUri = savedInstanceState.getParcelable("photoUri");
-        }
-        if(photoUri != null)
-           imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);
+        }                 
     }
 
                 File file = MyFileSystem.createImageFile();
