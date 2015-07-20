@@ -35,3 +35,14 @@ public class StringComparator implements Comparator<String> {
     }
 }
 ```
+Comparable on long time created (earlier first)
+```java
+@Override
+    public int compareTo(Comment another) {
+        if(this.created > another.created) {
+            return 1;
+        } else {
+            return -1;
+        }
+    }
+```
