@@ -68,10 +68,12 @@ client.addHeader("Content-Type", "application/x-www-form-urlencoded");
 добавленные таким образом заголовки затем можно увидеть на дебаге `client -> clientHeaderMap`
 
 ```java
+ public void onSuccess(int statusCode, Header[] headers, ...
+
  private void logResponseHeaders(Header[] headers) {
         for (int i = 0; i < headers.length; i++) {
             Log.d(LOG_TAG, "response header: " + "name " + headers[i].getName() + ", value " + headers[i].getValue());
         }
     }
 ```
-Как посмотреть все request заголовки  вообще не понятно
+Как посмотреть все request заголовки  вообще не понятно, вызов внутри ResponseHandlera метода `getRequestHeaders()` возвращает пустой массив.
