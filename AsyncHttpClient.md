@@ -60,3 +60,9 @@ public static void writeCookiesToLog(AsyncHttpClient client) {
         Log.d(LOG_TAG, "writeCookiesToLog: " + strListCookie);
     }
 ```
+
+### Headers
+```java
+client.addHeader("Content-Type", "application/x-www-form-urlencoded");
+```
+добавленные таким образом заголовки затем можно увидеть на дебаге `client -> clientHeaderMap`
