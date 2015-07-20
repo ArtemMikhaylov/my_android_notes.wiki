@@ -76,4 +76,11 @@ client.addHeader("Content-Type", "application/x-www-form-urlencoded");
         }
     }
 ```
-Как посмотреть все request заголовки  вообще не понятно, вызов внутри ResponseHandlera метода `getRequestHeaders()` возвращает пустой массив.
+Как посмотреть все request заголовки  вообще не понятно, вызов внутри ResponseHandlera метода `getRequestHeaders()` возвращает пустой массив. Возможно стоит глянуть в сторону:
+
+http://stackoverflow.com/questions/3246792/how-to-enable-logging-for-apache-commons-httpclient-on-android
+
+http://stackoverflow.com/questions/4945097/how-to-enable-the-http-logs-in-android
+
+http://stackoverflow.com/questions/12364555/how-i-can-i-display-all-the-http-headers-when-using-the-defaulthttpclient
+
