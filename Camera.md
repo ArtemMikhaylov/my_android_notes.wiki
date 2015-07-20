@@ -105,3 +105,4 @@ Solution: add to configChanges  screenSize
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="portrait"/>
 ```
+http://stackoverflow.com/questions/10411009/activity-killed-oncreate-called-after-taking-picture-via-intent
