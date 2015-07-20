@@ -8,7 +8,6 @@
 
 ```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-<uses-permission android:name="ANDROID.PERMISSION.READ_EXTERNAL_STORAGE" /> //если будем читать с дирректории
 ```
 ```xml
 <uses-feature android:name="android.hardware.camera" android:required="true"/>  //приложение в маркете будет видно только устройствам с камерой
