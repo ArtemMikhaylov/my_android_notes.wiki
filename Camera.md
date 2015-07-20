@@ -53,6 +53,7 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
 
 **Attention** Для отображения в UIL требуется полны URI (with shema) `file:///storage/emulated/0/Hemdal/img/photo_1436457564616.jpg` получается из `uri.toString()` .  В то время как File работает только с path `/storage/emulated/0/Hemdal/img/photo_1436457564616.jpg` получается из `uri.getPath()`
 ```java
+    public static final int REQUEST_CODE_CAPTURE_PHOTO = 1;
     private Uri photoUri;
 
     @Override
@@ -75,12 +76,12 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
     private void executeSystemCameraApp() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         intent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
-        startActivityForResult(intent, REQUEST_CODE_PHOTO_CAPTURE);
+        startActivityForResult(intent, REQUEST_CODE_CAPTURE_PHOTO);
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if(requestCode == REQUEST_CODE_PHOTO_CAPTURE && resultCode == RESULT_OK) {
+        if(requestCode == REQUEST_CODE_CAPTURE_PHOTO && resultCode == RESULT_OK) {
             imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);
         }
     }
