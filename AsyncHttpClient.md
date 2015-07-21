@@ -33,9 +33,23 @@ try {
 
 ### Upload array of files
 * [http://stackoverflow.com/questions/6243051/how-to-pass-an-array-within-a-query-string](http://stackoverflow.com/questions/6243051/how-to-pass-an-array-within-a-query-string)
-* [http://stackoverflow.com/questions/14529301/how-to-add-image-array-from-android-to-server](http://stackoverflow.com/questions/14529301/how-to-add-image-array-from-android-to-server)
-* [http://stackoverflow.com/questions/21012810/android-post-file-array](http://stackoverflow.com/questions/21012810/android-post-file-array)
-* [https://github.com/loopj/android-async-http/issues/154](https://github.com/loopj/android-async-http/issues/154)
+
+```java
+            if (args.getParcelableArrayList("photoUriList") != null) {
+                ArrayList<Uri> photoUriList = args.getParcelableArrayList("photoUriList");
+                for (int i = 0; i < photoUriList.size(); i++) {
+                    File photo = new File(photoUriList.get(i).getPath());
+                    try {
+                        params.put("photo[" + i + "]", photo);
+                    } catch (FileNotFoundException ex) {
+                        Log.e(LOG_TAG, "file not found");
+                        ex.printStackTrace();
+                        callback.notifyError(new ServerError("file not found"));
+                        return;
+                    }
+                }
+            }
+```
 
 ### Cookie
 
@@ -89,4 +103,3 @@ http://stackoverflow.com/questions/3246792/how-to-enable-logging-for-apache-comm
 http://stackoverflow.com/questions/4945097/how-to-enable-the-http-logs-in-android
 
 http://stackoverflow.com/questions/12364555/how-i-can-i-display-all-the-http-headers-when-using-the-defaulthttpclient
-
