@@ -142,7 +142,7 @@ public class StepsAdapter extends BaseAdapter {
         if(item == null) {
             item = new StepItem(context, listener);
         }
-        item.setData(data.get(position));
+        item.setData(data.get(position), position);
         return item;
     }
 }
@@ -159,6 +159,7 @@ import android.widget.TextView;
 public class StepItem  extends LinearLayout {
     private TextView tvName;
     private Step step;
+    private int position;
     private OnItemClickListener listener;
 
     public StepItem(Context context, OnItemClickListener listener) {
@@ -174,18 +175,19 @@ public class StepItem  extends LinearLayout {
         setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(listener != null) listener.onClick(step);
+                if(listener != null) listener.onClick(step, position);
             }
         });
     }
 
-    public void setData(Step step) {
+    public void setData(Step step, int position) {
         this.step = step;
+        this.position = position;
         tvName.setText(step.name);
     }
 
     public interface OnItemClickListener {
-        void onClick(Step step);
+        void onClick(Step step, int position);
     }
 
 }
