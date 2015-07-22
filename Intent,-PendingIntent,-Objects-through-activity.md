@@ -326,7 +326,8 @@ Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
         }
         super.onActivityResult(requestCode, resultCode, data);
     }
-
+```
+```java
    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -336,9 +337,7 @@ Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
 if (savedInstanceState!= null) {
             clickedItemPosition = savedInstanceState.getInt("clickedItemPosition");
         }
-
 ```
-
 Если используется База Данных, то можно передавать id, и запрашивать объект из базы данных, изменять его, сохранять в базу. При возврате опять доставать объект из базы.
 
 Чтобы работать с объектом по ссылке, можно создать в каком-нибудь глобальном классе (Aplication, Singlton) статическое поле, и при вызове activity, через него передавать ссылку.  
