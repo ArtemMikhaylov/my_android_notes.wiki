@@ -280,9 +280,10 @@ PendingIntent'ами через сравнение их Intent'ов (Intent.filt
 ### Objects through activity
 Передача ссылок на объекты между Activity не поддерживается. (Видимо из-за автоматического уничтожения Activity при нехватки памяти). Через Inten можно передать только копию объекта, реализующего Parcelable или Serializable. Можно произвести изменения над данным объектом, и вернуть его в вызвавшее Activity с помощью setResult, и там уже заменить прежний объект на эту копию его измененной копии. Sample:
 ```java
+private int clickedItemPosition;
+
 Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
             intent.putExtra("work", work);
-            intent.putExtra("position", position);
             startActivityForResult(intent, REQUEST_WORK_REQUEST_ACTIVITY);
 ```
 ```java
@@ -307,7 +308,6 @@ Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
     private void sendWorkRequestBack() {
         Intent data = new Intent();
         data.putExtra("work", workRequest);
-        data.putExtra("position", workItemPosition);
         setResult(RESULT_OK, data);
     }
 ```
@@ -315,10 +315,9 @@ Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
 @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if(requestCode == REQUEST_WORK_REQUEST_ACTIVITY && data != null) {
-            int position = data.getIntExtra("position", 0);
             Work work = (Work) data.getSerializableExtra("work");
             try {
-                mainActivity.getWorks().set(position, work);
+                mainActivity.getWorks().set(clickedItemPosition, work);
             } catch (Exception ex) {
                 Log.e(LOG_TAG, "onActivityResult set work to list ex: " + ex.toString());
                 ex.printStackTrace();
