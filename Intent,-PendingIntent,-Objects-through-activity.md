@@ -326,6 +326,17 @@ Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
         }
         super.onActivityResult(requestCode, resultCode, data);
     }
+
+   @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt("clickedItemPosition", clickedItemPosition);
+    }
+
+if (savedInstanceState!= null) {
+            clickedItemPosition = savedInstanceState.getInt("clickedItemPosition");
+        }
+
 ```
 
 Если используется База Данных, то можно передавать id, и запрашивать объект из базы данных, изменять его, сохранять в базу. При возврате опять доставать объект из базы.
