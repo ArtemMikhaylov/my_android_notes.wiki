@@ -276,8 +276,57 @@ PendingIntent'ами через сравнение их Intent'ов (Intent.filt
 
 [URI_INTENT_SCHEME](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/204-urok-119-pendingintent-flagi-requestcode-alarmmanager.html)
 
-### Передача объектов между activity
-Передача ссылок на объекты между Activity не поддерживается. (Видимо из-за автоматического уничтожения Activity при нехватки памяти). Через Inten можно передать только копию объекта, реализующего Parcelable или Serializable. Можно произвести изменения над данным объектом, и вернуть его в вызвавшее Activity с помощью setResult, и там уже заменить прежний объект на эту копию его измененной копии. Если объект находится в коллекции, то нужно так же заменить его и там (ну и в принципе везде где он находится).
+### Objects through activity
+Передача ссылок на объекты между Activity не поддерживается. (Видимо из-за автоматического уничтожения Activity при нехватки памяти). Через Inten можно передать только копию объекта, реализующего Parcelable или Serializable. Можно произвести изменения над данным объектом, и вернуть его в вызвавшее Activity с помощью setResult, и там уже заменить прежний объект на эту копию его измененной копии. Sample:
+```java
+Intent intent = new Intent(mainActivity, WorkRequestActivity.class);
+            intent.putExtra("work", work);
+            intent.putExtra("position", position);
+            startActivityForResult(intent, REQUEST_WORK_REQUEST_ACTIVITY);
+```
+```java
+    @Override
+    public void onBackPressed() {
+        sendWorkRequestBack();
+        super.onBackPressed();
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:    //button home
+                sendWorkRequestBack();
+                finish();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
+    private void sendWorkRequestBack() {
+        Intent data = new Intent();
+        data.putExtra("work", workRequest);
+        data.putExtra("position", workItemPosition);
+        setResult(RESULT_OK, data);
+    }
+```
+```java
+@Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if(requestCode == REQUEST_WORK_REQUEST_ACTIVITY && data != null) {
+            int position = data.getIntExtra("position", 0);
+            Work work = (Work) data.getSerializableExtra("work");
+            try {
+                mainActivity.getWorks().set(position, work);
+            } catch (Exception ex) {
+                Log.e(LOG_TAG, "onActivityResult set work to list ex: " + ex.toString());
+                ex.printStackTrace();
+            }
+            adapter.notifyDataSetChanged();
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+```
 
 Если используется База Данных, то можно передавать id, и запрашивать объект из базы данных, изменять его, сохранять в базу. При возврате опять доставать объект из базы.
 
