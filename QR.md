@@ -1,1 +1,1 @@
-http://wahidgazzah.olympe.in/integrating-zxing-in-your-android-app-as-standalone-scanner/
+http://blog.dihaw.com/integrating-zxing-in-your-android-app-as-standalone-scanner/
