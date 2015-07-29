@@ -41,6 +41,22 @@ To set keyboard pushing view up (also its automatically open keyboard on activit
 <activity ...
     android:windowSoftInputMode="adjustResize"/>
 ```
+### Open close keyboard
+private void showKeyboard(EditText editText) {
+        InputMethodManager inputMethodManager = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        inputMethodManager.showSoftInput(editText, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+private void hideKeyboard() {
+        // Check if no view has focus:
+        View view = this.getCurrentFocus();
+        if (view != null) {
+            InputMethodManager inputManager = (InputMethodManager) this.getSystemService(Context.INPUT_METHOD_SERVICE);
+            inputManager.hideSoftInputFromWindow(view.getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
+        }
+    }
+
+
 ### To Catch back press event when keyboard is visible
 ```java
 import android.content.Context;
