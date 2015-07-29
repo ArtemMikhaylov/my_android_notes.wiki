@@ -410,3 +410,5 @@ public class BootReceiver extends BroadcastReceiver {
     }
 }
 ```
+**See also:**
+* [Get event of camera capture photo (BroadcastReciever)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#get-event-of-camera-capture-photo-broadcastreciever)
