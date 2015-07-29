@@ -106,3 +106,40 @@ Solution: add to configChanges  screenSize
             android:screenOrientation="portrait"/>
 ```
 http://stackoverflow.com/questions/10411009/activity-killed-oncreate-called-after-taking-picture-via-intent
+
+### Get event of camera capture photo (BroadcastReciever)
+Unfortunately, it works only for some applications (for example: galaxy s4 api 21  works: system camera app, google camera,  doesn't work for instagram, seek termal )
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+```
+```xml
+<receiver
+            android:name=".CameraReceiver"
+            android:enabled="true" >
+            <intent-filter android:priority="10000">
+                <action android:name="android.intent.action.CAMERA_BUTTON" />
+                <action android:name="com.android.camera.NEW_PICTURE" />
+                <action android:name="android.hardware.action.NEW_PICTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </receiver>
+```
+```java
+public class CameraReceiver extends BroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        abortBroadcast();
+        Log.d("myLogs", "New Photo Clicked");
+        Cursor cursor = context.getContentResolver().query(
+                intent.getData(), null, null, null, null);
+        cursor.moveToFirst();
+        String image_path = cursor
+                .getString(cursor.getColumnIndex("_data"));
+        Toast.makeText(context, "New Photo is Saved as : " + image_path,
+                Toast.LENGTH_LONG).show();
+    }
+}
+```
