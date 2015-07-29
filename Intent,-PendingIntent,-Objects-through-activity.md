@@ -189,6 +189,26 @@ RESULT_OK == -1
 Intent. public boolean filterEquals (Intent other)
 ```
 
+### Open other app
+* [Stackoverflow Open another application from your own (intent)](http://stackoverflow.com/questions/2780102/open-another-application-from-your-own-intent)
+* **See also** [Custom sharing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/SocialNetworks,-Sharing#custom-sharing)
+
+```java
+    public static boolean openApp(Context context, String packageName) {
+        PackageManager manager = context.getPackageManager();
+        try {
+            Intent i = manager.getLaunchIntentForPackage(packageName);
+            if (i == null) {
+                return false;
+            }
+            i.addCategory(Intent.CATEGORY_LAUNCHER);
+            context.startActivity(i);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+```
 
 ### PendingIntent
 
