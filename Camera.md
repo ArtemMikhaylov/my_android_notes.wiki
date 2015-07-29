@@ -109,6 +109,7 @@ Solution: add to configChanges  screenSize
 http://stackoverflow.com/questions/10411009/activity-killed-oncreate-called-after-taking-picture-via-intent
 
 ### Get event of camera capture photo (BroadcastReciever)
+* [http://stackoverflow.com/questions/24989221/how-to-get-camera-click-event-with-the-help-of-broadcast-receiver](http://stackoverflow.com/questions/24989221/how-to-get-camera-click-event-with-the-help-of-broadcast-receiver)
 Unfortunately, it works only for some applications (for example: galaxy s4 api 21  works: system camera app, google camera,  doesn't work for instagram, seek termal )
 ```xml
 <uses-permission android:name="android.permission.CAMERA" />
