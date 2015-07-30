@@ -7,8 +7,9 @@
 
 [StartAndroid Поведение Activity в Task. Intent-флаги, launchMode, affinity](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/190-urok-116-povedenie-activity-v-task-intent-flagi-launchmode-affinity.html)
 
-Судя по всему начиная с android 5.0 доступа к этому нет в целях безопасности.
+
 ```java
+//!!!Судя по всему начиная с android 5.0 доступа к этому нет в целях безопасности, лист все время пустой
 //получаем ActivityManager
 ActivityManager activityManager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
 //получаем список текущих работающих task'ов (Последние активные таски будут в начале списка)
