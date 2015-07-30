@@ -229,7 +229,8 @@ new Intent(this, MyService.class).putExtra("pendingIntent", pendingIntent);
 startService(intent);
 //Code in Service
 PendingIntent pi = intent.getParcelableExtra(MainActivity.PARAM_PINTENT);
-//send data to Activity
+//send data to Activity //!!! If Activity is destroyed, 
+//then it get result only when user returns to activity, and it will be recreated
 pi.send(....);
 //overload methods
 void send (int resultCode)
