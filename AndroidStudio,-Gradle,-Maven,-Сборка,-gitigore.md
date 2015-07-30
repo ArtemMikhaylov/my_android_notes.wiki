@@ -321,9 +321,14 @@ android {
 ...
 ```
 
+### Library publishing
+* https://github.com/chrisbanes/gradle-mvn-push
+* http://stackoverflow.com/questions/28662348/how-to-add-a-github-library-to-gradle
+* https://www.virag.si/2015/01/publishing-gradle-android-library-to-jcenter/
+* http://inthecheesefactory.com/blog/how-to-upload-library-to-jcenter-maven-central-as-dependency/en
+* http://zserge.com/blog/gradle-maven-publish.html
 
 
 ### Templates
 
 [Custom project in android studio](http://www.i-programmer.info/projects/215-mobile/6843-custom-projects-in-android-studio.html)
-
