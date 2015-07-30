@@ -7,6 +7,7 @@
 
 [StartAndroid Поведение Activity в Task. Intent-флаги, launchMode, affinity](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/190-urok-116-povedenie-activity-v-task-intent-flagi-launchmode-affinity.html)
 
+Судя по всему начиная с android 5.0 доступа к этому нет в целях безопасности.
 ```java
 //получаем ActivityManager
 ActivityManager activityManager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
@@ -36,7 +37,7 @@ for (RunningTaskInfo task : listOfTasks) {
 ```
 * `standard  `- это дефолтное поведение, тут все ясно
 * `singleTop  `-Если мы вызываем Activity, и оно уже находится в топе текущего Task-а, то новый экземпляр этого Activity создан не будет. Мы попадем в старый и получим там вызов метода onNewIntent.
-* `singleTask `- Вместо создания в текущем таске экземпляра вызываемого Activity будет выполнен поиск по другим таскам, и если будет найден «свой» таск, то Activity будет создано именно в нем. Если оно уже существует в своем таске, то оно и отобразится, а все Activity выше его в таске будут закрыты. Если же свой таск не найдется, то он будет создан и Activity станет там корневым.  (Galaxy s4 android 5.0.1 указат только этот флаг. Если вызывается из активити принадлежаещем данному приложению, то отрабатывает, но вызываемое активити создается заново. Если в топе активити, не принадлежащее данному приложению, то нифига не отрабатывает)
+* `singleTask `- Вместо создания в текущем таске экземпляра вызываемого Activity будет выполнен поиск по другим таскам, и если будет найден «свой» таск, то Activity будет создано именно в нем. Если оно уже существует в своем таске, то оно и отобразится, а все Activity выше его в таске будут закрыты. Если же свой таск не найдется, то он будет создан и Activity станет там корневым.  
 * `singleInstance` - Activity всегда одно в своем таске.
 
 **Adding flags to Intent**
@@ -46,7 +47,7 @@ startActivity(new Intent("mngtasks1_activity_c")
 ```
 * `FLAG_ACTIVITY_NEW_TASK` -  Activity находит свой таск, но не ищет в этом таске себя, а просто создает новое Activity сверху.
 *  `FLAG_ACTIVITY_SINGLE_TOP` -  – аналогичен значению singleTop для launchMode.
-* `FLAG_ACTIVITY_CLEAR_TOP` - ищет в таске создаваемое Activity. Если находит, то открывает, а все, что выше – закрывает.
+* `FLAG_ACTIVITY_CLEAR_TOP` - ищет в таске создаваемое Activity. Если находит, то открывает, а все, что выше – закрывает.  (Не получится добавить этот флаг стартуя активити из Application, или Service:  "Calling startActivity() from outside of an Activity context requires the FLAG_ACTIVITY_NEW_TASK flag.")
 *  `FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET` - помечает вызванное Activity. При следующем вызове таска из Home, это Activity и все вышерасположенные будут закрыты
 * `FLAG_ACTIVITY_NO_HISTORY` -  Activity не будет сохранено в таске.
 * `FLAG_ACTIVITY_REORDER_TO_FRONT` -  если Activity уже есть в таске оно переместится в топ
