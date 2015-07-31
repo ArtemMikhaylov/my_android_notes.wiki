@@ -177,6 +177,12 @@ try {
 
 ### Permissions
 * http://stackoverflow.com/questions/3476600/why-are-these-permissions-being-refused?answertab=votes#tab-top
+* http://rupertrawnsley.blogspot.ru/2011/11/android-permissions-protection-levels.html
+* http://stackoverflow.com/questions/19303633/android-permission-change-component-enabled-state
+* http://developer.android.com/reference/android/content/pm/PermissionInfo.html
+* http://stackoverflow.com/questions/14887948/android-create-new-system-permission-in-through-aosp-source-code/14887969#14887969
+* http://stackoverflow.com/questions/13515197/android-permissions-protection-levels-18-and-50
+* http://stackoverflow.com/questions/14348066/systemorsignature-protection-level
 
 Android permissions are separated to four groups:
 - Regular
