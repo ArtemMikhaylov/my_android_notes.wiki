@@ -175,6 +175,17 @@ try {
 
 ```
 
+### Permissions
+* http://stackoverflow.com/questions/3476600/why-are-these-permissions-being-refused?answertab=votes#tab-top
+
+Android permissions are separated to four groups:
+- Regular
+- Dangerous
+- System or Signed
+- Signed
+
+Permissions in the first two groups can be granted to any application.
+
 ### Drawable Resources
 * http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
 * [Android doc Drawable Resources](http://developer.android.com/guide/topics/resources/drawable-resource.html)
