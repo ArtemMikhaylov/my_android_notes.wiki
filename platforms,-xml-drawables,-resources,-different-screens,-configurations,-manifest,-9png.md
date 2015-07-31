@@ -183,6 +183,14 @@ try {
 * http://stackoverflow.com/questions/14887948/android-create-new-system-permission-in-through-aosp-source-code/14887969#14887969
 * http://stackoverflow.com/questions/13515197/android-permissions-protection-levels-18-and-50
 * http://stackoverflow.com/questions/14348066/systemorsignature-protection-level
+* http://stackoverflow.com/questions/5688352/signatureorsystem-permissions-on-custom-rom
+* http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
+* http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
+
+### kill process
+
+* http://stackoverflow.com/questions/7502340/how-do-task-killers-work
+* http://stackoverflow.com/questions/12036895/kill-another-application-in-android
 
 Android permissions are separated to four groups:
 - Regular
