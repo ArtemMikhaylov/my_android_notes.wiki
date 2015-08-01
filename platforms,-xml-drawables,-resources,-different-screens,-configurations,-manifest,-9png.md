@@ -187,6 +187,8 @@ try {
 * http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
 * http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
 
+Only apks in /system/priv-app can use "system"-level permissions. Prior to Kitkat, all apks on the system partition could use those permissions.
+
 ### kill process
 
 * http://stackoverflow.com/questions/7502340/how-do-task-killers-work
