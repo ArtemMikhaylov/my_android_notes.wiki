@@ -189,6 +189,8 @@ try {
 
 Only apks in /system/priv-app can use "system"-level permissions. Prior to Kitkat, all apks on the system partition could use those permissions.
 
+* [How To Install Any App As A System App On Android ](http://www.addictivetips.com/mobile/how-to-install-any-app-as-system-app-on-android/)
+
 ### kill process
 
 * http://stackoverflow.com/questions/7502340/how-do-task-killers-work
