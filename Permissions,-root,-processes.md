@@ -8,7 +8,7 @@ Permissions in the first two groups can be granted to any application.
 
 - **System or Signed** 
 
-to request these permissions, app have to be located in `/system/priv-app`.  In order to place app to /system/priv-app  folder, device have to be rooted  ([Root samsung galaxy s4 5.0.1](https://www.youtube.com/watch?v=5UQp9Mk05s0)). [How to place app to system folder](http://www.addictivetips.com/mobile/how-to-install-any-app-as-system-app-on-android/) 
+to request these permissions, app have to be located in `/system/priv-app`.  In order to place app to /system/priv-app  folder, device has to be rooted  ([Root samsung galaxy s4 5.0.1](https://www.youtube.com/watch?v=5UQp9Mk05s0)). [How to place app to system folder](http://www.addictivetips.com/mobile/how-to-install-any-app-as-system-app-on-android/) 
 
 - **Signed**
 
