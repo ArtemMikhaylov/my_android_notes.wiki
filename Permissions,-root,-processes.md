@@ -62,7 +62,6 @@ public static void logPermissionLevel(Context context) {
 * http://stackoverflow.com/questions/12036895/kill-another-application-in-android
 
 * http://stackoverflow.com/questions/3476600/why-are-these-permissions-being-refused?answertab=votes#tab-top
-* http://rupertrawnsley.blogspot.ru/2011/11/android-permissions-protection-levels.html
 * http://stackoverflow.com/questions/19303633/android-permission-change-component-enabled-state
 * http://developer.android.com/reference/android/content/pm/PermissionInfo.html
 * http://stackoverflow.com/questions/14887948/android-create-new-system-permission-in-through-aosp-source-code/14887969#14887969
