@@ -11,9 +11,6 @@
 * http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
 
 
-* [How To Install Any App As A System App On Android ](http://www.addictivetips.com/mobile/how-to-install-any-app-as-system-app-on-android/)
-
-
 
 Android permissions basicly are separated to four security level groups:
 - **Regular**
