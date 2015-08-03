@@ -10,14 +10,10 @@
 * http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
 * http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
 
-Only apks in /system/priv-app can use "system"-level permissions. Prior to Kitkat, all apks on the system partition could use those permissions.
 
 * [How To Install Any App As A System App On Android ](http://www.addictivetips.com/mobile/how-to-install-any-app-as-system-app-on-android/)
 
-### kill process
 
-* http://stackoverflow.com/questions/7502340/how-do-task-killers-work
-* http://stackoverflow.com/questions/12036895/kill-another-application-in-android
 
 Android permissions basicly are separated to four security level groups:
 - **Regular**
@@ -69,3 +65,8 @@ public static void logPermissionLevel(Context context) {
         }
     }
 ```
+
+### kill process
+
+* http://stackoverflow.com/questions/7502340/how-do-task-killers-work
+* http://stackoverflow.com/questions/12036895/kill-another-application-in-android
