@@ -107,3 +107,4 @@ One of them looks smth like:
 * http://stackoverflow.com/questions/5688352/signatureorsystem-permissions-on-custom-rom
 * http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
 * http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
+* http://stackoverflow.com/questions/3635101/how-to-sign-android-app-with-system-signature
