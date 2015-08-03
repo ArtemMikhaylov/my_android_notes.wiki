@@ -16,6 +16,8 @@ which are signed with the "platform key", i.e. the same key that was used to sig
 Some firmware has open platform key.
 
 
+### Get permission security level programmatically
+
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
 
 ```java
