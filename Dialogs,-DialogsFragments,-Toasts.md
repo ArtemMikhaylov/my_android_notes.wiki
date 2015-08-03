@@ -156,3 +156,17 @@ public void onStatusPicked() {
 ```java
  Toast.makeText(this, "Нажата кнопка ОК", Toast.LENGTH_LONG).show();
 ```
+```java
+private static final int LONG_DELAY = 3500; // 3.5 seconds
+private static final int SHORT_DELAY = 2000; // 2 seconds
+```
+position http://stackoverflow.com/questions/2506876/how-to-change-position-of-toast-in-android
+```java
+toast = Toast.makeText(getApplicationContext(), getString(R.string.wait), Toast.LENGTH_SHORT);
+toast.setGravity(Gravity.TOP, 0, 100);  
+toast.show();
+```
+cancel http://stackoverflow.com/questions/14503727/how-can-i-show-a-toast-for-a-specific-duration
+```java
+toast.cancel();
+```
