@@ -1,5 +1,6 @@
 **Page navigation**
 * [Generate file (to save photo for example)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/FileSystem#generate-file-to-save-photo-for-example)
+* [FileObserver](https://github.com/ArtemMikhaylov/my_android_notes/wiki/FileSystem#fileobserver)
 
 **References**
 * [Хранение данных. Работа с файлами. (Startandroid)](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/138-urok-75-hranenie-dannyh-rabota-s-fajlami.html)
