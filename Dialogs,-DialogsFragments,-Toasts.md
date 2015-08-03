@@ -1,5 +1,6 @@
 **Page navigation**
 * [DialogFragment](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#dialogfragments)
+* [Toasts](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#toasts)
 
 
 ### Dialogs
