@@ -1,3 +1,8 @@
+**Page navigation**
+* [Get permission security level programmatically](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#get-permission-security-level-programmatically)
+* [kill other process](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#kill-process)
+* [More references](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#more-references)
+
 ### Permissions
 
 Android permissions basicly are separated to four security level groups:
