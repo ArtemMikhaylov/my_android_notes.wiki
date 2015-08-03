@@ -70,8 +70,21 @@
 ```
 
 ### FileObserver
-//onEvent выполняется в побочном потоке !!!  
+http://stackoverflow.com/questions/4571461/broadcast-receiver-wont-receive-camera-event
 
+//onEvent выполняется в побочном потоке !!!  
+```java
+FileObserver observer = new FileObserver(android.os.Environment.getExternalStorageDirectory().toString() + "/DCIM/100MEDIA") { // set up a file observer to watch this directory on sd card
+            @Override
+        public void onEvent(int event, String file) {
+            if(event == FileObserver.CREATE && !file.equals(".probe")){ // check if its a "create" and not equal to .probe because thats created every time camera is launched
+                Log.d(TAG, "File created [" + android.os.Environment.getExternalStorageDirectory().toString() + "/DCIM/100MEDIA/" + file + "]");
+                fileSaved = "New photo Saved: " + file;
+            }
+        }
+    };
+    observer.startWatching(); // start the observer
+```
 
 ### File System Basic
 * [Способы хранения данных в Android (SharedPref, SQLite, File System: простые примеры)](http://habrahabr.ru/post/245417/) - взято отсюда
@@ -161,4 +174,3 @@ public static boolean writeObject(String filename, Context context, Object o) {
         return t;
     }
 ```
-
