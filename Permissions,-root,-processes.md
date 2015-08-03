@@ -54,18 +54,54 @@ public static void logPermissionLevel(Context context) {
     }
 ```
 
+[permissions-protection-levels-18-and-50](http://stackoverflow.com/questions/13515197/android-permissions-protection-levels-18-and-50)
+
+18(0x10 | 0x2)   -  signature/system permission
+
 ### kill process
+
+**Option 1**
+* http://stackoverflow.com/questions/12036895/kill-another-application-in-android
+
+Device has to be rooted. App has to be located in system/priv-app. 
+```xml
+<uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+```
+```java
+try {
+      getPackageManager().setApplicationEnabledSetting(THERMAL_PHOTO_APP_PACKAGE, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0);
+    } catch (Exception ex) {
+            ex.printStackTrace();
+    }
+
+    try {
+            getPackageManager().setApplicationEnabledSetting(THERMAL_PHOTO_APP_PACKAGE, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 0);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+```
+
+**Two Other options** (don't sure they work)
+* [http://stackoverflow.com/questions/4905743/android-how-to-gain-root-access-in-an-android-application](http://stackoverflow.com/questions/4905743/android-how-to-gain-root-access-in-an-android-application)
+
+One of them looks smth like:
+```java
+        try {
+            Runtime.getRuntime().exec("su -c am force-stop " + THERMAL_PHOTO_APP_PACKAGE + " - root");
+        } catch (IOException e) {
+            e.printStackTrace();
+            Log.e(LOG_TAG, e.toString());
+        }
+```
+
 
 ### References
 
 * http://stackoverflow.com/questions/7502340/how-do-task-killers-work
-* http://stackoverflow.com/questions/12036895/kill-another-application-in-android
-
 * http://stackoverflow.com/questions/3476600/why-are-these-permissions-being-refused?answertab=votes#tab-top
 * http://stackoverflow.com/questions/19303633/android-permission-change-component-enabled-state
 * http://developer.android.com/reference/android/content/pm/PermissionInfo.html
 * http://stackoverflow.com/questions/14887948/android-create-new-system-permission-in-through-aosp-source-code/14887969#14887969
-* http://stackoverflow.com/questions/13515197/android-permissions-protection-levels-18-and-50
 * http://stackoverflow.com/questions/14348066/systemorsignature-protection-level
 * http://stackoverflow.com/questions/5688352/signatureorsystem-permissions-on-custom-rom
 * http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
