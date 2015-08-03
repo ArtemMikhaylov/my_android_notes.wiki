@@ -80,6 +80,7 @@ try {
             ex.printStackTrace();
         }
 ```
+This will kill the app and make it accessible once again. Note that homescreen shortcuts disappear though.
 
 **Two Other options** (don't sure they work)
 * [http://stackoverflow.com/questions/4905743/android-how-to-gain-root-access-in-an-android-application](http://stackoverflow.com/questions/4905743/android-how-to-gain-root-access-in-an-android-application)
