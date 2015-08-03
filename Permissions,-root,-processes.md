@@ -12,7 +12,8 @@ to request these permissions, app have to be located in `/system/priv-app`.  In 
 
 - **Signed**
 
-
+which are signed with the "platform key", i.e. the same key that was used to sign the firmware. 
+Some firmware has open platform key.
 
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
