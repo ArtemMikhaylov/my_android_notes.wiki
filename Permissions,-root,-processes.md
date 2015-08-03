@@ -96,7 +96,7 @@ One of them looks smth like:
 ```
 
 
-### References
+### More references
 
 * http://stackoverflow.com/questions/7502340/how-do-task-killers-work
 * http://stackoverflow.com/questions/3476600/why-are-these-permissions-being-refused?answertab=votes#tab-top
