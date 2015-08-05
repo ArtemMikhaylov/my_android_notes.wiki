@@ -129,6 +129,11 @@ uri.toString();  //file:///mnt/sdcard/image.png
 http://startandroid.ru/ru/uroki/vse-uroki-spiskom/70-urok-31-zachem-u-intent-est-atribut-data-chto-takoe-uri-vyzyvaem-sistemnye-prilozhenija.html - другие примеры c Uri
 
 http://developer.android.com/guide/appendix/g-app-intents.html  -  какие стандартные Uri поддерживаются программами
+
+```java
+Uri.fromFile(new File("/sdcard/cats.jpg"))
+```
+
 ```xml
 <activity android:name="ActivityDateEx" android:label="Date extended">
    <intent-filter>
