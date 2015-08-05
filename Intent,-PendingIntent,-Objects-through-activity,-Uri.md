@@ -113,6 +113,7 @@ intent = new Intent(Intent.ACTION_VIEW, Uri.parse("tel:12345")); //для выз
 ```
 ### Uri (intent theme)
 * [See Also: Url parsing (Uri)](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#url-parsing)
+* [Sample system camera, capture photo, display in imageView (uri/file)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#sample-system-camera-capture-photo-display-in-imageview)
 Uri – это объект, который берет строку, разбирает ее на составляющие и хранит в себе эту информацию. Строка, конечно, должна быть не любая, а составлена в соответствии с этим документом RFC 2396. Uri имеет кучу методов, которые позволяют извлекать из распарсенной строки отдельные элементы.
 ```java
 Uri uri = Uri.parse("http://developer.android.com/reference/android/net/Uri.html");
