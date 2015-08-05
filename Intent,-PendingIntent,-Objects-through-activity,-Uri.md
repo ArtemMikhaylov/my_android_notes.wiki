@@ -1,7 +1,7 @@
 **Page navigation**
-* [Uri](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity#uri-intent-theme)
-* [Open other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity#open-other-app)
-* [Objects through activity](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity#objects-through-activity)
+* [Uri](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#uri-intent-theme)
+* [Open other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#open-other-app)
+* [Objects through activity](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity#objects-through-activity,-Uri)
 
 ### Tasks managin
 
