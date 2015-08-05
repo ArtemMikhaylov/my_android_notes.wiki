@@ -51,6 +51,9 @@ try {
             }
 ```
 
+### Upload json
+http://stackoverflow.com/questions/13052036/posting-json-xml-using-android-async-http-loopj?answertab=active#tab-top
+
 ### Cookie
 
 * [http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies](http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies)
