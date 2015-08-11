@@ -101,3 +101,15 @@ public class BackPressCatcherEditText extends EditText {
     }
 }
 ```
+### Listen next done key event
+```java
+       editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if(actionId== EditorInfo.IME_ACTION_NEXT || actionId == EditorInfo.IME_ACTION_DONE){
+                    //do smth
+                }
+                return false;
+            }
+        });
+```
