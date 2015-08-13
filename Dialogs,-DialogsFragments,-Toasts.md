@@ -98,7 +98,7 @@ dialog.setCanceledOnTouchOutside(false); //To prevent dismiss dialog box on outs
 
 Можно испльзовать `onCreateView`,  отдаваемое view при этом будет помещено в content area диалога. Видимо словно мы добавили бы его через метод `setView` принадлежащий `AlertDialog.Builder`, или через метод `setContentView `принадлежащий `Dialog`
 
-**Dialog without dialog buttons and dialog title**
+### DialogFragmetn without dialog buttons and dialog title executed from activity
 ```java
 import android.app.Activity;
 import android.os.Bundle;
@@ -150,6 +150,52 @@ private void showSetStatusDialog() {
 @Override
 public void onStatusPicked() {
 
+}
+```
+
+### DialogFragemtn wihtout title and dialogButtons executed on Fragmetn
+```java
+import android.os.Bundle;
+import android.support.annotation.Nullable;
+import android.support.v4.app.DialogFragment;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+
+public class QrDialog extends DialogFragment {
+
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.dialog_qr, container);
+        getDialog().requestWindowFeature(Window.FEATURE_NO_TITLE); //don't show dialog title
+        view.findViewById(R.id.btnShowWorks).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                CalendarFragment callBack = (CalendarFragment) getTargetFragment ();
+                if (callBack != null) callBack.showWorksOfQrCode();
+                dismiss();
+            }
+        });
+        view.findViewById(R.id.btnShowCard).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                CalendarFragment callBack = (CalendarFragment) getTargetFragment ();
+                if (callBack != null) callBack.showCardOfQrCodeObject();
+                dismiss();
+            }
+        });
+        return view;
+    }
+
+}
+```
+```java
+private void showQrDialog() {
+        QrDialog dialog = new QrDialog();
+        dialog.setTargetFragment(this, REQUEST_QR_DIALOG);
+        dialog.show(getFragmentManager(), "QrDialog");
 }
 ```
 
