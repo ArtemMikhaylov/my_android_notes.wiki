@@ -71,6 +71,13 @@ Calendar cal = Calendar.getInstance();
 cal.set(2013, Calendar.JANUARY, 9, 10, 11, 12); //Year, month, day of month, hours, minutes and seconds
 Date date = cal.getTime();
 ```
+```java
+calendar.setTimeZone(TimeZone.getTimeZone("GMT"));
+```
+```java  
+//add one day
+calendar.add(DATE, 1);
+```
 **Date from String UNFO**
 ```java
 public static Date getDate(String dat) {
