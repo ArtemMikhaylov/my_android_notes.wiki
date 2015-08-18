@@ -35,7 +35,7 @@ timerTask.cancel(); //отмена задачи
 ### Date
 В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
 ```java
-//получаем текущую дату в милисекундах
+//получаем текущую дату в милисекундах (GMT)
 long curTimeMilis = System.currentTimeMillis();
 //получаем дату в формате Date
 Date anotherCurDate = new Date();
