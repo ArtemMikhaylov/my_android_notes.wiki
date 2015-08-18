@@ -72,6 +72,7 @@ cal.set(2013, Calendar.JANUARY, 9, 10, 11, 12); //Year, month, day of month, hou
 Date date = cal.getTime();
 ```
 ```java
+//устанавливает тайм зону, часы минуты и т.д. в календаре остаются прежними., а не переводятся
 calendar.setTimeZone(TimeZone.getTimeZone("GMT"));
 ```
 ```java  
