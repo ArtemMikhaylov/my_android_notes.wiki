@@ -112,7 +112,7 @@ http://habrahabr.ru/post/261721/
 
 ### Other notes
 * Систетемное приложение, как минимум если запускать изменения со студии, как минимум если оно использует дб и дб версия была изменина, то после перезагрузки девайса, как минимум версия базы сбросится на ту, которая была у приложения, кстановленного вручную в system папку.  Чтобы избежать этого, ножно пывысить versionCode (либо произвести ручную установку).
-
+* If you want to update app from googlePlay, The preloaded app needs to be free (https://support.google.com/googleplay/android-developer/answer/113476?hl=en)
 
 ### More references
 
