@@ -106,7 +106,7 @@ http://habrahabr.ru/post/261721/
 
 * Используя Android Stidio запустить приложение;
 * Свернуть приложение нажатием кнопки «Home»;
-* В Android Studio, перейти на вкладку Android, выбрать приложение и нажать кнопку «Terminate Application»;
+* В Android Studio, перейти на вкладку Android, выбрать приложение и нажать кнопку «Terminate Application»; (Нажатие на нее аналогично выполнению следующего кода: `System.exit(1);`)
 * Развернуть свернутое приложение.
 
 
