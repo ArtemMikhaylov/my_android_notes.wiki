@@ -2,6 +2,7 @@
 * [Get permission security level programmatically](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#get-permission-security-level-programmatically)
 * [kill other process](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#kill-process)
 * [Emulate killing app by system on low memory](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#emulate-killing-app-by-system-on-low-memory)
+* [Other notes](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#other-notes)
 * [More references](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#more-references)
 
 ### Permissions
