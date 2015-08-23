@@ -102,7 +102,8 @@ One of them looks smth like:
 ```
 
 ### Emulate killing app by system on low memory 
-Для того, чтобы воспроизвести ситуацию с возобновлением работы приложения после его полной остановки, нужно проделать следующую последовательность действий:
+http://habrahabr.ru/post/261721/
+
 * Используя Android Stidio запустить приложение;
 * Свернуть приложение нажатием кнопки «Home»;
 * В Android Studio, перейти на вкладку Android, выбрать приложение и нажать кнопку «Terminate Application»;
