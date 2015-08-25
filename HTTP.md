@@ -1,5 +1,7 @@
 * [Типы HTTP-запросов и философия REST](http://habrahabr.ru/post/50147/)
 * [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
+* http://www.4stud.info/web-programming/protocol-http.html
+* http://stackoverflow.com/questions/5416038/uploading-image-to-server-in-multipart-along-with-json-data-in-android
 
 **Page navigation**
 * [authorisation](https://github.com/ArtemMikhaylov/my/wiki/HTTP#authorisation)
