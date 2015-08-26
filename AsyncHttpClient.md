@@ -52,7 +52,9 @@ try {
 ```
 
 ### Upload json
-http://stackoverflow.com/questions/13052036/posting-json-xml-using-android-async-http-loopj?answertab=active#tab-top
+```java
+params.put("json", jsonObject.toString());
+```
 
 ### Cookie
 
