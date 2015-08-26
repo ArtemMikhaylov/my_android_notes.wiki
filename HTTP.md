@@ -48,13 +48,13 @@ GET /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
 ```
 `?created=1382938293&author=dfsdlfkds`  - query string parametrs is part of url for GET
 
-Wiht POST, it's defferent
+Wiht POST, it's different
 
-But it looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request). 
+It looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request). 
 
 If `Content-Type:multipart/form-data`,  
 
-for asyncHttpClient loop
+and we using asyncHttpClient loopj
 ```java
 params.put("photo", photoFile);
 params.put("created", "someStringHere");
@@ -70,8 +70,6 @@ Content-Type: text/plain; charset=UTF-8
 someStringHere
 ------razdelitel
 ```
-
-
 
 
 
