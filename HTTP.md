@@ -17,7 +17,30 @@
 ### HTTP itself
 
 ```txt
+POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
+User-Agent: curl/7.21.2 (x86_64-apple-darwin)
+Host: localhost:8080
+Accept: */*
+Content-Length: 1143
+Expect: 100-continue
+Content-Type: multipart/form-data; boundary=----------------------------83ff53821b7c
 
+------------------------------83ff53821b7c
+Content-Disposition: form-data; name="img"; filename="a.png"
+Content-Type: application/octet-stream
+
+?PNG
+
+IHD?wS??iCCPICC Profilex?T?kA?6n??Zk?x?"IY?hE?6?bk
+Y?<ߡ)??????9Nyx?+=?Y"|@5-?M?S?%?@?H8??qR>?׋??inf???O?????b??N?????~N??>?!?
+??V?J?p?8?da?sZHO?Ln?}&???wVQ?y?g????E??0
+ ??
+   IDAc????????-IEND?B`?
+------------------------------83ff53821b7c
+Content-Disposition: form-data; name="foo"
+
+bar
+------------------------------83ff53821b7c--
 ```
 
 ```txt
@@ -25,7 +48,35 @@ POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
 ```
 `?created=1382938293&author=dfsdlfkds`  - query string parametrs
 
+**Headers**
+```txt
+User-Agent: curl/7.21.2 (x86_64-apple-darwin)
+Host: localhost:8080
+Accept: */*
+Content-Length: 1143
+Expect: 100-continue
+Content-Type: multipart/form-data; boundary=----------------------------83ff53821b7c
+```
 
+**body with payloads inside (body messages, body parts, entities, bodies, whatever they call it)**
+```txt
+------------------------------83ff53821b7c
+Content-Disposition: form-data; name="img"; filename="a.png"
+Content-Type: application/octet-stream
+
+?PNG
+
+IHD?wS??iCCPICC Profilex?T?kA?6n??Zk?x?"IY?hE?6?bk
+Y?<ߡ)??????9Nyx?+=?Y"|@5-?M?S?%?@?H8??qR>?׋??inf???O?????b??N?????~N??>?!?
+??V?J?p?8?da?sZHO?Ln?}&???wVQ?y?g????E??0
+ ??
+   IDAc????????-IEND?B`?
+------------------------------83ff53821b7c
+Content-Disposition: form-data; name="foo"
+
+bar
+------------------------------83ff53821b7c--
+```
 
 
 ### Status Code:
