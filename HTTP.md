@@ -45,9 +45,6 @@ bar
 
 
 
-
-
-
 **Headers**
 ```txt
 User-Agent: curl/7.21.2 (x86_64-apple-darwin)
@@ -109,6 +106,17 @@ Content-Type: text/plain; charset=UTF-8
 
 someStringHere
 ------razdelitel
+```
+
+if we add only strings parameters
+```java
+params.put("created", 234234234);
+params.put("text", "fjdslfjsd");
+post(url, params, ...
+```
+then content type sets to `application/x-www-form-urlencoded`, and string params adds to body like one solid part and only part, body itself
+```java
+text=gdfffgff&created=1440512409626
 ```
 
 
