@@ -14,6 +14,20 @@
 **Page navigation**
 * [authorisation](https://github.com/ArtemMikhaylov/my/wiki/HTTP#authorisation)
 
+### HTTP itself
+
+```txt
+
+```
+
+```txt
+POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
+```
+`?created=1382938293&author=dfsdlfkds`  - query string parametrs
+
+
+
+
 ### Status Code:
 
 * 1xx Informational («Информационный»)
