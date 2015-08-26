@@ -43,33 +43,7 @@ bar
 ------------------------------83ff53821b7c--
 ```
 
-```txt
-GET /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
-```
-`?created=1382938293&author=dfsdlfkds`  - query string parametrs is part of url for GET
 
-Wiht POST, it's different
-
-It looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request). 
-
-If `Content-Type:multipart/form-data`,  
-
-and we using asyncHttpClient loopj
-```java
-params.put("photo", photoFile);
-params.put("created", "someStringHere");
-client.post(url, params, ...
-```
-then `Content-Type:multipart/form-data` will be set automatically, and "created" parameter will be placed in body how it shown below
-
-```txt
--------razdelitel
-Content-Disposition: form-data; name="created"
-Content-Type: text/plain; charset=UTF-8
-
-someStringHere
-------razdelitel
-```
 
 
 
@@ -107,6 +81,36 @@ http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-p
 
 http://www.youtube.com/watch?v=PjJbfYfDsX4
 https://play.google.com/store/apps/details?id=jp.co.taosoftware.android.packetcapture
+
+
+```txt
+GET /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
+```
+`?created=1382938293&author=dfsdlfkds`  - query string parametrs is part of url for GET
+
+Wiht POST, it's different
+
+It looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request). 
+
+If `Content-Type:multipart/form-data`,  
+
+and we using asyncHttpClient loopj
+```java
+params.put("photo", photoFile);
+params.put("created", "someStringHere");
+client.post(url, params, ...
+```
+then `Content-Type:multipart/form-data` will be set automatically, and "created" parameter will be placed in body how it shown below
+
+```txt
+-------razdelitel
+Content-Disposition: form-data; name="created"
+Content-Type: text/plain; charset=UTF-8
+
+someStringHere
+------razdelitel
+```
+
 
 
 ### Status Code:
