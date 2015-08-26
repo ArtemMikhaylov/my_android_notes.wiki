@@ -17,7 +17,7 @@
 ### HTTP itself
 
 ```txt
-POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
+POST /send-message.html HTTP/1.1
 User-Agent: curl/7.21.2 (x86_64-apple-darwin)
 Host: localhost:8080
 Accept: */*
@@ -44,11 +44,37 @@ bar
 ```
 
 ```txt
-POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
+GET /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
 ```
-`?created=1382938293&author=dfsdlfkds`  - query string parametrs
+`?created=1382938293&author=dfsdlfkds`  - query string parametrs is part of url for GET
 
-But it looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request).  Вопрос в том, всегда ли они переносятся в body, или нет?
+Wiht POST, it's defferent
+
+But it looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request). 
+
+If `Content-Type:multipart/form-data`,  
+
+for asyncHttpClient loop
+```java
+params.put("photo", photoFile);
+params.put("created", "someStringHere");
+client.post(url, params, ...
+```
+then `Content-Type:multipart/form-data` will be set automatically, and "created" parameter will be placed in body how it shown below
+
+```txt
+-------razdelitel
+Content-Disposition: form-data; name="created"
+Content-Type: text/plain; charset=UTF-8
+
+someStringHere
+------razdelitel
+```
+
+
+
+
+
 
 **Headers**
 ```txt
