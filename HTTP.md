@@ -48,7 +48,7 @@ POST /send-message.html?created=1382938293&author=dfsdlfkds HTTP/1.1
 ```
 `?created=1382938293&author=dfsdlfkds`  - query string parametrs
 
-But it looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request)
+But it looks like with POST and at least if content type is `application/x-www-form-urlencoded`. Then query strings parameters placed to body as Form data. [How are parameters sent in an HTTP POST request?](http://stackoverflow.com/questions/14551194/how-are-parameters-sent-in-an-http-post-request)
 
 **Headers**
 ```txt
