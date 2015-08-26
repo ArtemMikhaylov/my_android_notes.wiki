@@ -2,6 +2,14 @@
 * [https://ru.wikipedia.org/wiki/HTTP](https://ru.wikipedia.org/wiki/HTTP)
 * http://www.4stud.info/web-programming/protocol-http.html
 * http://stackoverflow.com/questions/5416038/uploading-image-to-server-in-multipart-along-with-json-data-in-android
+* http://www.huyng.com/posts/under-the-hood-an-http-request-with-multipartform-data/
+* http://stackoverflow.com/questions/30556605/org-apache-http-httpentity-is-deprecated-how-to-solve-this-error-in-android-s
+* http://stackoverflow.com/questions/29150184/httpentity-is-deprecated-on-android-now-whats-the-alternative
+* http://stackoverflow.com/questions/21582453/multipart-request-using-retrofit-1-8-0-not-working
+* http://stackoverflow.com/questions/29680158/how-to-send-multipart-form-data-with-retrofit
+* https://github.com/koush/ion
+* https://github.com/koush/AndroidAsync
+
 
 **Page navigation**
 * [authorisation](https://github.com/ArtemMikhaylov/my/wiki/HTTP#authorisation)
