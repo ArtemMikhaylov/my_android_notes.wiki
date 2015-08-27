@@ -73,6 +73,7 @@ Date date = cal.getTime();
 ```
 ```java
 //устанавливает тайм зону, часы минуты и т.д. в календаре остаются прежними., а не переводятся
+//соответственно unix time для времени переведется
 calendar.setTimeZone(TimeZone.getTimeZone("GMT"));
 ```
 ```java  
