@@ -57,3 +57,20 @@ public static ArrayList<WorkRequest> getWorkRequests(CalendarDay day, long low, 
         return result;
     }
 ```
+
+### query by foreign field  (by id of foreign object)
+```java
+public class ScheduledWork
+    @DatabaseField(foreign = true, foreignAutoRefresh = true, canBeNull = true)
+    public Equipment equipment;
+```
+```java
+Map fieldValues = new HashMap();
+fieldValues.put("equipment_id", id);
+```
+### query where field_1 == value_1  or field_2 == value_2
+```java
+QueryBuilder<ScheduledWork, String> builder = dao.queryBuilder();
+builder.where().eq("equipment_id", qrCode).or().eq("placement_id", qrCode);
+builder.query();
+```
