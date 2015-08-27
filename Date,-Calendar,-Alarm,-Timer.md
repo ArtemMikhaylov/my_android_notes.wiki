@@ -35,7 +35,7 @@ timerTask.cancel(); //отмена задачи
 ### Date
 В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
 ```java
-//получаем текущую дату в милисекундах (GMT)
+//получаем текущую дату в милисекундах (UNIX)
 long curTimeMilis = System.currentTimeMillis();
 //получаем дату в формате Date
 Date anotherCurDate = new Date();
@@ -93,6 +93,7 @@ public static Date getDate(String dat) {
     }
 ```
 
+
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
 * [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
@@ -109,6 +110,13 @@ int month = c.get(Calendar.MONTH);
 ```
 Все константы в классе Calendar
 [Android Calendar doc](http://developer.android.com/reference/java/util/Calendar.html)
+
+### logic
+
+Все предаваемое и хранимое время должно записываться в long unix 
+
+Елси нужно получить выгрузку под день, и для этого нужно использовать 2 long (dateBegin, dateEnd), то
+нужно получить текущую дату (локальное время), из нее напр 00:00 (локал)  и 23:59 (локал), извлечь из этих двух дат unix, и отправить. (по GMT это могут быть две разные даты, но нас это не касается).
 
 ### AlarmManager
 ```java
