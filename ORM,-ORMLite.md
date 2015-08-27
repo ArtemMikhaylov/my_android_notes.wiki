@@ -76,3 +76,27 @@ QueryBuilder<ScheduledWork, String> builder = dao.queryBuilder();
 builder.where().eq("equipment_id", qrCode).or().eq("placement_id", qrCode);
 builder.query();
 ```
+### complex where query
+```java
+public static ArrayList<Work> getWorksByQr(String qrCode) {
+        ArrayList<Work> result = new ArrayList<>();
+        try {
+            Pair<Long, Long> pair = DateHelper.getStartAndEndOfCurrentUnixDay();
+            Dao<ScheduledWork, String> dao = DBManager.getInstance().getHelper().getScheduledWorkDao();
+            QueryBuilder<ScheduledWork, String> builder = dao.queryBuilder();
+            Where<ScheduledWork, String> where = builder.where();
+            where.and(
+                    where.between("planeDate", pair.first, pair.second),
+                    where.or(
+                            where.eq("equipment_id", qrCode),
+                            where.eq("placement_id", qrCode)
+                    ));
+            List<ScheduledWork> list = builder.query();
+            result.addAll(list);
+        } catch (SQLException e) {
+            Log.e(LOG_TAG, "getScheduledWorks ex: " + e.toString());
+            e.printStackTrace();
+        }
+        return result;
+    }
+```
