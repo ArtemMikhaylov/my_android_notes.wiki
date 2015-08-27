@@ -28,6 +28,8 @@ The first generic parameter specifies the type of the entity and the second gene
 Dao<Account, String> accountDao = getDao(Account.class);
 ```
 
+http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_3.html#Building-Queries
+
 delete records by field value
 ```java
     public static void deleteStepsForInstruction(String id) {
