@@ -37,6 +37,9 @@ timerTask.cancel(); //отмена задачи
 ```java
 //получаем текущую дату в милисекундах (UNIX)
 long curTimeMilis = System.currentTimeMillis();
+//get the current epoch time 
+long epoch = System.currentTimeMillis()/1000;
+
 //получаем дату в формате Date
 Date anotherCurDate = new Date();
 //или через объект Calendar дату в формате Date
