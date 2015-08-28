@@ -112,7 +112,11 @@ int month = c.get(Calendar.MONTH);
 Все константы в классе Calendar
 [Android Calendar doc](http://developer.android.com/reference/java/util/Calendar.html)
 
-### logic
+### UNIX
+
+Unix time Определяется как количество секунд, прошедших с полуночи (00:00:00 UTC) 1 января 1970 года (четверг);
+
+GMT утаревшая система, предшествующая UTC, однако если дробное время секунд не важно, они совпадают. И до сих пор часто можно встретить использование GMT.
 
 Все предаваемое и хранимое время должно записываться в long unix 
 
