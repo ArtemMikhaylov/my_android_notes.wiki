@@ -35,7 +35,7 @@ timerTask.cancel(); //отмена задачи
 ### Date
 В Java дата хранится в миллисекундах, которые отсчитываются от 1 января 1970 года.
 ```java
-//получаем текущую дату в милисекундах (UNIX)
+//получаем текущую дату в милисекундах (UNIX time)
 long curTimeMilis = System.currentTimeMillis();
 //get the current epoch time 
 long epoch = System.currentTimeMillis()/1000;
