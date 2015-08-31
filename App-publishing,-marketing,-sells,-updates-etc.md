@@ -4,7 +4,6 @@
 * [Борьба за души игроков или как я пытался выйти на мобильный рынок](http://habrahabr.ru/post/246805/)
 * [Первый месяц раскрутки бесплатного неигрового приложения: грабли, шишки, удачи, выводы](http://habrahabr.ru/post/246575/)
 
-* [Автоматическое обновление приложений не из Google Play. Как?](http://toster.ru/q/31957)
 * [Install and Uninstall Android applications with PackageInstaller](http://android.amberfog.com/?p=98)
 
 https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
@@ -16,5 +15,7 @@ https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
 3. To resize img, http://www.simpleimageresizer.com/  (I did 65% smaller for brainstorage with galaxy s4) 
 
 ### Update app without market
+* [Автоматическое обновление приложений не из Google Play. Как?](http://toster.ru/q/31957)
 * [Pushlink  (auto installation service  $)](https://www.pushlink.com/)
 * [Stackoverflow  update app silent through unix cmd](http://stackoverflow.com/questions/14982174/self-updating-app/15085540#15085540)
+* [Stackoverflow,  through unix cmd 2](http://stackoverflow.com/questions/18583563/android-app-update-automatic-and-silently)
