@@ -17,3 +17,4 @@ https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
 
 ### Update app without market
 * [Pushlink  (auto installation service  $)](https://www.pushlink.com/)
+* [Stackoverflow  update app silent through unix cmd](http://stackoverflow.com/questions/14982174/self-updating-app/15085540#15085540)
