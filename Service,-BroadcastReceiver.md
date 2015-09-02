@@ -298,9 +298,6 @@ for (int i = 0; i < rs.size(); i++) {
 
 [Кроме создания собственных сервисов, вы можете использовать системные сервисы](http://developer.alexanderklimov.ru/android/theory/services-theory.php)
 
-### Service notes
-* Чтобы получить контекст в `Service` можно воспользоваться `getApplicationContext()`
-
 
 ### Broadcast
 * [Klimov Broadcast ](http://developer.alexanderklimov.ru/android/theory/broadcast.php)
