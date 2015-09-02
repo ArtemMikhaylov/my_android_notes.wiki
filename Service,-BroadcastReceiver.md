@@ -340,24 +340,36 @@ sendOrderedBroadcast(intent, requiredPermission);
 ### Регистрация программно. 
 
 Будет отвечать на поступающие намерения только в том случае, если компонент приложения, которому он принадлежит, выполняется в этот момент.
+
 ```java
-TimeBroadcastReceiver timeBroadCastReceiver = new TimeBroadcastReceiver();
-//сообщение будет посылаться каждую минуту из за ("android.intent.action.TIME_TICK"), хз
-registerReceiver(timeBroadCastReceiver, new IntentFilter("android.intent.action.TIME_TICK"));
+    protected IntentFilter intentFilter = new IntentFilter("com.testapp.someaction");
+    protected BroadcastReceiver syncReceiver;
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        syncReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                
+            }
+        };
+        registerReceiver(syncReceiver, intentFilter);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        try {
+            unregisterReceiver(syncReceiver);
+        } catch (Exception ex) {
+            Log.e(LOG_TAG, "unregisterReceiver ex: " + ex.toString() );
+            ex.printStackTrace();
+        }
+        syncReceiver = null;
+    }
 ```
-Для отмены регистрации используется метод unregisterReceiver() в контексте приложения
-```java
-unregisterReceiver(receiver);
-```
-В активити в примере StartAndroid, хотя возможно в этом нет необходимости, хз
-```java
-@Override
-  protected void onDestroy() {
-    super.onDestroy();
-    // дерегистрируем (выключаем) BroadcastReceiver
-    unregisterReceiver(br);
-  }
-```
+
 
 **Реализация Receiver'а**
 ```java
