@@ -127,3 +127,6 @@ http://habrahabr.ru/post/261721/
 * http://stackoverflow.com/questions/8130677/troubles-installing-programmatically-an-app-with-install-packages-permission-fro
 * http://stackoverflow.com/questions/29138454/give-android-applciation-apk-file-root-access
 * http://stackoverflow.com/questions/3635101/how-to-sign-android-app-with-system-signature
+
+### Root
+* [root your lg l70 d325 dual (works for me)](http://www.youtube.com/watch?v=uyp6_pQ5A-4)
