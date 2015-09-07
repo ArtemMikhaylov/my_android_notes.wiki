@@ -130,3 +130,4 @@ http://habrahabr.ru/post/261721/
 
 ### Root
 * [root your lg l70 d325 dual (works for me)](http://www.youtube.com/watch?v=uyp6_pQ5A-4)
+* [Root samsung galaxy s4 5.0.1 (works for me)](https://www.youtube.com/watch?v=5UQp9Mk05s0)
