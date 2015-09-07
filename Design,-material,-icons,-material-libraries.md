@@ -27,7 +27,9 @@
 2. На панели инструментов выбираем "Плоская заливка" 
 3. Ниже жмем на передний цвет, и в поле "HTML-разметка" вводим значение из <color> android
 4. Заливаем выделенные области
-5. Затем File -> Export as..  -> choose png 
+5. Затем File -> Export as..  -> choose png / или просто файл -> перезаписать.
+
+ATTENTION!!!  При таком подходе сильно падает качество!!! Я бы сказал неприемлемо!
 
 [GIMP change icon color (more advanced)](http://www.benramey.com/2012/03/15/change-the-color-of-an-icon-with-gimp/)
 
