@@ -21,6 +21,15 @@
 * [youtube видео про наиболее удачную библиотеку для floating button](http://www.youtube.com/watch?v=i_HwX5CEL6g)
 * [youtube action button menu как в Evernote](http://www.youtube.com/watch?v=kiHHloCOs_Y)
 
+### Change color of icon using GIMP
+
+1. На панели инструментов выбираем "выделение по цвету", и выдиляем иконку.
+2. На панели инструментов выбираем "Плоская заливка" 
+3. Ниже жмем на передний цвет, и в поле "HTML-разметка" вводим значение из <color> android
+4. Заливаем выделенные области
+
+[GIMP change icon color (more advanced)](http://www.benramey.com/2012/03/15/change-the-color-of-an-icon-with-gimp/)
+
 
 
 **OTHER LINKS**
