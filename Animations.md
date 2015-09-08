@@ -26,3 +26,8 @@ Another approch, that doesn't have an issue with keyboard
 startActivityForResult(intent, REQUEST_CODE_ADD_TEXT);
 overridePendingTransition(0,0);
 ```
+If you need it for all application, than best approach is put this item in your app theme style (no issue with keyboard also):
+```xml
+<item name="android:windowAnimationStyle">@null</item>
+```
+http://stackoverflow.com/questions/6972295/switching-activities-without-animation
