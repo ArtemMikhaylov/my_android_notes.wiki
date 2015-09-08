@@ -9,6 +9,14 @@
 ### Animations on startActivity  and onBackPressed
 On some devices (for example galaxy s3 android 4.3) there's default animation
 
+if you need disable that animation for all app, then best approach is put this item in your app theme style
+```xml
+<item name="android:windowAnimationStyle">@null</item>
+```
+For only some activities look [here](http://stackoverflow.com/questions/6972295/switching-activities-without-animation)
+
+**Other ways:**
+
 To disable animation onBackPressed:
 ```java
 @Override
@@ -26,8 +34,4 @@ Another approch, that doesn't have an issue with keyboard
 startActivityForResult(intent, REQUEST_CODE_ADD_TEXT);
 overridePendingTransition(0,0);
 ```
-If you need it for all application, than best approach is put this item in your app theme style (no issue with keyboard also):
-```xml
-<item name="android:windowAnimationStyle">@null</item>
-```
-http://stackoverflow.com/questions/6972295/switching-activities-without-animation
+
