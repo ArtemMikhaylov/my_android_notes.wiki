@@ -14,6 +14,13 @@ https://support.google.com/googleplay/android-developer/answer/113476?hl=ru
 2. Click Screen Capture icon in left side of bottom panel, add frame, etc
 3. To resize img, http://www.simpleimageresizer.com/  (I did 65% smaller for brainstorage with galaxy s4) 
 
+### Screen Record
+
+1. Run app from android studio (not debug, just run)
+2. Click Screen Record icon in left side of bottom panel
+
+ATTENTION!!! : Android Studio is just running screenrecord, which wasn't part of Android until the 4.4 release
+
 ### Update app without market
 * [Автоматическое обновление приложений не из Google Play. Как?](http://toster.ru/q/31957)
 * [Pushlink  (auto installation service  $)](https://www.pushlink.com/)
