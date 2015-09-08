@@ -4,6 +4,9 @@
 * [AsyncHttpClient](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#asynchttpclient)
 * [Architecture](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#architecture-rest-loaders-caching-operation-callbacks-etc)
 
+**Libraries**
+* [ Сравнение библиотек для выполнения асинхронных запросов  (Robospice, Retrofit, RxJava)](http://habrahabr.ru/post/252629/)
+
 **Links**
 * [Stackoverflow android HttpClient is deprecated in api 21](http://stackoverflow.com/questions/29058727/i-need-an-option-to-httpclient-in-android-to-send-data-to-php-as-it-is-deprecate)
 * [JSON](https://github.com/ArtemMikhaylov/myGuide/wiki/Server-Client,-WebView,--XML,-JSON#json)
