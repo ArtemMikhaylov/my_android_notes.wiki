@@ -35,3 +35,7 @@ def ndkDir = project.plugins.findPlugin('com.android.application').getNdkFolder(
 //на следующую
 def ndkDir = plugins.getPlugin('com.android.application').sdkHandler.getNdkFolder()
 ```
+
+
+### Other links
+* [Пишем ARP Spoofer под Android. Разработка Root инструментов под Android](http://habrahabr.ru/post/253321/)
