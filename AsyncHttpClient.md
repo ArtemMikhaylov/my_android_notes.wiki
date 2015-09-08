@@ -1,6 +1,6 @@
 * [http://loopj.com/android-async-http/](http://loopj.com/android-async-http/)
 * [https://github.com/loopj/android-async-http](https://github.com/loopj/android-async-http)
-
+* [issue with depricated HttpClient](https://github.com/loopj/android-async-http/issues/830)
 
 ### Behaviour on server no response (timeout)
 ```java
