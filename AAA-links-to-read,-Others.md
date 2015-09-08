@@ -14,6 +14,7 @@
 * http://androidweekly.net/
 
 ### TO READ
+* http://habrahabr.ru/post/133239/
 * https://github.com/greenrobot/EventBus
 * https://github.com/ACRA/acra
 * https://www.infinum.co/the-capsized-eight/articles/top-5-android-libraries-every-android-developer-should-know-about
