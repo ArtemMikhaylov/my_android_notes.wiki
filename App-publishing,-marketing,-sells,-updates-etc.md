@@ -36,3 +36,12 @@ intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archi
 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 startActivity(intent);
 ```
+**2) Update without interaction with user** (only rooted devices)
+```java
+try {
+    Runtime.getRuntime().exec(new String[]{"su", "-c", "pm install -r" + " " + file.toString()});
+} catch (IOException e) {
+    Log.e(LOG_TAG, e.toString());
+}
+```
+**Note:** some apps like SuperSu might prompt about system permission before every update, to avoid it, see to settings of those apps, or delete them. 
