@@ -56,6 +56,30 @@ try {
 params.put("json", jsonObject.toString());
 ```
 
+### Download file
+```java
+File file = HemdalFileSystem.createApkToUpdateFile();
+
+if (file != null) {
+     MyHttpClient.getInstance(this).getClient().get(url, new FileAsyncHttpResponseHandler(file) {
+
+                @Override
+                public void onSuccess(int statusCode, Header[] headers, File file) {
+
+                }
+
+                @Override
+                public void onProgress(long bytesWritten, long totalSize) {
+                    super.onProgress(bytesWritten, totalSize);
+                }
+
+    });
+} else {
+    Log.e(LOG_TAG, "MyFileSystem.createApkToUpdateFile() returns null");
+    MyHelper.showToast(this, "Smth went wrong with file system");
+}
+```
+
 ### Cookie
 
 * [http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies](http://stackoverflow.com/questions/17843788/asynchttpclient-and-request-cookies)
