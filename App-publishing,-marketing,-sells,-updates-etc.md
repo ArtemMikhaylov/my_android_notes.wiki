@@ -36,6 +36,18 @@ intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archi
 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 startActivity(intent);
 ```
+be aware that by default INSTALL_NON_MARKET_APPS option is disabled. You may want to check this option and show user friendly dialog before trying to install the app:
+```java
+int result = Settings.Secure.getInt(getContentResolver(), Settings.Secure.INSTALL_NON_MARKET_APPS, 0);
+if (result == 0) {
+    // show some dialog here
+    // ...
+    // and may be show application settings dialog manually
+    Intent intent = new Intent();
+    intent.setAction(Settings.ACTION_APPLICATION_SETTINGS);
+    startActivity(intent);
+}
+```
 **2) Update without interaction with user** (only rooted devices)
 ```java
 try {
