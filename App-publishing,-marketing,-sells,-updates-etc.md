@@ -28,3 +28,11 @@ ATTENTION!!! : Android Studio is just running screenrecord, which wasn't part of
 * [Stackoverflow,  through unix cmd 2](http://stackoverflow.com/questions/18583563/android-app-update-automatic-and-silently)
 
 Test with [dropbox](https://www.dropbox.com/ru/help/201)
+
+**1) app will be updated through standard dialog with user**
+```java
+Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
+intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+startActivity(intent);
+```
