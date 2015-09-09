@@ -29,7 +29,7 @@ ATTENTION!!! : Android Studio is just running screenrecord, which wasn't part of
 
 Test with [dropbox](https://www.dropbox.com/ru/help/201)
 
-**1) app will be updated through standard dialog with user**
+**1) app will be updated through standard dialog with user** (диалог сначала спрашивает у пользователя, желает ли он обновить приложение (показывает так же список доп разрешений, если есть),  если да, то после обновления юзер может нажать либо "отрыть"-приложение откроется  либо "done"-приложение не откроется.
 ```java
 Intent intent = new Intent(Intent.ACTION_VIEW);
 intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
