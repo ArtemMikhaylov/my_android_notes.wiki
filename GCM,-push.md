@@ -1,7 +1,7 @@
 * [https://developer.android.com/google/gcm/index.html](https://developer.android.com/google/gcm/index.html)
 * [ANDROID AND GCM – BROADCAST YOURSELF](http://avilyne.com/?p=267)
 
-Пуши могут приходить с задержкой до минуты! (а мб и больше, а мб и вообще теряются)
+### Depricated!
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
