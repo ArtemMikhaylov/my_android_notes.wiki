@@ -56,4 +56,6 @@ try {
     Log.e(LOG_TAG, e.toString());
 }
 ```
+Atrer update app will not be restarted, it will be closed
+
 **Note:** some apps like SuperSu might prompt about system permission before every update, to avoid it, see to settings of those apps, or delete them. 
