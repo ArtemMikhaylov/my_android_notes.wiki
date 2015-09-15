@@ -77,4 +77,10 @@ Links about update and restart app silently
 * TODO try adb
 * http://stackoverflow.com/questions/13381828/is-it-possible-to-execute-adb-commands-through-my-android-app
 * http://stackoverflow.com/questions/3350283/any-way-to-run-shell-commands-on-android-programmatically
+* Start app after installation
+* http://stackoverflow.com/questions/8531926/how-to-start-a-service-when-apk-is-installed-for-the-first-time
+* http://stackoverflow.com/questions/2127044/how-to-start-android-service-on-installation
+* http://stackoverflow.com/questions/10587441/how-do-you-get-an-android-app-to-automatically-run-after-download-and-installati
+* https://groups.google.com/forum/#!topic/android-developers/us4bMvyfHHI
 
+* Also hide/unhide icon http://stackoverflow.com/questions/19114439/android-hide-unhide-app-icon-programmatically
