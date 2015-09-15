@@ -60,5 +60,21 @@ try {
 
 After update app will not be restarted, it will be closed. And it seems like only way to open it without user interaction is using separate apk (some MyAppUpdater.apk).  (http://stackoverflow.com/a/25922259/3165400)
 
+Links about update and restart app silently
 
+
+//TODO try to restart app
+* http://stackoverflow.com/questions/10728016/android-restart-application-after-update-action-package-replaced
+* http://stackoverflow.com/questions/16231937/how-to-upgrade-app-in-system-app
+* http://stackoverflow.com/questions/8531926/how-to-start-a-service-when-apk-is-installed-for-the-first-time
+* http://stackoverflow.com/questions/2127044/how-to-start-android-service-on-installation
+* http://stackoverflow.com/questions/10587441/how-do-you-get-an-android-app-to-automatically-run-after-download-and-installati
+* TODO try to place apk to system/app
+* TODO try SHH
+* https://toster.ru/q/6601
+* http://stackoverflow.com/questions/4879208/android-ssh-example-code
+* http://stackoverflow.com/questions/10159241/using-ssh-programmatically-android
+* TODO try adb
+* http://stackoverflow.com/questions/13381828/is-it-possible-to-execute-adb-commands-through-my-android-app
+* http://stackoverflow.com/questions/3350283/any-way-to-run-shell-commands-on-android-programmatically
 
