@@ -60,6 +60,8 @@ try {
 
 After update app will not be restarted, it will be closed. And it seems like only way to open it without user interaction is using separate apk (some MyAppUpdater.apk).  (http://stackoverflow.com/a/25922259/3165400)
 
+Simply add reciever to app and catch all events related to package doesn't work. (at least if file doesn't save in system folder. I didn't try to save it to system folder and rewrite system apk)
+
 Links about update and restart app silently
 
 
