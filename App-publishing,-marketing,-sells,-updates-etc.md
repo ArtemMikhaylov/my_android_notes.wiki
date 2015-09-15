@@ -56,6 +56,9 @@ try {
     Log.e(LOG_TAG, e.toString());
 }
 ```
-Atrer update app will not be restarted, it will be closed
-
 **Note:** some apps like SuperSu might prompt about system permission before every update, to avoid it, see to settings of those apps, or delete them. 
+
+After update app will not be restarted, it will be closed. And it seems like only way to open it without user interaction is using separate apk (some MyAppUpdater.apk).  (http://stackoverflow.com/a/25922259/3165400)
+
+
+
