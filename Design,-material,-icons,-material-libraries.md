@@ -1,7 +1,9 @@
 **Page navigation**
 * [android-materialshadowninepatch library](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Design,-material,-icons,-material-libraries#android-materialshadowninepatch--library)
 
-### MATERIAL
+**Links:**
+* https://dribbble.com/
+* http://www.nngroup.com/
 * [http://materialdesignicons.com/](http://materialdesignicons.com/)
 * http://www.icons4android.com/
 * [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
