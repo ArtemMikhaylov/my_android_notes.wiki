@@ -200,7 +200,8 @@ Intent. public boolean filterEquals (Intent other)
 
 ### Start service of other application
 ```java
-Intent updaterService = new Intent("ru.test.tester.testing");
+//соответственно у service должен быть прописан соответствующий action в манифесте
+Intent updaterService = new Intent("ru.test.tester.action.testing");
 updaterService.setPackage("ru.test.tester");
 updaterService.putExtra("apkPath", file.toString());
 ComponentName serviceName = null;
