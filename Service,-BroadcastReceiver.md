@@ -1,6 +1,7 @@
 ### Service
 [Android developers Services Guide](http://developer.android.com/guide/components/services.html)
 * [startandroid service](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/157-urok-92-service-prostoj-primer.html)
+* [Start Service of other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#start-service-of-other-application)
 
 Cервис – это некая задача, которая работает в фоне и не использует UI.
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
