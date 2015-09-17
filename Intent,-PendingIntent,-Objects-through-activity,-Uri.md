@@ -198,6 +198,23 @@ RESULT_OK == -1
 Intent. public boolean filterEquals (Intent other)
 ```
 
+### Start service of other application
+```java
+Intent updaterService = new Intent("ru.test.tester.testing");
+updaterService.setPackage("ru.test.tester");
+updaterService.putExtra("apkPath", file.toString());
+ComponentName serviceName = null;
+try {
+    serviceName = startService(updaterService);
+} catch (Exception ex) {
+    Log.e(LOG_TAG, ex.toString());
+    ex.printStackTrace();
+}
+if (serviceName == null) {
+      //service is not found
+}
+```
+
 ### Open other app
 * [Stackoverflow Open another application from your own (intent)](http://stackoverflow.com/questions/2780102/open-another-application-from-your-own-intent)
 * **See also** [Custom sharing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/SocialNetworks,-Sharing#custom-sharing)
