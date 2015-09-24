@@ -47,3 +47,4 @@
 ### UUID GUID
 * https://ru.wikipedia.org/wiki/UUID
 * [Is there any difference between a GUID and a UUID?](http://stackoverflow.com/questions/246930/is-there-any-difference-between-a-guid-and-a-uuid#246930)
+* http://docs.oracle.com/javase/7/docs/api/java/util/UUID.html
