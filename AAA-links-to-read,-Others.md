@@ -43,3 +43,7 @@
 ### Other links
 * [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
 * [Распознавание Паспорта РФ на мобильном телефоне](http://habrahabr.ru/company/smartengines/blog/252703/)
+
+### UUID GUID
+* https://ru.wikipedia.org/wiki/UUID
+* [Is there any difference between a GUID and a UUID?](http://stackoverflow.com/questions/246930/is-there-any-difference-between-a-guid-and-a-uuid#246930)
