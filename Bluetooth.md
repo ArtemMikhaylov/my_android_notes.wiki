@@ -9,3 +9,5 @@ BLE - блютус, который жрет мало энергии (сейча�
 * Note that a device can implement more than one profile.
 
 * **Attribute Protocol (ATT)** —GATT is built on top of the Attribute Protocol (ATT).
+
+*  it uses as few bytes as possible. Each attribute is uniquely identified by a Universally Unique Identifier (UUID), which is a standardized 128-bit format for a string ID used to uniquely identify information. The attributes transported by ATT are formatted as characteristics and services.
