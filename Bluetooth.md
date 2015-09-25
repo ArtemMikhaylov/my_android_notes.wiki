@@ -1,3 +1,3 @@
 **references**
 
-* http://developer.alexanderklimov.ru/android/bluetooth.php
+* http://developer.android.com/guide/topics/connectivity/bluetooth-le.html
