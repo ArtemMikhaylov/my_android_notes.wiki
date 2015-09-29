@@ -22,4 +22,10 @@ Roles and Responsibilities
 
 * GATT server vs. GATT client. This determines how two devices talk to each other once they've established the connection.  (Server is giving, client is recieving)
 
+* `BluetoothAdapter` - is required for any and all Bluetooth activity. There's one Bluetooth adapter for the entire system
 
+```java
+final BluetoothManager bluetoothManager =
+        (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
+mBluetoothAdapter = bluetoothManager.getAdapter();
+```
