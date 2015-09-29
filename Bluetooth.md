@@ -22,3 +22,4 @@ Roles and Responsibilities
 
 * GATT server vs. GATT client. This determines how two devices talk to each other once they've established the connection.  (Server is giving, client is recieving)
 
+
