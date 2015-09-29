@@ -11,3 +11,7 @@ BLE - блютус, который жрет мало энергии (сейча�
 * **Attribute Protocol (ATT)** —GATT is built on top of the Attribute Protocol (ATT).
 
 *  it uses as few bytes as possible. Each attribute is uniquely identified by a Universally Unique Identifier (UUID), which is a standardized 128-bit format for a string ID used to uniquely identify information. The attributes transported by ATT are formatted as characteristics and services.
+
+* **Characteristic**  - contains a single value and 0-n descriptors
+* **Descriptor** - describe a characteristic value. For example, a descriptor might specify a human-readable description...
+* **Service** - collection of characteristics. For example, you could have a service called "Heart Rate Monitor" that includes characteristics such as "heart rate measurement." You can find a list of existing GATT-based profiles and services on https://www.bluetooth.org/en-us/specification/adopted-specifications.
