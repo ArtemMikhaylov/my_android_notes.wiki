@@ -15,3 +15,10 @@ BLE - блютус, который жрет мало энергии (сейча�
 * **Characteristic**  - contains a single value and 0-n descriptors
 * **Descriptor** - describe a characteristic value. For example, a descriptor might specify a human-readable description...
 * **Service** - collection of characteristics. For example, you could have a service called "Heart Rate Monitor" that includes characteristics such as "heart rate measurement." You can find a list of existing GATT-based profiles and services on https://www.bluetooth.org/en-us/specification/adopted-specifications.
+
+Roles and Responsibilities
+
+* Central vs. peripheral. This applies to the BLE connection itself. The device in the central role scans, looking for advertisement, and the device in the peripheral role makes the advertisement.
+
+* GATT server vs. GATT client. This determines how two devices talk to each other once they've established the connection.  (Server is giving, client is recieving)
+
