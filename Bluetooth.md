@@ -115,6 +115,15 @@ BluetoothGattService gattService
 String uuid = gattService.getUuid().toString();
 List<BluetoothGattCharacteristic> gattCharacteristics = gattService.getCharacteristics();
 ```
+```java
+//Once notifications are enabled for a characteristic, a onCharacteristicChanged(BluetoothGatt, //BluetoothGattCharacteristic) callback will be triggered if the remote device indicates that the given //characteristic has changed.
+mBluetoothGatt.setCharacteristicNotification(characteristic, enabled);
+...
+BluetoothGattDescriptor descriptor = characteristic.getDescriptor(
+        UUID.fromString(SampleGattAttributes.CLIENT_CHARACTERISTIC_CONFIG));
+descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+mBluetoothGatt.writeDescriptor(descriptor);
+```
 
 **android developers example**
 ```java
