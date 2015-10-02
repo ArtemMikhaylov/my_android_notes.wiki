@@ -124,7 +124,16 @@ BluetoothGattDescriptor descriptor = characteristic.getDescriptor(
 descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
 mBluetoothGatt.writeDescriptor(descriptor);
 ```
-
+Once your app has finished using a BLE device, it should call close() so the system can release resources appropriately:
+```java
+public void close() {
+    if (mBluetoothGatt == null) {
+        return;
+    }
+    mBluetoothGatt.close();
+    mBluetoothGatt = null;
+}
+```
 **android developers example**
 ```java
 // A service that interacts with the BLE device via the Android BLE API.
