@@ -110,6 +110,11 @@ Identification by UUID
 ```java
 if (UUID_HEART_RATE_MEASUREMENT.equals(characteristic.getUuid())) {
 ```
+```java
+BluetoothGattService gattService
+String uuid = gattService.getUuid().toString();
+List<BluetoothGattCharacteristic> gattCharacteristics = gattService.getCharacteristics();
+```
 
 **android developers example**
 ```java
