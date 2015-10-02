@@ -35,3 +35,152 @@ if (mBluetoothAdapter == null || !mBluetoothAdapter.isEnabled()) {
     startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
 }
 ```
+**Finding BLE devices**
+```java
+// Stops scanning after a pre-defined scan period. (5-10 sec)
+            mHandler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    mScanning = false;
+                    mBluetoothAdapter.stopLeScan(mLeScanCallback);
+                }
+            }, SCAN_PERIOD);
+
+            mScanning = true;
+            //scanning
+            mBluetoothAdapter.startLeScan(mLeScanCallback);
+```
+```java
+private BluetoothAdapter.LeScanCallback mLeScanCallback =
+        new BluetoothAdapter.LeScanCallback() {
+    @Override
+    public void onLeScan(final BluetoothDevice device, int rssi,
+            byte[] scanRecord) {
+        runOnUiThread(new Runnable() {
+           @Override
+           public void run() {
+               mLeDeviceListAdapter.addDevice(device);
+               mLeDeviceListAdapter.notifyDataSetChanged();
+           }
+       });
+   }
+};
+```
+### Connecting to a GATT Server 
+```java
+//parameters: a Context object, autoConnect (boolean indicating whether to automatically 
+//connect to the BLE device as soon as it becomes available),
+mBluetoothGatt = device.connectGatt(this, false, mGattCallback);
+```
+There's a lot of callbacks:
+```java
+//А.M.: именно сюда приходит вся информация с сервера BLE, mGattaCallbacks в методе connect(...)
+//передается параметром при подключении к Gatt серверу через метод mDevice.connectGatt(...)
+mGattCallbacks = new BluetoothGattCallback() {
+    @Override
+    public void onServicesDiscovered(BluetoothGatt g, int stat) {
+    }
+    @Override
+    public void onConnectionStateChange(BluetoothGatt g, int stat, int newState) {
+    }
+    @Override
+    public void onCharacteristicRead(BluetoothGatt g, BluetoothGattCharacteristic c, int stat) {
+    }
+    @Override
+    public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int stat) {
+    }
+    @Override
+    public void onDescriptorRead(BluetoothGatt g, BluetoothGattDescriptor d, int stat) {
+    }
+    @Override
+    public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int stat) {
+    }
+    @Override
+    public void onReliableWriteCompleted(BluetoothGatt g, int stat) {
+    }
+    @Override
+    public void onReadRemoteRssi(BluetoothGatt g, int rssi, int stat) {
+    }
+    @Override
+    public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) {
+    }
+};
+```
+
+**android developers example**
+```java
+// A service that interacts with the BLE device via the Android BLE API.
+public class BluetoothLeService extends Service {
+    private final static String TAG = BluetoothLeService.class.getSimpleName();
+
+    private BluetoothManager mBluetoothManager;
+    private BluetoothAdapter mBluetoothAdapter;
+    private String mBluetoothDeviceAddress;
+    private BluetoothGatt mBluetoothGatt;
+    private int mConnectionState = STATE_DISCONNECTED;
+
+    private static final int STATE_DISCONNECTED = 0;
+    private static final int STATE_CONNECTING = 1;
+    private static final int STATE_CONNECTED = 2;
+
+    public final static String ACTION_GATT_CONNECTED =
+            "com.example.bluetooth.le.ACTION_GATT_CONNECTED";
+    public final static String ACTION_GATT_DISCONNECTED =
+            "com.example.bluetooth.le.ACTION_GATT_DISCONNECTED";
+    public final static String ACTION_GATT_SERVICES_DISCOVERED =
+            "com.example.bluetooth.le.ACTION_GATT_SERVICES_DISCOVERED";
+    public final static String ACTION_DATA_AVAILABLE =
+            "com.example.bluetooth.le.ACTION_DATA_AVAILABLE";
+    public final static String EXTRA_DATA =
+            "com.example.bluetooth.le.EXTRA_DATA";
+
+    public final static UUID UUID_HEART_RATE_MEASUREMENT =
+            UUID.fromString(SampleGattAttributes.HEART_RATE_MEASUREMENT);
+
+    // Various callback methods defined by the BLE API.
+    private final BluetoothGattCallback mGattCallback =
+            new BluetoothGattCallback() {
+        @Override
+        public void onConnectionStateChange(BluetoothGatt gatt, int status,
+                int newState) {
+            String intentAction;
+            if (newState == BluetoothProfile.STATE_CONNECTED) {
+                intentAction = ACTION_GATT_CONNECTED;
+                mConnectionState = STATE_CONNECTED;
+                broadcastUpdate(intentAction);
+                Log.i(TAG, "Connected to GATT server.");
+                Log.i(TAG, "Attempting to start service discovery:" +
+                        mBluetoothGatt.discoverServices());
+
+            } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+                intentAction = ACTION_GATT_DISCONNECTED;
+                mConnectionState = STATE_DISCONNECTED;
+                Log.i(TAG, "Disconnected from GATT server.");
+                broadcastUpdate(intentAction);
+            }
+        }
+
+        @Override
+        // New services discovered
+        public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+            if (status == BluetoothGatt.GATT_SUCCESS) {
+                broadcastUpdate(ACTION_GATT_SERVICES_DISCOVERED);
+            } else {
+                Log.w(TAG, "onServicesDiscovered received: " + status);
+            }
+        }
+
+        @Override
+        // Result of a characteristic read operation
+        public void onCharacteristicRead(BluetoothGatt gatt,
+                BluetoothGattCharacteristic characteristic,
+                int status) {
+            if (status == BluetoothGatt.GATT_SUCCESS) {
+                broadcastUpdate(ACTION_DATA_AVAILABLE, characteristic);
+            }
+        }
+     ...
+    };
+...
+}
+```
