@@ -106,6 +106,10 @@ mGattCallbacks = new BluetoothGattCallback() {
     }
 };
 ```
+Identification by UUID
+```java
+if (UUID_HEART_RATE_MEASUREMENT.equals(characteristic.getUuid())) {
+```
 
 **android developers example**
 ```java
