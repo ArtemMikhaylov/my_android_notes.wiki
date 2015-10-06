@@ -4,6 +4,9 @@
 * [AsyncHttpClient](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#asynchttpclient)
 * [Architecture](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#architecture-rest-loaders-caching-operation-callbacks-etc)
 
+**Links**
+* [Android Volley custom Loader (можно глянуть + комменты) (+логика)](http://habrahabr.ru/post/254801/)
+
 **Libraries**
 * [ Сравнение библиотек для выполнения асинхронных запросов  (Robospice, Retrofit, RxJava)](http://habrahabr.ru/post/252629/)
 
