@@ -4,6 +4,9 @@
 * [EditText](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#edittext)
 * [ProgressBar](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#progressbar)
 
+**references**
+* [Андроид — кастомные View или ToggleButton 4x4](http://habrahabr.ru/post/254527/)
+
 ### Layouts
 [http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html](http://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html)
 
