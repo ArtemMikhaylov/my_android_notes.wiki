@@ -2,6 +2,7 @@
 * [**Creating Lists and Cards**](http://developer.android.com/training/material/lists-cards.html)
 * [Встраиваем RecyclerView в CardView](http://habrahabr.ru/post/255397/)
 * [SwipeRefreshLayout: не сферический и не в вакууме](http://habrahabr.ru/post/256947/)
+* [О RecyclerView и выделении элементов](http://habrahabr.ru/post/258195/)
 
 **Page navigation**
 * [recyclerview headerfooter issue](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#recyclerview-headerfooter-issue)
