@@ -34,6 +34,7 @@
 * http://apptractor.ru/develop/kak-poluchit-2-3-milliona-skachivaniy-ne-potrativ-ni-tsenta-na-marketing.html
 * http://habrahabr.ru/post/255997/
 * [Android: Сетевые коммуникации с помощью Nearby (PlayServices API) ](http://habrahabr.ru/post/256071/)
+* [Социальная сеть на Android за несколько выходных — часть I (клиент) ](http://habrahabr.ru/post/258105/)
 
 
 ### Thems To Learn
