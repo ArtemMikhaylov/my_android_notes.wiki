@@ -1,4 +1,5 @@
 * [Основные причины утечек, MAT, WeakReference ?Observer?](http://habrahabr.ru/company/sebbia/blog/243537/)
+* [LeakCanary — помощник в поиске утечек памяти](http://habrahabr.ru/post/257633/)
 
 ### Внутренние классы
 
