@@ -9,6 +9,8 @@
 * [Klimov Файловый менеджер](http://developer.alexanderklimov.ru/android/fileexplorer.php)
 * [Klimov SD-карта](http://developer.alexanderklimov.ru/android/sdcard.php)
 
+* [Получение пути к карте памяти SD Card на Android](http://habrahabr.ru/post/254813/)
+
 Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. (см dropbox java)
 
 Во-вторых в android, файл можно сохранить либо на SD-карту, либо во внутреннюю память. 
