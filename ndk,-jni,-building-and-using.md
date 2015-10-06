@@ -2,6 +2,7 @@
 * [Using custom Android.mk with Gradle](http://blog.gaku.net/ndk/)
 * https://www3.ntu.edu.sg/home/ehchua/programming/java/JavaNativeInterface.html
 * [Шифрование и расшифровка — обращение к API OpenSSL с помощью вызовов JNI](http://habrahabr.ru/company/intel/blog/255525/)
+* [Удобоваримый вызов Java методов из нативного кода](http://habrahabr.ru/post/258707/)
 
 ### Problems of Building
 
