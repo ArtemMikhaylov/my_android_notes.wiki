@@ -1,5 +1,6 @@
 **References сложные графич элементы, код, реализации**
 * [Раскраска для Андроид (цвета, onTouch, onMeasure, onDraw)](http://habrahabr.ru/post/254797/)
+* [На вкус и цвет 2 – не RGB единым](http://habrahabr.ru/post/254895/)
 
 
 
