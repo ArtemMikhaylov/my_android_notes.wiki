@@ -36,6 +36,7 @@
 * [Android: Сетевые коммуникации с помощью Nearby (PlayServices API) ](http://habrahabr.ru/post/256071/)
 * [Социальная сеть на Android за несколько выходных — часть I (клиент) ](http://habrahabr.ru/post/258105/)
 * [Социальная сеть на Android за несколько выходных — часть II (сервер)](http://habrahabr.ru/post/258111/)
+* [Pay your way with Android](http://officialandroid.blogspot.ru/2015/05/pay-your-way-with-android.html?utm_campaign=io15&utm_source=dac&utm_medium=blog)
 
 ### Thems To Learn
 
