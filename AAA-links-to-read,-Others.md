@@ -32,6 +32,7 @@
 * http://habrahabr.ru/post/237043/
 
 * http://apptractor.ru/develop/kak-poluchit-2-3-milliona-skachivaniy-ne-potrativ-ni-tsenta-na-marketing.html
+* http://habrahabr.ru/post/255997/
 
 ### Thems To Learn
 
