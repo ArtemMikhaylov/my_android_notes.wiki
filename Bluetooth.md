@@ -1,8 +1,8 @@
-BLE - блютус, который жрет мало энергии (сейчас пожалуй актуально использовать только его)
+BLE - блютус, который жрет мало энергии
 
 * http://developer.android.com/guide/topics/connectivity/bluetooth-le.html
 
-вместо http://developer.android.com/guide/topics/connectivity/bluetooth.html
+(старый блютус http://developer.android.com/guide/topics/connectivity/bluetooth.html)
 
 * **Generic Attribute Profile (GATT)** —The GATT profile is a general specification for sending and receiving short pieces of data known as "attributes" over a BLE link.
 
