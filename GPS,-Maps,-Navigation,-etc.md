@@ -12,6 +12,7 @@
 * [Библиотека, используется в Тюмень.Транспорт](https://github.com/nutiteq)
 * [библиотека для поиска маршрута, леха скинул](https://github.com/bliksemlabs/rrrr)
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
+* [GPS-монитор под андроид «KidsTrack»](http://habrahabr.ru/post/257443/)
 
 
 ### GPS, Network providers, LocationManager, LocationListener
