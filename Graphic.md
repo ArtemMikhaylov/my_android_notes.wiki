@@ -1,5 +1,5 @@
 **References сложные графич элементы, код, реализации**
-* [Раскраска для Андроид (цвета, onTouch, onMeasure)](http://habrahabr.ru/post/254797/)
+* [Раскраска для Андроид (цвета, onTouch, onMeasure, onDraw)](http://habrahabr.ru/post/254797/)
 
 
 
