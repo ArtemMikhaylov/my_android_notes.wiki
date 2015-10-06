@@ -35,6 +35,7 @@
 * http://habrahabr.ru/post/255997/
 * [Android: Сетевые коммуникации с помощью Nearby (PlayServices API) ](http://habrahabr.ru/post/256071/)
 
+
 ### Thems To Learn
 
 * http://developer.android.com/reference/android/content/ContentResolver.html
@@ -45,6 +46,10 @@
 ### Other links
 * [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
 * [Распознавание Паспорта РФ на мобильном телефоне](http://habrahabr.ru/company/smartengines/blog/252703/)
+
+**Deep**
+* [Интерактивный пол на Android](http://habrahabr.ru/post/256143/)
+
 
 ### UUID GUID
 * https://ru.wikipedia.org/wiki/UUID
