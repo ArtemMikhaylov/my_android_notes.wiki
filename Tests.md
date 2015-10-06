@@ -5,3 +5,4 @@
 * [Автоматическое тестирование Android приложений c любовью](http://habrahabr.ru/company/e-Legion/blog/244279/)
 * [Автоматизация процесса разработки под Android: начало](http://habrahabr.ru/post/250011/)
 * https://www.genymotion.com/#!/
+* [Кофе с огурцами (Espresso + Cucumber)](http://habrahabr.ru/post/255763/)
