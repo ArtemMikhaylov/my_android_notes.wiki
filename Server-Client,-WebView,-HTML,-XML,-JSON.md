@@ -6,6 +6,7 @@
 
 **Links**
 * [Android Volley custom Loader (можно глянуть + комменты) (+логика)](http://habrahabr.ru/post/254801/)
+* [Android Volley Loader. Движение в сторону библиотеки](http://habrahabr.ru/post/254989/)
 
 **Libraries**
 * [ Сравнение библиотек для выполнения асинхронных запросов  (Robospice, Retrofit, RxJava)](http://habrahabr.ru/post/252629/)
