@@ -3,6 +3,7 @@
 * [Пример использования Fabric (Twitter Kit) в Android Studio](http://habrahabr.ru/post/248667/)
 * [Авторизация через Google в Android и проверка токена на сервере](http://habrahabr.ru/post/229039/)
 * [Внутренняя ошибка при авторизации google+. Нужно заполнить consent screen в консоли!!! ](http://stackoverflow.com/questions/15762904/an-internal-error-occurred-with-integration-of-google-plus-login)
+* [Как я одной кнопкой шарил разные данные в Android приложении](http://habrahabr.ru/post/255133/)
 
 **See Also**
 * [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation#get-app-key-programmaticaly)
