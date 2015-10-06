@@ -6,6 +6,9 @@
 * [adding-custom-view-in-actionbar-as-menu-item](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#adding-custom-view-in-actionbar-as-menu-item)
 * [transparent-status-bar](https://github.com/ArtemMikhaylov/my/wiki/Toolbar,-ActionBar,-Menu,-Spinner#transparent-status-bar)
 
+**Links**
+* [Material Design. Динамический Toolbar на живом примере](http://habrahabr.ru/post/256643/)
+
 ### Toolbar
 
 * [android developers Toolbar class](https://developer.android.com/reference/android/support/v7/widget/Toolbar.html)
