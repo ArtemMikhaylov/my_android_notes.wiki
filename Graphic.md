@@ -1,3 +1,9 @@
+**References сложные графич элементы, код, реализации**
+* [Раскраска для Андроид (цвета, onTouch, onMeasure)](http://habrahabr.ru/post/254797/)
+
+
+
+
 * [Еще одна Змейка не в 30 строк на Android (Canvas, Surface)](http://habrahabr.ru/post/246817/)
 
 Всего существует два способа реализации рисования на холсте (Canvas):
