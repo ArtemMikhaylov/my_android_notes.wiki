@@ -10,6 +10,7 @@
 * http://www.materialup.com/
 * http://www.materialpalette.com/
 * [android dev blog: Material Design on Android Checklist (можно показать дизайнеру) ](http://android-developers.blogspot.ru/2014/10/material-design-on-android-checklist.html)
+* [Автоматизация ресайза PNG для iOS и Android приложений](http://habrahabr.ru/post/254177/)
 
 **Material design libraries**
 
