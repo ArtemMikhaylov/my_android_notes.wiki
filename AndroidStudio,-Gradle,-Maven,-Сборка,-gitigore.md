@@ -44,6 +44,8 @@ You should not have any issues doing this, like I did.
 Если .gitignore уже создан, то его можно открыть в AndroidStudio (открывальщик видит файл)
 
 ### Gradle
+* [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
+
 
 * `build.gradle` - в корневой папке проекта. Особого интереса он для нас не представляет(Klimov)(?).
 
