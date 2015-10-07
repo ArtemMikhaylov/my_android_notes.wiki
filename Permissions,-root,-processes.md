@@ -1,3 +1,6 @@
+**Links**
+* [Боремся со Status 7. Как работает механизм OTA-обновлений и почему он дает сбои](http://habrahabr.ru/company/xakep/blog/260379/)
+
 **Page navigation**
 * [Get permission security level programmatically](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#get-permission-security-level-programmatically)
 * [kill other process](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#kill-process)
