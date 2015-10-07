@@ -42,6 +42,7 @@
 * [Быстрый старт Data Binding в Android](http://habrahabr.ru/post/260317/)
 * [Ускоряем приложение Android с помощью Golang](http://habrahabr.ru/post/260609/)
 * [Библиотека Chronos: облегчаем написание долгих операций](http://habrahabr.ru/company/redmadrobot/blog/263111/)
+* [Передовой опыт Android-разработки](http://habrahabr.ru/post/262501/)
 
 ### Thems To Learn
 
