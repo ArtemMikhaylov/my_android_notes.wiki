@@ -14,6 +14,7 @@
 * [http://stackoverflow.com/questions/4916209/which-design-patterns-are-used-on-android/6770903#6770903](http://stackoverflow.com/questions/4916209/which-design-patterns-are-used-on-android/6770903#6770903)
 * [http://stackoverflow.com/questions/8693815/java-learning-mvc](http://stackoverflow.com/questions/8693815/java-learning-mvc)
 * [Сажаем контроллеры на диету: Android](http://habrahabr.ru/company/redmadrobot/blog/257861/)
+* [Вариант реализации MVP + DI(Dagger 2) в Android](http://habrahabr.ru/post/263465/)
 
 ![http://habrahabr.ru/post/202960/](http://hsto.org/getpro/habr/post_images/0a2/a5c/fbd/0a2a5cfbd5e289e13e451222731608fd.png)
 
