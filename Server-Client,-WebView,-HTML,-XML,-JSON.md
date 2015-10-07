@@ -27,6 +27,7 @@
 * [Klimov WebView - создай свой браузер](http://developer.alexanderklimov.ru/android/mybrowser.php)
 * [Klimov WebView](http://developer.alexanderklimov.ru/android/views/webview.php)
 * [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
+* [Android WebView: актуальные проблемы и их решение](http://habrahabr.ru/company/mailru/blog/262167/)
 
 ```xml
 <WebView
