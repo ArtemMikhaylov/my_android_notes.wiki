@@ -39,6 +39,7 @@
 * [Pay your way with Android](http://officialandroid.blogspot.ru/2015/05/pay-your-way-with-android.html?utm_campaign=io15&utm_source=dac&utm_medium=blog)
 * [Пишем полноценное клиент-сервер приложение под Android ](http://habrahabr.ru/post/259429/)
 * [Быстрый старт Data Binding в Android](http://habrahabr.ru/post/260317/)
+* [Ускоряем приложение Android с помощью Golang](http://habrahabr.ru/post/260609/)
 
 ### Thems To Learn
 
