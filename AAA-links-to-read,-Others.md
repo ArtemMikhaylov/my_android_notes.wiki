@@ -40,6 +40,7 @@
 * [Пишем полноценное клиент-сервер приложение под Android ](http://habrahabr.ru/post/259429/)
 * [Быстрый старт Data Binding в Android](http://habrahabr.ru/post/260317/)
 * [Ускоряем приложение Android с помощью Golang](http://habrahabr.ru/post/260609/)
+* [Библиотека Chronos: облегчаем написание долгих операций](http://habrahabr.ru/company/redmadrobot/blog/263111/)
 
 ### Thems To Learn
 
