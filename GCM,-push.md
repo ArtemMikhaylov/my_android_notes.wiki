@@ -3,4 +3,3 @@
 * [https://github.com/codepath/android_guides/wiki/Google-Cloud-Messaging](https://github.com/codepath/android_guides/wiki/Google-Cloud-Messaging)
 
 * [Google Cloud Messaging: «Сова, открывай! Пуш пришел!»](http://habrahabr.ru/company/mailru/blog/260841/)
-* [Основы успешной реализации push-уведомлений для мобильных приложений](http://habrahabr.ru/company/techmas/blog/262411/)
