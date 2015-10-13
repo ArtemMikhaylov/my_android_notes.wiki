@@ -1,6 +1,7 @@
 **See also**
 * [Density, Display, Metrix, px dp, Screen](https://github.com/ArtemMikhaylov/myGuide/wiki/Screen,-Display,-Metrix,-px-dp)
 * [Bitmap, Imgages](https://github.com/ArtemMikhaylov/myGuide/wiki/Bitmap,-images)
+* https://github.com/chrisbanes/PhotoView
 
 
 **Page naviagation**
