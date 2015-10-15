@@ -6,6 +6,7 @@
 * http://www.nngroup.com/
 * [http://materialdesignicons.com/](http://materialdesignicons.com/)
 * http://www.icons4android.com/
+* [https://www.iconfinder.com/](https://www.iconfinder.com/)
 * [Игра с «материальными» цветами стала ещё проще](http://geektimes.ru/post/243155/)
 * http://www.materialup.com/
 * http://www.materialpalette.com/
