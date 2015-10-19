@@ -16,3 +16,5 @@
 
 * [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
 * [http://www.radaeepdf.com/](http://www.radaeepdf.com/) платное sdk
+
+* https://github.com/itext/itextpdf  - generate pdf 
