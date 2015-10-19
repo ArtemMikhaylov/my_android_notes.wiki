@@ -45,6 +45,7 @@
 * [Библиотека Chronos: облегчаем написание долгих операций](http://habrahabr.ru/company/redmadrobot/blog/263111/)
 * [Передовой опыт Android-разработки](http://habrahabr.ru/post/262501/)
 * http://habrahabr.ru/company/intel/blog/263873/
+* http://habrahabr.ru/company/nixsolutions/blog/264023/
 
 ### Thems To Learn
 
