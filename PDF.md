@@ -18,3 +18,8 @@
 * [http://www.radaeepdf.com/](http://www.radaeepdf.com/) платное sdk
 
 * https://github.com/itext/itextpdf  - generate pdf 
+
+
+**Other references:**
+* http://www.makeuseof.com/tag/10-tips-pdf-files-google-drive/
+* http://lifehacker.com/google-releases-standalone-pdf-viewer-for-those-withou-1689591227
