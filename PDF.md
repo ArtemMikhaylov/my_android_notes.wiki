@@ -4,3 +4,5 @@
 В Android 5.0 появился новый класс android.graphics.pdf.PdfRenderer, позволяющий выводить содержимое PDF-файла. Теперь не нужно использовать сторонние библиотеки.
 * [Климов pdfrender](http://developer.alexanderklimov.ru/android/pdfrenderer.php)
 * [google sample pdf (minSdkVersion = 21)](http://developer.android.com/samples/PdfRendererBasic/index.html)
+
+* [Foxit](http://blog.foxitsoftware.com/foxit-pdf-technology-chosen-for-google-open-source/) Предоставляют платное sdk для android, основанное на pdfium (google open source на плюсах) (основанный как раз на разработках foxit ? )
