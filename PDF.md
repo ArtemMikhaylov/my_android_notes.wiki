@@ -10,5 +10,9 @@
 
 * Currently on github there is a at least one Java library which tries to bind to PDFium https://github.com/mshockwave/PdfiumAndroid  
 
+* https://github.com/joniks/Android-MuPDF судя по всему основана на https://github.com/muennich/mupdf (GNU Affero)
+
+* https://github.com/JoanZapata/android-pdfview  (у меня не корректно отображалась презинтация с этой либой)
+
 * [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
 * [http://www.radaeepdf.com/](http://www.radaeepdf.com/) платное sdk
