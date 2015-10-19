@@ -5,6 +5,7 @@
 * [ProgressBar](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#progressbar)
 
 **references**
+* [Введение в новый CoordinatorLayout](http://habrahabr.ru/post/265119/)
 * [Андроид — кастомные View или ToggleButton 4x4](http://habrahabr.ru/post/254527/)
 
 ### Layouts
