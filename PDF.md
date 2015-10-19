@@ -1,3 +1,4 @@
+* http://stackoverflow.com/questions/2456344/display-pdf-within-app-on-android
 
 * [Климов. Открытие через сторонние приложения. Генерация pdf](http://developer.alexanderklimov.ru/android/pdf.php)
 
@@ -8,4 +9,3 @@
 * [Foxit](http://blog.foxitsoftware.com/foxit-pdf-technology-chosen-for-google-open-source/) Предоставляют платное sdk для android, основанное на pdfium (google open source на плюсах) (основанный как раз на разработках foxit ? )
 
 * [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
-
