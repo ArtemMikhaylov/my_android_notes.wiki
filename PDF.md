@@ -8,4 +8,6 @@
 
 * [Foxit](http://blog.foxitsoftware.com/foxit-pdf-technology-chosen-for-google-open-source/) Предоставляют платное sdk для android, основанное на pdfium (google open source на плюсах) (основанный как раз на разработках foxit ? )
 
+* Currently on github there is a at least one Java library which tries to bind to PDFium https://github.com/mshockwave/PdfiumAndroid  
+
 * [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
