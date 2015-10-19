@@ -6,3 +6,6 @@
 * [google sample pdf (minSdkVersion = 21)](http://developer.android.com/samples/PdfRendererBasic/index.html)
 
 * [Foxit](http://blog.foxitsoftware.com/foxit-pdf-technology-chosen-for-google-open-source/) Предоставляют платное sdk для android, основанное на pdfium (google open source на плюсах) (основанный как раз на разработках foxit ? )
+
+* [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
+
