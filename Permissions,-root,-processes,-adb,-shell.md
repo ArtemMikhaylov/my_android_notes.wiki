@@ -8,6 +8,7 @@
 * [Other notes](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#other-notes)
 * [More references](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#more-references)
 * [Rooting](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#root)
+* [Взаимодейтсвие Java и Shell-скриптов в Android ](http://habrahabr.ru/post/264135/)
 
 ### Permissions
 
