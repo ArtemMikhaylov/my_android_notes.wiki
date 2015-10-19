@@ -1,0 +1,1 @@
+"PDFView library is great, but note that it is under the GNU General Public, not the Lesser GPL. This may make it difficult to include in commercial software."
