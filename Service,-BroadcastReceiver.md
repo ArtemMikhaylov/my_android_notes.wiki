@@ -2,6 +2,7 @@
 [Android developers Services Guide](http://developer.android.com/guide/components/services.html)
 * [startandroid service](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/157-urok-92-service-prostoj-primer.html)
 * [Start Service of other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#start-service-of-other-application)
+* [onTaskRemoved, об убиении service когда юзер свайпом убивает приложение, как сделать foreground и при этом спрятать уведомление](http://habrahabr.ru/post/265159/)
 
 Cервис – это некая задача, которая работает в фоне и не использует UI.
 Cервис может понадобиться, чтобы ваша задача продолжала работать, даже когда приложение закрыто.
@@ -51,6 +52,15 @@ public class TrackService extends Service {
         super.onDestroy();
    //свобождаем все остающиеся ресурсы
     }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        super.onTaskRemoved(rootIntent);
+        //вызывается при убивании Task'a (когда юзер свайпом убивает приложение в списке)
+       //если сервер возвращает STIKY в onStartComand, то по идее должен восстановиться
+       //однако !  http://habrahabr.ru/post/265159/
+    }
+
 }
 ```
 Система может убить сервис, если ей будет не хватать памяти.
