@@ -7,3 +7,4 @@
 * https://www.genymotion.com/#!/
 * [Кофе с огурцами (Espresso + Cucumber)](http://habrahabr.ru/post/255763/)
 * [Три мысли для любителей Android по мотивам I/O 2015 (testing)](http://habrahabr.ru/post/262321/)
+* [Использование Intel HAXM при разработке приложений для Android Wear и TV](http://habrahabr.ru/company/intel/blog/265791/)
