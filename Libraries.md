@@ -3,6 +3,7 @@ RxJava – Reactive Extensions for the JVM – a library for composing asynchron
 * https://github.com/ReactiveX/RxJava
 * https://github.com/ReactiveX/RxAndroid
 * [Android. Пару слов об MVP + rxJava](http://habrahabr.ru/post/252903/)
+* [Грокаем* RxJava, часть первая: основы](http://habrahabr.ru/post/265269/)
 
 ### Gson
 * [Gson шпаргалка для Map, List и Array](http://habrahabr.ru/post/253266/)
