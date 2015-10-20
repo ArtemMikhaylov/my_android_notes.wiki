@@ -46,6 +46,7 @@
 * [Передовой опыт Android-разработки](http://habrahabr.ru/post/262501/)
 * http://habrahabr.ru/company/intel/blog/263873/
 * http://habrahabr.ru/company/nixsolutions/blog/264023/
+* [e-Legion Android архитектура клиент-серверного приложения](http://habrahabr.ru/company/e-Legion/blog/265405/)
 
 ### Thems To Learn
 
