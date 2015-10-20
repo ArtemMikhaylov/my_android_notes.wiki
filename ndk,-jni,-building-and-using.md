@@ -3,6 +3,7 @@
 * https://www3.ntu.edu.sg/home/ehchua/programming/java/JavaNativeInterface.html
 * [Шифрование и расшифровка — обращение к API OpenSSL с помощью вызовов JNI](http://habrahabr.ru/company/intel/blog/255525/)
 * [Удобоваримый вызов Java методов из нативного кода](http://habrahabr.ru/post/258707/)
+* [NDK c полпинка](http://habrahabr.ru/company/redmadrobot/blog/265117/)
 
 ### Problems of Building
 
