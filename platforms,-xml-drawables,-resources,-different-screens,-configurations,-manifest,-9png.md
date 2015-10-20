@@ -3,6 +3,7 @@
 
 **Links**
 * [Описание состояний интерфейса в XML вместо кода для Android (библиотека)](http://habrahabr.ru/post/245273/)
+* [Легко переходим на векторный формат картинок вместо нарезки под разные плотности экранов в Android 4.0+. Часть 1 из 2](http://habrahabr.ru/post/265601/)
 
 **Page navigation**
 * [platforms](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#platforms)
