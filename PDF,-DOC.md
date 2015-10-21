@@ -30,3 +30,4 @@
 
 ### DOC
 * [Apache POI - the Java API for Microsoft Documents](https://poi.apache.org/)
+* [Читаем XLSX на Android 5 (ART) c Apache POI XSSF](http://habrahabr.ru/post/267381/)
