@@ -1,3 +1,5 @@
+* [MIME Types List](http://www.freeformatter.com/mime-types-list.html)
+
 ### PDF
 
 * http://stackoverflow.com/questions/2456344/display-pdf-within-app-on-android
