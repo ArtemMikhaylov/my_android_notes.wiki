@@ -9,3 +9,15 @@
 * [Три мысли для любителей Android по мотивам I/O 2015 (testing)](http://habrahabr.ru/post/262321/)
 * [Использование Intel HAXM при разработке приложений для Android Wear и TV](http://habrahabr.ru/company/intel/blog/265791/)
 * [Тестирование на Android: Robolectric + Jenkins + JaСoСo](http://habrahabr.ru/company/rambler-co/blog/266837/)
+
+
+**http://habrahabr.ru/post/268143/ **
+```groovy
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    testCompile 'junit:junit:4.12'
+    compile 'com.android.support:appcompat-v7:23.0.1'
+```
+Также нам добавили JUnit 4-ой версии, чтобы мы не забыли написать юнит-тесты.
+
+Примечание: напомню, что юнит-тесты живут в директориях src\test\<package_name>, а не в src\androidTest\<package_name>. Также стоит помнить, что тесты на JUnit 4 используют аннотацию @Test взамен extends TestCase.
