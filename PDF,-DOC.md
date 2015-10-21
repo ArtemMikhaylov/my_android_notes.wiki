@@ -1,3 +1,5 @@
+### PDF
+
 * http://stackoverflow.com/questions/2456344/display-pdf-within-app-on-android
 
 * [Климов. Открытие через сторонние приложения. Генерация pdf](http://developer.alexanderklimov.ru/android/pdf.php)
@@ -23,3 +25,6 @@
 **Other references:**
 * http://www.makeuseof.com/tag/10-tips-pdf-files-google-drive/
 * http://lifehacker.com/google-releases-standalone-pdf-viewer-for-those-withou-1689591227
+
+### DOC
+* [Apache POI - the Java API for Microsoft Documents](https://poi.apache.org/)
