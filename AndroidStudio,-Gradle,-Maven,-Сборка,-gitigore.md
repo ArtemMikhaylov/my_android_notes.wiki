@@ -10,6 +10,7 @@
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 * [Публикация Android библиотеки в jCenter](http://habrahabr.ru/post/266801/)
+* [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 
 ### Android Studio 
 * [как удалить проект полностью](http://www.youtube.com/watch?v=lvFCRl_zxsw)
