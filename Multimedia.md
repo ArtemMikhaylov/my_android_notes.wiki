@@ -14,6 +14,7 @@
 * [Хабр Не используйте MediaPlayer и MediaMetadataRetriever в Android](http://habrahabr.ru/post/249051/)
 * [Как я писал клиент PeerJS(WebRTC) под Android (видеосвязь, сокеты)](http://habrahabr.ru/post/247079/)
 * [Android MediaPlayer. Расширяем возможности с помощью прокси (нет поддержки rtsp судя по всему)](http://habrahabr.ru/post/241858/)
+* [open source плеер Vanilla Music](http://habrahabr.ru/post/268923/)
 
 ### MediaPlayer
 * [**Медиа. MediaPlayer – аудио/видео плеер, основные возможности**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/236-urok-126-media-mediaplayer-audiovideo-pleer-osnovnye-vozmozhnosti.html)
