@@ -36,6 +36,7 @@
 * http://habrahabr.ru/company/nixsolutions/blog/264023/
 * [e-Legion Android архитектура клиент-серверного приложения](http://habrahabr.ru/company/e-Legion/blog/265405/)
 * [Android Data Binding in RecyclerView](http://habrahabr.ru/company/dataart/blog/267735/)
+* [tutorial:  новостная лента через recyclerView, layouManager с сквозным выделением текста](http://habrahabr.ru/company/eastbanctech/blog/268501/)
 
 ### Thems To Learn
 
