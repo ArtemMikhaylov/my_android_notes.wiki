@@ -4,6 +4,7 @@
 * [SwipeRefreshLayout: не сферический и не в вакууме](http://habrahabr.ru/post/256947/)
 * [О RecyclerView и выделении элементов](http://habrahabr.ru/post/258195/)
 * [Кастомный LayoutManager](http://habrahabr.ru/company/eastbanctech/blog/267497/)
+* [Очень удобный абстрактный адаптер для RecyclerView своими руками](http://habrahabr.ru/post/269057/)
 
 **Page navigation**
 * [recyclerview headerfooter issue](https://github.com/ArtemMikhaylov/my/wiki/RecyclerView,-CardView#recyclerview-headerfooter-issue)
