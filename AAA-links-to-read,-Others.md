@@ -1,15 +1,3 @@
-### Others
-* [Полезные бесплатные сервесы](http://www.adme.ru/tvorchestvo-dizajn/300-potryasayuschih-besplatnyh-servisov-855710/?vksrc=vksrc855710)
-* [Open Source приложения для Android](https://github.com/pcqpcq/open-source-android-apps)
-* http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
-* [https://www.genymotion.com/#!/ типа быстрые эмуляторы для тестов](https://www.genymotion.com/#!/)
-* [Android developers samples (можно скачать или посмотреть, так же они есть в sdk)](http://developer.android.com/samples/SlidingTabsBasic/src/com.example.android.common/activities/SampleActivityBase.html)
-* [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
-* [Простое решение для использования ЭЦП](http://habrahabr.ru/post/246467/)
-* [Легковесная библиотека для Warning сообщений от javac через аннотацию](http://habrahabr.ru/post/247509/)
-* [Многооконный режим:](http://habrahabr.ru/company/intel/blog/263301/)
-
-
 ### Daily RSS Blogs
 
 * http://android-developers.blogspot.ru/
@@ -68,3 +56,15 @@
 * https://ru.wikipedia.org/wiki/UUID
 * [Is there any difference between a GUID and a UUID?](http://stackoverflow.com/questions/246930/is-there-any-difference-between-a-guid-and-a-uuid#246930)
 * http://docs.oracle.com/javase/7/docs/api/java/util/UUID.html
+
+### Others
+* [Полезные бесплатные сервесы](http://www.adme.ru/tvorchestvo-dizajn/300-potryasayuschih-besplatnyh-servisov-855710/?vksrc=vksrc855710)
+* [Open Source приложения для Android](https://github.com/pcqpcq/open-source-android-apps)
+* http://trickyandroid.com/simple-ripple-reveal-elevation-tutorial/
+* [https://www.genymotion.com/#!/ типа быстрые эмуляторы для тестов](https://www.genymotion.com/#!/)
+* [Android developers samples (можно скачать или посмотреть, так же они есть в sdk)](http://developer.android.com/samples/SlidingTabsBasic/src/com.example.android.common/activities/SampleActivityBase.html)
+* [Android AutoCompleteTextView с подсказками из веб-сервиса](http://habrahabr.ru/post/243853/)
+* [Простое решение для использования ЭЦП](http://habrahabr.ru/post/246467/)
+* [Легковесная библиотека для Warning сообщений от javac через аннотацию](http://habrahabr.ru/post/247509/)
+* [Многооконный режим:](http://habrahabr.ru/company/intel/blog/263301/)
+* [Обработка аннотаций в процессе компиляции](http://habrahabr.ru/company/e-Legion/blog/206208/)
