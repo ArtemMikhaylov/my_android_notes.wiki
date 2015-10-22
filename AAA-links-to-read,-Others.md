@@ -2,6 +2,7 @@
 
 * http://android-developers.blogspot.ru/
 * http://androidweekly.net/
+* http://habrahabr.ru/hub/android_dev/
 
 ### TO READ
 * [Пример использования Faces API от Google](http://habrahabr.ru/company/rambler-co/blog/266885/)
