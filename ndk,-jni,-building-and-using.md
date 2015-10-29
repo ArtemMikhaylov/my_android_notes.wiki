@@ -40,6 +40,11 @@ def ndkDir = project.plugins.findPlugin('com.android.application').getNdkFolder(
 def ndkDir = plugins.getPlugin('com.android.application').sdkHandler.getNdkFolder()
 ```
 
+### C, C++
+* [Лекция 1. Алфавит и основные понятия языка C++. Типы данных](http://natalia.appmat.ru/c&c++/lezione1.php)
+* [Операторы в C и C++](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B_%D0%B2_C_%D0%B8_C%2B%2B)
+* [C++ с нуля](https://code-live.ru/tag/cpp-manual/)
+
 
 ### Other links
 * [Пишем ARP Spoofer под Android. Разработка Root инструментов под Android](http://habrahabr.ru/post/253321/)
