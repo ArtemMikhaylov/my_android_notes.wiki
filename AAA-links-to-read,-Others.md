@@ -6,7 +6,7 @@
 
 ### TO READ
 * [Пример использования Faces API от Google](http://habrahabr.ru/company/rambler-co/blog/266885/)
-* Googles api's  (BigQuery API, Cloud Debugger API, Debuglet Controller API, Google Cloud Logging API, Google Cloud Storage JSON API)
+* Googles api's  (BigQuery API, Cloud Debugger API, Debuglet Controller API, Google Cloud Logging API, Google Cloud Storage JSON API, Google maps apies)
 * http://habrahabr.ru/post/133239/
 * https://github.com/greenrobot/EventBus
 * https://github.com/ACRA/acra
