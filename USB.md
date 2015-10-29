@@ -1,0 +1,1 @@
+* [Климов Подключаем USB-устройства](http://developer.alexanderklimov.ru/android/usbmanager.php)
