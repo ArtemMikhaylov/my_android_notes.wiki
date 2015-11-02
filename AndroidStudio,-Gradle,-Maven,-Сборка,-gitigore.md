@@ -3,7 +3,6 @@
 * [Tools, Debug, SourceTree, Git, DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS)
 
 **Links**
-* [Eliminate Lags & Stutters in Android Studio](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/)
 * [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
@@ -13,10 +12,20 @@
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 
 ### Android Studio 
+
+* [Eliminate Lags & Stutters in Android Studio](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/)
+
+Note: instead of changing default values in default config file. It's better to create your own with the same name, and put it to %USER_PROFILE%/.AndroidStudio1.4  folder, and overwrite only values you want. (just copy studio64.exe.vmoptions and remove all strings you don't want overwrite)
+
+
+
 * [как удалить проект полностью](http://www.youtube.com/watch?v=lvFCRl_zxsw)
+
 **Не видит ресурсы, generated problem, после изменения пакета, папка build problem**
 
 **КРОЧЕ ВАЖНО, что среда не будет видеть ресурсы пока gradle не пройдет успешно синхронизацию (возможно каких то ресурсов просто не хватает)**
+
+
 * http://stackoverflow.com/questions/17893372/error-building-project-in-android-studio-error-no-resource-found-that-matches
 
 В особо тяжелых случаях можно попробовать:
