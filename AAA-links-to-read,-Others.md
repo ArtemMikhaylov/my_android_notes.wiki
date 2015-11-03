@@ -51,6 +51,7 @@
 ### Other links
 * [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
 * [Распознавание Паспорта РФ на мобильном телефоне](http://habrahabr.ru/company/smartengines/blog/252703/)
+* [Telegram Database Library](https://core.telegram.org/tdlib)
 
 **Deep**
 * [Интерактивный пол на Android](http://habrahabr.ru/post/256143/)
