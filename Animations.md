@@ -4,6 +4,7 @@
 * [Как мы учили кнопку плавать](http://habrahabr.ru/company/surfingbird/blog/245629/)
 *[Урок 20. Анимация](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/56-urok-20-animatsija)
 * [Что вы хотели знать про Android Animation Framework, но боялись спросить](http://habrahabr.ru/company/aviasales/blog/259639/)
+* [Анимация переходов между двумя фрагментами](http://habrahabr.ru/post/270361/)  (Галерея, переход из сетки изображений в окно с подробностями с анимацией)
 
 
 Создаем следующие файлы в папке res/anim:
@@ -36,4 +37,3 @@ Another approch, that doesn't have an issue with keyboard
 startActivityForResult(intent, REQUEST_CODE_ADD_TEXT);
 overridePendingTransition(0,0);
 ```
-
