@@ -5,6 +5,7 @@
 *[Урок 20. Анимация](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/56-urok-20-animatsija)
 * [Что вы хотели знать про Android Animation Framework, но боялись спросить](http://habrahabr.ru/company/aviasales/blog/259639/)
 * [Анимация переходов между двумя фрагментами](http://habrahabr.ru/post/270361/)  (Галерея, переход из сетки изображений в окно с подробностями с анимацией)
+* [Material ProgressBar для pre-Lollipop ](http://habrahabr.ru/post/270317/)
 
 
 Создаем следующие файлы в папке res/anim:
