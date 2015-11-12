@@ -6,6 +6,7 @@
 
 **references**
 * [Введение в новый CoordinatorLayout](http://habrahabr.ru/post/265119/)
+* [Овладение Coordinator Layout](http://habrahabr.ru/post/270121/) (крутые анимации с экшн баром как в гугловских аппах, swipe card to remove, и др)
 * [Андроид — кастомные View или ToggleButton 4x4](http://habrahabr.ru/post/254527/)
 
 ### Layouts
