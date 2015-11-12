@@ -8,6 +8,10 @@
 * [Material ProgressBar для pre-Lollipop ](http://habrahabr.ru/post/270317/)
 
 
+**See also**
+* [View, inflater, Fonts   (CoordinatorLayout анимации с actionbar, float btn, etc)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/View,-inflater,-Fonts)
+
+
 Создаем следующие файлы в папке res/anim:
 
 ### Animations on startActivity  and onBackPressed
