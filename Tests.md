@@ -1,3 +1,4 @@
+* [https://developers.google.com/cloud-test-lab/?hl=en](https://developers.google.com/cloud-test-lab/?hl=en)
 * [Easy Testing with Android Studio](http://www.element84.com/easy-testing-with-android-studio.html)
 * http://robolectric.org/ (framework для тестов)
 * [Klimov Тестирование приложений](http://developer.alexanderklimov.ru/android/theory/test.php)
