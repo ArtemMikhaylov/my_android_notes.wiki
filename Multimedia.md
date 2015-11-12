@@ -17,6 +17,13 @@
 * [open source плеер Vanilla Music](http://habrahabr.ru/post/268923/)
 
 ### MediaPlayer
+
+See Also: Недавно Google представил ExoPlayer — фреймворк для работы с медиафайлами. Для аудио в нем есть три уровня:
+
+MediaExtractor — занимается сетью, буферизацией и разделением.
+MediaCodec — распаковка медиа.
+AudioTrack — выведение.
+
 * [**Медиа. MediaPlayer – аудио/видео плеер, основные возможности**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/236-urok-126-media-mediaplayer-audiovideo-pleer-osnovnye-vozmozhnosti.html)
 
 простой пример:
