@@ -115,6 +115,12 @@ android {
 }
 ```
 
+### Exemples and possibilities of Dependencies block
+```groovy
+dependencies {
+    compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
+}
+```
 
 Сама библиотека скачивается с специального хранилища-репозитория Maven Central. Раньше в студии явно указывалось на использование Maven. (Сейчас я такого блока не вижу, но пример работает.)
 ```groovy
@@ -155,16 +161,8 @@ repositories {
     }
 ```
 
-### Exemples and possibilities of Dependencies block
-```groovy
-dependencies {
-    compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
-}
-```
-
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
-[Signing settings](http://developer.android.com/sdk/installing/studio-build.html#configBuild)
 
 ### Notes
 
@@ -185,16 +183,13 @@ distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
 * Путь gradle home на Mac:
 `/Applications/Android Studio.app/plugins/gradle`
 
+
 * Для того, чтобы добавить проектную библиотеку собранную на gradle обычным способом к не gradle проекту.
 То нужно делать все как обычно, но импортировать не всю папку библиотеки, а только папку `main`
-
-* [Note: If you're developing with Android Studio, select and install the Android Support Repository item instead](https://developer.android.com/tools/support-library/setup.html)
 
 * Manifest entries. The build system enables you to specify values for some elements of the manifest file in the build configuration. These new values override the existing values in the manifest file. This is useful if you want to generate multiple APKs for your project where each of them has a different package name, minimum SDK version, or target SDK version.
 
 * After you build the project, the output APK for the app module is located in app/build/apk/, and the output AAR for the lib module is located in lib/build/libs/.
-
-* [Build a release version](http://developer.android.com/sdk/installing/studio-build.html#creatingBuilding)
 
 
 
@@ -206,21 +201,6 @@ distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
 * Решил: команды в Terminal: 
 * `....MyAppProject> gradlew clean` 
 * `....MyAppProject> gradlew build`
-
-`build.gradle`
-
-```java
-dependencies {
-    ...
-    compile "com.android.support:support-v4:18.0.+"
-}
-```
-```java
-dependencies {
-    ...
-    compile "com.android.support:appcompat-v7:18.0.+"
-}
-```
 
 2. [where find jdk 7  on Mac (Android L required jdk 7)](http://stackoverflow.com/questions/6267392/how-do-i-use-jdk-7-on-mac-osx)
 Look in /Library/Java/JavaVirtualMachines (not /System) (Not System Library!!!)
@@ -235,13 +215,9 @@ Error:Gradle version 1.10 is required. Current version is 2.0. If using the grad
 Кроме того в окне gradle settings IDE  (не файле settings.gradle ) нужно выбрать не локальную, а именно чтоб wrapper использовался
 (собственно это и рекомендует  AndroidStudio)
 
-For disision look first note
-
 **Problem красные java файлы** решается все так же, подбором версий gradle
 
-[Запуск gradlew команд из command line on mac](http://stackoverflow.com/questions/17028009/android-studio-build-clean)
-
-
+4. 
 Была такая проблема, когдав одном layout'е были элементы с одинаковыми id
 ```groovy
 Fix the issues identified by lint, or add the following to your build script to proceed with errors:
