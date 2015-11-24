@@ -61,7 +61,7 @@ allprojects {
 }
 ```
 
-* `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте.)
+* `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте.) Сама библиотека скачивается с специального хранилища-репозитория. По умолчанию jcenter (раньше по умолчанию был maven central)
 
 Exemple from Android Developers (and much more examples and explanations in [Configuring Gradle Builds](http://developer.android.com/intl/ru/tools/building/configuring-gradle.html))
 ```groovy
@@ -120,13 +120,6 @@ android {
 ```groovy
 dependencies {
     compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
-}
-```
-
-Сама библиотека скачивается с специального хранилища-репозитория Maven Central. Раньше в студии явно указывалось на использование Maven. (Сейчас я такого блока не вижу, но пример работает.)
-```groovy
-repositories {
-    mavenCentral()
 }
 ```
 
