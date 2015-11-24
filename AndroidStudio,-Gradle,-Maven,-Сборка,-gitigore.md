@@ -8,44 +8,15 @@
 * [Gradle](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#gradle)
 * [Library publishing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#library-publishing)
 
-**Links**
-* [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
-* [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
-* [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
-* [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
-* [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
-* [Публикация Android библиотеки в jCenter](http://habrahabr.ru/post/266801/)
-* [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
+### Android Studio 
 * [Методы лечения различных ошибок в Android Studio при разработке проекта](http://habrahabr.ru/post/270479/)
 
-### Android Studio 
-
 * [Eliminate Lags & Stutters in Android Studio](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/)
-
 Note: instead of changing default values in default config file. It's better to create your own with the same name, and put it to %USER_PROFILE%/.AndroidStudio1.4  folder, and overwrite only values you want. (just copy studio64.exe.vmoptions and remove all strings you don't want overwrite)
-
-
-
-* [как удалить проект полностью](http://www.youtube.com/watch?v=lvFCRl_zxsw)
-
-**Не видит ресурсы, generated problem, после изменения пакета, папка build problem**
 
 **КРОЧЕ ВАЖНО, что среда не будет видеть ресурсы пока gradle не пройдет успешно синхронизацию (возможно каких то ресурсов просто не хватает)**
 
-
 * http://stackoverflow.com/questions/17893372/error-building-project-in-android-studio-error-no-resource-found-that-matches
-
-В особо тяжелых случаях можно попробовать:
-
-Alright, so after fussing with the rebuild for hours trying different methods (renaming particular files [i.e. those with the problems], rebuilding the app after renaming folders inside the build folder, etc) I finally decided that I would go to the source of the problem and see if it worked like other IDE's. Indeed it did, this is how I performed the fix:
-
-Find the location of the problem - For me, all four of the errors I had were inside the 'build' folder of the project.
-Close any open instances of the project
-While the project is closed, rename this folder from windows explorer (or other if youre using a different OS) (i.e. If the folders name is "build", rename it to "build.old")
-Open the project once more
-Go to Build > Rebuild Project
-You should not have any issues doing this, like I did.
-
 
 ### Если не видно устройство
 
@@ -54,18 +25,20 @@ You should not have any issues doing this, like I did.
 При этом на телефоне возможно будет необходимо выбрать тип соединения, позволяющий взаимодействие, установку программ, при подключении USB (а не зарядка, например). При этом телефон может попасть в Диспетчер устройств-> переносные устройства
  
 ### Gitignore
+* [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
-КОРОЧ, GITIGNORE сразу запиливать нужно, при первом же коммите, а то потом капец
+GITIGNORE сразу запиливать нужно, при первом же коммите
 
 [создание .gitignore на windows](http://fkn.ktu10.com/?q=node/4049)
 
-Если .gitignore уже создан, то его можно открыть в AndroidStudio (открывальщик видит файл)
-
 ### Gradle
+* [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
+* [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
+* [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
+* [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
+* [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 
-
-* `build.gradle` - в корневой папке проекта. Особого интереса он для нас не представляет(Klimov)(?).
 
 Exemple from ASNETutorial
 ```groovy
@@ -342,6 +315,7 @@ android {
 ```
 
 ### Library publishing
+* [Публикация Android библиотеки в jCenter](http://habrahabr.ru/post/266801/)
 * https://github.com/chrisbanes/gradle-mvn-push
 * http://stackoverflow.com/questions/28662348/how-to-add-a-github-library-to-gradle
 * https://www.virag.si/2015/01/publishing-gradle-android-library-to-jcenter/
