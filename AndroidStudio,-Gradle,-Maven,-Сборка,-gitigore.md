@@ -96,6 +96,7 @@ If there's some project library in dependencies, you should also include it to `
 include ':app', ':someProjectLibrary'
 ```
 
+`minifyEnabled true` - использовать proguard
 
 Вы, например, можете создавать альтернативные папки с ресурсами и с помощью build.gradle подключить их к проекту. (Только помните, что вам нужно избегать конфликта имён при слиянии всех файлов при сборке.)
 
