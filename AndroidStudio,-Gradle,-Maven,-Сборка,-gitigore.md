@@ -39,8 +39,6 @@ GITIGNORE сразу запиливать нужно, при первом же �
 * [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 
-
-Exemple from ASNETutorial
 ```groovy
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
@@ -49,7 +47,7 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:0.12.2'
+        classpath 'com.android.tools.build:gradle:1.2.3'
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -63,11 +61,11 @@ allprojects {
 }
 ```
 
-* `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте. Красота!)
+* `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте.)
 
-Exemple from Android Developers
+Exemple from Android Developers (and much more examples in [Configuring Gradle Builds](http://developer.android.com/intl/ru/tools/building/configuring-gradle.html))
 ```groovy
-apply plugin: 'android'
+apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion 19
@@ -81,51 +79,23 @@ android {
     }
     buildTypes {
         release {
-            runProguard true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), \
-            'proguard-rules.txt'
-        }
-    }
-}
-
-dependencies {
-    compile project(":lib")
-    compile 'com.android.support:appcompat-v7:19.0.1'
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-}
-```
-
-Example from ASNETutorial
-```groovy
-apply plugin: 'com.android.application'
-
-android {
-    compileSdkVersion 19
-    buildToolsVersion "20.0.0"
-
-    defaultConfig {
-        applicationId "com.github.gorbin.asnetutorial" //полное имя пакета
-        minSdkVersion 10
-        targetSdkVersion 19
-        versionCode 1
-        versionName "1.0"
-    }
-    buildTypes {
-        release {
-            runProguard false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
 }
 
 dependencies {
-    compile fileTree(include: ['*.jar'], dir: 'libs')
-    compile 'com.android.support:appcompat-v7:20.0.0'
-    compile 'com.github.asne:asne-facebook:0.2.1'
-    compile 'com.github.asne:asne-linkedin:0.2.1'
-    compile 'com.github.asne:asne-twitter:0.2.1'
+    compile project(":someProjectLibrary")
+    compile 'com.android.support:appcompat-v7:19.0.1'
+    compile fileTree(dir: 'libs', include: ['*.jar'])
 }
-``` 
+```
+If there's some project library in dependencies, you should also include it to `settings.gradle` 
+```groovy
+include ':app', ':someProjectLibrary'
+```
+
 
 Вы, например, можете создавать альтернативные папки с ресурсами и с помощью build.gradle подключить их к проекту. (Только помните, что вам нужно избегать конфликта имён при слиянии всех файлов при сборке.)
 
@@ -144,13 +114,9 @@ android {
     }
 }
 ```
-Подключение библиотеки происходит одной строчкой. Например, нужно добавить библиотеку Picasso:
-```groovy
-dependencies {
-    compile 'com.squareup.picasso:picasso:2.3.2'
-}
-```
-Далее включаете синхронизацию и через несколько секунд в папке появляется нужная библиотека, готовая к использованию. Сама библиотека скачивается с специального хранилища-репозитория Maven Central. Раньше в студии явно указывалось на использование Maven. (Сейчас я такого блока не вижу, но пример работает.)
+
+
+Сама библиотека скачивается с специального хранилища-репозитория Maven Central. Раньше в студии явно указывалось на использование Maven. (Сейчас я такого блока не вижу, но пример работает.)
 ```groovy
 repositories {
     mavenCentral()
@@ -189,40 +155,14 @@ repositories {
     }
 ```
 
-### Exemples of Dependencies
-
-ASNE googleplus
+### Exemples and possibilities of Dependencies block
 ```groovy
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'com.android.support:appcompat-v7:20.0.0'
     compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
-    compile project(':ASNECore')
-}
-```
-ASNE
-```groovy
-dependencies {
-    compile fileTree(include: ['*.jar'], dir: 'libs')
-    compile 'com.android.support:appcompat-v7:19.+'  
-    compile 'com.android.support:support-v4:19.+'
-    compile project(':ASNECore')  //проектная библеотека в локальной папке в корне
-    compile project(':twitter')
-    compile project(':linkedin')
-    compile project(':googleplus')
-    compile project(':vk')
-    compile project(':odnoklassniki')
-    compile project(':facebook')
-    compile project(':instagram')
 }
 ```
 
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
-
-### Settings.gradle
-```groovy
-include ':ASNE', ':ASNECore', ':googleplus', ':linkedin', ':odnoklassniki', ':twitter', ':vk', ':facebook', ':instagram'
-``` 
 
 [Signing settings](http://developer.android.com/sdk/installing/studio-build.html#configBuild)
 
