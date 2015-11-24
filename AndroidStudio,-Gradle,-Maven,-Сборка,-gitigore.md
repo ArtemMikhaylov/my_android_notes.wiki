@@ -131,14 +131,7 @@ repositories {
 
 **Все время работать с релизным ключом**
 ```groovy
-    defaultConfig {
-        applicationId "ru.happymexanik.barnabasfund"
-        minSdkVersion 15
-        targetSdkVersion 21
-        versionCode 2
-        versionName "1.0.1"
-    }
-
+    //после defaultConfig 
     signingConfigs {
         release {
             storeFile file('C:/Direction/ToKeyStotr/keystore.jks')
