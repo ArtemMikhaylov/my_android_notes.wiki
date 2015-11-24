@@ -190,10 +190,10 @@ repositories {
 
     signingConfigs {
         release {
-            storeFile file('C:/MailCloud/101010111/amdev.jks')
-            storePassword "192837"
-            keyAlias "barnabasfund"
-            keyPassword "192837"
+            storeFile file('C:/Direction/ToKeyStotr/keystore.jks')
+            storePassword "yourStorePassword"
+            keyAlias "yourKeyAlias"
+            keyPassword "yourKeyPassword"
         }
     }
 
