@@ -183,8 +183,18 @@ dependencies {
 Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
 
 ### Speed Up Gradle
+from [here](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/) and [here](http://habrahabr.ru/company/redmadrobot/blog/271269/)
 
-* 
+First, go to Settings/Compiler and check everything, except for the 2nd option Make project automatically. 
+
+Next, add the following lines to gradle.properties in your project directory:
+```groovy
+org.gradle.daemon=true
+org.gradle.jvmargs=-Xmx2560m -XX:MaxPermSize=512m -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8
+org.gradle.parallel=true
+org.gradle.configureondemand=true
+```
+
 
 
 
