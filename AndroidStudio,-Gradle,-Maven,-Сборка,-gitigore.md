@@ -148,6 +148,12 @@ dependencies {
     }
 ```
 
+### Product flavors
+
+[Android developres: Work with build variants](http://developer.android.com/intl/ru/tools/building/configuring-gradle.html#workBuildVariants)
+
+Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
+
 ### Notes
 * Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
