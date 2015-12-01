@@ -82,7 +82,10 @@ task clean(type: Delete) {
 }
 ```
 
-Android Studio сама выстанавливает актуальные версии gradle и плагина при создании проекта. Проверить актуальную версию плагина можно на [jcenter](https://bintray.com/android/android-tools/com.android.tools.build.gradle/view)
+Android Studio сама выстанавливает актуальные версии gradle и плагина при создании проекта. Проверить актуальную версию плагина можно [здесь](http://developer.android.com/intl/ru/tools/revisions/gradle-plugin.html) 
+или на [jcenter](https://bintray.com/android/android-tools/com.android.tools.build.gradle/view)
+
+релизы версий gradle можно посмотреть http://gradle.org/gradle-download/ или https://services.gradle.org/distributions
 
 
 * `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте.) Сама библиотека скачивается с специального хранилища-репозитория. По умолчанию jcenter (раньше по умолчанию был maven central)
