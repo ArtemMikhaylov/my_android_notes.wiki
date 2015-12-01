@@ -155,20 +155,28 @@ dependencies {
 
 Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
 
-### Notes
-* Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
+### Gradle version and android pluging
+
+First of all:
 
 * Using the Gradle wrapper (instead of the local Gradle installation) ensures that you always run the version of Gradle defined in the properties file. To configure your project to use a newer version of Gradle, edit the properties file and specify the new version there.
 
 **Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
 ```groovy
-#Thu Sep 25 14:52:44 YEKT 2014
+#Wed Oct 21 11:34:03 PDT 2015
 distributionBase=GRADLE_USER_HOME
 distributionPath=wrapper/dists
 zipStoreBase=GRADLE_USER_HOME
 zipStorePath=wrapper/dists
-distributionUrl=http\://services.gradle.org/distributions/gradle-2.0-all.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip
 ```
+
+`distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip`  - version of gradle, also can see [in android studio](http://stackoverflow.com/a/30742991/3165400)
+
+
+
+### Notes
+* Файлы `gradlew` и `graslew.bat` являются скриптами, которые запускают обёртки на операционных системах семейств `*nix` и `Windows` соответственно.
 
 * –`daemon` Каждый раз, когда мы запускаем билд, больше всего расходов идёт на то, чтобы градл проинициализировал себя. Но мы можем попросить градл, чтобы он держал себя в памяти  и каждый вызов из командной строки будет переиспользовать ту версию градла, которая находится в памяти.
 
