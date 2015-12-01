@@ -82,7 +82,7 @@ task clean(type: Delete) {
 }
 ```
 
-Android Studio сама выстанавливает актуальные версии gradle и плагина при создании проекта. Проверить актуальную версию плагина можно [здесь](http://developer.android.com/intl/ru/tools/revisions/gradle-plugin.html) 
+Android Studio сама выставляет актуальные версии gradle и плагина при создании проекта. Проверить актуальную версию плагина можно [здесь](http://developer.android.com/intl/ru/tools/revisions/gradle-plugin.html) 
 или на [jcenter](https://bintray.com/android/android-tools/com.android.tools.build.gradle/view)
 
 релизы версий gradle можно посмотреть http://gradle.org/gradle-download/ или https://services.gradle.org/distributions
