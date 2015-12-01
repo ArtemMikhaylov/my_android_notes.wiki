@@ -4,6 +4,9 @@
 * http://androidweekly.net/
 * http://habrahabr.ru/hub/android_dev/
 
+### Samples and Open source projects
+* [Google Samples](https://github.com/googlesamples)
+
 ### TO READ
 * [Пример использования Faces API от Google](http://habrahabr.ru/company/rambler-co/blog/266885/)
 * Googles api's  (BigQuery API, Cloud Debugger API, Debuglet Controller API, Google Cloud Logging API, Google Cloud Storage JSON API, Google maps apies)
