@@ -32,6 +32,7 @@ GITIGNORE сразу запиливать нужно, при первом же �
 [создание .gitignore на windows](http://fkn.ktu10.com/?q=node/4049)
 
 ### Gradle
+* https://docs.gradle.org/current/release-notes
 * [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
@@ -181,7 +182,9 @@ dependencies {
 
 Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
 
+### Speed Up Gradle
 
+* 
 
 
 
