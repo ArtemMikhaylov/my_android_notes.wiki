@@ -38,6 +38,7 @@ GITIGNORE сразу запиливать нужно, при первом же �
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
+* [Gradle: 5 полезностей для разработчика](http://habrahabr.ru/company/redmadrobot/blog/271269/)
 
 ```groovy
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
