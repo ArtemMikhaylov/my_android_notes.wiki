@@ -40,6 +40,22 @@ GITIGNORE сразу запиливать нужно, при первом же �
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 * [Gradle: 5 полезностей для разработчика](http://habrahabr.ru/company/redmadrobot/blog/271269/)
 
+First of all:
+
+* Using the Gradle wrapper (instead of the local Gradle installation) ensures that you always run the version of Gradle defined in the properties file. To configure your project to use a newer version of Gradle, edit the properties file and specify the new version there.
+
+**Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
+```groovy
+#Wed Oct 21 11:34:03 PDT 2015
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip
+```
+
+`distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip`  - version of gradle, also can see [in android studio](http://stackoverflow.com/a/30742991/3165400)
+
 ```groovy
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
@@ -48,7 +64,7 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:1.2.3'
+        classpath 'com.android.tools.build:gradle:1.5.0'  //version of android pluging
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -59,6 +75,10 @@ allprojects {
     repositories {
         jcenter()
     }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
 }
 ```
 
@@ -155,23 +175,7 @@ dependencies {
 
 Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
 
-### Gradle version and android pluging
 
-First of all:
-
-* Using the Gradle wrapper (instead of the local Gradle installation) ensures that you always run the version of Gradle defined in the properties file. To configure your project to use a newer version of Gradle, edit the properties file and specify the new version there.
-
-**Файл gradle-wrapper.properties** (папка gradle -> папка wrapper)
-```groovy
-#Wed Oct 21 11:34:03 PDT 2015
-distributionBase=GRADLE_USER_HOME
-distributionPath=wrapper/dists
-zipStoreBase=GRADLE_USER_HOME
-zipStorePath=wrapper/dists
-distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip
-```
-
-`distributionUrl=https\://services.gradle.org/distributions/gradle-2.8-all.zip`  - version of gradle, also can see [in android studio](http://stackoverflow.com/a/30742991/3165400)
 
 
 
