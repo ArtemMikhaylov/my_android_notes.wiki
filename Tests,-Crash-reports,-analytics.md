@@ -30,3 +30,4 @@ dependencies {
 * [Crashlytics ](https://try.crashlytics.com/)
 * http://try.crashlytics.com/sdk-android/
 * https://docs.fabric.io/android/crashlytics/introduction.html
+* [Выключаем Crashlytics через gradle для debug версии (хорошое решение в комментах)](http://habrahabr.ru/company/redmadrobot/blog/271269/#Crashlytics)
