@@ -34,7 +34,7 @@ GITIGNORE сразу запиливать нужно, при первом же �
 ### Gradle
 * [Build System Overview ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
-* [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
+* [Klimov gradle](http://developer.alexanderklimov.ru/android/theory/gradle.php)
 * [Подробно о задачах Gradle](http://habrahabr.ru/post/167227/)
 * [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
