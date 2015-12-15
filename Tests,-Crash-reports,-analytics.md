@@ -22,3 +22,11 @@ dependencies {
 Также нам добавили JUnit 4-ой версии, чтобы мы не забыли написать юнит-тесты.
 
 Примечание: напомню, что юнит-тесты живут в директориях src\test\<package_name>, а не в src\androidTest\<package_name>. Также стоит помнить, что тесты на JUnit 4 используют аннотацию @Test взамен extends TestCase.
+
+### Crash Reports
+
+* [SplunkMint (бывший BugSence)](http://www.splunk.com/en_us/products/splunk-mint.html)  
+
+* [Crashlytics ](https://try.crashlytics.com/)
+* http://try.crashlytics.com/sdk-android/
+* https://docs.fabric.io/android/crashlytics/introduction.html
