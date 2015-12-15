@@ -32,7 +32,6 @@ GITIGNORE сразу запиливать нужно, при первом же �
 [создание .gitignore на windows](http://fkn.ktu10.com/?q=node/4049)
 
 ### Gradle
-* https://docs.gradle.org/current/release-notes
 * [Building Your Project with Gradle ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
 * [http://developer.alexanderklimov.ru/android/theory/gradle.php](Klimov gradle)
@@ -86,7 +85,7 @@ task clean(type: Delete) {
 Android Studio сама выставляет актуальные версии gradle и плагина при создании проекта. Проверить актуальную версию плагина можно [здесь](http://developer.android.com/intl/ru/tools/revisions/gradle-plugin.html) 
 или на [jcenter](https://bintray.com/android/android-tools/com.android.tools.build.gradle/view)
 
-релизы версий gradle можно посмотреть http://gradle.org/gradle-download/ или https://services.gradle.org/distributions
+релизы версий gradle можно посмотреть https://docs.gradle.org/current/release-notes или http://gradle.org/gradle-download/ или https://services.gradle.org/distributions
 
 
 * `build.gradle` в папке модуля (здесь можно добавить всего одну волшебную строчку и нужная библиотека сама скачается из интернета и установится в проекте.) Сама библиотека скачивается с специального хранилища-репозитория. По умолчанию jcenter (раньше по умолчанию был maven central)
