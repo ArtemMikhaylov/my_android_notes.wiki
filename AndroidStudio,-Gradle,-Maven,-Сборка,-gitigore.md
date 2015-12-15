@@ -182,6 +182,12 @@ dependencies {
 
 Если нужно несколько версий приложения (например full и demo). Можно собирать две apk благодаря настройкам в gradle, для них будут разные pachage (поле aplicationId в gradle). И например, если одно из активити будет различаться в этих версиях, то нужно написать дублирующее активити для второго flavor в соответствующей дирректории. 
 
+[2. Расширяем BuildConfig (Хабр)](http://habrahabr.ru/company/redmadrobot/blog/271269/)
+
+**Использование переменных**
+
+Можно прописать переменные в корневом `build.gradle` для версий библиотек, sdkTools, compileSdk и т.п. [3. Используем переменные](http://habrahabr.ru/company/redmadrobot/blog/271269/)
+
 ### Speed Up Gradle
 from [here](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/) and [here](http://habrahabr.ru/company/redmadrobot/blog/271269/)
 
