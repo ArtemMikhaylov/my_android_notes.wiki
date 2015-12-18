@@ -2,6 +2,8 @@
 * http://square.github.io/retrofit/
 * [okhttp An HTTP & SPDY client for Android and Java applications](http://square.github.io/okhttp/)
 
+* [Robospice](https://github.com/stephanenicolas/robospice) (пытается учитывать ЖЦ активити)    [видео с Droidcoin]https://youtu.be/HOem7pqpZbc?t=26m41s   
+
 ### RxJava
 RxJava – Reactive Extensions for the JVM – a library for composing asynchronous and event-based programs using observable sequences for the Java VM.
 * https://github.com/ReactiveX/RxJava
