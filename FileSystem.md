@@ -10,6 +10,7 @@
 * [Klimov SD-карта](http://developer.alexanderklimov.ru/android/sdcard.php)
 
 * [Получение пути к карте памяти SD Card на Android](http://habrahabr.ru/post/254813/)
+* [Using Android’s external storage effectively and judiciously](http://agitopro.ru/wp-content/uploads/2015/05/1941-fejspalm-facepalm.jpg)
 
 Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. (см dropbox java)
 
