@@ -1,4 +1,5 @@
 **Page navigation**
+* [get-app-key-programmaticaly](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Keytool,-Apk#get-app-key-programmaticaly)
 * [apk](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Keytool,-Apk#apk-decompiling)
 
 ### Keytool
