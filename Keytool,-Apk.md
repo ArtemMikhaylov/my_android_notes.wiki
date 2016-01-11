@@ -118,3 +118,7 @@ public void printHashKey() {
    }
    }
 ```
+
+### APK decompiling
+* утилита xml-apk-parser
+* [Модификация исходного кода android-приложения с использованием apk-файла](http://habrahabr.ru/post/244457/)
