@@ -2,6 +2,7 @@
 * [Crash Reports](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-analytics#crash-reports)
 * [Battery Usage](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-analytics#battery-usage)
 
+### Debugging
 * [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
 
 ### DDMS
