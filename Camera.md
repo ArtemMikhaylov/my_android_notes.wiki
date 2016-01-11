@@ -2,6 +2,9 @@
 * [sample system camera capture photo display in imageview (UIL)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#sample-system-camera-capture-photo-display-in-imageview)
 * [Get event of camera capture photo (BroadcastReciever)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#get-event-of-camera-capture-photo-broadcastreciever)
 
+-------
+* [sdk 23+ new camera features](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#camera)
+
 
 ### Using system app. Capture photo
 * [ Startandroid. Камера. Используем системное приложение](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/254-urok-131-kamera-ispolzuem-sistemnoe-prilozhenie.html)
