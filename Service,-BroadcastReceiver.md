@@ -389,20 +389,24 @@ public class MyReceiver extends BroadcastReceiver {
 If you don't need to send broadcasts across applications, consider using this class with LocalBroadcastManager instead of the more general facilities described below.
 
 
-**Автостарт Activity или Service при загрузке (перезагрузке) девайса**
+**Автостарт Activity или Service при загрузке (перезагрузке) девайса** http://habrahabr.ru/post/271663/
 
 ```xml
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<uses-permission android:name="android.permission.QUICKBOOT_POWERON" />  //для HTC и его неполной перезагрузки
 
 <receiver android:enabled="true" android:name=".BootReceiver"
         android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
 
         <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" /> 
                 <category android:name="android.intent.category.DEFAULT" />
         </intent-filter>
 </receiver>
 ```
+Если ресивер только для перезагрузки, то проверки на экшн не надо, а есле все же надо, то не забываем экшн для HTC 
 ```java
 public class BootReceiver extends BroadcastReceiver {
     Context mContext;
@@ -434,7 +438,9 @@ public class BootReceiver extends BroadcastReceiver {
 
 [Android developers: App Install Location](http://developer.android.com/intl/ru/guide/topics/data/install-location.html#ShouldNot)
 
+После установки или принудительной остановки (force stop) приложение должно быть запущено хотя бы один раз, чтобы система «запомнила» это приложение для отправки ему сообщения ACTION_BOOT_COMPLETED. Так же все вновь установленные приложения находятся в состоянии Stoped пока юзер не откроет их. (не относится к системным приложениям).
 
+Отладка через adb http://habrahabr.ru/post/271663/
 
 **See also:**
 * [Get event of camera capture photo (BroadcastReciever)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#get-event-of-camera-capture-photo-broadcastreciever)
