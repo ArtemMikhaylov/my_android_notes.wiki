@@ -192,10 +192,11 @@ public static boolean writeObject(String filename, Context context, Object o) {
 ```
 
 ### Autobackup
-* [Android developers: Configuring Auto Backup for Apps](https://developer.android.com/intl/ru/training/backup/autosyncapi.html)
-* [хабр](http://habrahabr.ru/post/269471/)
+* [Data Backup](http://developer.android.com/intl/ru/guide/topics/data/backup.html)
 
 sdk = 23+  
+* [Android developers: Configuring Auto Backup for Apps](https://developer.android.com/intl/ru/training/backup/autosyncapi.html)
+* [хабр](http://habrahabr.ru/post/269471/)
 
 Теперь Android приложения каждую ночь, пока девайс на зарядке, будут сливать в пользовательский Drive все настройки. Вернее, те которые мы разрешим. 
 
