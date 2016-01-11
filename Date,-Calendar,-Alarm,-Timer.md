@@ -179,6 +179,10 @@ alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), 1
 
 Если вы попытаетесь создать два разных будильника на основе одного или похожих PendingIntent, то сработает только второй, а первый будет удален при создании второго.
 
+**below for sdk 23+**
+
+А если у нас приложение будильник, то мы должны обязательно вызвать для Alarm `setAndAllowWhileIdle()` или `setExactAndAllowWhileIdle()`   
+
 ### Samples
 
 DateHelper from Kontur
