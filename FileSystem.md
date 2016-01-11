@@ -13,6 +13,10 @@
 * [Получение пути к карте памяти SD Card на Android](http://habrahabr.ru/post/254813/)
 * [Using Android’s external storage effectively and judiciously](http://agitopro.ru/wp-content/uploads/2015/05/1941-fejspalm-facepalm.jpg)
 
+IMPRTANT [use getFilesDir() getCacheDir() methods, instead of hardcored path](https://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#adoptable-storage)
+
+https://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#adoptable-storage
+
 Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. (см dropbox java)
 
 Во-вторых в android, файл можно сохранить либо на SD-карту, либо во внутреннюю память. 
