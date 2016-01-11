@@ -11,7 +11,7 @@
 * [Klimov SD-карта](http://developer.alexanderklimov.ru/android/sdcard.php)
 
 * [Получение пути к карте памяти SD Card на Android](http://habrahabr.ru/post/254813/)
-* [Using Android’s external storage effectively and judiciously](http://agitopro.ru/wp-content/uploads/2015/05/1941-fejspalm-facepalm.jpg)
+* [Using Android’s external storage effectively and judiciously](http://mbcdev.com/2013/04/13/using-androids-external-storage-effectively-and-judiciously/)
 
 IMPRTANT [use getFilesDir() getCacheDir() methods, instead of hardcored path](https://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#adoptable-storage)
 
