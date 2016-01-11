@@ -30,6 +30,7 @@ Some firmware has open platform key.
 
 ### Runtime permissions 
 sdk 23+
+* [Android Developers: Requesting Permissions at Run Time](https://developer.android.com/intl/ru/training/permissions/requesting.html)
  
 Итак, последовательность наших шагов:
 * Описать только PROTECTION_NORMAL запросы в manifest (Пользователь их все подтвердит при установке)
