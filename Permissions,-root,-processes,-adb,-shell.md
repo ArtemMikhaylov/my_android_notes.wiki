@@ -38,6 +38,8 @@ sdk 23+
 * Если разрешения не будет — объяснить, на что это повлияет
 * Если разрешение получено — продолжить работу
 
+[exemple of getting runtime permission](https://github.com/nekdenis/Permissions_sample/blob/master/app/src/main/java/nekdenis/github/com/permissions_sample/MapsActivity2.java)
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
