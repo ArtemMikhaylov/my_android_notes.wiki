@@ -44,6 +44,7 @@
 * [tutorial:  новостная лента через recyclerView, layouManager с сквозным выделением текста](http://habrahabr.ru/company/eastbanctech/blog/268501/)
 * [Конвейерное производство Android приложений](http://habrahabr.ru/company/rambler-co/blog/269429/)
 * http://google.github.io/dagger/
+* http://developer.android.com/intl/ru/guide/topics/admin/device-admin.html
 
 ### Thems To Learn
 
