@@ -178,3 +178,40 @@ public static boolean writeObject(String filename, Context context, Object o) {
         return t;
     }
 ```
+
+### Autobackup
+* [Android developers: Configuring Auto Backup for Apps](https://developer.android.com/intl/ru/training/backup/autosyncapi.html)
+* [хабр](http://habrahabr.ru/post/269471/)
+
+sdk = 23+  
+
+Теперь Android приложения каждую ночь, пока девайс на зарядке, будут сливать в пользовательский Drive все настройки. Вернее, те которые мы разрешим. 
+
+По дефолту бэкапятся все папки нашего приложения и все SharedPreferences. Не сохраняются лишь:
+— пути на SD карте, не находящиеся в android/data/...
+— getCacheDir() 
+— getCodeCacheDir() 
+— getNoBackupFilesDir()
+
+Последняя папочка специально для этого как раз и создана. 
+
+Чтобы предотвратить часть файлов от бекапа пишем вот такую xml, где перечисляем все данные, которые не желаем пускать в бекап:
+```xml
+android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
+
+  <exclude domain=
+  ["file" | "database" | "sharedpref"| "external" | "root"] path="string”>
+
+</full-backup-content>
+```
+Чтобы определить наоборот лишь те файлы, которые хотим пустить в облако:
+```xml
+<android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
+
+  <include domain=
+  ["file" | "database" | "sharedpref"| "external" | "root"] path="string”>
+
+</full-backup-content>
+```
+
+Если в бекап таки ушли ненужные для восстановления данные, мы можем сделать вот такую хитрость: в классе наследнике Application переопределить метод `onRestoreFinished()` и в нем удалить нежелательно восстановленные записи.
