@@ -1,6 +1,7 @@
 **Page navigation**
-* [Crash Reports](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-analytics#crash-reports)
-* [Battery Usage](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-analytics#battery-usage)
+* [Testing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#testing)
+* [Crash Reports](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#crash-reports)
+* [Battery Usage](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#battery-usage)
 
 ### Debugging
 * [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
