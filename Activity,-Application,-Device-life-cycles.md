@@ -3,9 +3,26 @@
 
 
 **Page Navigation**
+
 * [Application](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#application)
 * [use finish() instead onBackPressed()](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#use-finish-instead-onbackpressed)
 * [Double back press to exit](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#double-back-press-to-exit)
+
+### Device life cycle
+
+for sdk >= 23
+
+Когда устройство на Android Marshmallow лежит без движения и без зарядки, спустя час оно переходит в Doze Mode. Режим отключки, когда почти все приложения перестают жрать батарею. Это происходит не сразу, а по шагам:
+
+ACTIVE — Устройство используется или на зарядке
+INACTIVE — Устройство недавно вышло из активного режима (пользователь выключил экран, выдернул зарядку и т.п.)
+...30 минут
+IDLE_PENDING — Устройство готовится перейти в режим ожидания
+...30 минут
+IDLE — Устройство в режиме бездействия
+IDLE_MAINTENANCE — Открыто короткое окно, чтобы приложения выполнили свою работу
+
+
 
 ### Application
 * [Klimov: Класс Application и глобальные переменные](http://developer.alexanderklimov.ru/android/application.php)
