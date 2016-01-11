@@ -59,4 +59,6 @@ dependencies {
 * [Выключаем Crashlytics через gradle для debug версии (хорошое решение в комментах)](http://habrahabr.ru/company/redmadrobot/blog/271269/#Crashlytics)
 
 ### Battery Usage
+* [Профилирование Android-приложений на потребление аккумулятора](http://habrahabr.ru/company/mailru/blog/263413/)
 * [Battery Historian is a tool to analyze battery consumers using Android "bugreport" files.](https://github.com/google/battery-historian)
+* [Как выявить виновника быстрой разрядки батареи в Android](http://4pda.ru/2015/01/22/198017/)
