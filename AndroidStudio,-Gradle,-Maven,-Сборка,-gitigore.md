@@ -1,6 +1,5 @@
 **See Also**
 * [Keytool, Authorisation](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation)
-* [Tools, Debug, SourceTree, Git, DDMS](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS)
 
 **Page navigation**
 * [Android Studio](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#android-studio)
@@ -24,12 +23,33 @@ Note: instead of changing default values in default config file. It's better to 
 
 При этом на телефоне возможно будет необходимо выбрать тип соединения, позволяющий взаимодействие, установку программ, при подключении USB (а не зарядка, например). При этом телефон может попасть в Диспетчер устройств-> переносные устройства
  
+
+### Git
+
+* [http://www.androidteach.com/2013/02/git-bitbucket.html](http://www.androidteach.com/2013/02/git-bitbucket.html)
+* [http://githowto.com/ru](http://githowto.com/ru)
+* [http://crazycode.net/blog/5-versioning/8-git-main-commands](http://crazycode.net/blog/5-versioning/8-git-main-commands)
+
+ERROR: LF will be replaced by CRLF
+* http://stackoverflow.com/questions/5834014/lf-will-be-replaced-by-crlf-in-git-what-is-that-and-is-it-important
+
+After change gitignore
+* http://stackoverflow.com/questions/5834014/lf-will-be-replaced-by-crlf-in-git-what-is-that-and-is-it-important
+
+* [GitHub throug Tor](http://habrahabr.ru/post/244869/)
+
 ### Gitignore
 * [git ignore](http://stackoverflow.com/questions/16736856/what-should-be-in-my-gitignore-for-an-android-studio-project)
 
 GITIGNORE сразу запиливать нужно, при первом же коммите
 
 [создание .gitignore на windows](http://fkn.ktu10.com/?q=node/4049)
+
+### Source Tree
+
+Рекомендации по созданию и использованию ключа с первого раза дл SourceTree, BitBucket, SHH Agent
+
+1) Генерируем !приватный! ключ с !passprase! Обязательно указываем кастомную директорию. Save as Private. Затем не закрывае диалог, load этот ключ. Копируем его, добавляем на Bitbucket. Затем, при клонировании проекта, отвечая на диалоги, опять загружаем данный ключ. И все должно работать )))
 
 ### Gradle
 * [Build System Overview ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
