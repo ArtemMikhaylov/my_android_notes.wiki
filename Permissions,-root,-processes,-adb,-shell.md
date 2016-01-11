@@ -28,6 +28,16 @@ which are signed with the "platform key", i.e. the same key that was used to sig
 Some firmware has open platform key.
 
 
+### Runtime permissions 
+sdk 23+
+ 
+Итак, последовательность наших шагов:
+* Описать только PROTECTION_NORMAL запросы в manifest (Пользователь их все подтвердит при установке)
+* Когда приложению нужен доступ к одному или нескольким разрешениям из группы опасных, проверить, нет ли разрешения
+* Если разрешения нет — запросить
+* Если разрешения не будет — объяснить, на что это повлияет
+* Если разрешение получено — продолжить работу
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
