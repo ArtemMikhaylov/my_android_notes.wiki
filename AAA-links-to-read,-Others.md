@@ -55,6 +55,7 @@
 ### Other links
 * [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
 * [Telegram Database Library](https://core.telegram.org/tdlib)
+* [CodePath Android Cliffnotes](https://github.com/codepath/android_guides/wiki)
 
 **Deep**
 * [Интерактивный пол на Android](http://habrahabr.ru/post/256143/)
