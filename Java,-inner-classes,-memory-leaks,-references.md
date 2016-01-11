@@ -1,5 +1,8 @@
 * [Основные причины утечек, MAT, WeakReference ?Observer?](http://habrahabr.ru/company/sebbia/blog/243537/)
 * [LeakCanary — помощник в поиске утечек памяти](http://habrahabr.ru/post/257633/)
+* [Борьба с утечками памяти в Android](http://habrahabr.ru/company/badoo/blog/240479/)
+* [Используем Hierarchy Viewer для оптимизации Android приложения](http://habrahabr.ru/post/173109/)
+* [Утечки, MAT](http://habrahabr.ru/company/sebbia/blog/243537/) 
 
 ### Внутренние классы
 
