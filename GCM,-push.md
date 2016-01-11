@@ -3,3 +3,5 @@
 * [https://github.com/codepath/android_guides/wiki/Google-Cloud-Messaging](https://github.com/codepath/android_guides/wiki/Google-Cloud-Messaging)
 
 * [Google Cloud Messaging: «Сова, открывай! Пуш пришел!»](http://habrahabr.ru/company/mailru/blog/260841/)
+
+sdk 23+   если наше приложение чат, то мы можем отправить с сервера push с полем `priority = high`, чтобы девайс проснулся
