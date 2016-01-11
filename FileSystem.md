@@ -11,9 +11,9 @@
 * [Klimov SD-карта](http://developer.alexanderklimov.ru/android/sdcard.php)
 
 * [Получение пути к карте памяти SD Card на Android](http://habrahabr.ru/post/254813/)
-* [Using Android’s external storage effectively and judiciously](http://mbcdev.com/2013/04/13/using-androids-external-storage-effectively-and-judiciously/)
 
-IMPRTANT [use getFilesDir() getCacheDir() methods, instead of hardcored path](https://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#adoptable-storage)
+
+
 
 Во-первых файл в Java можно сохранить либо с помощью сериализации(если он будет использоваться только в данной программе), либо в каком-либо формате, если он будет использоваться вне данной программы. (см dropbox java)
 
@@ -24,9 +24,6 @@ IMPRTANT [use getFilesDir() getCacheDir() methods, instead of hardcored path](ht
 Кэш пользовательских приложений хранится на внутреннем накопителе или на карте памяти. Для него выделена отдельная папка – Android. В ней имеется еще две папки — /data и /obb. 
 
 Дело в том, что данные приложений бывают двух типов – с разделением по отдельным файлам и с упаковкой в своеобразный архив. Пофайловые хранятся в /data. Архивированные – упаковка осуществляется в специальный формат .obb – в папке /obb.
-
-
-
 
 
 разрешение работать с файлами на SD карте
@@ -53,6 +50,27 @@ IMPRTANT [use getFilesDir() getCacheDir() methods, instead of hardcored path](ht
 
     }
 ```
+
+* [Using Android’s external storage effectively and judiciously](http://mbcdev.com/2013/04/13/using-androids-external-storage-effectively-and-judiciously/)
+* [Android developers: adoptable storage](https://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#adoptable-storage)
+
+Don’t pollute the external memory. unless we have a good reason to do so. 
+
+The SDK gives us two methods that we can use:
+
+* For normal files use `Context.getExternalFilesDir(String type)`
+* For cache files use `Context.getExternalCacheDir()`
+
+For exemple
+```java
+getExternalFilesDir(Environment.DIRECTORY_DCIM) 
+// /storage/emulated/0/Android/data/com.yourapp.package/files/DCIM
+
+getExternalCacheDir()
+// /storage/emulated/0/Android/data/com.yourapp.package/cache
+```
+
+**All examples below should be reconsidered according this point**
 
 ### Generate file (to save photo for example)
 ```java
