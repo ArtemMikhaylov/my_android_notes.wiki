@@ -45,6 +45,7 @@
 * [Конвейерное производство Android приложений](http://habrahabr.ru/company/rambler-co/blog/269429/)
 * http://google.github.io/dagger/
 * http://developer.android.com/intl/ru/guide/topics/admin/device-admin.html
+* http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-afw
 
 ### Thems To Learn
 
