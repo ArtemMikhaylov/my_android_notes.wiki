@@ -1,3 +1,7 @@
+**Page navigation**
+* [apk](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Keytool,-Apk#apk-decompiling)
+
+
 * [Android Doc singing your app](http://developer.android.com/tools/publishing/app-signing.html)
 * [Startandroid Как подписать приложение. Утилиты keytool и jarsigner](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/221-urok-123-kak-podpisat-prilozhenie-utility-keytool-i-jarsigner.html)
 * [Как я потрл парль от кэйстор, но потом смог восстановить с помощью Jetbrains Idea](http://habrahabr.ru/post/245365/)
