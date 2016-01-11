@@ -430,5 +430,11 @@ public class BootReceiver extends BroadcastReceiver {
     }
 }
 ```
+Приложение должно быть установлено на внутреннюю память. ОС Android устроена таким образом, что сообщение ACTION_BOOT_COMPLETED отправляется приложениям перед монтированием внешний памяти. 
+
+[Android developers: App Install Location](http://developer.android.com/intl/ru/guide/topics/data/install-location.html#ShouldNot)
+
+
+
 **See also:**
 * [Get event of camera capture photo (BroadcastReciever)](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Camera#get-event-of-camera-capture-photo-broadcastreciever)
