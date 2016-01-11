@@ -9,6 +9,8 @@
 * [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation#get-app-key-programmaticaly)
 
 ### Sharing
+* [Android developers: Direct Share in android 6.0](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#direct-share)
+
 Стандартный шаринг, который по IntentFiltram предложит приложения, готовые выполнить намерение. Можно передавать не только текст (подробнее в документации)
 ```java
 public void share() {
