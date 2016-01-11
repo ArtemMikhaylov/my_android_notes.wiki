@@ -15,6 +15,7 @@
 * [Как я писал клиент PeerJS(WebRTC) под Android (видеосвязь, сокеты)](http://habrahabr.ru/post/247079/)
 * [Android MediaPlayer. Расширяем возможности с помощью прокси (нет поддержки rtsp судя по всему)](http://habrahabr.ru/post/241858/)
 * [open source плеер Vanilla Music](http://habrahabr.ru/post/268923/)
+
 ------
 * [sdk 23+ new audio features](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#audio)
 * [sdk 23+ new video features](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#video)
