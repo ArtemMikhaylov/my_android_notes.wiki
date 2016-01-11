@@ -2,10 +2,12 @@
 * [Keytool, Authorisation](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation)
 
 **Page navigation**
-* [Android Studio](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#android-studio)
-* [Gitignore](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#gitignore)
-* [Gradle](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#gradle)
-* [Library publishing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-Maven,-%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0,-gitigore#library-publishing)
+* [Android Studio](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#android-studio)
+* [Git](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#git)
+* [Source Tree](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#source-tree)
+* [Gradle](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#gradle)
+* [Library publishing](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#library-publishing)
+* [Templates](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AndroidStudio,-Gradle,-git#templates)
 
 ### Android Studio 
 * [Методы лечения различных ошибок в Android Studio при разработке проекта](http://habrahabr.ru/post/270479/)
