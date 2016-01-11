@@ -1,4 +1,4 @@
-* [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
+
 * [Борьба с утечками памяти в Android](http://habrahabr.ru/company/badoo/blog/240479/)
 * [Используем Hierarchy Viewer для оптимизации Android приложения](http://habrahabr.ru/post/173109/)
 * [Утечки, MAT](http://habrahabr.ru/company/sebbia/blog/243537/) 
@@ -9,27 +9,7 @@
 * [Git](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#git)
 * [APK Decompiling, etc](https://github.com/ArtemMikhaylov/my/wiki/Tools,-Debug,-SourceTree,-Git,-DDMS#apk-decompiling)
 
-```xml
-xmlns:tools="http://schemas.android.com/tools"
-...
-tools:text="10 июня - 12 июля"
-```
 
-### DDMS
-* [Выжимаем максимум из DDMS](http://habrahabr.ru/post/222199/)
-* [Можно что-то черпнуть про dump кучи c помощью ddms и mat](http://habrahabr.ru/post/116163/)
-
-**Note Отличия LogCat Studio/DDMS** 
-* В DDMS более читабельно, за счет разделения по столбикам
-* Но в студии можно увидеть более подробную информацию об ошибки, + ссылки идут прямо в код
-
-**Status Native** для потока, означает что выполняется обработка пользовательского кода (т.е. который мы написали)
-
-**Если GC (Garbage Collector) Thread** использует слишком много процессорного времени, то это повод забеспокоится, возможно где-то создается много мусора
-
-**Note практика профайлинга** Нас интересуют прежде всего 2 столбика:
-*  1)время Incl (здесь смотрим наши методы, и заходя в них, уже смотрим что конкретно там ест память) 
-*  2) Сall/Recurse (кол-во вызовов метода) (можно посмотреть наприм как часто вызывался Garbage Collector, если вызывался слишком часто, то мб нужно меньше создавать объектов, и больше переиспользовать)
 
 
 ### Source Tree
