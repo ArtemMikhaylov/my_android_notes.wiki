@@ -146,6 +146,7 @@ AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALAR
 public void set (int type, long triggerAtMillis, PendingIntent operation)
 public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
 ```
+**!начиная с 19 API lvl (Kitkat) абсолютно все «будильники» в системе стали разовыми.**
 ```java
 Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
 PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
