@@ -4,7 +4,7 @@
 * [Battery Usage](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#battery-usage)
 
 **References**
-* [Разработка быстрых мобильных приложений на Android. (Must have read)](http://habrahabr.ru/company/edison/blog/271761/)
+* [Разработка быстрых мобильных приложений на Android.](http://habrahabr.ru/company/edison/blog/271761/) Must have read
 * 
 
 ### Debugging
