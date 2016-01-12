@@ -1,4 +1,5 @@
 * [Maintaining Compability for material theme (android developers)](http://developer.android.com/training/material/compatibility.html#SupportLib)
+* [Хабр, прилож сбербанка, стили для TextView, EditText, ActionBar](http://habrahabr.ru/company/google/blog/273945/)
 
 To obtain material design styles and customize the color palette with the Android v7 Support Library, apply one of the Theme.AppCompat themes:
 
