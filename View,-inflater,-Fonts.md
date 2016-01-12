@@ -82,6 +82,7 @@ public void onClickStart(View v) {
 
 ### TextView
 * [Text Selection](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-text-selection)
+* [Text Selection хабр подробно](http://habrahabr.ru/post/271737/)
 * [See Also showing text in WebView instead of TextView](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#formating-text-for-showing-in-webview-instead-of-textview)
 
 `TextView `умеет выводить базовый HTML: 
