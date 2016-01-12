@@ -29,6 +29,8 @@
 * [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
 * [Android WebView: актуальные проблемы и их решение](http://habrahabr.ru/company/mailru/blog/262167/)
 
+See also: [Chrome Custom Tabs](https://developer.chrome.com/multidevice/android/customtabs)
+
 ```xml
 <WebView
  android:id="@+id/webView"
