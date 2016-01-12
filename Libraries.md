@@ -7,6 +7,7 @@
 
 ### Instead of android Loaders
 * [Chronos](https://github.com/RedMadRobot/Chronos)  [Droidcoin](https://youtu.be/HOem7pqpZbc?t=29m20s)
+* [Использование android.os.Binder для организации асинхронного взаимодействия в Андроиде](http://habrahabr.ru/post/274635/)
 
 ### RxJava
 RxJava – Reactive Extensions for the JVM – a library for composing asynchronous and event-based programs using observable sequences for the Java VM.
