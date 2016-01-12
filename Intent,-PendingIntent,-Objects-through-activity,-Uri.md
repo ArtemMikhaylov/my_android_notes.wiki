@@ -3,6 +3,7 @@
 * [Start service of other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#start-service-of-other-application)
 * [Open other app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#open-other-app)
 * [Objects through activity](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity#objects-through-activity,-Uri)
+* [Binder](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri#binder)
 
 ### Tasks managin
 
