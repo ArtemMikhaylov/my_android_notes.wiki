@@ -3,6 +3,10 @@
 * [Crash Reports](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#crash-reports)
 * [Battery Usage](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Tests,-Crash-reports,-debug,-analytics#battery-usage)
 
+**References**
+* [Разработка быстрых мобильных приложений на Android. (Must have read)](http://habrahabr.ru/company/edison/blog/271761/)
+* 
+
 ### Debugging
 * [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
 
