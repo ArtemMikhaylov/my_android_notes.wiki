@@ -390,3 +390,13 @@ if (savedInstanceState!= null) {
 Если используется База Данных, то можно передавать id, и запрашивать объект из базы данных, изменять его, сохранять в базу. При возврате опять доставать объект из базы.
 
 Чтобы работать с объектом по ссылке, можно создать в каком-нибудь глобальном классе (Aplication, Singlton) статическое поле, и при вызове activity, через него передавать ссылку.  
+
+### Binder
+* http://developer.android.com/intl/ru/reference/android/os/Binder.html
+*http://developer.android.com/intl/ru/reference/android/os/IBinder.html
+
+`Binder implements IBinder` не реализует Parcelable, но при этом Binder можно записать в Parcel при реализации интерфейса Parceleble для объекта с сылкой на Binder. http://developer.android.com/intl/ru/reference/android/os/Parcel.html
+```java
+public final void writeStrongBinder (IBinder val) //and others, see in docs
+```
+
