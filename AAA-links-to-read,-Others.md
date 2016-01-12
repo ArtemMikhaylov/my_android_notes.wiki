@@ -79,3 +79,4 @@
 * [Легковесная библиотека для Warning сообщений от javac через аннотацию](http://habrahabr.ru/post/247509/)
 * [Многооконный режим:](http://habrahabr.ru/company/intel/blog/263301/)
 * [Обработка аннотаций в процессе компиляции](http://habrahabr.ru/company/e-Legion/blog/206208/)
+* [Хабр:  «Onboarding Experience»](http://habrahabr.ru/post/273893/)
