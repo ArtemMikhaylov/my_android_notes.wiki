@@ -29,7 +29,7 @@
 * [android doc WevView](http://developer.android.com/reference/android/webkit/WebView.html)
 * [Android WebView: актуальные проблемы и их решение](http://habrahabr.ru/company/mailru/blog/262167/)
 
-See also: [Chrome Custom Tabs](https://developer.chrome.com/multidevice/android/customtabs)
+See also: [Chrome Custom Tabs](https://developer.chrome.com/multidevice/android/customtabs) (The WebView is good solution if you are hosting your own content inside your app. If your app directs people to URLs outside your domain, we recommend that you use Chrome custom tabs )
 
 ```xml
 <WebView
