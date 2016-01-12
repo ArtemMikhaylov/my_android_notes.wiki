@@ -4,6 +4,10 @@
 * http://androidweekly.net/
 * http://habrahabr.ru/hub/android_dev/
 
+### Useful links
+* https://github.com/rus-speaking/Russian-speaking-Android-developers-community
+* [CodePath Android Cliffnotes](https://github.com/codepath/android_guides/wiki)
+
 ### Samples and Open source projects
 * [Google Samples](https://github.com/googlesamples)
 
@@ -47,20 +51,13 @@
 * http://developer.android.com/intl/ru/guide/topics/admin/device-admin.html
 * http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-afw
 
-### Thems To Learn
-
-* http://developer.android.com/reference/android/content/ContentResolver.html
-
 ### Patterns links
 * [MVC](https://github.com/ArtemMikhaylov/myGuide/wiki/Observer,-Observable,-MVC,-Controllers,-MVP,-MVVM)
 
 ### Other links
 * [4pda Каталог Open source программ для Android OS](http://4pda.ru/forum/index.php?showtopic=200537)
 * [Telegram Database Library](https://core.telegram.org/tdlib)
-* [CodePath Android Cliffnotes](https://github.com/codepath/android_guides/wiki)
 
-**Deep**
-* [Интерактивный пол на Android](http://habrahabr.ru/post/256143/)
 
 
 ### UUID GUID
