@@ -1,6 +1,6 @@
 **See also:**
 * [ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/ImageView)
-* [Check exif](http://exifdata.com/exif.php)
+* [Check exif](http://exifdata.com)
 
 * [Распознавание изображения (поиск слова)](http://habrahabr.ru/post/274323/)
 
