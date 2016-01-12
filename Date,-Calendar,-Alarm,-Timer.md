@@ -147,6 +147,8 @@ public void set (int type, long triggerAtMillis, PendingIntent operation)
 public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
 ```
 **!начиная с 19 API lvl (Kitkat) абсолютно все «будильники» в системе стали разовыми.**
+
+учитывая эту поправку метод по запуску повторяющегося будильника смотреть [здесь](http://habrahabr.ru/post/274169/)
 ```java
 Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
 PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
