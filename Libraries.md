@@ -22,6 +22,11 @@ RxJava – Reactive Extensions for the JVM – a library for composing asynchron
 * [Как сделать самоподгружаемый RecyclerView с помощью RxJava](http://habrahabr.ru/post/268991/)
 * [Пагинация списков в Android с RxJava. Часть II](http://habrahabr.ru/post/271875/)
 * [Intro to RxJava](http://habrahabr.ru/company/e-Legion/blog/272459/)
+* https://realm.io/docs/java/latest/#rxjava
+* http://blog.danlew.net/2014/09/15/grokking-rxjava-part-1/
+* https://github.com/JakeWharton/RxBinding
+* https://github.com/tbruyelle/RxPermissions
+* https://github.com/evant/rxloader 
 
 ### Gson
 * [Gson шпаргалка для Map, List и Array](http://habrahabr.ru/post/253266/)
