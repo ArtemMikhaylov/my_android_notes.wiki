@@ -61,6 +61,7 @@ GITIGNORE сразу запиливать нужно, при первом же �
 * [Android разработка — Gradle JarJar plugin](http://habrahabr.ru/company/tcsbank/blog/260707/)
 * [Разносим общий функционал приложений и конфигурации Gradle в отдельные модули](http://habrahabr.ru/post/267311/)
 * [Gradle: 5 полезностей для разработчика](http://habrahabr.ru/company/redmadrobot/blog/271269/)
+* [Хабр, блог Mail ru,  можно глянуть пример с flavors buildTypes и sourceSets для них](http://habrahabr.ru/company/mailru/blog/273781/)
 
 First of all:
 
