@@ -368,6 +368,9 @@ lvActionMode.setMultiChoiceModeListener(new MultiChoiceModeListener() {
 `setSubtitle`- установить свой подзаголовок 
 
 
+**Для sdk = 23+** есть возможность сделать плавающий actionMode ( [см. здесь (Новое, Пятое. Еще одно контекстное меню)](http://habrahabr.ru/post/271737/) )
+
+
 ### Transparent Status bar
 
 http://www.androprogrammer.com/2015/01/navigation-drawer-with-transparent.html
@@ -472,4 +475,3 @@ filter_menu
         android:icon="@drawable/filtr" android:showAsAction="ifRoom|withText"/>
 </menu>
 ```
-
