@@ -299,4 +299,6 @@ android {
 
 ### Templates
 
-[Custom project in android studio](http://www.i-programmer.info/projects/215-mobile/6843-custom-projects-in-android-studio.html)
+* [Custom project in android studio](http://www.i-programmer.info/projects/215-mobile/6843-custom-projects-in-android-studio.html)
+* [Хабр: Android IDE Template Format](http://habrahabr.ru/post/274959/)
+* [Хабр: Тотальная шаблонизация](http://habrahabr.ru/company/redmadrobot/blog/274897/)
