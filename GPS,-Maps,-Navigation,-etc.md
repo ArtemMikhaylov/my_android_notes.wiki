@@ -14,7 +14,7 @@
 * [Навигация в помещениях с iBeacon и ИНС](http://habrahabr.ru/post/245325/)
 * [GPS-монитор под андроид «KidsTrack»](http://habrahabr.ru/post/257443/)
 * [Исследование Google Play Services: Place Picker & Autocomplete](http://habrahabr.ru/post/270217/) (Google Places API for android, информация о месте выбранном на карте, поиск места через autocomplete список, все из коробки)
-
+* [Хабр Маршруты на картах Google в Android-приложении](http://habrahabr.ru/post/275019/)
 
 ### GPS, Network providers, LocationManager, LocationListener
 * [**Определение местоположения. GPS координаты.**](http://startandroid.ru/ru/uroki/vse-uroki-spiskom/291-urok-138-opredelenie-mestopolozhenija-gps-koordinaty.html)
