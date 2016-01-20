@@ -167,6 +167,11 @@ android {
 ```
 
 ### Exemples and possibilities of Dependencies block
+Too see all dependencies with inner dependencies of project, use at root folder of project:
+```groovy
+gradlew.bat app:dependencies
+```
+
 ```groovy
 dependencies {
     compile('com.google.android.gms:play-services:4.3.23@aar') { exclude module: 'support-v4' }
