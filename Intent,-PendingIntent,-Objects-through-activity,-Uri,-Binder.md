@@ -402,4 +402,4 @@ public final void writeStrongBinder (IBinder val) //and others, see in docs
 ```
 An unusual feature of Parcel is the ability to read and write active objects. For these objects the actual contents of the object is not written, rather a special token referencing the object is written. When reading the object back from the Parcel, you do not get a new instance of the object, but rather a handle that operates on the exact same object that was originally written.
 
-Таким образом, в парсел записывается ссылка на объект Binder, а не сам объект. 
+Таким образом, в парсел записывается ссылка на объект Binder, а не сам объект.  Это интересно так же с точки зрения, что мы можем записать объект, реализующий Parcelable и содержащий ссылку на Binder, в Bundle. Более того это делается даже проще, без вложения в объект реализующий Parcelable, т.к. появился класс android.support.v4.app.BundleCompat, который умеет записывать IBinder в Bundle. А Bundle можно передавать в Intent, так же его использует механизм SaveInstanceState для Activity и Fragment'ов. Так что это возможность передачи ссылок на объекты через Intent и onSaveInstanceState. 
