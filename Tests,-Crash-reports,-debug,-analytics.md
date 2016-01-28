@@ -53,6 +53,12 @@ dependencies {
 
 Примечание: напомню, что юнит-тесты живут в директориях src\test\<package_name>, а не в src\androidTest\<package_name>. Также стоит помнить, что тесты на JUnit 4 используют аннотацию @Test взамен extends TestCase.
 
+
+### Testing services
+* [TestObject](https://testobject.com/pricing) like 150+ android devices. Manual Testing - starts with $100/month. Automated Testing (Generate Quality Reports and run Robotium, Espresso and Appium tests.) - starts with $200/month.
+* [Samsung test lab](http://developer.samsung.com/remotetestlab/rtlDeviceList.action) manual remote testing on real samsung devices. Free for memebers samsung developers
+
+
 ### Crash Reports
 
 * [SplunkMint (бывший BugSence)](http://www.splunk.com/en_us/products/splunk-mint.html)  
