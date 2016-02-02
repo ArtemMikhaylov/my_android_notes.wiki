@@ -58,10 +58,11 @@ dependencies {
 * [TestObject](https://testobject.com/pricing) like 150+ android devices. Manual Testing - starts with $100/month. Automated Testing (Generate Quality Reports and run Robotium, Espresso and Appium tests.) - starts with $200/month.
 * [Perfecto](http://www.perfectomobile.com/)  smth like above. Free trial.
 * [Keynote ](http://www.keynote.com/) smth like above. Free trial.
-* [Testdroid](http://testdroid.com/products/testdroid-cloud) smth like above. Free trial. Free demo.
+* [Testdroid](http://testdroid.com/products/testdroid-cloud) smth like above. Free trial. Free demo. $50/month (5 hours)
 * [saucelabs](https://saucelabs.com/mobile/android-testing/android-testing-on-devices) smth like above. Free trial.
 * [Samsung test lab](http://developer.samsung.com/remotetestlab/rtlDeviceList.action) manual remote testing on real samsung devices. Free for memebers samsung developers
 
+* [Google Cloud Test Lab ](https://developers.google.com/cloud-test-lab/?hl=en) now in beta. 20 top devices free for Google Play account. 
 
 
 ### Crash Reports
