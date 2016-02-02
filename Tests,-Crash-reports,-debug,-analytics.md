@@ -59,6 +59,7 @@ dependencies {
 * [Perfecto](http://www.perfectomobile.com/)  smth like above. Free trial.
 * [Keynote ](http://www.keynote.com/) smth like above. Free trial.
 * [Testdroid](http://testdroid.com/products/testdroid-cloud) smth like above. Free trial. Free demo.
+* [saucelabs](https://saucelabs.com/mobile/android-testing/android-testing-on-devices) smth like above. Free trial.
 * [Samsung test lab](http://developer.samsung.com/remotetestlab/rtlDeviceList.action) manual remote testing on real samsung devices. Free for memebers samsung developers
 
 
