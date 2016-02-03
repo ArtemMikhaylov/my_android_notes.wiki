@@ -63,7 +63,7 @@ dependencies {
 * [saucelabs](https://saucelabs.com/mobile/android-testing/android-testing-on-devices) smth like above. Free trial.
 * [Samsung test lab](http://developer.samsung.com/remotetestlab/rtlDeviceList.action) manual remote testing on real samsung devices. Free for memebers samsung developers
 
-* [Google Cloud Test Lab ](https://developers.google.com/cloud-test-lab/?hl=en) now in beta. 20 top devices free for Google Play account. 
+* [Google Cloud Test Lab ](https://developers.google.com/cloud-test-lab/?hl=en) now in beta. 20 top devices free for Google Play account. You need an active google developers billing account (payments only for real usage of services (cloud test lab for 20 devices are free)). 
 
 
 ### Crash Reports
