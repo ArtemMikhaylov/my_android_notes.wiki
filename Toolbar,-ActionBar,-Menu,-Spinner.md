@@ -84,6 +84,9 @@ To have a shadow under action bar use `AppBarLayout`
     toolbar.inflateMenu(R.menu.your_toolbar_menu);
 ```
 
+### Collapsing Toolbar
+* http://antonioleiva.com/collapsing-toolbar-layout/
+* https://github.com/safakesberk/CollapsingToolbarExample
 
 ### Toolbar Notes
 
