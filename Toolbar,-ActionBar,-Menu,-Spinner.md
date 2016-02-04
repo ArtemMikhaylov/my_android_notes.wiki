@@ -39,6 +39,20 @@ setSupportActionBar(toolbar);
 toggle.setDrawerIndicatorEnabled(true);
 ```
 
+### Toolbar Styles
+
+```xml
+<android.support.v7.widget.Toolbar
+   ... 
+   //основной стиль, который вы должны использовать, когда вы используете Toolbar в качестве ActionBar
+   app:theme="@style/ThemeOverlay.AppCompat.ActionBar"
+```
+Чтобы `Toolbar` выглядела как «DarkActionBar» (тёмное содержимое, светлое меню переполнения), укажите атрибуты `theme` и `popupTheme`:
+```xml
+app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+app:popupTheme="@style/ThemeOverlay.AppCompat.Light" 
+```
+
 ### внедрение menu в автономный toolbar  
 ```java
 // Set an OnMenuItemClickListener to handle menu item clicks
@@ -54,19 +68,6 @@ toggle.setDrawerIndicatorEnabled(true);
     toolbar.inflateMenu(R.menu.your_toolbar_menu);
 ```
 
-### Toolbar Styles
-
-```xml
-<android.support.v7.widget.Toolbar
-   ... 
-   //основной стиль, который вы должны использовать, когда вы используете Toolbar в качестве ActionBar
-   app:theme="@style/ThemeOverlay.AppCompat.ActionBar"
-```
-Чтобы `Toolbar` выглядела как «DarkActionBar» (тёмное содержимое, светлое меню переполнения), укажите атрибуты `theme` и `popupTheme`:
-```xml
-app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-app:popupTheme="@style/ThemeOverlay.AppCompat.Light" 
-```
 
 ### Toolbar Notes
 
