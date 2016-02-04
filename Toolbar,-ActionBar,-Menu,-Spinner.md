@@ -211,7 +211,7 @@ actionBar.setIcon
     }  
 ```
 
-Title для активити можно так же установить в xml 
+Title для активити можно так же установить в xml (!!! но если это main activity, то это идет в имя приложения, баг видимо)
 ```xml
 <activity
      android:name=".MainActivity"
