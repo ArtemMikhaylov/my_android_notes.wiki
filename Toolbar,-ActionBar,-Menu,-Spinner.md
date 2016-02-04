@@ -53,7 +53,7 @@ app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
 app:popupTheme="@style/ThemeOverlay.AppCompat.Light" 
 ```
 To have a shadow under action bar use `AppBarLayout`
-```java
+```xml
 <android.support.design.widget.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
