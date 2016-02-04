@@ -191,6 +191,13 @@ actionBar.setIcon
     }  
 ```
 
+Title для активити можно так же установить в xml 
+```xml
+<activity
+     android:name=".MainActivity"
+     android:label="SomeTitle">
+```
+
 ### Menu
 
 ```java
