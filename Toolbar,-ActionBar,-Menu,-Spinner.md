@@ -88,6 +88,20 @@ To have a shadow under action bar use `AppBarLayout`
 * http://antonioleiva.com/collapsing-toolbar-layout/
 * https://github.com/safakesberk/CollapsingToolbarExample
 
+* [Hiding the ActionBar on RecyclerView/ListView onScroll](http://stackoverflow.com/questions/13559275/hiding-the-actionbar-on-recyclerview-listview-onscroll)
+
+**For simple hiding simple action bar on scroll** (CoordinatorLayout is root layout):
+```xml
+<android.support.v7.widget.Toolbar
+    app:layout_scrollFlags="scroll|enterAlways"
+```
+```xml
+<android.support.v4.widget.NestedScrollView
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+```
+Restrictions: It works bad if <item name="android:statusBarColor">@android:color/transparent</item>
+
+
 ### Toolbar Notes
 
 * **Note:** Когда внедряете что-то для отображения в панели (например, `SpinnerAdater` для навигации), удостоверьтесь, что используете контекст с темой панели, полученный с помощью `getSupportActionBar().getThemedContext()`.
