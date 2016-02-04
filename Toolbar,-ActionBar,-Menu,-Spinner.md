@@ -99,8 +99,7 @@ To have a shadow under action bar use `AppBarLayout`
 <android.support.v4.widget.NestedScrollView
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
 ```
-Restrictions: It works bad if <item name="android:statusBarColor">@android:color/transparent</item>
-
+Restriction: It works ugly if statusBarColor set to transparent
 
 ### Toolbar Notes
 
