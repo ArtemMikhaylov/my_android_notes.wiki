@@ -3,6 +3,7 @@
 * http://android-developers.blogspot.ru/
 * http://androidweekly.net/
 * http://habrahabr.ru/hub/android_dev/
+* http://antonioleiva.com/
 
 ### Useful links
 * https://github.com/rus-speaking/Russian-speaking-Android-developers-community
