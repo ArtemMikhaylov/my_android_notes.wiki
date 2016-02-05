@@ -223,7 +223,7 @@ http://stackoverflow.com/questions/14719814/onloadfinished-called-twice
 
 Видимо андроидовский баг. Если поместить `initLoader` в `onResume`, то `onLoadFinished` срабатывает один раз(в `onCreate` , `onAvtivityCreated`  - 2 раза). Но тогда срабатывает дважды при создании фрагмента с нуля
 
-Данный баг можно игнорировать, т.к. в большинстве случаев это приводит только к повторному установлению данных для адаптара. Или же можно решить данную проблему с помощью костылей(флагов)(приведено ниже в примере UNFO)
+Данный баг можно игнорировать, т.к. в большинстве случаев это приводит только к повторному установлению данных для адаптара. Или же можно решить данную проблему с помощью костылей(флагов)
 
 ----------------------------
 
@@ -259,8 +259,6 @@ getFragmentManager().beginTransaction().replace(R.id.main_details, fragment).com
 [Fragment Transactions & Activity State Loss](http://www.androiddesignpatterns.com/2013/08/fragment-transaction-commit-state-loss.html)
 
 **ДРУГОЕ РЕШЕНИЕ  -  ИСПОЛЬЗОВАТЬ HANDLER**
-
-см решение для UNFO BaseActicity
 
 * http://stackoverflow.com/questions/22788684/can-not-perform-this-action-inside-of-onloadfinished
 
