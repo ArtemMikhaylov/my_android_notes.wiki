@@ -165,6 +165,12 @@ public class EventsFragment extends BaseFragment implements EventItem.OnItemClic
 * https://github.com/truizlop/SectionedRecyclerView
 * https://github.com/levelup/Expandable-RecyclerView
 
+### RecyclerView load more
+* http://stackoverflow.com/questions/26543131/how-to-implement-endless-list-with-recyclerview
+* http://android-pratap.blogspot.ru/2015/06/endless-recyclerview-with-progress-bar.html
+* http://stackoverflow.com/questions/30681905/adding-items-to-endless-scroll-recyclerview-with-progressbar-at-bottom
+* https://gist.github.com/ssinss/e06f12ef66c51252563e
+
 ### CardView
 CardView extends the FrameLayout class 
 ```groovy
