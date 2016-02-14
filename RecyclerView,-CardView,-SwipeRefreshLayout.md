@@ -178,14 +178,16 @@ compile 'com.android.support:cardview-v7:21.0.+'
 ```
 
 ### SwipeRefreshLayout
-Start refreshing onCreate screen
+Start refreshing onCreate/onStart Activity
 ```java
     private void startRefreshAnimation() {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                if(cities.size() < 1)swipeLayout.setRefreshing(true);
+                if( /* check if process works */) swipeLayout.setRefreshing(true);
             }
-        }, 100);
+        }, 300);
     }
 ```
+https://stackoverflow.com/questions/26858692/swiperefreshlayout-setrefreshing-not-showing-indicator-initially/35226495#35226495
+
