@@ -1,3 +1,4 @@
+* [Работа с устройствами USB в Android](https://habrahabr.ru/post/277093/)
 * [Климов Подключаем USB-устройства](http://developer.alexanderklimov.ru/android/usbmanager.php)
 * https://github.com/mik3y/usb-serial-for-android
 * https://github.com/felHR85/UsbSerial
