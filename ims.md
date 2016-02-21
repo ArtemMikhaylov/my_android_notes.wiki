@@ -4,8 +4,6 @@ https://code.google.com/p/imsdroid/
 
 Для проекта привязывается одна проектная библиотека (android-ngn-stack), которая так же содержит в себе simple-xml jar библиотеку
 
-проект собран на eclipse, на AndroidStudio самостоятельно хрен портируешь походу.
-
 Проект имеет один android.app.Service, объявленный в манифесте
 ```xml
 <service android:name=".NativeService"></service>
