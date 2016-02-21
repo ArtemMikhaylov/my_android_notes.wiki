@@ -154,3 +154,18 @@ http://habrahabr.ru/post/261721/
 
 ### Device owner
 * [Реализация приложения – device owner-а под Android ](http://habrahabr.ru/post/271951/)  sdk 21+
+
+
+### commands
+Чтобы уничтожить своё приложение (вместе со всеми его процессами)
+```groovy
+adb shell am force-stop com.example.packagename
+```
+Если у вас несколько процессов, вы можете сначала найти PID нужного вам процесса
+```groovy
+adb shell ps | grep com.example.packagename
+```
+И потом прихлопнуть этот процесс:
+```groovy
+adb shell kill PID
+```
