@@ -86,10 +86,3 @@ Links about update and restart app silently
 * https://groups.google.com/forum/#!topic/android-developers/us4bMvyfHHI
 
 * Also hide/unhide icon http://stackoverflow.com/questions/19114439/android-hide-unhide-app-icon-programmatically
-
-### Marketing
-
-Рост приложения.
-
-Он чрезвычайно зависит от локализации метаданных в Google Play и локализации цены на приложение. Рекомендуется избегать автоматической конвертации и выставлять цену без десятичного разделителя. Также появилась возможность выставлять цену на приложение меньше 1$, но пока что в режиме бета-тестирования и только в Индии.
-Рекомендуется использовать подписки как средство монетизации приложения.
