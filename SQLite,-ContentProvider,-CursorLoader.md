@@ -18,7 +18,7 @@
 * [DataBase Transactions](https://github.com/ArtemMikhaylov/my/wiki/SQLite#database-transactions)
 * [Cursor](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursor)
 * [Some Architecter thinking](https://github.com/ArtemMikhaylov/my/wiki/SQLite#some-architecter-thinking)
-* [SQLite clear](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-clear)
+* [SQLite itself](https://github.com/ArtemMikhaylov/my/wiki/SQLite#sqlite-itself)
 * [ContentProvider](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentprovider)
 * [CursorLoader](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursorloader)
 * [Add filled sqlite db to app](https://github.com/ArtemMikhaylov/my/wiki/SQLite,-ContentProvider,-CursorLoader#adding-filled-sqlite-db-in-android-app)
@@ -260,7 +260,7 @@ lvContact.setAdapter(adapter);
 ```
 
 
-### SQLite clear
+### SQLite itself
 ```В создаваемых таблицах базы данных поле _ID должно иметь тип INTEGER PRIMARY KEY AUTOINCREMENT. Описатель AUTOINCREMENT является необязательным. Часто в других примерах идентификатор создаётся вручную, смотрите как вам удобнее.```
 
 **Исключение дубликатов в полях Базы Данных** то есть поддержка уникальных полей. Например можно сделать чтобы Города в списке не повторялись, а если будет попытка добавления города с таким же именем, то поле перезапишется. В данном примере COLUMN_CITY уникальное поле  (взято [отсюда](http://habrahabr.ru/post/245417/))
