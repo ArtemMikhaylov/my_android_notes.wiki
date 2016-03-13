@@ -15,7 +15,7 @@
 * [Eliminate Lags & Stutters in Android Studio](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/)
 Note: instead of changing default values in default config file. It's better to create your own with the same name, and put it to %USER_PROFILE%/.AndroidStudio1.4  folder, and overwrite only values you want. (just copy studio64.exe.vmoptions and remove all strings you don't want overwrite)
 
-**КРОЧЕ ВАЖНО, что среда не будет видеть ресурсы пока gradle не пройдет успешно синхронизацию (возможно каких то ресурсов просто не хватает)**
+**!!! среда не будет видеть ресурсы? пока gradle не пройдет успешно синхронизацию (синхронизация может провалится и если каких то ресурсов не хватает)**
 
 * http://stackoverflow.com/questions/17893372/error-building-project-in-android-studio-error-no-resource-found-that-matches
 
