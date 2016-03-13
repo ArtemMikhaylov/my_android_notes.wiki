@@ -17,7 +17,7 @@
 ### Animations on startActivity  and onBackPressed
 On some devices (for example galaxy s3 android 4.3) there's default animation
 
-if you need disable that animation for all app, then best approach is put this item in your app theme style
+if you want to disable that animation for all app, then best approach is put this item in your app theme style
 ```xml
 <item name="android:windowAnimationStyle">@null</item>
 ```
