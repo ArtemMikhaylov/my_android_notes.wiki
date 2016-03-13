@@ -18,6 +18,10 @@
 
 ![http://habrahabr.ru/post/202960/](http://hsto.org/getpro/habr/post_images/0a2/a5c/fbd/0a2a5cfbd5e289e13e451222731608fd.png)
 
+* https://habrahabr.ru/post/276189/
+* https://habrahabr.ru/company/rambler-co/blog/277003/
+* https://habrahabr.ru/post/276189/
+
 
 ### Пример `"MVC"` для `Android `
 http://www.youtube.com/watch?v=aFCgLf4CwM0 
