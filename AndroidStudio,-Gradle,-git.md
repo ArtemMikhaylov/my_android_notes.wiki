@@ -53,6 +53,8 @@ GITIGNORE сразу запиливать нужно, при первом же �
 
 1) Генерируем !приватный! ключ с !passprase! Обязательно указываем кастомную директорию. Save as Private. Затем не закрывае диалог, load этот ключ. Копируем его, добавляем на Bitbucket. Затем, при клонировании проекта, отвечая на диалоги, опять загружаем данный ключ. И все должно работать )))
 
+* [GitLab with SourceTree](https://forum.gitlab.com/t/configure-sourcetree/600/5)
+
 ### Gradle
 * [Build System Overview ANDROID DEVELOPERS](http://developer.android.com/sdk/installing/studio-build.html)
 * [GitHub Android-Gradle-Examples](https://github.com/Goddchen/Android-Gradle-Examples)
