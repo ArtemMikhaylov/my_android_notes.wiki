@@ -8,6 +8,31 @@
 * [use finish() instead onBackPressed()](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#use-finish-instead-onbackpressed)
 * [Double back press to exit](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#double-back-press-to-exit)
 
+### Activity life cycle
+execute first activity
+```java
+MainActivity: onCreate()
+MainActivity: onStart()
+MainActivity: onResume()
+```
+execute second activity
+```java
+MainActivity: onPause()
+ActivityTwo: onCreate()
+ActivityTwo: onStart()
+ActivityTwo: onResume()
+MainActivity: onStop()
+```
+back press from second activity
+```java
+ActivityTwo: onPause()
+MainActivity: onRestart()
+MainActivity: onStart()
+MainActivity: onResume()
+ActivityTwo: onStop()
+ActivityTwo: onDestroy()
+```
+
 ### Device life cycle
 
 for sdk >= 23  
