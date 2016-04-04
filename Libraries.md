@@ -1,11 +1,16 @@
-### Network
-* http://square.github.io/retrofit/
-* [okhttp An HTTP & SPDY client for Android and Java applications](http://square.github.io/okhttp/)
+## Network
 
+### OkHttp
+* [okhttp An HTTP & SPDY client for Android and Java applications](http://square.github.io/okhttp/)
+* [OkHttp + Retrofit (Rus lang)](http://derevyanko.blogspot.ru/2014/02/rest-android-3-square.html)
+
+
+### Others
+* http://square.github.io/retrofit/
 * [Robospice](https://github.com/stephanenicolas/robospice) (пытается учитывать ЖЦ активити)    [видео с Droidcoin]https://youtu.be/HOem7pqpZbc?t=26m41s   
 
 
-### Instead of android Loaders
+## Instead of android Loaders
 * [Chronos](https://github.com/RedMadRobot/Chronos)  [Droidcoin](https://youtu.be/HOem7pqpZbc?t=29m20s)
 
 * [Использование android.os.Binder для организации асинхронного взаимодействия в Андроиде](http://habrahabr.ru/post/274635/)  See [Binder](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri,-Binder#binder) . Если кратко, то смысл в следующем: есть класс `ActivityRecord`, который работает с конкретной активити, ссылку на него имеет активити и ассинхронные процессы в ней запущенные. Процессы колбэчат свой результат именно через этот класс, который содержит в себе ссылку на спаренное `activity`. Ссылка на `visibleActivity `устанавливается в `null `на `onStop()`, если приходят колбэки, то они ждут пока не прицепится `Activity `на `onStart()`. Объект ActivityRecord в случае завершения тредов держится в памяти судя по всему за счет держащего его Binder'a. `Activity `же в свою очередь при восстановлении получает ссылку на объект `ActivityRecord `благодаря механизму `onSaveInstanceState `и возможности передавать ссылку на объект в `Bundle `через `Binder`. (See also [Binder](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Intent,-PendingIntent,-Objects-through-activity,-Uri,-Binder#binder))
