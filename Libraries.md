@@ -6,7 +6,7 @@
 
 
 ### Others
-* https://github.com/ArtemMikhaylov/my_android_notes/wiki/AsyncHttpClient
+* [loopj AsyncHttpClient](https://github.com/ArtemMikhaylov/my_android_notes/wiki/AsyncHttpClient)
 * http://square.github.io/retrofit/
 * [Robospice](https://github.com/stephanenicolas/robospice) (пытается учитывать ЖЦ активити)    [видео с Droidcoin]https://youtu.be/HOem7pqpZbc?t=26m41s   
 
