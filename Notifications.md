@@ -71,6 +71,15 @@ for (int i=0; i < events.length; i++) {
 mBuilder.setStyle(inBoxStyle);
 ```
 
+**To bring all app to front (not specific Activity)**
+* http://stackoverflow.com/questions/5502427/resume-application-and-stack-from-notification
+```java
+final Intent notificationIntent = new Intent(context, MainActivity.class);
+notificationIntent.setAction(Intent.ACTION_MAIN);
+notificationIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+```
+* Other solution: http://stackoverflow.com/questions/6575730/notification-to-restore-a-task-rather-than-a-specific-activity
+
 
 
 ### TaskStackBuilding
