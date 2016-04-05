@@ -129,6 +129,21 @@ void stopSelf();
 boolean stopSelfResult(int startId);
 ```
 
+### Check if Service is running
+```java
+public static synchronized boolean isMyServiceRunning(Class<?> serviceClass, Context context) {
+        ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.getName().equals(service.service.getClassName())) {
+                Log.d(LOG_TAG, "isMyServiceRunning: true");
+                return true;
+            }
+        }
+        Log.d(LOG_TAG, "isMyServiceRunning: false");
+        return false;
+}
+```
+
 
 ### Callback from Service to Activity
 
