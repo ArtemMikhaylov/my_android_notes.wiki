@@ -26,3 +26,9 @@ tvProject.setTextColor(0x222962);
             btnDonateOne.setBackground(mDrawable);
         }
 ```
+
+**Set collor to ProgressBar**
+```java
+progressBar.getIndeterminateDrawable().setColorFilter(
+        Color.parseColor(getResources().getString(R.color.colorPrimary)), PorterDuff.Mode.MULTIPLY);
+```
