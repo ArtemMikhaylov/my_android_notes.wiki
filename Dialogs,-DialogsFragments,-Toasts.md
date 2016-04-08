@@ -155,7 +155,7 @@ public void onStatusPicked() {
 }
 ```
 
-### Simple example
+### Simple dialogFragment with title and buttons
 ```java
 import android.app.Activity;
 import android.app.Dialog;
