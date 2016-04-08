@@ -110,3 +110,4 @@ public static ArrayList<Work> getWorksByQr(String qrCode) {
 ### Realm
 * https://realm.io/
 * https://realm.io/docs/java/latest/
+* https://github.com/realm/realm-java
