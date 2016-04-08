@@ -1,7 +1,7 @@
 **Page navigation**
 * [ORMLite](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#ormlite)
 * [Realm](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#realm)
-
+* [ActiveAndroid](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#activeandroid)
 
 **References**
 * [Околонаучный подход выбора ORM для Android](http://habrahabr.ru/company/sebbia/blog/245299/)
@@ -114,4 +114,4 @@ public static ArrayList<Work> getWorksByQr(String qrCode) {
 * https://github.com/realm/realm-java
 
 ### ActiveAndroid
-**Note** Никогда не сериализуй и не передавай сериализованными модели и даже поля моделей ActiveAndroid, поведение не предсказуемо. Наткнулся на совершенно не объяснимую вещь. Переданное через Intent string поле с новым значением через какое-то время автоматически принимает значение из базы (дебажил, переменная приватная, никокго доступа из кода приложения нет, в один момент значение просто меняется на значение из базы).   
+**Note** Никогда не сериализуй и не передавай сериализованными модели и даже поля моделей ActiveAndroid, поведение не предсказуемо. Наткнулся на совершенно не объяснимую вещь. Переданное через Intent string поле с новым значением через какое-то время автоматически принимает значение из базы (дебажил, переменная приватная, никокго доступа из кода приложения нет, в один момент значение просто меняется на значение из базы). Да и вообще считаю что ее лучше не использовать, работает медленнее ORMLite, имеет больше ограничений (необходимость наследоваться, проблемы с передачей сериализованных объектов/полей, нельзя использовать UUID в качестве id).  
