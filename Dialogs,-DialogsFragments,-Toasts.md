@@ -155,6 +155,56 @@ public void onStatusPicked() {
 }
 ```
 
+### Simple example
+```java
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.support.annotation.NonNull;
+import android.support.v4.app.DialogFragment;
+import android.support.v7.app.AlertDialog;
+
+public class DownloadingFailedDialog extends DialogFragment {
+    private OnTryToDownloadListener listener;
+
+    @Override
+    public void onAttach(Activity activity) {
+        super.onAttach(activity);
+        try {
+            listener = (OnTryToDownloadListener) activity;
+        } catch (ClassCastException e) {
+            throw new ClassCastException(activity.toString() + " must implement OnTryToDownloadListener");
+        }
+    }
+
+    @NonNull
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setTitle(getString(R.string.dialog_loading_failed_title))
+                .setMessage(getString(R.string.dialog_loading_failed_msg))
+                .setPositiveButton(getString(R.string.ok), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                    }
+                })
+                .setNeutralButton(getString(R.string.dialog_try_again), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (listener != null)listener.onTryToDownloadClick();
+                    }
+                });
+        return builder.create();
+    }
+
+    public interface OnTryToDownloadListener {
+        void onTryToDownloadClick();
+    }
+}
+```
+
+
 ### DialogFragemtn wihtout title and dialogButtons executed on Fragmetn
 ```java
 import android.os.Bundle;
