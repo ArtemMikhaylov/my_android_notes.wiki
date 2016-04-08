@@ -1,6 +1,7 @@
 **Page navigation**
 * [DialogFragment](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#dialogfragments)
 * [DialogFragmetn without dialog buttons and dialog title executed from activity](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#dialogfragmetn-without-dialog-buttons-and-dialog-title-executed-from-activity)
+* [Simple dialog fragment with title msg and buttons](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#simple-dialogfragment-with-title-and-buttons)
 * [DialogFragemtn wihtout title and dialogButtons executed on Fragmetn](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#dialogfragemtn-wihtout-title-and-dialogbuttons-executed-on-fragmetn)
 * [Toasts](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Dialogs,-DialogsFragments,-Toasts#toasts)
 
