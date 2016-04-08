@@ -1,4 +1,6 @@
 **Page navigation**
+* [ORMLite](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#ormlite)
+* [Realm](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#realm)
 
 
 **References**
