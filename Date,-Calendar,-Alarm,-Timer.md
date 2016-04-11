@@ -137,6 +137,13 @@ UTC -12 и UTC +12 кстати, одно и то же время дня. Раз
 Если все же нужно использовать на всех клиентах единое время, то оно должно быть определено, фильтрация проводится точно так же, но на клиенте параметры запросо переводятся в требуемый часовой пояс. 
 
 
+### String ISO date format
+`yyyy-MM-ddTHH:mm:ssZ`  - If the time is in UTC, add a 'Z' directly after the time without a space. 'Z' is the zone designator for the zero UTC offset
+
+`"2007-04-05T14:30Z"` or `"2007-04-05T12:30-02:00"` - the same time moment
+
+* https://en.wikipedia.org/wiki/ISO_8601
+
 ### AlarmManager
 ```java
 AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
