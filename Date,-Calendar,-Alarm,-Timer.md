@@ -195,18 +195,13 @@ alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), 1
 
 ### Samples
 
-DateHelper from Kontur
 ```java
-package ru.sc72.kontur.android.helpers;
 
 import java.text.DateFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
-/**
- * Created by alex on 07.05.14.
- */
 public class DateHelper {
 
     private static SimpleDateFormat sDateFormat = new SimpleDateFormat("dd.MM.yyyy hh:mm");
