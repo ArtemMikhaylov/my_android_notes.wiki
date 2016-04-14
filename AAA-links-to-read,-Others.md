@@ -4,6 +4,7 @@
 * http://androidweekly.net/
 * http://habrahabr.ru/hub/android_dev/
 * http://antonioleiva.com/
+* http://www.androidhive.info/
 
 
 ### TO READ
@@ -45,4 +46,3 @@
 * http://google.github.io/dagger/
 * http://developer.android.com/intl/ru/guide/topics/admin/device-admin.html
 * http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-afw
-
