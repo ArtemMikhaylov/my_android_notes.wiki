@@ -6,6 +6,7 @@
 * http://antonioleiva.com/
 * http://www.androidhive.info/
 * http://apptractor.ru/
+* http://thenextweb.com/
 
 
 ### TO READ
