@@ -58,15 +58,17 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
 ```java
     public static final int REQUEST_CODE_CAPTURE_PHOTO = 1;
     private Uri photoUri;
+    private boolean photoIsGot;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ...  
-       //sometimes activity destroys when camera working
-       //then activity creates, first onCreate works, we restore photoUri
-       //then onActivityResult works, in which we display photo
         if(savedInstanceState != null) {
             photoUri = savedInstanceState.getParcelable("photoUri");
+            photoIsGot = savedInstanceState.getBoolean("photoIsGot", false);
+            if (photoUri != null && photoIsGot) {
+                imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);     
+            }
         }                 
     }
 
@@ -78,13 +80,16 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
 
     private void executeSystemCameraApp() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        intent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
-        startActivityForResult(intent, REQUEST_CODE_CAPTURE_PHOTO);
+        if (intent .resolveActivity(getPackageManager()) != null) {
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+            startActivityForResult(intent, REQUEST_CODE_CAPTURE_PHOTO);
+        }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if(requestCode == REQUEST_CODE_CAPTURE_PHOTO && resultCode == RESULT_OK) {
+            photoIsGot = true;
             imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);
         }
     }
@@ -92,8 +97,8 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        Log.d(LOG_TAG, "onSaveInstanceState");
         outState.putParcelable("photoUri", photoUri);
+        outState.putBoolean("photoIsGot", photoIsGot);
     }
 ``` 
 **Attention Bug**  sometimes, after onActivityResult is done, activity recreates.  (Galaxy S4). 
@@ -110,6 +115,8 @@ Solution: add to configChanges  screenSize
             android:screenOrientation="portrait"/>
 ```
 http://stackoverflow.com/questions/10411009/activity-killed-oncreate-called-after-taking-picture-via-intent
+
+With `android:configChanges="keyboardHidden|orientation|screenSize"` activity also will not to be recreated on orientation change (e.g. view won't be redrawed). But with code like in example above this issue handled anyway.
 
 ### Get event of camera capture photo (BroadcastReciever)
 * [http://stackoverflow.com/questions/24989221/how-to-get-camera-click-event-with-the-help-of-broadcast-receiver](http://stackoverflow.com/questions/24989221/how-to-get-camera-click-event-with-the-help-of-broadcast-receiver)
