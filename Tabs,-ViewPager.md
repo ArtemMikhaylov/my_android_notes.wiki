@@ -30,6 +30,10 @@
 ```java
 mSlidingTabLayout.setDistributeEvenly(true);
 ```
+
+### TabLayout from support desing library
+
+
 ### Colors, styles, etc for google tabs
 ```java
 //color of tablayout
