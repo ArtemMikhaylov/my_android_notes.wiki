@@ -25,6 +25,9 @@
 * [youtube видео про наиболее удачную библиотеку для floating button](http://www.youtube.com/watch?v=i_HwX5CEL6g)
 * [youtube action button menu как в Evernote](http://www.youtube.com/watch?v=kiHHloCOs_Y)
 
+### Floating button
+[Google design guideline](https://www.google.com/design/spec/components/buttons-floating-action-button.html#)
+
 ### Change color of icon using GIMP
 
 1. На панели инструментов выбираем "выделение по цвету", и выдиляем иконку.
