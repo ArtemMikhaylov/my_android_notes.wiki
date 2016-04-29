@@ -17,12 +17,11 @@ import android.widget.BaseAdapter;
 import java.util.ArrayList;
 
 public class StepsAdapter extends BaseAdapter {
-    private ArrayList<Step> data;
+    private ArrayList<Step> data = new ArrayList<Step>;
     private Context context;
 
-    public StepsAdapter(Context context, ArrayList<Step> data) {
+    public StepsAdapter(Context context) {
         this.context = context;
-        this.data = data;
     }
 
     public void setData(ArrayList<Step> data) {
