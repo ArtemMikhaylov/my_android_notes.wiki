@@ -1,5 +1,6 @@
 **Page navigation**
 * [android-materialshadowninepatch library](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Design,-material,-icons,-material-libraries#android-materialshadowninepatch--library)
+* [Spinners](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Design,-material,-icons,-material-libraries#spinners)
 
 **Links:**
 * https://dribbble.com/
