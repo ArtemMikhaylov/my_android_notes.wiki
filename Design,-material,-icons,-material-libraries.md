@@ -28,6 +28,18 @@
 ### Floating button
 [Google design guideline](https://www.google.com/design/spec/components/buttons-floating-action-button.html#)
 
+### Spinners
+
+* https://github.com/Lesilva/BetterSpinner
+
++ есть состояние "nothing selected", при котором в спинере показывается hint, при выборе айтема hint уходит над спиннером.
+-/+ выглядит так, как будто можно там набирать текст (как EditText), но по факту нельзя (но если кругом edit text'ы, то хорошо смотрится)
+- не работает onItemSelected, нужно много самому реализовывать (адаптер), чтобы заставить работать так как надо
+
+* https://github.com/jaredrummler/Material-Spinner
+
+- судя по всему нет состояния "nothing selected"
+
 ### Change color of icon using GIMP
 
 1. На панели инструментов выбираем "выделение по цвету", и выдиляем иконку.
