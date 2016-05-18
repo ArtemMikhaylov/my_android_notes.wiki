@@ -31,4 +31,9 @@ Intent callIntent = new Intent(Intent.ACTION_CALL);
 callIntent.setData(Uri.parse("tel:123456789"));
 startActivity(callIntent);
 ```
+### Email
+to make email clickable in TextView and open mail client
+```xml
+android:autoLink="email"
+```
 
