@@ -17,7 +17,7 @@
 
 * https://github.com/joniks/Android-MuPDF судя по всему основана на https://github.com/muennich/mupdf (GNU Affero)
 
-* https://github.com/JoanZapata/android-pdfview  (у меня не корректно отображалась презинтация с этой либой, and now it's also chashes for some pdf files https://github.com/JoanZapata/android-pdfview/issues/199)
+* https://github.com/JoanZapata/android-pdfview  (у меня не корректно отображалась презинтация с этой либой, and now it also crashes for some pdf files https://github.com/JoanZapata/android-pdfview/issues/199)
 
 * [https://plugpdf.com/](https://plugpdf.com/) Еще одно платное sdk
 * [http://www.radaeepdf.com/](http://www.radaeepdf.com/) платное sdk
