@@ -86,11 +86,7 @@ res/drawable-hdpi/my_icon.png         // bitmap for high-density
 res/drawable-xhdpi/my_icon.png        // bitmap for extra-high-density
 res/drawable-xxhdpi/my_icon.png       // bitmap for extra-extra-high-density
 ```
-Размерности иконок в папке google Для android:
-* mdpi  32x32
-* hdpi 48x48
-* xhdpi 64x64
-* xxhdpi 96x96
+Размерности иконок для actionBar: 24dp  (mdp 24*24px, hdp 36*36px, xhdp 48*48px)
 
 Недавно появились так же папки mipmap-hdpi..  etc, не понятно зачем, мб для того, чтобы собирать спецефичные apk для разных разрешений. Ссылки по mipmap folders:
 * http://stackoverflow.com/questions/28065267/mipmap-vs-drawable-folders
