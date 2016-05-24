@@ -37,8 +37,9 @@ to make email clickable in TextView and open mail client
 android:autoLink="email"
 ```
 ### Choose email from contacts
-* http://stackoverflow.com/a/10599630/3165400 - While next approach give me about 20 emails, this one give me only one, wich I put to contact manually. This one contact belongs to group "HOME", others belong to group "OTHER". Actually at choose list all contacts, but email doesn't get for "OTHER" group.  But for some of them does, but those get found only if you will type search. 
-* http://stackoverflow.com/a/18401101/3165400  - this include "OTHERS" group too, and also choose list adapted for choosing email (email is shown under contact name in item). But for example on my galaxy s4 it takes about 10 seconds of no response performance while a contacts app loading list of email contacts (previous approach has no such a problem). On my galaxy s3 it loads at once. But first approach may be better anyway, cause this one gives us a lot of contacts wich you can't even recognize, some e-mail you send a letter some time from your Gmail client, etc. But first approach content many contacts without email at all, so it's not clear wich approach is better, depends on usecase. 
+* http://stackoverflow.com/a/10599630/3165400 - With this approach we get no all email contacts in the list (but we can find them by starting search type) and a lot of contacts wich don't have email. 
+ 
+* http://stackoverflow.com/a/18401101/3165400  - seems like it include all email contacts at once, and also choose list adapted for choosing email (email is shown under contact name in item). Contacts only with email shown. But for example on my galaxy s4 it takes about 10 - 15 seconds of no response performance while a contacts app loading list of email contacts (previous approach has no such a problem). Though on my galaxy s3 it loads at once. Also this approach gives us a lot of contacts wich we can't even recognize, some e-mail you sent a letter some time from your Gmail client, etc. So to me firat approach is better, but it depends on use case of course. 
 
 You may also consider to create your own inApp activity with list of contacts. And get contact by yourself. See how to do it here:
 * http://stackoverflow.com/questions/10117049/get-only-email-address-from-contact-list-android
