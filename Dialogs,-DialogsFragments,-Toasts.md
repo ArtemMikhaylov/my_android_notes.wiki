@@ -268,7 +268,7 @@ private void showQrDialog() {
             android:theme="@style/AppDialogTheme"/>
 ```
 
-**Note. Bug.:**  Sometimes some views with `layout_width="wrap_content"` makes width of dialog are randomly more narrow than it should be. To solve this issue just put those view to outer layout with `layout_width="match_parent"`
+**Note. Bug.:**  Sometimes some views with `layout_width="wrap_content"` makes width of dialog are randomly more narrow than it should be. To solve this issue just wrap those views with some layout with `layout_width="match_parent"`
 
 ### Toasts
 ```java
