@@ -252,6 +252,24 @@ private void showQrDialog() {
 }
 ```
 
+### Activity as dialog
+
+```xml
+<style name="AppDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <!-- Customize your theme here. -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">@color/colorAccent</item>
+   </style>
+```
+```xml
+<activity android:name="..."
+            android:theme="@style/AppDialogTheme"/>
+```
+
+**Note. Bug.:**  Sometimes some views with `layout_width="wrap_content"` makes width of dialog are randomly more narrow than it should be. To solve this issue just put those view to outer layout with `layout_width="match_parent"`
+
 ### Toasts
 ```java
  Toast.makeText(this, "Нажата кнопка ОК", Toast.LENGTH_LONG).show();
