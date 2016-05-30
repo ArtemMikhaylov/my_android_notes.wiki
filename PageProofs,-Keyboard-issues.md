@@ -29,7 +29,13 @@ private void hideKeyboard() {
         }
     }
 ```
-
+from fragment
+```java
+private void hideKeyboard() {
+        InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
+    }
+```
 
 
 ### To Catch back press event when keyboard is visible
