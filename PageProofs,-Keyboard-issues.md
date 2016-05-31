@@ -19,6 +19,13 @@ private void showKeyboard(EditText editText) {
         inputMethodManager.showSoftInput(editText, InputMethodManager.SHOW_IMPLICIT);
     }
 ```
+from dialogfragment
+```java
+private void showKeyboard() {
+        getDialog().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+    }
+```
+
 ```java
 private void hideKeyboard() {
         // Check if no view has focus:
