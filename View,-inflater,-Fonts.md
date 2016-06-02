@@ -85,6 +85,16 @@ public void onClickStart(View v) {
 * [Text Selection хабр подробно](http://habrahabr.ru/post/271737/)
 * [See Also showing text in WebView instead of TextView](https://github.com/ArtemMikhaylov/my/wiki/Server-Client,-WebView,-HTML,-XML,-JSON#formating-text-for-showing-in-webview-instead-of-textview)
 
+To make one line text with ... at end
+```xml
+android:ellipsize="end"
+android:maxLines="1"
+android:singleLine="true"
+```
+* http://envyandroid.com/cut-off-long-lines-with-ellipsize/
+* http://stackoverflow.com/questions/13313996/what-does-ellipsize-mean-in-android
+
+
 `TextView `умеет выводить базовый HTML: 
 ```java
 textView.setText(Html.fromHtml(“<b>Hello!</b>”));
