@@ -15,7 +15,7 @@
 
 Android permissions basicly are separated to four security level groups:
 - [Normal Permissions](https://developer.android.com/guide/topics/security/normal-permissions.html)
-- [Dangerous permissions](https://developer.android.com/reference/android/Manifest.permission_group.html)
+- [Dangerous permissions](https://developer.android.com/guide/topics/security/permissions.html#normal-dangerous)
 (Since api 23, we have to check and require dangerous permissions during runtime.)
 
 Permissions in the first two groups can be granted to any application.
