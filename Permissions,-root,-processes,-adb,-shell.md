@@ -49,7 +49,20 @@ sdk 23+
 
 "If any permission in a Permission Group is granted. Another permission in the same group will be automatically granted as well. In this case, once WRITE_CONTACTS is granted, application will also grant READ_CONTACTS and GET_ACCOUNTS."
 
-There's also useful method `boolean ActivityCompat.shouldShowRequestPermissionRationale()`, 
+There's also useful method `boolean ActivityCompat.shouldShowRequestPermissionRationale()`,  
+```java
+For example, if you write a camera app, requesting the camera permission
+     * would be expected by the user and no rationale for why it is requested is
+     * needed. If however, the app needs location for tagging photos then a non-tech
+     * savvy user may wonder how location is related to taking photos. In this case
+     * you may choose to show UI with rationale of requesting this permission.
+```
+So you can use this method if you want to show explanation dialog or smth, before show it just check if you have to by 
+invoking this method (it checks if sdk version >= 23, and maybe checks smth else)
+```java
+
+```
+
 
 ### Get permission security level programmatically
 
