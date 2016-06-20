@@ -49,6 +49,8 @@ sdk 23+
 
 "If any permission in a Permission Group is granted. Another permission in the same group will be automatically granted as well. In this case, once WRITE_CONTACTS is granted, application will also grant READ_CONTACTS and GET_ACCOUNTS."
 
+There's also useful method `boolean ActivityCompat.shouldShowRequestPermissionRationale()`, 
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
