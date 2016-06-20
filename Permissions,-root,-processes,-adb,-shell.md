@@ -45,6 +45,8 @@ sdk 23+
 
 [exemple of getting runtime permission](https://github.com/nekdenis/Permissions_sample/blob/master/app/src/main/java/nekdenis/github/com/permissions_sample/MapsActivity2.java)
 
+[https://inthecheesefactory.com/blog/things-you-need-to-know-about-android-m-permission-developer-edition/en](https://inthecheesefactory.com/blog/things-you-need-to-know-about-android-m-permission-developer-edition/en)
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
