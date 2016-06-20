@@ -40,6 +40,8 @@ sdk 23+
 * Если разрешения не будет — объяснить, на что это повлияет
 * Если разрешение получено — продолжить работу
 
+в manifest нужно описывать все permissions, а не только из normal категории. Отличие в том, что для normal, разрешения система выдаст автоматически, а для остальных нужно будет воспользоваться новой схемой запроса разрешений в коде. Очевидно, что в manifest запросы пригодятся системе и для обратной совместимости.
+
 [exemple of getting runtime permission](https://github.com/nekdenis/Permissions_sample/blob/master/app/src/main/java/nekdenis/github/com/permissions_sample/MapsActivity2.java)
 
 ### Get permission security level programmatically
