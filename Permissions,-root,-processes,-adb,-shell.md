@@ -47,6 +47,8 @@ sdk 23+
 
 [https://inthecheesefactory.com/blog/things-you-need-to-know-about-android-m-permission-developer-edition/en](https://inthecheesefactory.com/blog/things-you-need-to-know-about-android-m-permission-developer-edition/en)
 
+"If any permission in a Permission Group is granted. Another permission in the same group will be automatically granted as well. In this case, once WRITE_CONTACTS is granted, application will also grant READ_CONTACTS and GET_ACCOUNTS."
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
