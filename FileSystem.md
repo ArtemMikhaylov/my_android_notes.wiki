@@ -246,3 +246,20 @@ android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
 ```
 
 Если в бекап таки ушли ненужные для восстановления данные, мы можем сделать вот такую хитрость: в классе наследнике Application переопределить метод `onRestoreFinished()` и в нем удалить нежелательно восстановленные записи.
+
+### Install app location
+* https://developer.android.com/guide/topics/data/install-location.html
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="preferExternal"  //or "auto" 
+    ... >
+```
+Если приложение на sd карте, то 
+*  оно никогда не получает BOOT_COMPLETED msg
+
+после удаления карты или подключения к копьютеру телефона оно
+*  перестает работать (процесс убивается)
+*  все будильники удаляются (т.е. придется их при возврате карты заново устанавливать, решить можно)
+
+и другое, подробнее https://developer.android.com/guide/topics/data/install-location.html#ShouldNot
