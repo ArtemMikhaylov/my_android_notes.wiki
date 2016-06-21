@@ -4,7 +4,7 @@
 
 **Page Navigation**
 
-* [Application](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#application)
+* [Application](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Activity,-Application,-Device-life-cycles#application)
 * [use finish() instead onBackPressed()](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#use-finish-instead-onbackpressed)
 * [Double back press to exit](https://github.com/ArtemMikhaylov/my/wiki/Activity,-Application,-Lifecycle#double-back-press-to-exit)
 
