@@ -59,6 +59,8 @@ There's also useful method `boolean ActivityCompat.shouldShowRequestPermissionRa
 ```
 короче, если проверяем, и разрешения нет, далее проверяем нужно ли показывать разъясняющий диалог (зачем эта проверка не ясно так то, если его нет, то очевидно что его нужно показывать, в этом методе вообще нет смысла). 
 
+Also you may consider this library http://hotchemi.github.io/PermissionsDispatcher/
+
 ### Get permission security level programmatically
 
 В документации у permission не указано, какой они имеют security level, возможно они могут отличаться от api к api, и даже от устройства к устройству ???
