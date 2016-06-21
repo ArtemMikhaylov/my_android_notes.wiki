@@ -252,11 +252,11 @@ android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:installLocation="preferExternal"  //or "auto" 
+    android:installLocation="preferExternal"  //по возможности на sd card, "auto"- по ситуации 
     ... >
 ```
 Если приложение на sd карте, то 
-*  оно никогда не получает BOOT_COMPLETED msg
+*  оно никогда не получает BOOT_COMPLETED msg (но с другой стороны получает другой мсж ACTION_EXTERNAL_APPLICATIONS_AVAILABLE, который в большинстве случаев подойдет вместо )
 
 после удаления карты или подключения к копьютеру телефона оно
 *  перестает работать (процесс убивается)
