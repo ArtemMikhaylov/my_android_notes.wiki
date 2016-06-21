@@ -58,7 +58,7 @@ For example, if you write a camera app, requesting the camera permission
      * you may choose to show UI with rationale of requesting this permission.
 ```
 So you can use this method if you want to show explanation dialog or smth, before show it just check if you have to by 
-invoking this method (it checks if sdk version >= 23, and maybe checks smth else)
+invoking this method (it checks if sdk version >= 23, and maybe checks smth else), also this method can be overriden in activity
 ```java
 
 ```
