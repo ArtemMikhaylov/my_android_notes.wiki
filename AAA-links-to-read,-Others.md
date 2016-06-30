@@ -1,5 +1,3 @@
-* [spul link](market://details?id=com.spuul.android)
-
 ### Daily RSS Blogs
 
 * http://android-developers.blogspot.ru/
