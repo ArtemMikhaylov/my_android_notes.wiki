@@ -1,4 +1,4 @@
-* [spul link](spuul://dev.travel.home-nadym.ru)
+* [spul link](market://details?id=com.spuul.android)
 
 ### Daily RSS Blogs
 
