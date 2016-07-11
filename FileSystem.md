@@ -269,7 +269,7 @@ android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
 
 Check if app installed on sd card [stackoverflow](http://stackoverflow.com/questions/5814474/how-can-i-find-out-if-my-app-is-installed-on-sd-card)
 ```java
-public static boolean isAppInstalledToExternalMemory(Context context) {
+public static boolean isAppInstalledOnSdCard(Context context) {
         PackageManager pm = context.getPackageManager();
         try {
             PackageInfo pi = pm.getPackageInfo(context.getPackageName(), 0);
