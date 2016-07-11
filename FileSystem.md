@@ -266,3 +266,18 @@ android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
 *  все будильники удаляются (т.е. придется их при возврате карты заново устанавливать, решить можно)
 
 и другое, подробнее https://developer.android.com/guide/topics/data/install-location.html#ShouldNot
+
+Check if app installed on sd card [stackoverflow](http://stackoverflow.com/questions/5814474/how-can-i-find-out-if-my-app-is-installed-on-sd-card)
+```java
+public static boolean isAppInstalledToExternalMemory(Context context) {
+        PackageManager pm = context.getPackageManager();
+        try {
+            PackageInfo pi = pm.getPackageInfo(context.getPackageName(), 0);
+            ApplicationInfo ai = pi.applicationInfo;
+            return (ai.flags & ApplicationInfo.FLAG_EXTERNAL_STORAGE) == ApplicationInfo.FLAG_EXTERNAL_STORAGE;
+        } catch (PackageManager.NameNotFoundException e) {
+            // ignore
+        }
+        return false;
+    }
+```
