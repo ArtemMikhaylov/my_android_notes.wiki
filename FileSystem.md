@@ -281,3 +281,22 @@ public static boolean isAppInstalledOnSdCard(Context context) {
         return false;
     }
 ```
+Receiver
+```xml
+<receiver android:name=".ExternalAppAvailableReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE" />
+            </intent-filter>
+        </receiver>
+```
+```java
+public class ExternalAppAvailableReceiver extends BroadcastReceiver{
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (Utils.isAppInstalledToExternalMemory(context)) {
+            //Do smth. Restore alarms for exemple
+        }
+    }
+}
+```
