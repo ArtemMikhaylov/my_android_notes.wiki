@@ -259,13 +259,26 @@ android:fullBackupContent="@xml/mybackupscheme"><full-backup-content>
     ... >
 ```
 Если приложение на sd карте, то 
-*  оно никогда не получает BOOT_COMPLETED msg (но с другой стороны получает другой мсж ACTION_EXTERNAL_APPLICATIONS_AVAILABLE, который в большинстве случаев подойдет вместо )
+*  оно никогда не получает BOOT_COMPLETED msg , соответственно например не возможно переустановить будильники или сервис. 
 
-после удаления карты или подключения к копьютеру телефона оно
+В документации тем ни менее есть запись, сбивающая с толку, и заставляющая поверить что замена BOOT_COMPLETED для приложений установленных на SD карту есть: 
+
+Your running Service will be killed and will not be restarted when external storage is remounted. You can, however, register for the ACTION_EXTERNAL_APPLICATIONS_AVAILABLE broadcast Intent, which will notify your application when applications installed on external storage have become available to the system again. At which time, you can restart your Service.  
+
+и казалось бы, что в таком случае при должном усилии можно обеспечить приемлемое поведение приложения, НО на практике оказалось что это сообщение никогда не приходит (или почти никогда), так же не приходит сообщение android.intent.action.MEDIA_MOUNTED
+
+Так что если приложение использует что-то из списка ниже, то придется отказаться от идеи переноса на sd карту (либо в крайнем случае придется писать еще одну apk, которая будет все эти моменты обрабатывать) 
+
+Данная проблема так же освещена на stackoverflow:
+* http://stackoverflow.com/questions/5741987/android-how-to-start-an-application-on-the-sdcard-after-boot 
+* http://stackoverflow.com/questions/6391763/android-installlocation-and-boot-completed
+
+после удаления карты или еще по какой то причине ее недоступности
 *  перестает работать (процесс убивается)
-*  все будильники удаляются (т.е. придется их при возврате карты заново устанавливать, решить можно)
+*  все будильники удаляются 
+* авторизация через accaunt manager пропадает
 
-и другое, подробнее https://developer.android.com/guide/topics/data/install-location.html#ShouldNot
+и другое, подробнее в каких случаях не стоит позволять переносить приложение на sd карту по ссылке https://developer.android.com/guide/topics/data/install-location.html#ShouldNot
 
 Check if app installed on sd card [stackoverflow](http://stackoverflow.com/questions/5814474/how-can-i-find-out-if-my-app-is-installed-on-sd-card)
 ```java
@@ -280,23 +293,4 @@ public static boolean isAppInstalledOnSdCard(Context context) {
         }
         return false;
     }
-```
-Receiver
-```xml
-<receiver android:name=".ExternalAppAvailableReceiver">
-            <intent-filter>
-                <action android:name="android.intent.action.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE" />
-            </intent-filter>
-        </receiver>
-```
-```java
-public class ExternalAppAvailableReceiver extends BroadcastReceiver{
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        if (Utils.isAppInstalledToExternalMemory(context)) {
-            //Do smth. Restore alarms for exemple
-        }
-    }
-}
 ```
