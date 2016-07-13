@@ -77,6 +77,9 @@ public class ScheduledWork
 Map fieldValues = new HashMap();
 fieldValues.put("equipment_id", id);
 ```
+
+`foreingAutoRefresh` is important thing, cause it seems like otherwise it will be model with default field values (except id), and you will need to get correct model from db manually.
+
 ### query where field_1 == value_1  or field_2 == value_2
 ```java
 QueryBuilder<ScheduledWork, String> builder = dao.queryBuilder();
