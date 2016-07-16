@@ -11,6 +11,11 @@
 * [Device owner app](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes,-adb,-shell#device-owner)
 * [Взаимодейтсвие Java и Shell-скриптов в Android ](http://habrahabr.ru/post/264135/)
 
+To get process id
+```java
+int pid = android.os.Process.myPid();
+```
+
 ### Permissions
 
 Android permissions basicly are separated to four security level groups:
