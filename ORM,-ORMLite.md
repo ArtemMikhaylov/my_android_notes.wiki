@@ -11,6 +11,7 @@
 ### ORMLite
 * [http://ormlite.com/](http://ormlite.com/)
 * [ORM в Android c помощью ORMLite](http://habrahabr.ru/post/143431/)
+* [Change tables](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_4.html#Upgrading-Schema)
 
 Download and add two jar library (core and android)   http://ormlite.com/releases/
 
