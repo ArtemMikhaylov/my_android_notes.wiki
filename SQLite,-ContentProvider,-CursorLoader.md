@@ -8,6 +8,7 @@
 * [**Android SQLite database and content provider - Tutorial (Vogella)**](http://www.vogella.com/tutorials/AndroidSQLite/article.html)
 * [Android. Особенности работы с SQLite.](http://www.enterra.ru/blog/android_issues_with_sqlite/)
 * [Realm видимо какая-то nosql библиотека](http://realm.io/news/realm-for-android/)
+* http://stackoverflow.com/questions/15312887/can-you-change-the-id-autoincrement-field-in-sqlite-android
 
 **Page navigation**
 * [ContentValues](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentvalues)
@@ -22,6 +23,14 @@
 * [ContentProvider](https://github.com/ArtemMikhaylov/my/wiki/SQLite#contentprovider)
 * [CursorLoader](https://github.com/ArtemMikhaylov/my/wiki/SQLite#cursorloader)
 * [Add filled sqlite db to app](https://github.com/ArtemMikhaylov/my/wiki/SQLite,-ContentProvider,-CursorLoader#adding-filled-sqlite-db-in-android-app)
+
+Базу данных можно найти в
+/data/data/dev.client.android/databases/clientDB.db
+
+Для просмотре файла базы онлайн
+* http://sqliteonline.com/
+* http://inloop.github.io/sqlite-viewer/
+
 
 Для таблиц лучше сразу создавать отдельные классы, где будут помещены все константы (названия полей, sql заросы)
 ```java
