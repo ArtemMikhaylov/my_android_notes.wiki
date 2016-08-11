@@ -1,3 +1,7 @@
+**Page navigation**
+* [AlarmManager](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Date,-Calendar,-Alarm,-Timer#alarmmanager)
+
+
 ### Timing
 
 
@@ -148,19 +152,17 @@ UTC -12 и UTC +12 кстати, одно и то же время дня. Раз
 ```java
 AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 ```
-Два основных метода AlarmManager'а. разовое и повторяющееся событие:
+Основные методы по установки будильника:
 ```java
 public void set (int type, long triggerAtMillis, PendingIntent operation)
-public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
 ```
-**!начиная с 19 API lvl (Kitkat) абсолютно все «будильники» в системе стали разовыми.**
 
-учитывая эту поправку метод по запуску повторяющегося будильника смотреть [здесь](http://habrahabr.ru/post/274169/)
+[Пример установки повторяющегося будильника](http://habrahabr.ru/post/274169/)
+
 ```java
 Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
 PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
- //Устанавливаем запуск в текущий момент, и интервал срабатывания в 5 секунд.
-alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), 1000 * 5, pendingIntent);
+alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingIntent);
 ```
 
 Типы:
@@ -193,3 +195,8 @@ alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), 1
 
 А если у нас приложение будильник, то мы должны обязательно вызвать для Alarm `setAndAllowWhileIdle()` или `setExactAndAllowWhileIdle()`   
 
+**Deprecated:**
+```java
+public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
+```
+Начиная с 19 API lvl (Kitkat) абсолютно все «будильники» в системе стали разовыми.
