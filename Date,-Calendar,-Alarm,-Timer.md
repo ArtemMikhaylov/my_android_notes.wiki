@@ -87,21 +87,6 @@ calendar.setTimeZone(TimeZone.getTimeZone("GMT"));
 //add one day
 calendar.add(DATE, 1);
 ```
-**Date from String UNFO**
-```java
-public static Date getDate(String dat) {
-        Date date = null;
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
-        try {
-            date = format.parse(dat);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return date;
-    }
-```
-
-
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
 * [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
@@ -157,8 +142,6 @@ AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALAR
 public void set (int type, long triggerAtMillis, PendingIntent operation)
 ```
 
-[Пример установки повторяющегося будильника](http://habrahabr.ru/post/274169/)
-
 ```java
 Intent intent = new Intent(context, AlarmManagerBroadcastReceiver.class);
 PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
@@ -173,6 +156,8 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 
 Тут надо не путать спячку с выключенным экраном. Экран может быть выключен, но устройство вовсю будет работать. А когда задач нет устройство уходит в спячку, вырубая процессор для экономии энергии. Если будильники с типом не WAKEUP должны сработать, а устройство в это время спит, то их запуск откладывается до пробуждения. А WAKEUP-будильники разбудят устройство.
 
+[Пример установки повторяющегося будильника](http://habrahabr.ru/post/274169/)
+
 ```java
     //Метод cancelAlarm() отменяет зарегистрированный ранее будильник с помощью вызова метода cancel(),
     // которому перезается в качестве параметра pendingIntent.
@@ -186,8 +171,6 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 ```
 
 Если вы запланируете будильник с просроченным временем запуска – он выполнится сразу же.
-
-После перезагрузки устройства все будильники стираются.
 
 Если вы попытаетесь создать два разных будильника на основе одного или похожих PendingIntent, то сработает только второй, а первый будет удален при создании второго.
 
