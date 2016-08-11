@@ -134,6 +134,7 @@ UTC -12 и UTC +12 кстати, одно и то же время дня. Раз
 * https://en.wikipedia.org/wiki/ISO_8601
 
 ### AlarmManager
+* [https://developer.android.com/reference/android/app/AlarmManager.html](https://developer.android.com/reference/android/app/AlarmManager.html)
 ```java
 AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 ```
