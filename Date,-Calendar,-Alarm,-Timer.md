@@ -141,6 +141,8 @@ AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALAR
 Основные методы по установки будильника:
 ```java
 public void set (int type, long triggerAtMillis, PendingIntent operation)
+public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
+
 ```
 
 ```java
@@ -157,7 +159,9 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 
 Тут надо не путать спячку с выключенным экраном. Экран может быть выключен, но устройство вовсю будет работать. А когда задач нет устройство уходит в спячку, вырубая процессор для экономии энергии. Если будильники с типом не WAKEUP должны сработать, а устройство в это время спит, то их запуск откладывается до пробуждения. А WAKEUP-будильники разбудят устройство.
 
-[Пример установки повторяющегося будильника](http://habrahabr.ru/post/274169/)
+Note: as of API 19, all repeating alarms are inexact. 
+
+[Пример установки повторяющегося будильника, видимо точного](http://habrahabr.ru/post/274169/)
 
 ```java
     //Метод cancelAlarm() отменяет зарегистрированный ранее будильник с помощью вызова метода cancel(),
@@ -178,9 +182,3 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 **below for sdk 23+**
 
 А если у нас приложение будильник, то мы должны обязательно вызвать для Alarm `setAndAllowWhileIdle()` или `setExactAndAllowWhileIdle()`   
-
-**Deprecated:**
-```java
-public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
-```
-Начиная с 19 API lvl (Kitkat) абсолютно все «будильники» в системе стали разовыми.
