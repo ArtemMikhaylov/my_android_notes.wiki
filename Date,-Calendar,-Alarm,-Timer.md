@@ -140,9 +140,17 @@ AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALAR
 ```
 Основные методы по установки будильника:
 ```java
+//Beginning in API 19, the trigger time passed to this method is treated as inexact: the alarm will not be delivered //before this time, but may be deferred and delivered some time later.  
 public void set (int type, long triggerAtMillis, PendingIntent operation)
 public void setRepeating (int type, long triggerAtMillis, long intervalMillis, PendingIntent operation)
-
+//api >= 19
+//сработает в точное время
+public void setExact(int type, long triggerAtMillis, PendingIntent operation)
+//разрешает установить диапозон + -
+public void setWindow(int type, long windowStartMillis, long windowLengthMillis, PendingIntent operation)
+//api >= 23
+setAndAllowWhileIdle(int type, long triggerAtMillis, PendingIntent operation)
+setExactAndAllowWhileIdle(int type, long triggerAtMillis, PendingIntent operation)
 ```
 
 ```java
@@ -158,8 +166,6 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 * `ELAPSED_REALTIME_WAKEUP` - то же + при срабатывании будет выводить устройство из спячки
 
 Тут надо не путать спячку с выключенным экраном. Экран может быть выключен, но устройство вовсю будет работать. А когда задач нет устройство уходит в спячку, вырубая процессор для экономии энергии. Если будильники с типом не WAKEUP должны сработать, а устройство в это время спит, то их запуск откладывается до пробуждения. А WAKEUP-будильники разбудят устройство.
-
-Note: as of API 19, all repeating alarms are inexact. 
 
 [Пример установки повторяющегося будильника, видимо точного](http://habrahabr.ru/post/274169/)
 
