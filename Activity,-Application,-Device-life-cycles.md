@@ -77,6 +77,8 @@ $ adb shell dumpsys deviceidle step
 * Приложение создало уведомление, которое висит в списке уведомлений.
 * Пользователь принудительно добавил приложение в список исключений оптимизации в настройках системы
 
+Note: "Foreground service can prevent your app never into app standby, but not doze." [from here](http://stackoverflow.com/questions/33018306/doze-mode-and-foreground-service)
+
 Приложениям из `Whitelist `не страшны ни Doze Mode ни App Standby.
 
 Чтобы проверить, попало ли наше приложение в Whitelist вызываем метод `isIgnoringBatteryOptimizations()`.
