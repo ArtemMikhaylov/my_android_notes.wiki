@@ -136,6 +136,17 @@ realm.executeTransaction(new Realm.Transaction() {
     }
 });
 ```
+ All write operations (adding, modifying, and removing objects) must be wrapped in write transactions.
+```java
+// Obtain a Realm instance
+Realm realm = Realm.getDefaultInstance();
+
+realm.beginTransaction();
+
+//... add or update objects here ...
+
+realm.commitTransaction();
+```
 
 ### ActiveAndroid
 **Note** Никогда не сериализуй и не передавай сериализованными модели и даже поля моделей ActiveAndroid, поведение не предсказуемо. Наткнулся на совершенно не объяснимую вещь. Переданное через Intent string поле с новым значением через какое-то время автоматически принимает значение из базы (дебажил, переменная приватная, никокго доступа из кода приложения нет, в один момент значение просто меняется на значение из базы). Да и вообще считаю что ее лучше не использовать, работает медленнее ORMLite, имеет больше ограничений (необходимость наследоваться, проблемы с передачей сериализованных объектов/полей, нельзя использовать UUID в качестве id).  
