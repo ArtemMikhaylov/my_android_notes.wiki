@@ -85,7 +85,15 @@ public class BackPressCatcherEditText extends EditText {
     }
 }
 ```
+
+### Make edittext with done button
+```xml
+android:imeOptions="actionDone"
+android:singleLine="true"
+```
+
 ### Listen next done key event
+
 ```java
        editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
