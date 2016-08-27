@@ -45,6 +45,5 @@
 * [Android Data Binding in RecyclerView](http://habrahabr.ru/company/dataart/blog/267735/)
 * [tutorial:  новостная лента через recyclerView, layouManager с сквозным выделением текста](http://habrahabr.ru/company/eastbanctech/blog/268501/)
 * [Конвейерное производство Android приложений](http://habrahabr.ru/company/rambler-co/blog/269429/)
-* http://google.github.io/dagger/
 * http://developer.android.com/intl/ru/guide/topics/admin/device-admin.html
 * http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-afw
