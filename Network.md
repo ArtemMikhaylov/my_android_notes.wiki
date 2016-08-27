@@ -68,10 +68,3 @@ private void init() {
 * [RSS reader](https://github.com/nerdability/AndroidRssReader)
 * [create your own RSS reader](http://www.androidpit.com/java-guide-2-program-your-own-rss-reader)
 
-
-
-### Fake json file on dropbox
-Correct link to file to get json response
-```groovy
-https://dl.dropboxusercontent.com/s/jk6q901ludhyz5s/unfoSpeeches?dl=0#
-```
