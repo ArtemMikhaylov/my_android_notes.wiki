@@ -70,17 +70,6 @@ private void init() {
 
 
 
-### JSON
-
-* [Gson или «Туда и Обратно»](http://habrahabr.ru/company/naumen/blog/228279/)
-
-### Caching JSON Data
-
-You have two ways. Either you create a database and save all of the data there and retrieve it back when you want to. Or if the data you have is not that much and you don't want to deal with databases, then you write the json string to a text file in the memory card and read it later when you are offline.
-
-And for the second case, every time you go online, you can retrieve the same json from your web service and over write it to the old one. This way you can be sure that you have the latest json saved to the device.
-
-
 ### Fake json file on dropbox
 Correct link to file to get json response
 ```groovy
