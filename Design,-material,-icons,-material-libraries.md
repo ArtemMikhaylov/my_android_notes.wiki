@@ -16,8 +16,6 @@
 
 **Material design libraries**
 
-* **https://github.com/wasabeef/awesome-android-ui**
-
 * https://github.com/navasmdc/MaterialDesignLibrary
 * https://github.com/rey5137/material
 * https://github.com/afollestad/material-dialogs
