@@ -37,9 +37,6 @@ RxJava – Reactive Extensions for the JVM – a library for composing asynchron
 * https://github.com/tbruyelle/RxPermissions
 * https://github.com/evant/rxloader 
 
-### Gson
-* [Gson шпаргалка для Map, List и Array](http://habrahabr.ru/post/253266/)
-
 ### Intresting or/and usefull libraries
 * https://github.com/foughter/AndroidInstagramPhotoViewer
 * https://github.com/mvinceable/instagram
