@@ -12,6 +12,10 @@ To set keyboard pushing view up (also its automatically open keyboard on activit
 <activity ...
     android:windowSoftInputMode="adjustResize"/>
 ```
+to make keyboard shown abouve activity without any reaction from activity
+```xml
+android:windowSoftInputMode="adjustNothing"
+```
 ### Open close keyboard
 ```java
 private void showKeyboard(EditText editText) {
