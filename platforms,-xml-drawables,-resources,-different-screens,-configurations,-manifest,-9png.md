@@ -6,6 +6,7 @@
 * [Vector Drawable API. Возможности применения ](http://habrahabr.ru/company/rambler-co/blog/267073/)
 * [Легко переходим на векторный формат картинок вместо нарезки под разные плотности экранов в Android 4.0+. Часть 1 из 2](http://habrahabr.ru/post/265601/)
 * [Легко переходим на векторный формат картинок вместо нарезки под разные плотности экранов в Android 4.0+. Часть 2 из 2](http://habrahabr.ru/post/265603/)
+* [VectorDrawable — часть вторая](https://habrahabr.ru/post/301610/)
 
 **Page navigation**
 * [platforms](https://github.com/ArtemMikhaylov/my/wiki/platforms,-xml-drawables,-resources,-different-screens,-configurations,-manifest,-9png#platforms)
