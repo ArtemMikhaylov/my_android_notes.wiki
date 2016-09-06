@@ -1,4 +1,5 @@
 **Page navigation**
+* [Button](https://github.com/ArtemMikhaylov/my_android_notes/wiki/View,-inflater,-Fonts#button)
 * [TextView](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#textview)
 * [ListView](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#listview)
 * [EditText](https://github.com/ArtemMikhaylov/my/wiki/View,-inflater,-Fonts#edittext)
