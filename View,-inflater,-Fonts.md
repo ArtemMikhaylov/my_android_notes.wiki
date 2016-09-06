@@ -80,6 +80,10 @@ public void onClickStart(View v) {
 }
 ```
 
+### Button
+
+* Use `android.support.v7.widget.AppCompatButton`  to be able to use `app:backgroundTint="@color/colorAccent"` for preLolipop
+
 ### TextView
 * [Text Selection](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-text-selection)
 * [Text Selection хабр подробно](http://habrahabr.ru/post/271737/)
