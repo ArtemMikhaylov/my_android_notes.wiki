@@ -260,7 +260,7 @@ Button Ripple effect (drawable-v21) (для обычного drawable прост
     </item>
     <item android:state_pressed="false">
         <shape android:shape="rectangle">
-            <solid android:color="#E3E3E3"/>
+            <solid android:color="@color/bckg"/>  //кастомный цвет только здесь работает
             <corners android:radius="3dp"/>
         </shape>
     </item>
