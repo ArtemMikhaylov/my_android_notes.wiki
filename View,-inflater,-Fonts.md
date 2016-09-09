@@ -85,6 +85,24 @@ public void onClickStart(View v) {
 
 * Use `android.support.v7.widget.AppCompatButton`  to be able to use `app:backgroundTint="@color/colorAccent"` for preLolipop
 
+
+Typical bordless buttons
+```xml
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cancel"            
+            style="@style/Base.Widget.AppCompat.Button.Borderless" />
+
+        <TextView
+            android:id="@+id/btnSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/send"            
+            style="@style/Base.Widget.AppCompat.Button.Borderless.Colored" />
+```
+
 ### TextView
 * [Text Selection](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0-changes.html#behavior-text-selection)
 * [Text Selection хабр подробно](http://habrahabr.ru/post/271737/)
