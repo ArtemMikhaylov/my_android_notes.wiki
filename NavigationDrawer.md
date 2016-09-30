@@ -10,22 +10,6 @@
 boolean isDrawerOpen = drawerLayout.isDrawerOpen(GravityCompat.START);
 ```
 
-Можно использовать андройдовскую button toogle с анимацией (см. barnabas, etc)
-
-Но по сути в анимации нет смысла, если drawer выезжает поверх action-bar'a. Тогда можно просто ставить обычный home button, и вешать на него слушателя:
-```java
- @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case android.R.id.home:    //button home
-                mDrawerLayout.openDrawer(Gravity.LEFT);
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
-        }
-    }
-``` 
-
 
 ### Drawer stutter of closing animation 
 
