@@ -2,7 +2,9 @@
 * [ImageView](https://github.com/ArtemMikhaylov/myGuide/wiki/ImageView)
 * [Check exif](http://exifdata.com)
 
+**articles**
 * [Распознавание изображения (поиск слова)](http://habrahabr.ru/post/274323/)
+* [Masking Bitmaps на Android](https://habrahabr.ru/company/badoo/blog/310618/)
 
 Каждая точка изображения преставлена в виде 4-байтного целого числа. Сначала идёт байт прозрачности - значение 0 соответствует полной прозрачности, а 255 говорит о полной непрозрачности.
 Следующие три байта отвечают за красный, зелёный и синий цвет.
