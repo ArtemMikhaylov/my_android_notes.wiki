@@ -1,5 +1,6 @@
 **Links**
 * [Боремся со Status 7. Как работает механизм OTA-обновлений и почему он дает сбои](http://habrahabr.ru/company/xakep/blog/260379/)
+* [List of permissions](https://gist.github.com/Arinerron/1bcaadc7b1cbeae77de0263f4e15156f)
 
 **Page navigation**
 * [Get permission security level programmatically](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Permissions,-root,-processes#get-permission-security-level-programmatically)
