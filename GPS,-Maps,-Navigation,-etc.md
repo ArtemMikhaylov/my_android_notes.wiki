@@ -38,6 +38,7 @@ public void requestLocationUpdates (String provider, long minTime, float minDist
 //что это только минимальное время. Реальное ожидание может быть дольше. 
 //minDiatance - minimum distance between location updates, in meters
 // Т.е. если ваше местоположение изменилось на указанное кол-во метров, то вам придут новые координаты.
+//These two parameters work in AND relation, so in order to receive location update, both of their conditions need to be //achieved (i.e. more then 5 seconds has passed, and the distance change is greater than 10 meters).
 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000 * 10, 10, locationListener);
 locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000 * 10, 10, locationListener);
 ```
