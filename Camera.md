@@ -66,6 +66,8 @@ See also:  [sample uil with displayOptions](https://github.com/ArtemMikhaylov/my
         if(savedInstanceState != null) {
             photoUri = savedInstanceState.getParcelable("photoUri");
             photoIsGot = savedInstanceState.getBoolean("photoIsGot", false);
+//to handle recreation activity bug on galaxy s4 (watch comments below)
+//so we don't loose taken picture
             if (photoUri != null && photoIsGot) {
                 imageLoader.displayImage(photoUri.toString(), ivPhoto, imageOptions);     
             }
