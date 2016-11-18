@@ -220,7 +220,7 @@ dependencies {
 [**5. Уменьшаем количество конфигураций ресурсов**](http://habrahabr.ru/company/redmadrobot/blog/271269/#Resources) Например чтобы Google Play Services библиотека не подтягивала с собой языки, которое ваше приложение не использует. Тес самым можно уменьшить вес apk.
 
 ### Speed Up Gradle
-from [here](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/) and [here](http://habrahabr.ru/company/redmadrobot/blog/271269/)
+from [here](http://geek.moneylover.me/android-studio-eliminate-shutter-n-lag/) and [here](http://habrahabr.ru/company/redmadrobot/blog/271269/) and [here](https://medium.com/@cesarmcferreira/speeding-up-gradle-builds-619c442113cb#.iqqy7mqbe)
 
 First, go to Settings/Compiler and check everything, except for the 2nd option Make project automatically. 
 
@@ -232,7 +232,14 @@ org.gradle.parallel=true
 org.gradle.configureondemand=true
 ```
 
-
+```groovy
+//If you want to skip the lint check permanently from your incremental builds you can add this to your build.gradle:
+tasks.whenTaskAdded { task ->
+    if (task.name.equals("lint")) {
+        task.enabled = false
+    }
+}
+```
 
 
 ### Notes
