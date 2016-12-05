@@ -55,6 +55,7 @@ for sdk >= 23
 ```groovy
 $ adb shell dumpsys deviceidle step
 ```
+[Testing your app with Doze](https://developer.android.com/training/monitoring-device-state/doze-standby.html#testing_doze_and_app_standby)
 
 В момент, когда устройство переходит в состояние IDLE: 
 
