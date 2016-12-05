@@ -57,6 +57,9 @@ $ adb shell dumpsys deviceidle step
 ```
 [Testing your app with Doze](https://developer.android.com/training/monitoring-device-state/doze-standby.html#testing_doze_and_app_standby)
 
+Если на команду приходит такая ошибка: `Unable to go deep idle; not enabled`, 
+то нужно выполнить: `adb shell dumpsys deviceidle enable`
+
 В момент, когда устройство переходит в состояние IDLE: 
 
 * Доступ приложению к сети отключен, пока приложение не получит high-priority GCM-push.
