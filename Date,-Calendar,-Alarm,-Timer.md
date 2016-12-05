@@ -149,6 +149,11 @@ public void setExact(int type, long triggerAtMillis, PendingIntent operation)
 //разрешает установить диапозон + -
 public void setWindow(int type, long windowStartMillis, long windowLengthMillis, PendingIntent operation)
 //api >= 23
+/*
+When the alarm is dispatched, the app will also be added to the system's 
+temporary whitelist for approximately 10 seconds to allow that application 
+to acquire further wake locks in which to complete its work.
+*/
 setAndAllowWhileIdle(int type, long triggerAtMillis, PendingIntent operation)
 setExactAndAllowWhileIdle(int type, long triggerAtMillis, PendingIntent operation)
 ```
