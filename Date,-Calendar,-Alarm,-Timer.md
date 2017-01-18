@@ -49,6 +49,9 @@ long curTimeMilis = System.currentTimeMillis();
 //get the current epoch time 
 long epoch = System.currentTimeMillis()/1000;
 
+//Returns milliseconds since boot, including time spent in sleep
+SystemClock.elapsedRealtime();
+
 //получаем дату в формате Date
 Date anotherCurDate = new Date();
 //или через объект Calendar дату в формате Date
