@@ -89,6 +89,10 @@ Date date = cal.getTime();
 ```java
 //устанавливает тайм зону, но часы минуты и т.д. в т.ч. unix time value в календаре остаются прежними., а не переводятся
 calendar.setTimeZone(TimeZone.getTimeZone("GMT"));
+//то же самое если так (все поля по текущей тайм-зоне, только само поле TimeZone другое. 
+//Нафиг оно тогда вообще сдалось, если все параметры не приводятся в соответствие с поясом, не понятно
+TimeZone tz = TimeZone.getTimeZone("GMT+05:00");
+Calendar calendar = Calendar.getInstance(tz);
 ```
 ```java  
 //add one day
