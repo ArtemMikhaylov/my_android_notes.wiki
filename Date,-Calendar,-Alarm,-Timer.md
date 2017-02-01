@@ -98,6 +98,30 @@ Calendar calendar = Calendar.getInstance(tz);
 //add one day
 calendar.add(DATE, 1);
 ```
+```java
+private void testCalendars() {
+    //http://stackoverflow.com/questions/2504141/calendar-add-vs-roll-when-do-we-use-it
+        Calendar calendarRoll = Calendar.getInstance();
+        Calendar calendarAdd = (Calendar) calendarRoll.clone();
+        Calendar calendarSet = (Calendar) calendarRoll.clone();
+        //2017-01-31 13:40:29  во всех трех
+        Log.d(LOG_TAG, "calendarRoll: " + DateUtils.getISOfromUNIX(calendarRoll.getTimeInMillis()));
+        Log.d(LOG_TAG, "calendarAdd: " + DateUtils.getISOfromUNIX(calendarAdd.getTimeInMillis()));
+        Log.d(LOG_TAG, "calendarSet: " + DateUtils.getISOfromUNIX(calendarSet.getTimeInMillis()));
+
+        //2017-01-01 13:40:29
+        calendarRoll.roll(Calendar.DATE, 1);
+        //2017-02-01 13:40:29
+        calendarAdd.add(Calendar.DATE, 1);
+        //2017-02-01 13:40:29
+        calendarSet.set(Calendar.DATE, calendarSet.get(Calendar.DATE) + 1);
+
+        Log.d(LOG_TAG, "rolled: " + DateUtils.getISOfromUNIX(calendarRoll.getTimeInMillis()));
+        Log.d(LOG_TAG, "added: " + DateUtils.getISOfromUNIX(calendarAdd.getTimeInMillis()));
+        Log.d(LOG_TAG, "set: " + DateUtils.getISOfromUNIX(calendarSet.getTimeInMillis()));
+    }
+```
+
 Примеры форматов можно посмотреть в документации:
 * [SimpleDateFormat java doc](http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html) 
 * [SimpleDateFormat android doc](http://developer.android.com/reference/java/text/SimpleDateFormat.html)
