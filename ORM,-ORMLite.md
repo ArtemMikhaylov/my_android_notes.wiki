@@ -1,7 +1,6 @@
 **Page navigation**
 * [ORMLite](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#ormlite)
 * [Realm](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#realm)
-* [ActiveAndroid](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#activeandroid)
 
 **References**
 * [Околонаучный подход выбора ORM для Android](http://habrahabr.ru/company/sebbia/blog/245299/)
@@ -116,37 +115,3 @@ public static ArrayList<Work> getWorksByQr(String qrCode) {
 * https://realm.io/
 * https://realm.io/docs/java/latest/
 * https://github.com/realm/realm-java
-
-`Realm.createObject()` return a new object with all fields set to the default value. In this case, there might be a conflict with an existing object whose primary key field is the default value. To avoid this, it is suggested to create an unmanaged object, set values of the fields, and then copy it to Realm by `copyToRealm()`
-
-```java
-final MyObject obj = new MyObject();
-obj.setId(42);
-obj.setName("Fish");
-realm.executeTransaction(new Realm.Transaction() {
-    @Override
-    public void execute(Realm realm) {
-        // This will create a new object in Realm or throw an exception if the
-        // object already exists (same primary key)
-        // realm.copyToRealm(obj);
-
-        // This will update an existing object with the same primary key
-        // or create a new object if an object with no primary key = 42
-        realm.copyToRealmOrUpdate(obj);
-    }
-});
-```
- All write operations (adding, modifying, and removing objects) must be wrapped in write transactions.
-```java
-// Obtain a Realm instance
-Realm realm = Realm.getDefaultInstance();
-
-realm.beginTransaction();
-
-//... add or update objects here ...
-
-realm.commitTransaction();
-```
-
-### ActiveAndroid
-**Note** Никогда не сериализуй и не передавай сериализованными модели и даже поля моделей ActiveAndroid, поведение не предсказуемо. Наткнулся на совершенно не объяснимую вещь. Переданное через Intent string поле с новым значением через какое-то время автоматически принимает значение из базы (дебажил, переменная приватная, никокго доступа из кода приложения нет, в один момент значение просто меняется на значение из базы). Да и вообще считаю что ее лучше не использовать, работает медленнее ORMLite, имеет больше ограничений (необходимость наследоваться, проблемы с передачей сериализованных объектов/полей, нельзя использовать UUID в качестве id).  
