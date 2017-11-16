@@ -8,6 +8,12 @@
 * [Android developer Processes and Threads guide](http://developer.android.com/guide/components/processes-and-threads.html)
 
 ### Thread
+
+check if currents thread is main thread in Android
+```java
+Looper.myLooper() == Looper.getMainLooper()
+```
+
 //усыпляем текущий поток
 ```java
         try {
