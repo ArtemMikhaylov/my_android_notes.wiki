@@ -9,6 +9,7 @@
 
 ### Debugging
 * [Debugging with Android Studio](https://developer.android.com/sdk/installing/studio-debug.html)
+* https://github.com/pedrovgs/AndroidWiFiADB Debug through wi-fi
 
 ### DDMS
 * [Выжимаем максимум из DDMS](http://habrahabr.ru/post/222199/)
