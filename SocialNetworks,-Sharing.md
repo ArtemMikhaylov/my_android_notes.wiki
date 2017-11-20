@@ -10,6 +10,7 @@
 
 ### Sharing
 * [Android developers: Direct Share in android 6.0](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#direct-share)
+* [Smart sharing (with topics)](https://developer.android.com/about/versions/oreo/android-8.0.html#sh)
 
 Стандартный шаринг, который по IntentFiltram предложит приложения, готовые выполнить намерение. Можно передавать не только текст (подробнее в документации)
 ```java
