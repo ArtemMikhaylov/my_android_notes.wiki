@@ -1,6 +1,25 @@
 ### Realm has no cascade deletion
 ```java
-Realm realm = null;
+public class TestParent extends RealmObject {
+    @PrimaryKey
+    public long id;
+    public TestChild testChild;
+
+}
+
+public class TestChild extends RealmObject {
+    @PrimaryKey
+    public long id;
+    @LinkingObjects("testChild")
+    private final RealmResults<TestParent> owners = null;
+
+    public RealmResults<TestParent> getOwners() {
+        return owners;
+    }
+}
+```
+```java
+        Realm realm = null;
         try {
             realm = Realm.getDefaultInstance();
             realm.beginTransaction();
@@ -29,21 +48,30 @@ Realm realm = null;
             if (realm != null) realm.close();
         }
 
+
         try {
             realm = Realm.getDefaultInstance();
+
+            TestChild testChild = realm.where(TestChild.class).findFirst();
+
+            //owners size = 1
+            Log.d("myLogs", "owners size = " + testChild.getOwners().size());
 
             realm.beginTransaction();
             TestParent testParent = realm.where(TestParent.class).findFirst();
             testParent.deleteFromRealm();
             realm.commitTransaction();
 
-            TestChild testChild = realm.where(TestChild.class).findFirst();
-            if (testChild != null && testChild.isValid()) {
+            TestChild testChild1 = realm.where(TestChild.class).findFirst();
+            if (testChild1 != null && testChild1.isValid()) {
                 //this log happens  !!!!
                 Log.d("myLogs", "testChild != null && valid");
             } else {
                 Log.d("myLogs", "testChild is null or not valid");
             }
+
+//            owners size = 0
+            Log.d("myLogs", "owners size = " + testChild1.getOwners().size());
 
 
         } catch (Exception ex) {
