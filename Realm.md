@@ -83,3 +83,73 @@ public class TestChild extends RealmObject {
             if (realm != null) realm.close();
         }
 ```
+```java
+Realm realm = null;
+        try {
+            realm = Realm.getDefaultInstance();
+            realm.beginTransaction();
+
+            realm.delete(TestParent.class);
+            realm.delete(TestChild.class);
+
+            TestChild testChild = new TestChild();
+            testChild.id = 1;
+
+            TestChild testChildHandled = realm.copyToRealmOrUpdate(testChild);
+
+            TestParent testParent = new TestParent();
+            testParent.id = 1;
+            testParent.testChild = testChildHandled;
+
+            TestParent testParent1 = new TestParent();
+            testParent1.id = 2;
+            testParent1.testChild = testChildHandled;
+
+            realm.copyToRealmOrUpdate(testParent);
+            realm.copyToRealmOrUpdate(testParent1);
+
+            realm.commitTransaction();
+        } catch (Exception ex) {
+            Crashlytics.logException(ex);
+            Log.e(TAG, "storeTariffRasps ex: " + ex.toString());
+            ex.printStackTrace();
+            if (realm != null) realm.cancelTransaction();
+        } finally {
+            if (realm != null) realm.close();
+        }
+
+
+        try {
+            realm = Realm.getDefaultInstance();
+
+            TestChild testChild = realm.where(TestChild.class).findFirst();
+
+            //owners size = 2
+            Log.d("myLogs", "owners size = " + testChild.getOwners().size());
+
+            realm.beginTransaction();
+            TestParent testParent = realm.where(TestParent.class).findFirst();
+            testParent.deleteFromRealm();
+            realm.commitTransaction();
+
+            TestChild testChild1 = realm.where(TestChild.class).findFirst();
+            if (testChild1 != null && testChild1.isValid()) {
+                //this log happens  !!!!
+                Log.d("myLogs", "testChild != null && valid");
+            } else {
+                Log.d("myLogs", "testChild is null or not valid");
+            }
+
+//            owners size = 1
+            Log.d("myLogs", "owners size = " + testChild1.getOwners().size());
+
+
+        } catch (Exception ex) {
+            Crashlytics.logException(ex);
+            Log.e(TAG, "storeTariffRasps ex: " + ex.toString());
+            ex.printStackTrace();
+            if (realm != null) realm.cancelTransaction();
+        } finally {
+            if (realm != null) realm.close();
+        }
+```
