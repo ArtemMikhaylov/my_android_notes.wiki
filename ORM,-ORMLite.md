@@ -1,8 +1,3 @@
-**Page navigation**
-* [ORMLite](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#ormlite)
-* [Realm](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#realm)
-
-
 ### ORMLite
 * [http://ormlite.com/](http://ormlite.com/)
 * [ORM в Android c помощью ORMLite](http://habrahabr.ru/post/143431/)
@@ -106,8 +101,3 @@ public static ArrayList<Work> getWorksByQr(String qrCode) {
         return result;
     }
 ```
-
-### Realm
-* https://realm.io/
-* https://realm.io/docs/java/latest/
-* https://github.com/realm/realm-java
