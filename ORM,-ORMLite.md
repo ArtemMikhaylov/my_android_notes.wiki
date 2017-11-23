@@ -2,10 +2,6 @@
 * [ORMLite](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#ormlite)
 * [Realm](https://github.com/ArtemMikhaylov/my_android_notes/wiki/ORM,-ORMLite#realm)
 
-**References**
-* [Околонаучный подход выбора ORM для Android](http://habrahabr.ru/company/sebbia/blog/245299/)
-* [5 лучших ORM для Android](http://habrahabr.ru/company/yotadevices/blog/242559/)
-* [Android ORM Performance in 2015 (GreenDao vs ORMLite vs ActiveAndroid)](http://greenrobot.org/android/android-orm-performance-in-2015/)
 
 ### ORMLite
 * [http://ormlite.com/](http://ormlite.com/)
@@ -15,7 +11,7 @@
 Download and add two jar library (core and android)   http://ormlite.com/releases/
 
 **NOTE** если хоть что-то было изменено в БД, то обязательно нужно снести приложение с базой!!!
-(если это изменение не прохэндлено конечно)
+(если это изменение не обработано конечно в onUpgrade (миграция))
 
 ```java
     //автогенерируемый id DB,  
