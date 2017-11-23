@@ -1,10 +1,13 @@
+* https://realm.io/
+* https://realm.io/docs/java/latest/
+* https://github.com/realm/realm-java
+
 ### Realm has no cascade deletion
 ```java
 public class TestParent extends RealmObject {
     @PrimaryKey
     public long id;
     public TestChild testChild;
-
 }
 
 public class TestChild extends RealmObject {
