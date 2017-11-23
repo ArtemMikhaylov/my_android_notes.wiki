@@ -306,7 +306,7 @@ asyncTask.getStatus().toString();
 * [StackOverFlow What is the purpose of Looper and how to use it?](http://stackoverflow.com/questions/7597742/what-is-the-purpose-of-looper-and-how-to-use-it)
 
 * [http://habrahabr.ru/post/142256/](http://habrahabr.ru/post/142256/)
-
+* https://blog.mindorks.com/android-core-looper-handler-and-handlerthread-bd54d69fe91a 
 
 * [пример с HandlerThread, Handler, Looper](http://developer.android.com/guide/components/services.html#CreatingStartedService)
 Кажется, что передавая Looper полученный из worker потока (handlerThread.getLooper) в конструктор Handler'a, мы заставляем обрабатывать в порядке очереди сообщения, отправленные из UI потока в хэндлер, в worker потоке, которому принадлежит Looper.  
