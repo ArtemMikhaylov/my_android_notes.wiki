@@ -18,6 +18,8 @@ public class TestChild extends RealmObject {
     }
 }
 ```
+Test shows that child is still in DB while parent was deleted. 
+LinkingObjects works correctly. You may use it to decide to perform manually cascade deletion or not depending on count of owners wich maybe still have a link to the child. 
 ```java
         Realm realm = null;
         try {
@@ -83,8 +85,11 @@ public class TestChild extends RealmObject {
             if (realm != null) realm.close();
         }
 ```
+The same as previous, just shows child with link to two parents. 
+Also checking performed inside transaction. Everything works correctly as expected.
 ```java
-Realm realm = null;
+    public static void test() {
+        Realm realm = null;
         try {
             realm = Realm.getDefaultInstance();
             realm.beginTransaction();
@@ -122,15 +127,17 @@ Realm realm = null;
         try {
             realm = Realm.getDefaultInstance();
 
+            realm.beginTransaction();
+
             TestChild testChild = realm.where(TestChild.class).findFirst();
 
             //owners size = 2
             Log.d("myLogs", "owners size = " + testChild.getOwners().size());
 
-            realm.beginTransaction();
+
             TestParent testParent = realm.where(TestParent.class).findFirst();
             testParent.deleteFromRealm();
-            realm.commitTransaction();
+
 
             TestChild testChild1 = realm.where(TestChild.class).findFirst();
             if (testChild1 != null && testChild1.isValid()) {
@@ -142,7 +149,8 @@ Realm realm = null;
 
 //            owners size = 1
             Log.d("myLogs", "owners size = " + testChild1.getOwners().size());
-
+            
+            realm.commitTransaction();
 
         } catch (Exception ex) {
             Crashlytics.logException(ex);
@@ -152,4 +160,5 @@ Realm realm = null;
         } finally {
             if (realm != null) realm.close();
         }
+    }
 ```
