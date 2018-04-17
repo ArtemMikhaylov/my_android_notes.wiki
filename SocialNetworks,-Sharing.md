@@ -6,7 +6,7 @@
 * [Как я одной кнопкой шарил разные данные в Android приложении](http://habrahabr.ru/post/255133/)
 
 **See Also**
-* [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my/wiki/Keytool,-Authorisation#get-app-key-programmaticaly)
+* [Get App Key Programmaticaly](https://github.com/ArtemMikhaylov/my_android_notes/wiki/Keytool,-Apk#get-app-key-programmaticaly)
 
 ### Sharing
 * [Android developers: Direct Share in android 6.0](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#direct-share)
