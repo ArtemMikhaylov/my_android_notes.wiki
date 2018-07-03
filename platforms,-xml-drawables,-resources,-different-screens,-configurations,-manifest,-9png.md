@@ -136,7 +136,7 @@ String[] planets = getResources().getStringArray(R.array.planets_array);
 ```
 Вызов из кода: 
 ```java
-String playing = getResources().getQuantityString(R.string.text_stats_playing, 3);
+String playing = getResources().getQuantityString(R.string.text_stats_playing, 3, 3);
 ```
 
 ### Manifest
