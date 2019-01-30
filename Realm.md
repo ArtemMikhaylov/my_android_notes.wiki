@@ -3,7 +3,7 @@
 * https://github.com/realm/realm-java
 
 Page Navigation
-* [Realm has no cascade deletion](#Realm has no cascade deletion)
+* [Realm has no cascade deletion](#Realm_has_no_cascade_deletion)
 * [Migrations](#Migrations)
 ```java
 public class TestParent extends RealmObject {
