@@ -3,7 +3,7 @@
 * https://github.com/realm/realm-java
 
 Page Navigation
-* [Realm has no cascade deletion](#Realm_has_no_cascade_deletion)
+* [Realm has no cascade deletion](#realm-has-no-cascade-deletion)
 * [Migrations](#Migrations)
 
 ### Realm has no cascade deletion 
