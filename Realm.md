@@ -172,4 +172,4 @@ Also checking performed inside transaction. Everything works correctly as expect
 ```
 
 ### Migrations
-According to [this](https://realm.io/docs/java/latest/#local-migrations) at least adding a new `Field` or `LestField` to a local RealmObject not a big deal. 
+According to [this](https://realm.io/docs/java/latest/#local-migrations) at least adding a new `Field` or `ListField` to a local RealmObject not a big deal. 
