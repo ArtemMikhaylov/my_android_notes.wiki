@@ -5,6 +5,9 @@
 Page Navigation
 * [Realm has no cascade deletion](#Realm_has_no_cascade_deletion)
 * [Migrations](#Migrations)
+
+### Realm has no cascade deletion 
+At least true for realm version 4 or below, I don't remember.
 ```java
 public class TestParent extends RealmObject {
     @PrimaryKey
