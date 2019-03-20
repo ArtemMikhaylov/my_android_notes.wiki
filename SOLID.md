@@ -70,4 +70,4 @@ public class Exercise extends RealmObject {
 
 We use abstraction to encapsulate the behavior of learn_objects in themselves. Therefore it will be easy to add new types of learn_objects to the application. You will have to realize the behavior of a new type in one place, in new type class itself. And the code in other places is gonna be smooth.    
 
-Notice also, that if behavior methods, deletion, in this case, were static, then it couldn't be possible to realize 'O' principle. So prefer dynamic method over static one. 
+Notice also, that if behavior methods, deletion, in this case, were static, then it couldn't be possible to realize 'O' principle. So, identify if the method realizes the behavior of the object, and if it does - prefer dynamic method over a static one. 
