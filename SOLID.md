@@ -1,5 +1,9 @@
 # O - The Open/Closed Principle
 
+[O is for Open/Closed Principle](https://academy.realm.io/posts/donn-felker-solid-part-2/)
+
+## Example of usage
+
 ### Conditions
 ```java
 public class Exercise extends RealmObject {
