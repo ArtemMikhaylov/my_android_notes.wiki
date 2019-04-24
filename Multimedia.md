@@ -28,6 +28,8 @@
 
 The Android framework defines two classes, a **media session** and a **media controller**
 
+[Understanding MediaSession](https://medium.com/androiddevelopers/understanding-mediasession-part-1-3-e4d2725f18e4) Medium, Sep 3, 2017
+
 ### MediaPlayer
 
 See Also: Недавно Google представил ExoPlayer — фреймворк для работы с медиафайлами. Для аудио в нем есть три уровня:
