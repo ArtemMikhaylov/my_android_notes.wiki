@@ -30,6 +30,8 @@ The Android framework defines two classes, a **media session** and a **media con
 
 [Understanding MediaSession](https://medium.com/androiddevelopers/understanding-mediasession-part-1-3-e4d2725f18e4), Medium, Sep 3, 2017
 
+**Note:** If you don’t need your content to be browsed by Android Auto, or other apps outside of your app’s UI, then you are safe to remove MediaBrowserService in your Service (and MediaBrowser in your client code). In this case, just by using MediaSession, you are getting all the benefits of allowing other apps to control playback and report state changes, without the ability to browse content in your app from outside your app’s UI. [(Reference)](https://medium.com/androiddevelopers/understanding-mediasession-part-4-4-dcc77c535f99)
+
 ### MediaPlayer
 
 See Also: Недавно Google представил ExoPlayer — фреймворк для работы с медиафайлами. Для аудио в нем есть три уровня:
