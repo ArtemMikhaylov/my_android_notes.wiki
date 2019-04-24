@@ -24,11 +24,11 @@
 
 ### Media app architecture 
 
-[Android Developers, Media app architecture overview](https://developer.android.com/guide/topics/media-apps/media-apps-overview)
+[Media app architecture overview](https://developer.android.com/guide/topics/media-apps/media-apps-overview), Android developers
 
 The Android framework defines two classes, a **media session** and a **media controller**
 
-[Understanding MediaSession](https://medium.com/androiddevelopers/understanding-mediasession-part-1-3-e4d2725f18e4) Medium, Sep 3, 2017
+[Understanding MediaSession](https://medium.com/androiddevelopers/understanding-mediasession-part-1-3-e4d2725f18e4), Medium, Sep 3, 2017
 
 ### MediaPlayer
 
