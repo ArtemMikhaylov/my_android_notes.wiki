@@ -21,6 +21,13 @@
 * [sdk 23+ new audio features](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#audio)
 * [sdk 23+ new video features](http://developer.android.com/intl/ru/about/versions/marshmallow/android-6.0.html#video)
 
+
+### Media app architecture 
+
+[Android Developers, Media app architecture overview](https://developer.android.com/guide/topics/media-apps/media-apps-overview)
+
+The Android framework defines two classes, a **media session** and a **media controller**
+
 ### MediaPlayer
 
 See Also: Недавно Google представил ExoPlayer — фреймворк для работы с медиафайлами. Для аудио в нем есть три уровня:
