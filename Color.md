@@ -9,6 +9,8 @@ String color = "#ffeac801"; //строковое представление ше
 ```java
 int color = Color.parseColor("#ffaf1117") //преобразование из строкового значения в интовое
 ```
+Or manually. You need to change `#` to `0x`, and if first two letters representing alpha channel is missing, place there `ff` or `FF` (which is equivalent).  'FF' - equals alpha 255, meaning 100% opacity. And that's it.
+
 устанавливаем цвет для actionbar'a
 ```java
 getSupportActionBar().setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ffaf1117")));
