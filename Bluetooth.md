@@ -1,4 +1,12 @@
-BLE - блютус, который жрет мало энергии
+**BLE** - is optimized for small data exchange, which is ideal for applications such as sensors, remote controllers, etc. 
+**Classic Bluetooth**, in contrast, quite often is involved in high bandwidth applications such as audio streaming. 
+
+# BLE 
+
+отправляет и принимает short pieces of data known as attributes. The android app can be either a GATT Client or GATT Server depending on the application. 
+
+The GATT server can support a collection of services. You can think of services as different features offered by the device. Each service is uniquely identified by UUID referencable by your application. Under each service, there could be a collection of characteristics which you can perform read or write operations depending on BTLE profile you're working with. For example a Hear Rate Measurement profile.  
+
 
 * http://developer.android.com/guide/topics/connectivity/bluetooth-le.html
 
@@ -255,4 +263,6 @@ private void broadcastUpdate(final String action,
 
 sdk 23+
 Доступ к мак адресам устройств в округе теперь возможен только при сканировании методами `WifiManager.getScanResults()` `BluetoothLeScanner.startScan()` и при запрошенных пермишенах `ACCESS_FINE_LOCATION` или `ACCESS_COARSE_LOCATION`. А вот методы `WifiInfo.getMacAddress()` и `BluetoothAdapter.getAddress()` вернут всегда пустышку 02:00:00:00:00:00. это сделано в целях повышения секьюрности пользователя. 
+
+
 
