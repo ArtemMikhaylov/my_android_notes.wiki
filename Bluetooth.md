@@ -1,6 +1,8 @@
 **BLE** - is optimized for small data exchange, which is ideal for applications such as sensors, remote controllers, etc. 
 **Classic Bluetooth**, in contrast, quite often is involved in high bandwidth applications such as audio streaming. 
 
+* [Experiments](#experiments)
+
 # BLE 
 
 отправляет и принимает short pieces of data known as attributes. The android app can be either a GATT Client or GATT Server depending on the application. 
