@@ -278,8 +278,15 @@ mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
 
 Даже если клиент подписан на изменения, при установке значения в характеристику, он не получит нотификации, необходимо отправить ее в ручную со стороны сервера
 ```java
+/* Server side*/
 BluetoothGattCharacteristic volumeChar = mGattServer.getService(BEAR_UUID).getCharacteristic(VOLUME_UUID);
 volumeChar.setValue(String.valueOf(currentVolume));
 //отправляем нотификацию на девайс
 mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
+```
+При этом если мы обрабатываем запрос на запись по данной характеристике, то в случае ответа с GATT_SUCCESS статусом, вручную уже отправлять нотификацию не нужно. 
+```java
+/* server side */
+mGattServer.getService(BEAR_UUID).getCharacteristic(SCENARIO_UUID).setValue(currentScenario);
+mGattServer.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, value);
 ```
