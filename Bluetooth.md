@@ -266,6 +266,21 @@ private void broadcastUpdate(final String action,
 sdk 23+
 Доступ к мак адресам устройств в округе теперь возможен только при сканировании методами `WifiManager.getScanResults()` `BluetoothLeScanner.startScan()` и при запрошенных пермишенах `ACCESS_FINE_LOCATION` или `ACCESS_COARSE_LOCATION`. А вот методы `WifiInfo.getMacAddress()` и `BluetoothAdapter.getAddress()` вернут всегда пустышку 02:00:00:00:00:00. это сделано в целях повышения секьюрности пользователя. 
 
+# Limitations
+
+Characteristic value size, MTU size
+
+* https://stackoverflow.com/questions/38741928/what-is-the-length-limit-for-ble-characteristics
+* https://community.cypress.com/thread/14430?start=0&tstart=0
+* https://www.oreilly.com/library/view/getting-started-with/9781491900550/ch04.html
+* https://interrupt.memfault.com/blog/ble-throughput-primer
+
+**MTU size**
+* Default - 23 bytes
+* Max by specification - 512 bytes 
+* Max ios  - 185 (iOS 10 max)
+
+3 bytes are reserved, the max GATT value can be set as 512-3 byte. 
 
 # Experiments
 
