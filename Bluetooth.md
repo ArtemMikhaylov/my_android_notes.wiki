@@ -290,3 +290,10 @@ mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
 mGattServer.getService(BEAR_UUID).getCharacteristic(SCENARIO_UUID).setValue(currentScenario);
 mGattServer.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, value);
 ```
+При этом даже если со стороны Flutter (flutter_blue) клиента мы не подписаны на нотификации
+```dart
+//подписываеся на обновления
+_scenarioChar.setNotifyValue(true);
+```
+то при отправке ответа мы на flutter клиенте все равно получаем обновление (если слушаем изменения характеристики). 
+Но если где то на стороне сервера мы меняем значение хар-ки, и затем отправляем нотификацию устройствам, то в этом случае клиент уже нотификацию не получает. 
