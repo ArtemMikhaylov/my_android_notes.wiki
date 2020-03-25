@@ -269,6 +269,15 @@ sdk 23+
 
 2 нотификации подряд отрабатывают нормально (обе принимаются со стороны Flutter клиента (flutter_blue))
 ```java
+//Server side
 mGattServer.notifyCharacteristicChanged(device, characteristic, false);
+mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
+```
+
+Даже если клиент подписан на изменения, при установке значения в характеристику, он не получит нотификации, необходимо отправить ее в ручную со стороны сервера
+```java
+BluetoothGattCharacteristic volumeChar = mGattServer.getService(BEAR_UUID).getCharacteristic(VOLUME_UUID);
+volumeChar.setValue(String.valueOf(currentVolume));
+//отправляем нотификацию на девайс
 mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
 ```
