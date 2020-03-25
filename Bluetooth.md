@@ -285,6 +285,21 @@ Characteristic value size, MTU size
 
 # Experiments
 
+При операции записи на стороне сервера колбэк отрабатывает,  sendResponse GATT_SUCCESS записывает value в характиристику (т.е. не нужно вызывать в этом случае setValue на характеристике вручную)
+```java
+/* Server side */
+@Override
+        public void onCharacteristicWriteRequest(BluetoothDevice device,
+                                                 int requestId,
+                                                 BluetoothGattCharacteristic characteristic,
+                                                 boolean preparedWrite,
+                                                 boolean responseNeeded,
+                                                 int offset,
+                                                 byte[] value) {
+
+mGattServer.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, value);
+```
+
 2 нотификации подряд отрабатывают нормально (обе принимаются со стороны Flutter клиента (flutter_blue))
 ```java
 //Server side
@@ -303,7 +318,6 @@ mGattServer.notifyCharacteristicChanged(device, volumeChar, false);
 При этом если мы обрабатываем запрос на запись по данной характеристике, то в случае ответа с GATT_SUCCESS статусом, вручную уже отправлять нотификацию не нужно. 
 ```java
 /* server side */
-mGattServer.getService(BEAR_UUID).getCharacteristic(SCENARIO_UUID).setValue(currentScenario);
 mGattServer.sendResponse(device, requestId, BluetoothGatt.GATT_SUCCESS, 0, value);
 ```
 При этом даже если со стороны Flutter (flutter_blue) клиента мы не подписаны на нотификации
