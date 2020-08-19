@@ -267,6 +267,10 @@ private void broadcastUpdate(final String action,
 sdk 23+
 Доступ к мак адресам устройств в округе теперь возможен только при сканировании методами `WifiManager.getScanResults()` `BluetoothLeScanner.startScan()` и при запрошенных пермишенах `ACCESS_FINE_LOCATION` или `ACCESS_COARSE_LOCATION`. А вот методы `WifiInfo.getMacAddress()` и `BluetoothAdapter.getAddress()` вернут всегда пустышку 02:00:00:00:00:00. это сделано в целях повышения секьюрности пользователя. 
 
+# Permitions
+
+https://stackoverflow.com/a/58669558/3165400
+
 # Limitations
 
 Characteristic value size, MTU size
