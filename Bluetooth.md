@@ -1,6 +1,7 @@
 **BLE** - is optimized for small data exchange, which is ideal for applications such as sensors, remote controllers, etc. 
 **Classic Bluetooth**, in contrast, quite often is involved in high bandwidth applications such as audio streaming. 
 
+* [Permissions](#permissions)
 * [Limitations](#limitations)
 * [Experiments](#experiments)
 
