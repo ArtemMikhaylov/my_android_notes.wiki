@@ -13,7 +13,7 @@ The GATT server can support a collection of services. You can think of services 
 
 * http://developer.android.com/guide/topics/connectivity/bluetooth-le.html
 
-(старый блютус http://developer.android.com/guide/topics/connectivity/bluetooth.html)
+(classic bluetooth http://developer.android.com/guide/topics/connectivity/bluetooth.html)
 
 * **Generic Attribute Profile (GATT)** —The GATT profile is a general specification for sending and receiving short pieces of data known as "attributes" over a BLE link.
 
