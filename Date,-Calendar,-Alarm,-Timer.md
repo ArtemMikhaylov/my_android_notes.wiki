@@ -227,4 +227,47 @@ alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis(), pendingInt
 
 **below for sdk 23+**
 
-А если у нас приложение будильник, то мы должны обязательно вызвать для Alarm `setAndAllowWhileIdle()` или `setExactAndAllowWhileIdle()`   
+А если у нас приложение будильник, то мы должны обязательно вызвать для Alarm `setAndAllowWhileIdle()` или `setExactAndAllowWhileIdle()`  
+
+
+### TimeZones list
+
+Вывести список тайм зон
+
+```java
+        StringBuilder sb = new StringBuilder();
+        String[] ids = TimeZone.getAvailableIDs();
+        ArrayList<TimeZone> zones = new ArrayList<TimeZone>();
+        for (int i = 0; i < ids.length; i++) {
+            zones.add(TimeZone.getTimeZone(ids[i]));
+        }
+        Collections.sort(zones, new Comparator<TimeZone>() {
+            @Override
+            public int compare(TimeZone o1, TimeZone o2) {
+                if (o1.getRawOffset() > o2.getRawOffset()) {
+                    return 1;
+                } else if (o1.getRawOffset() < o2.getRawOffset()) {
+                    return -1;
+                }
+                return 0;
+            }
+        });
+
+        Locale ru = new Locale("ru");
+        for (int i = 1; i <= zones.size(); i++) {
+            sb.append("\n");
+            TimeZone timeZone = zones.get(i-1);
+            sb.append(i).append(") ");
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                String offsetId = timeZone.toZoneId().getRules().getStandardOffset(Instant.now()).getId();
+                sb.append(offsetId);
+            }
+
+            sb.append(" ");
+            sb.append(timeZone.getID());
+            sb.append("; DisplayName: ");
+            sb.append(timeZone.getDisplayName(ru));
+        }
+        Log.d("TimeZones", sb.toString());
+``` 
